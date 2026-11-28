@@ -257,7 +257,7 @@ def render(args):
     song = songs[args.song]
     notes = song['notes']
     N = len(notes)
-    kT = 1                                    # escape through the upper-left vertex (162 deg)
+    kT = args.kT                              # escape vertex: 1 = upper-left (162 deg), 2 = lower-left (234 deg)
     t = make_timeline(N, args.ramp0, args.ramp1, args.last)
     dirn, omega, near = choose_gap(N, t, kT)
     aN = vertex_angle(kT)
@@ -502,6 +502,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True)
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--hue', type=float, default=0.0)
+    ap.add_argument('--kT', type=int, default=1, choices=[1, 2])
     ap.add_argument('--hook1', default='THE BALL ESCAPES ON')
     ap.add_argument('--bottom', default='NAME THE SONG')
     ap.add_argument('--ramp0', type=float, default=0.34)

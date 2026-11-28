@@ -27,6 +27,15 @@ Then answer, with numbers:
 4. State the single change to test, the metric it should move, and the pass bar, in the log.
 Also check the shape: the pentagram draws religious arguments in comments. If disputes dominate comments, propose a neutral shape variant (hexagon or plain polygon path) as the one test, and tell the user; do not argue back.
 
+## Variation rule (avoid looking mass-produced)
+Every video must differ from the previous 5 in several visible ways, not just the song:
+- palette: `--hue` between 0.0 and 0.9 (never reuse the last 3 values); escape side `--kT` 1 or 2 (alternate); `--seed` new each time.
+- length/tempo: vary `--ramp0` (0.30-0.38), `--ramp1` (0.18-0.24) and `--last` (0.45-0.6) so runs differ by about a second; pick songs of different lengths (18-28 notes).
+- text: rotate hook line 1 (e.g. THE BALL ESCAPES ON / CAN YOU NAME IT BEFORE IT ESCAPES ON / ESCAPE IN) and bottom text; keep them true to the video. The experiment's one tested change still comes first; the rest is rotation, logged.
+- caption: rotate between at least 4 caption wordings and 3 hashtag sets (always include the Part number); never post identical captions on consecutive videos. Never use banned or spammy tags.
+- Don't post two videos with the same song, and don't post more than one per ~4 hours (the schedule already does this).
+- Log the variation values used so the next run can avoid them.
+
 ## Steps
 1. Clone repo `danielk-droid/video-drop` (add_repo with access "push"), read `engine/state/log.md` (last ~8 entries) and `engine/songs.json`.
 2. Analytics for the last ~6 posts:
@@ -41,7 +50,7 @@ Also check the shape: the pentagram draws religious arguments in comments. If di
 7. `vidiq_video_upload` with url the drop-branch raw URL from step 6
 8. `vidiq_social_post_draft_create` with destinations: TikTok `_000XtzUep2llOcYWEGGr28YLqOe8MbBCQmE` (public, comments on, music confirmed), Instagram `29083535844674620`, YouTube `UCO8gawRoPUN8mwW5tKqdRlA` (public, title with "Part N"). Caption: `Reminds me of something… 🎵 Part N #satisfying #oddlysatisfying #fyp #melody` unless the experiment changes it. Then `vidiq_social_post_publish`, poll `vidiq_social_post_status` until done.
 9. Delete the drop branch (see step 6). Only text files (log, songs, scripts) go on main.
-10. Like our own post on each platform (the user asked for this), then the first comment: the user has authorised Claude to post the first comment itself on all three platforms, from the user's own accounts (TikTok @transitanomalies, Instagram @evidencerecordz, YouTube @evidencerecordz) through the built-in browser, and to pin it where the app allows. Verified 11/27: commenting works on all three in the built-in browser (TikTok: type, then click the red send arrow, Enter does not send; YouTube: Comment button; Instagram: Enter). Pinning: TikTok web has no pin option; YouTube pin needs a one-time verification the user must complete himself; Instagram pin not tried. Post the comment, and if it cannot be pinned say so in the summary. Check the signed-in account before posting; never use the personal Daniel Krintzman account. Default text: `It escapes on bounce N. Tag someone who'll get it before it does 🎵`. If it cannot be posted, put the text in the run summary.
+10. Like our own post on Instagram and YouTube only (the user says TikTok self-likes never work; skip TikTok), then the first comment: the user has authorised Claude to post the first comment itself on all three platforms, from the user's own accounts (TikTok @transitanomalies, Instagram @evidencerecordz, YouTube @evidencerecordz) through the built-in browser, and to pin it where the app allows. Verified 11/27: commenting works on all three in the built-in browser (TikTok: type, then click the red send arrow, Enter does not send; YouTube: Comment button; Instagram: Enter). Pinning: TikTok web has no pin option; YouTube pin needs a one-time verification the user must complete himself; Instagram pin not tried. Post the comment, and if it cannot be pinned say so in the summary. Check the signed-in account before posting; never use the personal Daniel Krintzman account. Default text: `It escapes on bounce N. Tag someone who'll get it before it does 🎵`. If it cannot be posted, put the text in the run summary.
 11. Append to `engine/state/log.md`: Part, song, flags, hypothesis, pass bar, post times, previous video's results with age. Commit and push.
 12. Final message: what was posted, links, the caption + pinned comment as copy-paste blocks, and one line on what was learned.
 

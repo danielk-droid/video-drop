@@ -7,8 +7,9 @@ Phase 1 (now): do whatever honest, within-the-rules thing grows views and, above
 Phase 2 (after he qualifies): longer-form (1 min+) versions of whatever style the audience likes best. Until then, no format change except an optional weekly longer test if the user asks.
 
 ## Hard rules
-- Instagram/Facebook: post ONLY to @evidencerecordz. NEVER the personal "Daniel Krintzman" account. If anything else appears, stop.
-- All posts public, comments on, TikTok music-usage confirmed. YouTube: @evidencerecordz.
+- Brand renamed 11/28 to "Strange Logic" on all platforms (Instagram and TikTok handle @strangelogic.hq, previously @evidencerecordz / @transitanomalies; YouTube display name Strange Logic, handle still @evidencerecordz). Old names in this file mean the same accounts; the account IDs below are unchanged.
+- Instagram/Facebook: post ONLY to the brand account (Strange Logic @strangelogic.hq, formerly @evidencerecordz). NEVER the personal "Daniel Krintzman" account. If any other account appears, stop.
+- All posts public, comments on, TikTok music-usage confirmed. YouTube: Strange Logic (@evidencerecordz).
 - Never type or ask for passwords. If a sign-in is needed, stop and tell the user.
 - Facebook is manual; skip it.
 - Videos go through the public repo danielk-droid/video-drop (drops/ folder) only for the import, then delete the file.
@@ -65,7 +66,7 @@ Every video must differ from the previous 5 in several visible ways, not just th
 9. Delete the drop branch (see step 6). Only text files (log, songs, scripts) go on main.
 10. Like our own post on Instagram and YouTube only (the user says TikTok self-likes never work; skip TikTok), then the first comment: the user has authorised Claude to post the first comment itself on all three platforms, from the user's own accounts (TikTok @transitanomalies, Instagram @evidencerecordz, YouTube @evidencerecordz) through the built-in browser, and to pin it where the app allows. Verified 11/27: commenting works on all three in the built-in browser (TikTok: type, then click the red send arrow, Enter does not send; YouTube: Comment button; Instagram: Enter). Pinning: TikTok web has no pin option; YouTube pin needs a one-time verification the user must complete himself; Instagram pin not tried. Post the comment, and if it cannot be pinned say so in the summary. Check the signed-in account before posting; never use the personal Daniel Krintzman account. Default text: `It escapes on bounce N. Tag someone who'll get it before it does 🎵`. If it cannot be posted, put the text in the run summary.
 11. Append to `engine/state/log.md`: Part, song, flags, hypothesis, pass bar, post times, previous video's results with age. Commit and push.
-12. Final message: what was posted, links, the caption + pinned comment as copy-paste blocks, and one line on what was learned.
+12. Final message: a short summary: what was posted (Part, song, links), the one change tested, and one line on what was learned. Give the caption and first comment as copy-paste blocks ONLY for things not done automatically (a comment that could not be posted, a failed or skipped platform); when everything went through, no blocks (user preference 11/28).
 
 ## Account IDs
 TikTok Strange Logic `_000XtzUep2llOcYWEGGr28YLqOe8MbBCQmE` | Instagram evidencerecordz `29083535844674620` | YouTube `UCO8gawRoPUN8mwW5tKqdRlA`

@@ -1,0 +1,9 @@
+{
+  "_readme": "Melodies as MIDI numbers (C4=60), one note per bounce. Only add a song after checking its letter notes against a web source. 'used' is filled in by the runs.",
+  "camptown_races": {
+    "title": "Camptown Races",
+    "notes": [67,67,64,67,69,67,64,64,62,64,62, 67,67,64,67,69,67,64,62,64,62,60],
+    "source": "letter notes G G E G A G E E D E D / G G E G A G E D E D C (carvedculture.com kalimba tab, 2026-11-27)",
+    "mood": "upbeat folk"
+  }
+}

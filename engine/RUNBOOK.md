@@ -8,6 +8,8 @@ Each run: read results, learn, build ONE new video, post to TikTok + Instagram +
 - Never type or ask for passwords. If a sign-in is needed, stop and tell the user.
 - Facebook is manual; skip it.
 - Videos go through the public repo danielk-droid/video-drop (drops/ folder) only for the import, then delete the file.
+- vidIQ's free plan allows 3 YouTube uploads/day (resets midnight Pacific). With 4 runs/day, skip YouTube on the 4th and say so; do not retry.
+- TikTok pacing warnings from the draft are advice only; publish anyway.
 - Keep credit use low: no extra research beyond what is listed here.
 
 ## Steps

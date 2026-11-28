@@ -29,7 +29,7 @@ Also check the shape: the pentagram draws religious arguments in comments. If di
 
 ## Variation rule (avoid looking mass-produced)
 Every video must differ from the previous 5 in several visible ways, not just the song:
-- palette: `--hue` between 0.0 and 0.9 (never reuse the last 3 values); escape side `--kT` 1 or 2 (alternate); `--seed` new each time.
+- palette: `--hue` from {0.0 indigo, 0.1 magenta, 0.2 crimson, 0.75 teal, 0.85 blue} (other values look muddy; never reuse the last 3 values); render one preview frame (`--preview 3.0`) and look at it before the full render; escape side `--kT` 1 or 2 (alternate); `--seed` new each time.
 - length/tempo: vary `--ramp0` (0.30-0.38), `--ramp1` (0.18-0.24) and `--last` (0.45-0.6) so runs differ by about a second; pick songs of different lengths (18-28 notes).
 - text: rotate hook line 1 (e.g. THE BALL ESCAPES ON / CAN YOU NAME IT BEFORE IT ESCAPES ON / ESCAPE IN) and bottom text; keep them true to the video. The experiment's one tested change still comes first; the rest is rotation, logged.
 - caption: rotate between at least 4 caption wordings and 3 hashtag sets (always include the Part number); never post identical captions on consecutive videos. Never use banned or spammy tags.

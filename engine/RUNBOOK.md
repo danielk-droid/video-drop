@@ -2,6 +2,10 @@
 
 Each run: read results, learn, build ONE new video, post to TikTok + Instagram + YouTube Shorts, add the first comment, log it.
 
+## Goal (set by the user 11/27)
+Phase 1 (now): do whatever honest, within-the-rules thing grows views and, above all, followers/subscribers toward the monetization thresholds (TikTok 10K followers + 100K views/30 days; YouTube 1K subs + 10M Shorts views/90 days, 20M for new applicants from 2027-02-01). Judge every test by views AND follows per 1,000 views.
+Phase 2 (after he qualifies): longer-form (1 min+) versions of whatever style the audience likes best. Until then, no format change except an optional weekly longer test if the user asks.
+
 ## Hard rules
 - Instagram/Facebook: post ONLY to @evidencerecordz. NEVER the personal "Daniel Krintzman" account. If anything else appears, stop.
 - All posts public, comments on, TikTok music-usage confirmed. YouTube: @evidencerecordz.

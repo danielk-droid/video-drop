@@ -50,6 +50,7 @@ Every video must differ from the previous 5 in several visible ways, not just th
 - Log the variation values used so the next run can avoid them.
 
 ## Steps
+0. Double-post guard (main run and the cloud-only fallback task share this): if the log or dashboard shows any video posted or a run started in the last 60 minutes, do NOT post; end with 'already handled'. The fallback task (30 min after each :13 slot) posts only when the main run was skipped (e.g. Mac off); it has no browser, so it skips Studio, likes and comments and gives the first comment as a copy-paste block.
 1. Clone repo `danielk-droid/video-drop` (add_repo with access "push"), read `engine/state/log.md` (last ~8 entries), the newest entry of `engine/state/daily-review.md` (if it exists), and `engine/songs.json`.
 2. Analytics for the last ~6 posts. PRIMARY SOURCE = the user's dashboard (syncs hourly, works with the Mac off, no login):
    - WebFetch `https://pixel-perfect-snapshot-1411.lovable.app/api/claude-handoff` (JSON; never use the `preview--` link, it is unreadable). Fields: platforms (followers/subs, account_history, saved_video_totals, last_synced) and videos[] (id, platform, title, part_number, posted_date, duration_seconds, views, likes, comments, shares, saves, avg_watch_time, avg_percent_viewed, retention{1s,2s,3s,5s,end}, top_comments). WebFetch summarizes pages, so ask it for exactly the rows you need (last ~6 parts per platform, plus follower counts and account_history); ask for one platform at a time if the answer comes back cut off.

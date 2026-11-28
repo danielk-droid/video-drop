@@ -42,11 +42,12 @@ Every video must differ from the previous 5 in several visible ways, not just th
 
 ## Steps
 1. Clone repo `danielk-droid/video-drop` (add_repo with access "push"), read `engine/state/log.md` (last ~8 entries) and `engine/songs.json`.
-2. Analytics for the last ~6 posts:
-   - Instagram: vidiq_instagram_owner_insights, account 29083535844674620, mode reels (free).
-   - TikTok: TikTok Studio content page in the built-in browser (views, likes, comments, shares, avg watch, % watched full, 1s retention).
-   - YouTube: YouTube Studio content > Shorts (views, likes, comments, % stayed).
-   - If the browser is unreachable, use Instagram only and say so in the log.
+2. Analytics for the last ~6 posts. PRIMARY SOURCE = the user's dashboard (syncs hourly, works with the Mac off, no login):
+   - WebFetch `https://pixel-perfect-snapshot-1411.lovable.app/api/claude-handoff` (JSON; never use the `preview--` link, it is unreadable). Fields: platforms (followers/subs, account_history, saved_video_totals, last_synced) and videos[] (id, platform, title, part_number, posted_date, duration_seconds, views, likes, comments, shares, saves, avg_watch_time, avg_percent_viewed, retention{1s,2s,3s,5s,end}, top_comments). WebFetch summarizes pages, so ask it for exactly the rows you need (last ~6 parts per platform, plus follower counts and account_history); ask for one platform at a time if the answer comes back cut off.
+   - Check last_synced: if older than ~3 hours, say so in the log and treat numbers as stale.
+   - Track followers gained per 1,000 views from account_history (goal metric), not just views. Note: avg_percent_viewed above 100 on a looping Short means replays, treat it as replay rate.
+   - Known gaps (null as of 11/28): retention curves, YouTube/TikTok top_comments (Instagram comments include our own first comments, ignore those). If the browser pane is reachable (Mac on), fill gaps from TikTok Studio / YouTube Studio (retention at 1/2/3/5s and end, real viewer comments). If not reachable, say "retention unavailable" in the log and judge on views, follows/1K views, likes/shares/saves per 1K and watch time only.
+   - Fallback if the dashboard fetch fails: vidiq_instagram_owner_insights (account 29083535844674620, mode reels, free), then Studio pages if the browser is reachable. Log which source was used.
 3. Decide ONE change vs the last video (song is always new). Compare like with like (same age, same platform). Candidates: bottom text, hook line, tempo ramp (--ramp0/--ramp1), length (song choice), palette (--hue), counter on/off. Only judge a change on the metric it targets. Write the hypothesis + pass bar in the log BEFORE posting.
 4. Pick a new song (not in log). Add its melody to songs.json only after checking letter notes against a web source (one WebSearch; two sources if unsure). 20-28 notes is the target.
 5. Build: `python3 engine/build_video.py --song KEY --part N --out /tmp/partN.mp4 [flags]` (about 40 s). Part number = last logged Part + 1.

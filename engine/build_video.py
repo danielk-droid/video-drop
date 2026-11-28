@@ -276,6 +276,10 @@ def render(args):
     ring_pre, ring_cov, RS = ring_texture(args.hue)
     ring_pre = ring_pre[..., ::1]
     bg, stars, vig = make_bg(args.seed)
+    if args.hue:
+        hh = cv2.cvtColor(bg, cv2.COLOR_BGR2HSV)
+        hh[..., 0] = (hh[..., 0].astype(int) + int(args.hue * 180)) % 180
+        bg = cv2.cvtColor(hh, cv2.COLOR_HSV2BGR)
     sprite = ball_sprite()
     noise_tile = (np.random.RandomState(3).randn(H + 64, W + 64) * 3.0).astype(np.float32)
     rng = np.random.RandomState(args.seed)

@@ -31,6 +31,14 @@ Then answer, with numbers:
 4. State the single change to test, the metric it should move, and the pass bar, in the log.
 Also check the shape: the pentagram draws religious arguments in comments. If disputes dominate comments, propose a neutral shape variant (hexagon or plain polygon path) as the one test, and tell the user; do not argue back.
 
+## Daily review (when the user says "review today's analytics" or similar)
+Mac-on session. Do it properly, then save it so the automatic runs are informed even when the Mac is off.
+1. Pull the dashboard (step 2 source) and ALSO read the Studio pages in the browser pane to fill the gaps: TikTok Studio + YouTube Studio retention (1/2/3/5s, end, biggest drop second) and real viewer comments for every video posted today (usually 4+).
+2. Compare today's posts to each other and to the prior 3 days at the same age: views, follows per 1,000 views, likes/shares/saves per 1,000, watch time, retention. Apply the Analysis standard (signal vs noise, one change to test).
+3. Write the result to `engine/state/daily-review.md`, newest first, max ~25 lines per day: date, posts reviewed (Part numbers), what won/lost with numbers, retention findings, comment themes, follower change, the ONE change to test next, its metric and pass bar, and anything to avoid. Keep only the latest 7 days; roll older days into a 3-line summary.
+4. Commit and push to main (text only). Tell the user the 3-line takeaway.
+Every automatic run: read the newest `daily-review.md` entry in step 1 and treat its "change to test next" as the default for step 3 unless fresh dashboard data clearly contradicts it (say so in the log if overriding).
+
 ## Variation rule (avoid looking mass-produced)
 Every video must differ from the previous 5 in several visible ways, not just the song:
 - palette: `--hue` from {0.0 indigo, 0.1 magenta, 0.2 crimson, 0.75 teal, 0.85 blue} (other values look muddy; never reuse the last 3 values); render one preview frame (`--preview 3.0`) and look at it before the full render; escape side `--kT` 1 or 2 (alternate); `--seed` new each time.
@@ -41,7 +49,7 @@ Every video must differ from the previous 5 in several visible ways, not just th
 - Log the variation values used so the next run can avoid them.
 
 ## Steps
-1. Clone repo `danielk-droid/video-drop` (add_repo with access "push"), read `engine/state/log.md` (last ~8 entries) and `engine/songs.json`.
+1. Clone repo `danielk-droid/video-drop` (add_repo with access "push"), read `engine/state/log.md` (last ~8 entries), the newest entry of `engine/state/daily-review.md` (if it exists), and `engine/songs.json`.
 2. Analytics for the last ~6 posts. PRIMARY SOURCE = the user's dashboard (syncs hourly, works with the Mac off, no login):
    - WebFetch `https://pixel-perfect-snapshot-1411.lovable.app/api/claude-handoff` (JSON; never use the `preview--` link, it is unreadable). Fields: platforms (followers/subs, account_history, saved_video_totals, last_synced) and videos[] (id, platform, title, part_number, posted_date, duration_seconds, views, likes, comments, shares, saves, avg_watch_time, avg_percent_viewed, retention{1s,2s,3s,5s,end}, top_comments). WebFetch summarizes pages, so ask it for exactly the rows you need (last ~6 parts per platform, plus follower counts and account_history); ask for one platform at a time if the answer comes back cut off.
    - Check last_synced: if older than ~3 hours, say so in the log and treat numbers as stale.

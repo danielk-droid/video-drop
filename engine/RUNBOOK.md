@@ -12,6 +12,21 @@ Each run: read results, learn, build ONE new video, post to TikTok + Instagram +
 - TikTok pacing warnings from the draft are advice only; publish anyway.
 - Keep credit use low: no extra research beyond what is listed here.
 
+## Ethics (applies to every decision)
+- Honest videos and captions only: no fake claims, no fake engagement, no extra accounts, no buying views, no misleading hooks (the hook must be true to the video).
+- Don't bait arguments. Comment prompts should be light (name the song, tag a friend), never religion, politics or outrage. Don't reply into fights; if a thread turns hateful, report it in the run summary instead of engaging.
+- Never copy another creator's video; borrow mechanics (pacing, hook structure), not content. No copyrighted songs.
+- Public comments from our accounts are the user's own words on his own videos; keep them friendly and truthful.
+
+## Analysis standard (step 2-3 must be done this way)
+For each of the last ~6 videos record, per platform and at a comparable age: views, likes/comments/shares/saves per 1,000 views, avg watch time, % watched full, and the retention curve (share still watching at 1s, 2s, 3s, 5s and the end; note the biggest single drop and which second it happens).
+Then answer, with numbers:
+1. Where do people leave (hook cliff vs slow bleed vs last seconds), and what was on screen at that second?
+2. Which videos got comments/shares and what did they have in common (song familiarity, bottom text, hook, pacing, an unusual ending)? Read the actual comments (TikTok Studio / IG / YT) and classify them: guessing the song, praise, disputes (e.g. over the star shape), spam. Count real viewer comments only.
+3. Which differences are signal vs noise? With ~200-6,000 views and big swings between identical formats, one video proves nothing; compare at the same age, prefer repeated patterns over single results, and say "unclear" when it is.
+4. State the single change to test, the metric it should move, and the pass bar, in the log.
+Also check the shape: the pentagram draws religious arguments in comments. If disputes dominate comments, propose a neutral shape variant (hexagon or plain polygon path) as the one test, and tell the user; do not argue back.
+
 ## Steps
 1. Clone repo `danielk-droid/video-drop` (add_repo with access "push"), read `engine/state/log.md` (last ~8 entries) and `engine/songs.json`.
 2. Analytics for the last ~6 posts:
@@ -26,7 +41,7 @@ Each run: read results, learn, build ONE new video, post to TikTok + Instagram +
 7. `vidiq_video_upload` with url https://raw.githubusercontent.com/danielk-droid/video-drop/main/drops/partN.mp4
 8. `vidiq_social_post_draft_create` with destinations: TikTok `_000XtzUep2llOcYWEGGr28YLqOe8MbBCQmE` (public, comments on, music confirmed), Instagram `29083535844674620`, YouTube `UCO8gawRoPUN8mwW5tKqdRlA` (public, title with "Part N"). Caption: `Reminds me of something… 🎵 Part N #satisfying #oddlysatisfying #fyp #melody` unless the experiment changes it. Then `vidiq_social_post_publish`, poll `vidiq_social_post_status` until done.
 9. Delete the file from drops/, commit, push.
-10. First comment: try adding and pinning it on TikTok (and Instagram/YouTube) through the browser pane. Default text: `It escapes on bounce N. Tag someone who'll get it before it does 🎵`. If it cannot be posted, put the text in the run summary.
+10. First comment: the user has authorised Claude to post the first comment itself on all three platforms, from the user's own accounts (TikTok @transitanomalies, Instagram @evidencerecordz, YouTube @evidencerecordz) through the built-in browser, and to pin it where the app allows. Check the signed-in account before posting; never use the personal Daniel Krintzman account. Default text: `It escapes on bounce N. Tag someone who'll get it before it does 🎵`. If it cannot be posted, put the text in the run summary.
 11. Append to `engine/state/log.md`: Part, song, flags, hypothesis, pass bar, post times, previous video's results with age. Commit and push.
 12. Final message: what was posted, links, the caption + pinned comment as copy-paste blocks, and one line on what was learned.
 

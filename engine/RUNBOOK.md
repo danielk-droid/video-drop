@@ -6,6 +6,12 @@ Each run: read results, learn, build ONE new video, post to TikTok + Instagram +
 Phase 1 (now): do whatever honest, within-the-rules thing grows views and, above all, followers/subscribers toward the monetization thresholds (TikTok 10K followers + 100K views/30 days; YouTube 1K subs + 10M Shorts views/90 days, 20M for new applicants from 2027-02-01). Judge every test by views AND follows per 1,000 views.
 Phase 2 (after he qualifies): longer-form (1 min+) versions of whatever style the audience likes best. Until then, no format change except an optional weekly longer test if the user asks.
 
+## Current mode (set by the user 2026-11-30) — overrides the Steps below where they conflict
+- ONE video per day, made by a cloud routine each morning (~6 AM ET). The Mac is often off.
+- The routine NEVER publishes. It builds the video, uploads it, and creates ONE dated vidIQ draft (TikTok + Instagram + YouTube) for 8:30 AM ET the same day, then stops. The user approves on their phone (they reply "post it" in the run's session, or publish the draft in vidIQ). Only publish when the user says so in that session.
+- Each night the user runs "review today's stats" in a live Mac session (logged-in browser). That review is written to `engine/state/daily-review.md` and pushed. The morning routine MUST read the newest entry and apply its "change to test next" unless it clearly doesn't make sense (say why in the log).
+- Only free vidIQ tools (0 credits): video upload (3 YouTube/day), social post draft create/update/list/status. No credit-costing research tools.
+
 ## Hard rules
 - Brand renamed 11/28 to "Strange Logic" on all platforms (Instagram and TikTok handle @strangelogic.hq, previously @evidencerecordz / @transitanomalies; YouTube display name Strange Logic, handle still @evidencerecordz). Old names in this file mean the same accounts; the account IDs below are unchanged.
 - Instagram/Facebook: post ONLY to the brand account (Strange Logic @strangelogic.hq, formerly @evidencerecordz). NEVER the personal "Daniel Krintzman" account. If any other account appears, stop.

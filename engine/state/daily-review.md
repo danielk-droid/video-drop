@@ -1,5 +1,19 @@
 # Daily reviews (newest first)
 
+## 2026-12-01 (run fired ~8:40 AM ET, so "today" = only Part 46 (7:30 AM, ~1h old); judged mostly Parts 39-41 + 45 at 12-45h)
+Sources: dashboard (YT synced 13:00Z, TikTok/IG 06:44Z = stale) + TikTok Studio content list + vidIQ post list. NOT read: retention curves (dashboard nulls; Studio insight pages not opened), YouTube/Instagram Studio. Retention unavailable; no viewer comments exist to classify.
+TikTok (views | likes | comments): P46 7:30 AM 141 at 1h (too young) | P41 8:30 PM 283 | 3 | 0; P40 12:31 PM 293 | 1 | 0; P39 8:30 AM 316 | 0 | 0; P45 11:06 AM 333 | 4 | 1 (our own first comment).
+Same age (~12-24h) all ~280-320 views: slot (8:30 AM vs 12:30 PM vs 8:30 PM) made no visible difference. Nothing since Part 34 (6.7K) has left the ~300 band: 14 straight TikTok posts, so the 11/27-28 spikes are not reproduced by baseline format, song, hue or slot. Cause unclear (4 posts/day reach throttle suspected, never isolated).
+Instagram: P39 195, P40 234, P41 254 views, avg watch 5.9-6.1s on a ~7s reel (~85%), 0 comments.
+YouTube: P39 1,316 | P40 1,906 | P41 1,556 views (15-17h), 1-8 likes, P40 2 comments. Healthy vs the 5-view lottery losers; YouTube is the only platform moving (53 subs, +8 since 11/28; 196.7K total views).
+Followers: TikTok 39 (35 on 11/28, flat the last ~12h), IG 17 (flat), YouTube 53. New followers per 1K views: TikTok ~0-1 (4 gained on ~2.5K views over 3 days, attribution unclear), IG 0. Follow cue ("NAME THE SONG + FOLLOW", P35-37) already failed; caption "Follow for a new one every day" on P39-41 did not change follows either. Do not retry follow cues.
+Comment themes: none (0 real viewer comments on P39-41, P45). The guess-the-song comment engine from 11/27 is not showing at ~300 views; comments need reach first.
+Not judgeable yet: P47 faster ramp, P48 no counter, P49 caption (post later today). Judge them against P46 control at ~12h each.
+Changes for 12/2 (one per video, Parts 50-53, new songs, tracking 1s retention/watched-full/views): P50 CONTROL baseline; P51 hook line "NAME IT BEFORE IT ESCAPES ON" (targets the 0:01 cliff, metric 1s retention, baseline 66-78%); P52 longer end freeze --tail 0.9 vs 0.45 (metric watched-full/replays); P53 slower opening ramp0 0.37 vs control 0.34 (dose-response vs P47's faster ramp; small difference, read as weak evidence).
+Pass bars: P51 1s retention at least 5 pts above P50/P46 at the same age; P52 watched-full at least 5 pts above control; P53 views or watched-full outside +-20% of control. With ~300 views each, anything inside +-25% is noise: say "unclear".
+Avoid: judging on <6h data; follow-cue wording; any shape change (no disputes seen).
+TODO next review: open TikTok Studio retention for P46-49 (morning slots) and compare P47 vs P46 (ramp) and P48 vs P46 (counter); YouTube Studio retention for P39-41.
+
 ## 2026-11-27 (reviewed 11/28 ~2:50 AM ET; Posts: 8:57 AM, 12:29 PM, 2:42 PM, 8:38 PM (Part 33), 11:15 PM (Part 34); Part 32 was 2:42 PM)
 Sources: dashboard (synced 07:30Z) + TikTok Studio + YouTube Studio list. Not read: comment text, YouTube/IG retention curves.
 TikTok (age ~6-18h, views | avg watch | watched full | new followers):

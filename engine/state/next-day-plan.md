@@ -1,11 +1,14 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-01 (ET)
-vidIQ post IDs: P46 d9a43c8f-f0ea-491f-9378-a4174d3e127a | P47 baac8c94-00fe-4778-9f6a-6499264215b0 | P48 cbb1d507-0a9e-4186-a74c-ccc75a74c4ff | P49 33f97ae2-100b-45aa-9107-95e60ed5519a
-Slots: P46 7:30 AM control | P47 12:30 PM V1 faster opening ramp | P48 5:30 PM V2 no bounce counter | P49 9:30 PM V3 caption 'Bet you know this one…' (TikTok+IG only; P46-48 also YouTube)
+## 2026-12-02 (ET)
+vidIQ post IDs: P51 1963a13d-94c1-40c0-8705-74aa4e1dd353 | P50 96cc5a53-10ba-49b3-a03d-8d2101b66909 | P53 03929b35-9edf-4330-af3e-c1ffde8bd10f | P52 d19e6020-da45-4e2b-89a6-c3d0c46f9bd5
+YouTube publicationIds: P51 71fd7b17-1fb2-4e67-8624-2b21e5829f20 | P50 c2446656-d827-4bd1-8e3b-ebb6abce84b9 | P53 c8f925d9-c121-4ca1-9b4c-4fe809a199d8
+Slots: P51 7:30 AM V1 hook line | P50 12:30 PM CONTROL | P53 5:30 PM V3 slower opening ramp | P52 9:30 PM V2 longer end freeze (TikTok+IG only; P51/P50/P53 also YouTube)
+Songs: P50 Joy to the World (22 bounces) | P51 We Wish You a Merry Christmas (24) | P52 Silent Night (23) | P53 Happy Birthday (25, from memory)
 Pinned/first comments (post on each platform's own video):
-- P46: It escapes on bounce 24. Name the song 🎵
-- P47: It escapes on bounce 25. Name the song 🎵
-- P48: It escapes on bounce 26. Name the song 🎵
-- P49: It escapes on bounce 25. Name the song 🎵
-Hypotheses: V1 faster ramp lifts 1s retention vs control (TikTok 1s hold baseline ~66-78%); V2 no counter changes completion; V3 caption wording changes views. Judge at ~12h, same-age comparison, signal vs noise per RUNBOOK.
+- P50: It escapes on bounce 22. Name the song 🎵
+- P51: It escapes on bounce 24. Name the song 🎵
+- P52: It escapes on bounce 23. Name the song 🎵
+- P53: It escapes on bounce 25. Name the song 🎵
+Hypotheses: V1 hook "NAME IT BEFORE IT ESCAPES ON" lifts 1s retention vs control (pass: +5 pts); V2 tail 0.9 lifts watched-full/replays (+5 pts); V3 ramp0 0.37 vs 0.34 is a weak dose-response vs P47 (0.30). Judge at ~12h, same-age comparison; with ~300 views inside +-25% is noise ("unclear").
+Branch drop-part50-53 not deleted (proxy refuses).

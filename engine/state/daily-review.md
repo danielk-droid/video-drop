@@ -1,5 +1,20 @@
 # Daily reviews (newest first)
 
+## 2026-12-01 evening (run ~9:10 PM ET; posts today: P46 7:30 AM, P47 12:30 PM, P48 5:30 PM TikTok+IG, P47/P48 also YouTube; P49 is scheduled 9:30 PM, not live yet)
+Sources: TikTok Studio (content + per-video analytics), YouTube Studio Shorts list, vidIQ post list. NOT read: dashboard (browser fetch of the dashboard URL was blocked this run), Instagram insights, vidIQ analytics (no credits), numeric retention points (Studio shows only the chart: every video says 'most viewers stopped watching at 0:01'), follower totals. Comments: TikTok shows 1 comment per video = our own first comment; YouTube comment text not opened, so no viewer comments classified.
+TikTok (views | avg watch | watched full | new followers | age): P46 7:30 AM 963 | 5.83s | 43.3% | 0 | ~13.5h; P47 12:31 PM 350 | 4.79s | 36.6% | 0 | ~8.5h; P48 5:30 PM 329 | 5.12s | 33.0% | 0 | ~3.5h. 97-99% For You. Likes 0-1 each.
+Slot: P46 (7:30 AM) got ~3x the views of the 12:30 PM/5:30 PM posts and of P39-45 (all ~290-330 at 12-45h). P48 already equals P47's 8.5h total at 3.5h, so later posts are not clearly weaker; one sample each = unclear whether early slot or noise.
+Ramp test (P47 faster 0.30 vs P46 0.33): watched-full 36.6 vs 43.3, avg watch 4.79 vs 5.83s, but ages differ (8.5h vs 13.5h) and slot differs: unclear, lean 'no gain'. No-counter test (P48): 33.0% at 3.5h, too young; compare at ~12h.
+Retention: biggest drop at 0:01 on every video (hook cliff, same as 11/27). Numeric 1/2/3/5s not readable from text.
+YouTube (views): P47 1,450 and P48 745 (both uploaded 8:16 AM ET, so no slot difference there; ~13h); P39 1,694 | P40 2,552 | P41 2,873 (were 1,316 | 1,906 | 1,556 at ~16h on 12/1 AM: +29%, +34%, +85% in ~16h). Older, for 3-7 day comparison: P33 1,218 -> 6,300 (4d), P35 10,180 (4d; P36/P37 same day stuck at 26/11, the lottery again), P26 35,184 (5d), P18 14,197 and P23 9,749 (6-8d). Late growth happens on some YouTube Shorts; early views do not predict it.
+Followers: new followers on P46-48 = 0 on TikTok. Totals not re-read (last: TikTok 39, IG 17, YT 53).
+Comment themes: none to classify (no viewer comments seen on TikTok).
+Tomorrow (12/2): Parts 50-53 were already built this morning and sit as vidIQ drafts for 7:30/12:30/5:30/9:30; no rebuild (would double the slots). Their one-change tests stand: P51 hook line (1s cliff confirmed by today's data), P52 --tail 0.9, P53 slower ramp, P50 control.
+Read-out rule: judge P51 (7:30 AM) against P46 (7:30 AM control, 963 views / 43.3% full), not against P50 (12:30 PM), because the early slot looks stronger.
+Pass bars unchanged: P51 1s retention +5 pts vs control, P52 watched-full +5 pts, P53 views/watched-full outside +-20%; inside +-25% of ~300 views is noise.
+Avoid: judging on <6h data; follow cues; shape change; reading P47/P48 as ramp/counter results before 12h matched ages.
+TODO: get numeric retention (hover the Studio chart or use the dashboard if the user allows it); open YouTube comment text for P40/P41.
+
 ## 2026-12-01 (run fired ~8:40 AM ET, so "today" = only Part 46 (7:30 AM, ~1h old); judged mostly Parts 39-41 + 45 at 12-45h)
 Sources: dashboard (YT synced 13:00Z, TikTok/IG 06:44Z = stale) + TikTok Studio content list + vidIQ post list. NOT read: retention curves (dashboard nulls; Studio insight pages not opened), YouTube/Instagram Studio. Retention unavailable; no viewer comments exist to classify.
 TikTok (views | likes | comments): P46 7:30 AM 141 at 1h (too young) | P41 8:30 PM 283 | 3 | 0; P40 12:31 PM 293 | 1 | 0; P39 8:30 AM 316 | 0 | 0; P45 11:06 AM 333 | 4 | 1 (our own first comment).

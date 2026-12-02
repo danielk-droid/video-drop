@@ -12,3 +12,7 @@ Pinned/first comments (post on each platform's own video):
 - P53: It escapes on bounce 25. Name the song 🎵
 Hypotheses: V1 hook "NAME IT BEFORE IT ESCAPES ON" lifts 1s retention vs control (pass: +5 pts); V2 tail 0.9 lifts watched-full/replays (+5 pts); V3 ramp0 0.37 vs 0.34 is a weak dose-response vs P47 (0.30). Judge at ~12h, same-age comparison; with ~300 views inside +-25% is noise ("unclear").
 Branch drop-part50-53 not deleted (proxy refuses).
+Revisions (re-read 2026-12-01 ~9:25 PM ET, all ready, 0 credits): P51 1022ab1b-52637905-76d6ef63 | P50 189c6c1c-1f55b420-a6bf7535 | P53 1941875c-8083d66f-d667d2cc | P52 31a4ddd2-3af82f65. Re-fetch with vidiq_social_post_draft_get before publishing.
+Read-out: compare P51 (7:30 AM) with P46 (7:30 AM control: 963 views, 43.3% watched full, 12/1), not with P50 (12:30 PM); 7:30 AM looked ~3x stronger on 12/1 (one sample).
+Nothing is published until the user replies 'post it'. YouTube for P51/P50/P53 goes through the one-shot 3:10 AM ET job (3 AM ET quota reset); TikTok/IG publish at their slots.
+

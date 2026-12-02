@@ -16,3 +16,4 @@ Revisions (re-read 2026-12-01 ~9:25 PM ET, all ready, 0 credits): P51 1022ab1b-5
 Read-out: compare P51 (7:30 AM) with P46 (7:30 AM control: 963 views, 43.3% watched full, 12/1), not with P50 (12:30 PM); 7:30 AM looked ~3x stronger on 12/1 (one sample).
 Nothing is published until the user replies 'post it'. YouTube for P51/P50/P53 goes through the one-shot 3:10 AM ET job (3 AM ET quota reset); TikTok/IG publish at their slots.
 
+Revisions (updated 2026-12-01 ~10 PM ET after the YouTube planned times were restored; use these, older ones are refused): P51 0843cf36-6219b023-b4db6beb | P50 4d021758-835b0420-a3041a2f | P53 58309f9f-9fb0d24c-b46b32c7 | P52 31a4ddd2-3af82f65. YouTube drafts now carry publishAt 7:30 AM / 12:30 PM / 5:30 PM ET 12/2 (public); the 3:10 AM job uploads them and YouTube makes them public at those times. Re-fetch with vidiq_social_post_draft_get before publishing anyway.

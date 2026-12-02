@@ -31,7 +31,7 @@ def adist(a, b):
 def build(args):
     songs = json.load(open(os.path.join(bv.HERE, 'songs.json')))
     base = songs[args.song]['notes']
-    notes = (base * 4)[:M]
+    notes = (base * 5)[:M]
     rr = [R0 + SP * k for k in range(NR)]            # ring radii
     rb = [r - TH // 2 - BR - 1 for r in rr]          # ball-centre radius while inside ring k
     # timeline
@@ -309,6 +309,7 @@ if __name__ == '__main__':
     ap.add_argument('--out', required=True)
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--hue', type=float, default=0.0)
+    ap.add_argument('--rings', type=int, default=14)
     ap.add_argument('--hook1', default='CAN IT ESCAPE')
     ap.add_argument('--hook2', default='14 RINGS?')
     ap.add_argument('--bottom', default='NAME THE SONG')
@@ -320,4 +321,8 @@ if __name__ == '__main__':
     ap.add_argument('--preset', default='medium')
     ap.add_argument('--no-counter', dest='counter', action='store_false')
     ap.add_argument('--preview', default='')
-    render(ap.parse_args())
+    _a = ap.parse_args()
+    NR = _a.rings
+    COUNTS = [3, 3] + [4] * (NR - 2) if NR == 14 else [4] * NR
+    M = sum(COUNTS)
+    render(_a)

@@ -1,7 +1,7 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
 ## 2026-12-03 (ET) - DRAFTS ONLY until the user replies 'post it'
-USER 12/2 night: rings P54 REJECTED - do NOT publish draft d22e0b8b as it stands. Replacement is a standard-format Deck the Halls (25 bounces, 2nd control, first comment 'It escapes on bounce 25. Name the song 🎵'); swap it into the draft only after the user has seen it and approved. Rings lines below for P54 are void. User wants to see videos before they are posted.
+USER 12/2 night: rings P54 REJECTED - do NOT publish draft d22e0b8b as it stands. Replacement is a standard-format Deck the Halls (25 bounces, 2nd control, first comment 'It escapes on bounce 25. Name the song 🎵'); swap it into the draft only after the user has seen it and approved. Rings lines below for P54 are void. User wants to see these videos before they are posted (this batch only).
 vidIQ post IDs: P54 d22e0b8b-5854-4503-a78b-9fe4b97e4583 | P55 e4291d05-b6d6-45ef-8ba7-d3cb852aa4d0 | P56 fead0dbc-0c42-4838-8a86-6caab791f804 | P57 ac2f2c9e-1da4-4ee7-aabb-852bfcdc3ba6
 Revisions (re-fetch with vidiq_social_post_draft_get before publishing): P54 2910ad4c-b638ddba-b94d1801 | P55 17ee73a4-29ed2188-9aad0f95 | P56 2188781b-bb54c576-c71cb9de | P57 3fa10ce7-7bc5704c
 TikTok publicationIds: P54 9c174418-399d-4a2c-86c0-1884ee8cd87f | P55 48a516ee-cf80-4002-a4bf-db9c232f302c | P56 e00af988-7fd9-4aed-a9e7-4418fc1bf21f | P57 bc9ddf60-8e37-4983-b720-65a0c96ebacf

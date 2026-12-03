@@ -1,7 +1,7 @@
 # Daily reviews (newest first)
 
 ## 2026-12-02 (read ~11:05 PM ET; posts: P51 7:30 AM, P50 12:30 PM, P53 5:30 PM, P52 9:30 PM)
-USER CORRECTION (12/2 night): the rings videos (P52, P53) were flawed in design (graphics, unrealistic/unsatisfying ball motion, unclear concept). DISCOUNT them: ignore the rings lines below, draw no conclusion about the idea, no rings repeat test, do not use build_rings.py.
+USER CORRECTION (12/2 night): the rings videos (P52, P53) were flawed in design (graphics, unrealistic/unsatisfying ball motion, unclear concept). DISCOUNT them: ignore the rings lines below, draw no conclusion about the idea, no rings repeat test for 12/3. (One-time call, not a permanent ban on rings.)
 Sources: TikTok Studio (+ its insight data for retention), YouTube Studio, Instagram profile grid, dashboard (synced 21:00Z), vidIQ post list. Not read: YouTube/IG comment text, IG insights screens, YT 1/2/3/5s points, TikTok saves/shares per video today.
 TikTok (views | avg watch | full | ret 1/2/3/5s/end %; biggest drop is 0-1s on all):
  P51 hook test (15.5h) 282 | 6.49s | 46% | 69/61/53/46/39 ; P50 control (10.5h) 17 | 3.89s | 33% | stuck at 17, cause unknown

@@ -2,6 +2,16 @@
 
 Each run: read results, learn, build ONE new video, post to TikTok + Instagram + YouTube Shorts, add the first comment, log it.
 
+## CURRENT FORMAT (set by the user 2026-12-03) - overrides anything below about ball videos, songs, palettes, titles, captions or comment text
+- Genre: "Which one survives?" (engine/build_survive.py; needs `pip install --break-system-packages pymunk`). A press or drop weight tests 3-4 objects; exactly one survives. No ball-escape videos unless the user asks.
+- `python3 engine/build_survive.py --objects melon,glass,jelly --part N --seed N01 --bg 0..3 --out partN.mp4 [--hook1 .. --hook2 .. --trap press|weight] [--preview 0.5,1.2,3.0,7.0]`. Objects: melon, glass, egg, brick, can, ice, wood (break); jelly, rubber, steel (survive). New objects/traps may be added to the script when the review calls for it.
+- 4 a day: 1 control + 3 variants, one change each (hook text, object count, trap, survivor position, pacing, which materials, background). Never repeat an object line-up; vary survivor and its position so the answer cannot be guessed.
+- The user's feedback on the first sample: the hook must be strong from frame 1, crushing must look realistic, sound must not sound like generic synth beeps. Keep improving all three. Render a preview sheet and look at it before the full render.
+- Honest only: it is an animated simulation (say so on YouTube); no fake odds such as "99% pick wrong".
+- Captions contain "Part N" and rotate wording; YouTube title names the video's own test and "Part N".
+- First comment: written for that video, e.g. "Did you pick 1, 2 or 3? Name an object for the next round". Not pinned.
+- Judge on viewers still there at 1-3s, watch-through, comments, shares, follows; the first days of this genre have no baseline of their own.
+
 ## Goal (set by the user 11/27)
 Phase 1 (now): do whatever honest, within-the-rules thing grows views and, above all, followers/subscribers toward the monetization thresholds (TikTok 10K followers + 100K views/30 days; YouTube 1K subs + 10M Shorts views/90 days, 20M for new applicants from 2027-02-01). Judge every test by views AND follows per 1,000 views.
 Phase 2 (after he qualifies): longer-form (1 min+) versions of whatever style the audience likes best. Until then, no format change except an optional weekly longer test if the user asks.

@@ -1,5 +1,21 @@
 # Daily reviews (newest first)
 
+## 2026-12-02 (read ~11:05 PM ET; posts: P51 7:30 AM, P50 12:30 PM, P53 5:30 PM, P52 9:30 PM)
+Sources: TikTok Studio (+ its insight data for retention), YouTube Studio, Instagram profile grid, dashboard (synced 21:00Z), vidIQ post list. Not read: YouTube/IG comment text, IG insights screens, YT 1/2/3/5s points, TikTok saves/shares per video today.
+TikTok (views | avg watch | full | ret 1/2/3/5s/end %; biggest drop is 0-1s on all):
+ P51 hook test (15.5h) 282 | 6.49s | 46% | 69/61/53/46/39 ; P50 control (10.5h) 17 | 3.89s | 33% | stuck at 17, cause unknown
+ P53 13 rings 18s (5.5h) 164 | 5.21s | 6% | 70/48/42/34/6 ; P52 14 rings 20s (1.5h) 118 | 7.54s | 10% | 72/57/52/41/12
+ Same slot, day before: P46 7:30 AM 1009 | 5.85s | 43% | 73/62/57/47/40 ; P48 5:30 PM 1048 | 36% | 71/61/54/41/32 ; P49 9:30 PM 606 | 38% | 72/60/54/43/35
+Per 1K (TikTok likes): P51 14, P53 18, P52 0, P50 0. Viewer comments today 0 (only our own).
+Instagram views: P51 499, P50 410, P53 323 (5.5h), P52 178 (1.5h). Likes 0-1, saves/shares 0.
+YouTube: P50 1,021 (10.5h, stayed to watch 57%, 4.9 likes/1K) | P53 834 (5.5h, stayed 37%) | P48 2.6K (60%) | P47 2.9K (61%) | P41 4.8K (56%, +2 subs).
+YT P51 did NOT publish (still a vidIQ draft; Instagram/TikTok P51 are live).
+3-day / 7-day recheck: P39 1,665->1,838 | P40 2,479->3,536 | P41 2,920->4,722 (still growing at 2.5d). P23 9,749, P26 35,186, P18 14,197 flat at 7-9d. P35 10,236 flat at 4.5d. Retention for those not re-read except P41.
+Followers: TikTok 39->40 | IG 17 (flat) | YT 54->55. Too few to credit a video.
+Comments (older videos, 2 new on TikTok): both song guesses ('Little lamb' P35, 'Jingle bells' P37). No disputes, no spam. Note: our account has a comment 'What did you think of this video? Comment for part 51' on P50.
+Won/lost: V1 hook 'NAME IT BEFORE...' 1s 69 vs P46 73: FAIL on pass bar (+5); full 46 vs 43 is noise. Rings: same 1s, but 2s 48-57 vs ~61, full 6-10% vs 36-46%, YT stayed 37% vs 57%: LOSING so far (views unclear, ages differ), so the shift to mostly-rings is NOT triggered. P53 slower-ramp and P52 tail tests were never run.
+Tomorrow (one change each vs control P56): P54 rings repeat (YT stayed >=50% and 2s >=57, else drop rings) | P55 --tail 0.9 (full +5 pts) | P57 bottom 'KNOW THIS ONE?' (1s +5 pts). Inside +-25% views at this size = unclear.
+
 ## 2026-12-01 evening (run ~9:10 PM ET; posts today: P46 7:30 AM, P47 12:30 PM, P48 5:30 PM TikTok+IG, P47/P48 also YouTube; P49 is scheduled 9:30 PM, not live yet)
 Sources: TikTok Studio (content + per-video analytics), YouTube Studio Shorts list, vidIQ post list. NOT read: dashboard (browser fetch of the dashboard URL was blocked this run), Instagram insights, vidIQ analytics (no credits), numeric retention points (Studio shows only the chart: every video says 'most viewers stopped watching at 0:01'), follower totals. Comments: TikTok shows 1 comment per video = our own first comment; YouTube comment text not opened, so no viewer comments classified.
 TikTok (views | avg watch | watched full | new followers | age): P46 7:30 AM 963 | 5.83s | 43.3% | 0 | ~13.5h; P47 12:31 PM 350 | 4.79s | 36.6% | 0 | ~8.5h; P48 5:30 PM 329 | 5.12s | 33.0% | 0 | ~3.5h. 97-99% For You. Likes 0-1 each.

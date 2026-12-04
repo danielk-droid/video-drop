@@ -1,5 +1,22 @@
 # Daily reviews (newest first)
 
+## 2026-12-03 (read ~11:10 PM ET; first day of 'Which one survives?': P58 7:30, P59 12:30, P60 5:30, P61 9:30 [1.7h, not final; no YouTube])
+Sources: TikTok Studio, YouTube Studio, IG insights. Dashboard NOT read (browser navigation blocked by permission check). IG gives no retention/watch time on web.
+TikTok (age; views | avg watch | full | ret 1/2/3/5s/end %):
+ P58 control (15.5h) 46 | 6.32s | 22% | 73/53/49/45/20 (distribution stuck, noise) ; P59 hook (10.5h) 281 | 6.19s | 34% | 83/65/60/48/32
+ P60 four objects (5.5h, 9.6s) 271 | 5.00s | 19% | 75/57/47/35/17 ; P61 weight (1.7h) 638 | 4.77s | 32% | 78/61/55/38/28
+ Biggest drop 0-1s (P59: 0-2s about even). Likes/1K 0 | 4 | 11 | 5. Shares, saves, followers 0.
+ Ball baseline (P51, 1.6d, 762 views): 71/63/57/46/40. New format: better 1s, weaker end.
+YouTube (views | stayed | likes | subs): P58 (15h) 1.4K | 66.5% | 5 | 0 ; P59 (11h) 1.7K | 69.6% | 4 | 0 ; P60 (6h) 1.0K | 50% | 4 | +1. Ball videos stayed 57-61%.
+Instagram (views | viewers | likes): P58 494|192|1 ; P59 1,051|550|2 ; P60 335|138|1 ; P61 633|386|1 (1.7h). Above ball videos' usual 150-500. Saves/shares/follows 0.
+Comments: no viewer comments found on TikTok P58-61 (only ours). YT unresponded list empty on P58/P60; IG counts of 1 not opened (likely ours). YT older: song guesses and one question, no disputes.
+Yesterday rechecked (TikTok): P51 282->762 (40% reach end), P50 17->34, P53 164->245, P52 118->568. Rings remain discounted.
+3-day: P47 3,292, P48 3,043 (still growing). 6-7 day: P26 35,187 flat; 11/27 posts 36,315 / 13,018. Older retention not re-read.
+Followers: TikTok 40 | IG 17 | YT 55 (about flat).
+Won/lost: P59 best (1s 83, YT stayed 70%, most IG/YT views) but one sample and also fewest/most-contrasting objects: promising, not proven. Four objects weakest (end 17%, YT 50%): drop it. Slot/age differ.
+Next tests (one each vs control, 3 objects, press): (1) 'CAN ANYTHING BEAT IT?' repeat, pass TikTok 1s >=80 and YT stayed >=65; (2) weight drop repeat, pass full >=32% at 12h; (3) faster first crush (before 2s), pass 2s >=65.
+Also: TikTok and IG bios still say 'guess the song before the ball escapes': needs the user's OK to change.
+
 ## 2026-12-02 (read ~11:05 PM ET; posts: P51 7:30 AM, P50 12:30 PM, P53 5:30 PM, P52 9:30 PM)
 USER CORRECTION (12/2 night): the rings videos (P52, P53) were flawed in design (graphics, unrealistic/unsatisfying ball motion, unclear concept). DISCOUNT them: ignore the rings lines below, draw no conclusion about the idea, no rings repeat test for 12/3. (One-time call, not a permanent ban on rings.)
 Sources: TikTok Studio (+ its insight data for retention), YouTube Studio, Instagram profile grid, dashboard (synced 21:00Z), vidIQ post list. Not read: YouTube/IG comment text, IG insights screens, YT 1/2/3/5s points, TikTok saves/shares per video today.

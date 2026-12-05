@@ -508,7 +508,7 @@ def metal_block(w, h, rng):
     return np.dstack([np.clip(rgb, 0, 255), np.full((h, w), 255)]).astype(np.uint8)
 
 
-def render_frame(S, args, bg, head_img, rod_img, f):
+def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
     F = S['frames'][f]
     t = F['t']
     img = bg.copy()
@@ -593,6 +593,8 @@ def render_frame(S, args, bg, head_img, rod_img, f):
                 cv2.line(img, (int(px), int(py)), (int(nx_), int(ny_)), (28, 26, 30), 5, cv2.LINE_AA)
                 px, py = nx_, ny_
     img = np.ascontiguousarray(finish(img, S, args, t))
+    if plain:
+        return img
     # text
     text(img, args.hook1, 190, 100, (255, 255, 255))
     text(img, args.hook2, 316, 128, (255, 214, 60))
@@ -603,11 +605,78 @@ def render_frame(S, args, bg, head_img, rod_img, f):
         if t > p['burst'] + (0.15 if MAT[S['names'][i]][0] is not None else 0.75):
             dead = MAT[S['names'][i]][0] is not None
             text(img, 'GONE' if dead else 'SURVIVED', 1565, 54 if n == 3 else 46, (255, 92, 92) if dead else (110, 240, 130), x=int(x))
-    if t < S['plan'][0]['burst'] + 0.1:
+    if not args.countdown and t < S['plan'][0]['burst'] + 0.1:
         text(img, 'PICK NOW', 1580, 70, (255, 255, 255), k=1 + 0.06 * math.sin(t * 14))
     if t > S['plan'][-1]['burst'] + 0.9:
         text(img, 'DID YOU PICK IT?', 1690, 70, (255, 255, 255))
     return img
+
+
+def countdown_frame(S, args, still, k, total):
+    """frozen opening: spotlight and ring on every object, big 3-2-1"""
+    t = k / FPS
+    left = total - t
+    num = max(1, int(math.ceil(left - 1e-6)))
+    q = (total - left) % 1.0                      # time since this number appeared
+    col = tuple(int(c) for c in [(80, 255, 140), (255, 214, 60), (255, 80, 80)][3 - min(num, 3)]) if False else \
+        [(255, 80, 80), (255, 214, 60), (80, 255, 140)][min(num, 3) - 1]
+    centres = [(int(x), int(FLOOR - S['heights'][i] / 2)) for i, x in enumerate(S['xs'])]
+    mask = np.full((H // 4, W // 4), 0.30, np.float32)
+    for cx, cy in centres:
+        cv2.circle(mask, (cx // 4, cy // 4), 178 // 4, 1.12, -1)
+    mask = cv2.resize(cv2.GaussianBlur(mask, (0, 0), 5), (W, H))
+    img = np.clip(still.astype(np.float32) * mask[..., None], 0, 255).astype(np.uint8)
+    ring = np.zeros_like(img)
+    for i, (cx, cy) in enumerate(centres):
+        r = int(166 + 7 * math.exp(-q * 6) + 3 * math.sin(t * 9 + i * 2))
+        cv2.circle(ring, (cx, cy), r, tuple(int(c * 0.45) for c in col), 4, cv2.LINE_AA)
+        sweep = 360 * left / total                # ring drains as time runs out
+        cv2.ellipse(ring, (cx, cy), (r, r), -90, 0, sweep, col, 11, cv2.LINE_AA)
+        for d in range(3):
+            a0 = t * 200 + d * 120 + i * 40
+            cv2.ellipse(ring, (cx, cy), (r - 17, r - 17), 0, a0, a0 + 38, (255, 255, 255), 3, cv2.LINE_AA)
+    glow = cv2.resize(cv2.GaussianBlur(cv2.resize(ring, (W // 4, H // 4)), (0, 0), 5), (W, H))
+    img = cv2.add(cv2.add(img, glow), glow)
+    m = ring.max(2, keepdims=True) > 40
+    img = np.ascontiguousarray(np.where(m, ring, img))
+    text(img, 'CAN YOU GUESS', 215, 106, (255, 255, 255))
+    text(img, 'WHICH SURVIVES?', 350, 112, (255, 214, 60), k=1 + 0.03 * math.sin(t * 8))
+    text(img, str(num), 800, 400, col, k=1 + 0.55 * math.exp(-q * 11))
+    for i, x in enumerate(S['xs']):
+        text(img, str(i + 1), 1465, 130, (255, 214, 60), x=int(x), k=1 + 0.12 * math.exp(-q * 7))
+    text(img, 'LOCK IN 1, 2 OR 3', 1625, 76, (255, 255, 255))
+    z = 1 + 0.035 * t / total + 0.018 * math.exp(-q * 12)
+    return cv2.warpAffine(img, cv2.getRotationMatrix2D((W / 2, 1150), 0, z), (W, H), borderMode=cv2.BORDER_REPLICATE)
+
+
+def countdown_audio(path, total):
+    """deep drum hit and wood tick per number, rising air into the start"""
+    with wave.open(path) as w:
+        par = w.getparams()
+        body = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32767
+    rng = np.random.RandomState(4)
+    n = int(total * SR)
+    A = np.zeros(n, np.float32)
+
+    def add(at, sig, g):
+        i = int(at * SR)
+        m = min(len(sig), n - i)
+        A[i:i + m] += sig[:m] * g
+    x = np.arange(int(0.55 * SR)) / SR
+    drum = np.sin(2 * np.pi * np.cumsum(48 + 70 * np.exp(-x * 22)) / SR) * np.exp(-x * 7)
+    b, a = butter(2, [900 / (SR / 2), 3200 / (SR / 2)], 'bandpass')
+    tick = lfilter(b, a, rng.randn(int(0.07 * SR))) * np.exp(-np.arange(int(0.07 * SR)) / SR * 80)
+    for k in range(int(total)):
+        add(k, drum, 0.75 + 0.08 * k)
+        add(k, tick, 0.9)
+        add(k + 0.5, tick, 0.4)
+    rise = np.arange(int(0.8 * SR)) / SR
+    b, a = butter(2, [400 / (SR / 2), 5000 / (SR / 2)], 'bandpass')
+    add(total - 0.8, lfilter(b, a, rng.randn(len(rise))) * (rise / 0.8) ** 3, 0.35)
+    full = np.concatenate([np.clip(A * 0.8, -0.95, 0.95), body])
+    with wave.open(path, 'wb') as w:
+        w.setparams(par)
+        w.writeframes((full * 32767).astype(np.int16).tobytes())
 
 
 # ------------------------------------------------------------ sound
@@ -733,6 +802,7 @@ def main():
     ap.add_argument('--hook2', default='SURVIVES')
     ap.add_argument('--trap', default='press', choices=['press', 'weight'])
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--countdown', type=int, default=0)   # seconds of frozen guess-time before the start
     ap.add_argument('--pace', type=float, default=1.0)   # <1 tightens the gaps between tests
     ap.add_argument('--bg', type=int, default=0)
     ap.add_argument('--preview', default='')
@@ -751,9 +821,15 @@ def main():
         return
     wav = args.out + '.wav'
     synth(S, args, wav)
+    if args.countdown:
+        countdown_audio(wav, args.countdown)
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', wav, '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                            '-movflags', '+faststart', args.out], stdin=subprocess.PIPE)
+    if args.countdown:
+        still = render_frame(S, args, bg, head, rod, 0, plain=True)
+        for k in range(args.countdown * FPS):
+            pr.stdin.write(countdown_frame(S, args, still, k, args.countdown).tobytes())
     for f in range(len(S['frames'])):
         pr.stdin.write(render_frame(S, args, bg, head, rod, f).tobytes())
     pr.stdin.close()

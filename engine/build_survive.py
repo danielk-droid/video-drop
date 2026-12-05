@@ -233,17 +233,17 @@ def simulate(args):
     plan, t = [], 0.0
     for i, n in enumerate(names):
         kind = MAT[n][1]
-        move = 0.0 if i == 0 else 0.38
+        move = 0.0 if i == 0 else 0.38 * args.pace
         if args.trap == 'press':
-            down = 0.22 if i == 0 else 0.55
+            down = 0.22 if i == 0 else 0.55 * args.pace
             load = {'glass': 0.55, 'brick': 0.65, 'egg': 0.35, 'steel': 1.1, 'jelly': 0.7, 'rubber': 0.7, 'can': 0.8}.get(n, 0.6)
         else:                  # drop weight: pause, free fall
-            down = 0.30 if i == 0 else 0.55
+            down = 0.30 if i == 0 else 0.55 * args.pace
             load = 0.12 if MAT[n][0] is not None else 0.45
-        after, lift = 0.45, 0.30
+        after, lift = 0.45 * args.pace, 0.30 * args.pace
         plan.append(dict(i=i, n=n, kind=kind, x=xs[i], move=t, down=t + move, touch=t + move + down,
                          burst=t + move + down + load, end=t + move + down + load + after, up=t + move + down + load + after + lift))
-        t = plan[-1]['up'] - 0.12
+        t = plan[-1]['up'] - 0.12 * args.pace
     dur = plan[-1]['up'] + 1.3
     nfr = int(dur * FPS)
     # y of the head's underside at the first frame of contact is the object top
@@ -630,6 +630,7 @@ def main():
     ap.add_argument('--hook2', default='SURVIVES')
     ap.add_argument('--trap', default='press', choices=['press', 'weight'])
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--pace', type=float, default=1.0)   # <1 tightens the gaps between tests
     ap.add_argument('--bg', type=int, default=0)
     ap.add_argument('--preview', default='')
     args = ap.parse_args()

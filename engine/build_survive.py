@@ -21,7 +21,9 @@ FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
 # kind: strain at which it bursts (fraction of height), gravity bounce, friction
 MAT = dict(melon=(0.20, 'wet'), glass=(0.05, 'glass'), jelly=(None, 'soft'), egg=(0.07, 'egg'),
            brick=(0.06, 'stone'), steel=(None, 'steel'), can=(0.55, 'metal'), ice=(0.09, 'ice'),
-           wood=(0.13, 'wood'), rubber=(None, 'soft'))
+           wood=(0.13, 'wood'), rubber=(None, 'soft'), phone=(None, 'steel'))
+HARD = ('steel', 'phone')      # survivors that do not squash and crack the press
+NEON = [(255, 140, 60), (40, 190, 255), (255, 60, 150), (50, 240, 170)]
 BGS = [((52, 44, 40), (26, 22, 20)), ((38, 46, 58), (16, 20, 28)), ((60, 40, 46), (28, 18, 22)), ((40, 54, 44), (18, 26, 20))]
 
 
@@ -119,6 +121,19 @@ def sprite(name, rng):
         for p in ((x0 + 13, y0 + 13), (x1 - 13, y0 + 13), (x0 + 13, S - 13), (x1 - 13, S - 13)):
             cv2.circle(rgb, p, 5, (60, 55, 52), -1, cv2.LINE_AA)
         inner = (214, 170, 112)
+    elif name == 'phone':      # generic push-button phone, no logo
+        x0, x1, y0 = box(0.56, 0.98, 0.1)
+        rgb = np.array([34, 52, 104]) * (0.75 + 0.5 * np.clip(1 - (u / 0.56) ** 2, 0, 1))[..., None] - v[..., None] * 14
+        rgb += (np.exp(-((u + 0.44) / 0.04) ** 2) * 90)[..., None]
+        rgb = np.ascontiguousarray(rgb.astype(np.float32))
+        cv2.rectangle(rgb, (x0 + 20, y0 + 38), (x1 - 20, y0 + 136), (176, 186, 200), -1)
+        cv2.rectangle(rgb, (x0 + 28, y0 + 46), (x1 - 28, y0 + 128), (150, 214, 112), -1)
+        cv2.line(rgb, (S // 2 - 22, y0 + 22), (S // 2 + 22, y0 + 22), (8, 8, 10), 7, cv2.LINE_AA)
+        cv2.ellipse(rgb, (S // 2, y0 + 158), (30, 11), 0, 0, 360, (200, 206, 216), -1, cv2.LINE_AA)
+        for r_ in range(4):
+            for c_ in range(3):
+                cv2.ellipse(rgb, (S // 2 + (c_ - 1) * 44, y0 + 184 + r_ * 27), (17, 10), 0, 0, 360, (214, 220, 230), -1, cv2.LINE_AA)
+        inner = (60, 80, 130)
     elif name == 'rubber':
         nx, ny, nz, lam, spec = disc(0.84, 0.84)
         rgb = np.array([40, 110, 230]) * (0.3 + 0.8 * lam[..., None]) + 130 * spec[..., None]
@@ -126,6 +141,22 @@ def sprite(name, rng):
     else:
         raise SystemExit('unknown object ' + name)
     return np.dstack([np.clip(rgb, 0, 255), mask]).astype(np.uint8), inner
+
+
+def relight(spr, tint):
+    a = spr[..., 3] > 127
+    d = cv2.distanceTransform(np.pad(a.astype(np.uint8), 1), cv2.DIST_L2, 5)[1:-1, 1:-1]
+    rim = np.exp(-d / 9.0) * a
+    xx = np.linspace(-1, 1, OW)[None, :]
+    yy = np.linspace(0, 1, OW)[:, None]
+    rgb = spr[..., :3].astype(np.float32)
+    rgb = (rgb - 128) * 1.12 + 128
+    rgb *= (1.06 - 0.42 * yy ** 3)[..., None]
+    rgb += (rim * np.clip(0.35 + xx, 0, 1))[..., None] * np.array(tint, np.float32) * 0.95
+    rgb += (rim * np.clip(0.25 - xx, 0, 1))[..., None] * 95
+    out = spr.copy()
+    out[..., :3] = np.clip(rgb, 0, 255)
+    return out
 
 
 def melon_flesh(spr, rng):
@@ -205,6 +236,7 @@ def simulate(args):
     size = OW * scale
     top = FLOOR - size
     spr = [sprite(n, rng) for n in names]
+    spr = [(relight(a, NEON[args.bg % 4]), c) for a, c in spr]
     frac = [fracture(s[0], rng, {'glass': 34, 'ice': 26, 'egg': 18, 'melon': 24, 'brick': 16, 'wood': 14, 'can': 9}.get(n, 20))
             if MAT[n][0] is not None else None for s, n in zip(spr, names)]
     for i, n in enumerate(names):
@@ -261,7 +293,7 @@ def simulate(args):
         objtop = FLOOR - heights[i]
         strain_b = MAT[n][0]
         bottom_end = {'can': FLOOR - heights[i] * 0.2, 'jelly': FLOOR - heights[i] * 0.28, 'rubber': FLOOR - heights[i] * 0.3,
-                      'steel': objtop + 6}.get(n, FLOOR - heights[i] * 0.16)
+                      'steel': objtop + 6, 'phone': objtop + 6}.get(n, FLOOR - heights[i] * 0.16)
         burst_y = objtop + heights[i] * (strain_b if strain_b is not None else 0)
         x = p['x']
         if t < p['down']:
@@ -307,7 +339,7 @@ def simulate(args):
                 events.append(('creak', t, p['kind'], p['burst'] - p['touch']))
         if strain_b is not None and p['touch'] <= t < p['burst']:
             st['crack'] = ((t - p['touch']) / (p['burst'] - p['touch'])) ** 0.7
-        if strain_b is None and n == 'steel' and p['touch'] <= t <= p['burst'] + 0.1:
+        if strain_b is None and n in HARD and p['touch'] <= t <= p['burst'] + 0.1:
             cracked_head = max(cracked_head, ((t - p['touch']) / (p['burst'] - p['touch'])) ** 2)
         if once('br', p['burst']):
             if strain_b is None:
@@ -341,10 +373,10 @@ def simulate(args):
                     juice.append([x + rng.uniform(-size / 2, size / 2), hy + rng.uniform(0, FLOOR - hy), math.cos(a) * v * 1.4,
                                   math.sin(a) * v * 0.8, rng.uniform(2, 8), col, False])
         if strain_b is None:
-            if p['touch'] <= t < p['end'] + 0.05 and n != 'steel':
+            if p['touch'] <= t < p['end'] + 0.05 and n not in HARD:
                 st['sq'] = min(1.0, (FLOOR - hy) / heights[i])
             for j, s2 in enumerate(state):
-                if MAT[names[j]][0] is None and names[j] != 'steel' and t > plan[j]['end'] + 0.05:
+                if MAT[names[j]][0] is None and names[j] not in HARD and t > plan[j]['end'] + 0.05:
                     q = t - plan[j]['end'] - 0.05
                     s2['sq'] = 1 - 0.55 * math.exp(-q * 4.2) * math.cos(q * 19)
         vx = (x - head.position.x) * FPS
@@ -390,15 +422,79 @@ text.cache = {}
 
 
 def background(i, rng):
-    top, bot = BGS[i % len(BGS)]
+    col = np.array(NEON[i % 4], np.float32)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    k = (yy / H)[..., None]
-    bg = np.array(top, np.float32) * (1 - k) + np.array(bot, np.float32) * k
-    bg *= (1 + 0.55 * np.exp(-(((xx - W / 2) / 600) ** 2 + ((yy - 1000) / 520) ** 2)))[..., None]
-    bg[FLOOR:] = np.array([78, 80, 86]) * (1 - ((yy[FLOOR:] - FLOOR) / (H - FLOOR) * 0.75))[..., None]
-    bg[FLOOR:FLOOR + 6] = (168, 172, 180)
-    bg += noise(rng, H, W, 3)[..., None] * 9 + noise(rng, H, W, 90)[..., None] * 8
+    bg = np.zeros((H, W, 3), np.float32) + col * 0.045 + 7
+    halo = np.exp(-(((xx - W / 2) / 520) ** 2 + ((yy - 1130) / 430) ** 2))
+    bg += halo[..., None] * col * 0.50
+    spread = 150 + (yy - 420) * 0.50
+    beam = np.clip(1 - np.abs(xx - W / 2) / np.maximum(spread, 1), 0, 1) * ((yy > 420) & (yy < FLOOR))
+    bg += (beam ** 1.5 * 0.22)[..., None] * (col * 0.5 + 128)
+    lights = np.zeros((H, W, 3), np.float32)
+    for _ in range(46):
+        c = col if rng.rand() < 0.7 else np.array([255, 255, 255], np.float32)
+        cv2.circle(lights, (int(rng.uniform(0, W)), int(rng.uniform(450, 1180))), int(rng.uniform(5, 26)),
+                   tuple(float(v) for v in c * rng.uniform(0.15, 0.55)), -1, cv2.LINE_AA)
+    bg += cv2.GaussianBlur(lights, (0, 0), 5)
+    fy = (yy[FLOOR:] - FLOOR) / (H - FLOOR)
+    floor = (np.array([26, 28, 36]) + col * 0.10) * (1 - fy * 0.7)[..., None]
+    floor += (np.exp(-(((xx[FLOOR:] - W / 2) / 470) ** 2 + (fy / 0.35) ** 2)))[..., None] * (col * 0.30 + 20)
+    bg[FLOOR:] = floor
+    bg[FLOOR:FLOOR + 4] = col * 0.45 + 140
+    bg += noise(rng, H, W, 3)[..., None] * 5
     return np.clip(bg, 0, 255).astype(np.uint8)
+
+
+def finish(img, S, args, t):
+    """reflection, impact light, bloom, vignette, camera punch (everything except the text)"""
+    col = np.array(NEON[args.bg % 4], np.float32)
+    depth = 330
+    ref = cv2.GaussianBlur(img[FLOOR - depth:FLOOR][::-1], (0, 0), 3).astype(np.float32)
+    k = (0.42 * (1 - np.linspace(0, 1, depth)) ** 1.3)[:, None, None]
+    roi = img[FLOOR + 4:FLOOR + 4 + depth]
+    roi[:] = np.clip(roi * (1 - k) + ref * k, 0, 255).astype(np.uint8)
+    punch, shake, flash = 0.0, 0.0, 0.0
+    fx = np.zeros((H // 4, W // 4, 3), np.float32)
+    for kind, te, *rest in S['events']:
+        q = t - te
+        if kind not in ('burst', 'survive') or not 0 <= q < 0.45:
+            continue
+        i = min(range(len(S['plan'])), key=lambda j: abs(S['plan'][j]['burst'] - te))
+        x = S['xs'][i]
+        punch = max(punch, 0.085 * math.exp(-q * 9))
+        shake = max(shake, 20 * math.exp(-q * 13))
+        flash = max(flash, math.exp(-q * 22))
+        fade = (1 - q / 0.45) ** 2
+        c = tuple(float(v) for v in (col * 0.5 + 128) * fade)
+        r = 60 + q * 1500
+        cv2.ellipse(fx, (int(x / 4), FLOOR // 4), (int(r / 4), int(r / 4 * 0.2)), 0, 0, 360, c, 3, cv2.LINE_AA)
+        rs = np.random.RandomState(int(te * 1000) + 3)
+        for _ in range(60):
+            a = rs.uniform(math.pi, 2 * math.pi)
+            sp = rs.uniform(500, 1900)
+            px = x + math.cos(a) * sp * q
+            py = FLOOR - 170 + math.sin(a) * sp * q + 1500 * q * q
+            tail = 0.035
+            p0 = (int(px / 4), int(py / 4))
+            p1 = (int((px - math.cos(a) * sp * tail) / 4), int((py - (math.sin(a) * sp + 3000 * q) * tail) / 4))
+            cv2.line(fx, p0, p1, tuple(float(v) for v in np.array([255, 215, 140]) * fade), 1, cv2.LINE_AA)
+        cv2.circle(fx, (int(x / 4), (FLOOR - 160) // 4), 30, tuple(float(v) for v in col * 0.35 * math.exp(-q * 14)), -1)
+        fx = cv2.GaussianBlur(fx, (0, 0), 0.7)
+    small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.float32)
+    bloom = cv2.GaussianBlur(np.clip(small - 188, 0, None), (0, 0), 7) * 1.1
+    glow = bloom + fx * 1.2 + cv2.GaussianBlur(fx, (0, 0), 5) * 1.6
+    out = img.astype(np.float32) + cv2.resize(glow, (W, H)) + flash * 28
+    out *= finish.vig
+    out = np.clip((out - 120) * 1.07 + 120, 0, 255).astype(np.uint8)
+    z = 1.015 + punch
+    M = cv2.getRotationMatrix2D((W / 2, 1180), 0, z)
+    M[0, 2] += shake * math.sin(t * 95)
+    M[1, 2] += shake * math.cos(t * 71)
+    return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+_y, _x = np.mgrid[0:H, 0:W].astype(np.float32)
+finish.vig = np.clip(1.08 - 0.42 * (((_x - W / 2) / (W * 0.75)) ** 2 + ((_y - 1100) / (H * 0.62)) ** 2), 0.45, 1.05)[..., None]
 
 
 def metal_block(w, h, rng):
@@ -450,6 +546,7 @@ def render_frame(S, args, bg, head_img, rod_img, f):
         M = np.array([[sc * sx, 0, S['xs'][i] - OW * sc * sx / 2 + shake], [0, sc * sy, FLOOR - OW * sc * sy]], np.float32)
         paste(img, spr, M)
     # shards
+    drawn = []
     for (body, pimg, off, s_, sy, born), pos in zip(S['shards'], F['shards']):
         x, y, a = pos
         age = (f - born) / FPS
@@ -457,6 +554,16 @@ def render_frame(S, args, bg, head_img, rod_img, f):
         c, s = math.cos(a), math.sin(a)
         A = np.array([[c, -s], [s, c]]) @ np.diag([s_, s_ * k])
         tr = A @ off + (x, y)
+        if f > born:
+            prev = S['frames'][f - 1]['shards']
+            j = len(drawn)
+            if j < len(prev) and math.hypot(x - prev[j][0], y - prev[j][1]) > 14:
+                ghost = pimg.copy()
+                ghost[..., 3] = ghost[..., 3] // 3
+                for u_ in (0.8, 0.4):
+                    paste(img, ghost, np.array([[A[0, 0], A[0, 1], tr[0] - (x - prev[j][0]) * u_],
+                                                [A[1, 0], A[1, 1], tr[1] - (y - prev[j][1]) * u_]], np.float32))
+        drawn.append(1)
         paste(img, pimg, np.array([[A[0, 0], A[0, 1], tr[0]], [A[1, 0], A[1, 1], tr[1]]], np.float32))
     # liquid and dust
     for x, y, vx, vy, r, col, stuck in F['juice']:
@@ -472,8 +579,8 @@ def render_frame(S, args, bg, head_img, rod_img, f):
     else:
         cv2.line(img, (int(hx), 430), (int(hx), int(max(430, hy - hh))), (150, 150, 155), 8, cv2.LINE_AA)
     paste(img, head_img, np.array([[1, 0, hx - hw / 2], [0, 1, hy - hh]], np.float32))
-    cv2.rectangle(img, (0, 408), (W, 450), (92, 96, 106), -1)
-    cv2.line(img, (0, 409), (W, 409), (170, 174, 184), 3)
+    cv2.rectangle(img, (0, 408), (W, 450), (44, 47, 58), -1)
+    cv2.line(img, (0, 449), (W, 449), tuple(int(c) for c in NEON[args.bg % 4]), 4)
     for k in range(7):
         x = hx - hw / 2 + 12 + k * (hw - 24) / 7
         cv2.fillConvexPoly(img, np.array([[x, hy - 8], [x + 18, hy - 8], [x + 36, hy - 32], [x + 18, hy - 32]], np.int32), (240, 188, 40), cv2.LINE_AA)
@@ -485,11 +592,7 @@ def render_frame(S, args, bg, head_img, rod_img, f):
                 nx_, ny_ = px + r.uniform(-22, 22) + (j - 1.5) * 7, py - r.uniform(8, 20)
                 cv2.line(img, (int(px), int(py)), (int(nx_), int(ny_)), (28, 26, 30), 5, cv2.LINE_AA)
                 px, py = nx_, ny_
-    # camera shake on bursts
-    for kind, te, *rest in S['events']:
-        if kind in ('burst', 'survive') and 0 <= t - te < 0.3:
-            a = 22 * math.exp(-(t - te) * 13)
-            img = cv2.warpAffine(img, np.array([[1, 0, a * math.sin(t * 95)], [0, 1, a * math.cos(t * 71)]], np.float32), (W, H), borderMode=cv2.BORDER_REPLICATE)
+    img = np.ascontiguousarray(finish(img, S, args, t))
     # text
     text(img, args.hook1, 190, 100, (255, 255, 255))
     text(img, args.hook2, 316, 128, (255, 214, 60))

@@ -1,5 +1,26 @@
 # Daily reviews (newest first)
 
+## 2026-12-04 (read ~11:55 PM ET; P62 7:30 [16h], P63 12:30 [11h], P64 5:30 [6h], P65 9:30 [2h, not final]; first 3D day) + 12/3 recheck
+Sources: TikTok Studio (+insight data), YouTube Studio, IG grid/posts, dashboard (IG/TikTok synced 19:06Z). Not read: IG insights screens, YT 1/2/3/5s points.
+TikTok (views | avg watch | full | ret 1/2/3/5s/end %; likes/1K; shares/saves/follows all 0; biggest drop 0-1s, then 1-2s):
+ P62 189 | 4.53 | 25% | 73/49/42/35/27 ; 21 || P63 207 | 5.26 | 30% | 76/56/52/41/32 ; 0
+ P64 196 | 5.08 | 28% | 73/52/47/31/23 ; 15 || P65 197 | 5.04 | 32% | 75/56/51/36/32 ; 5
+ 12/3 now: P58(40h) 51 25% 73/54/51/43/21 | P59(35h) 291 33% 83/65/60/48/31 | P60(30h) 281 18% 75/57/47/36/16 | P61(26h) 840 33% 79/62/57/40/29
+YouTube (views | stayed | likes | subs): P62 2,069 | 66% | 6 | +2 ; P63 1,416 | 48% | 2 | 0 ; P64 1,164 | 60% | 4 | 0
+ 12/3 now: P59 31,921 | 76% | 41 | +5 (Shorts feed took off ~1 day after posting) ; P58 7,003 | 64% | 26 | +4 ; P60 3,740 | 59% | 10 | +1
+Instagram views: P62 519 | P63 418 | P64 242 | P65 209 ; 12/3: P58 517 | P59 1,063 | P60 421 | P61 2,220 (best IG, weight)
+3-day YT: P47 3,358 | P48 3,298 | P50 1,590 | P53 1,061. 5-day: P39-41 1,919/3,672/5,242. 7-day: P35 10.2K (62.5% stayed, flat); 11/27 36,317.
+Followers: TikTok 40 (flat) | IG 17 (flat) | YT 64 (55 on 12/2).
+Comments: P59 YT "Where is the nokia" (object request). No viewer comments on 12/4 posts. Older YT ball videos: song guesses, one "make a circle". No disputes/spam.
+Won: P59 ('CAN ANYTHING BEAT IT?', egg first, press, 2D) is the breakout on YT and best TikTok 1s/2s. 'Four objects' (P60) weakest.
+3D day: TikTok 2s 49-56 vs 54-65 for 2D on 12/3 and views ~200 at all ages: not an improvement so far; one day, unequal ages = unclear. P63 reused P59's hook with brick first: YT stayed 48% vs 76%, so the hook alone is not the win.
+Tomorrow (12/5), all 3D, all hook 'CAN ANYTHING BEAT IT?': P67 12:30 control (egg, glass, rubber). One change each:
+ P66 7:30 survivor = old phone (viewer request; egg, phone, can). Pass: YT stayed >=65, any object comment.
+ P68 5:30 faster gaps (--pace 0.65; melon, steel, brick). Pass: TikTok 2s >=58, full +5 pts vs P67.
+ P69 9:30 drop weight (egg, ice, jelly; TikTok+IG). Pass: IG views >=1.5x P67 or TikTok full >=33%.
+ Egg opens P66/67/69 (P59 repeat; materials differ in P68, so judge pace on retention shape only).
+Open: if 3D stays below 2D at 2s after two days, offer the user a 2D-look comparison. Bios still say 'guess the song' (needs user OK).
+
 ## 2026-12-03 (read ~11:10 PM ET; first day of 'Which one survives?': P58 7:30, P59 12:30, P60 5:30, P61 9:30 [1.7h, not final; no YouTube])
 Sources: TikTok Studio, YouTube Studio, IG insights. Dashboard NOT read (browser navigation blocked by permission check). IG gives no retention/watch time on web.
 TikTok (age; views | avg watch | full | ret 1/2/3/5s/end %):

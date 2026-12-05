@@ -19,10 +19,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_survive as B2   # text drawing and sound synthesis
 
 FPS = 30
-SURVIVORS = ('jelly', 'rubber', 'steel')
+SURVIVORS = ('jelly', 'rubber', 'steel', 'phone')
 KIND = dict(melon='wet', glass='glass', jelly='soft', egg='egg', brick='stone', steel='steel', can='metal',
-            ice='ice', wood='wood', rubber='soft')
-HEIGHT = dict(melon=1.7, glass=1.65, jelly=1.4, egg=1.75, brick=1.0, steel=1.55, can=1.9, ice=1.5, wood=1.55, rubber=1.6)
+            ice='ice', wood='wood', rubber='soft', phone='steel')
+HEIGHT = dict(melon=1.7, glass=1.65, jelly=1.4, egg=1.75, brick=1.0, steel=1.55, can=1.9, ice=1.5, wood=1.55, rubber=1.6, phone=1.85)
 STRAIN = dict(melon=0.22, glass=0.06, egg=0.09, brick=0.06, can=0.50, ice=0.09, wood=0.12)
 BG = [(0.030, 0.018, 0.014), (0.012, 0.020, 0.040), (0.036, 0.012, 0.022), (0.010, 0.030, 0.022)]
 SPACING = 2.15
@@ -145,6 +145,9 @@ def object_materials(n):
     if n == 'jelly':
         o = mat('jelly', (0.62, 0.10, 0.85), 0.08, trans=0.88, ior=1.36, coat=0.5, emit=0.04)
         return o, o, dark
+    if n == 'phone':          # generic old push-button phone, no logo
+        o = textured(mat('phone', (0.012, 0.030, 0.095), 0.34, coat=0.5), (0.010, 0.026, 0.082), (0.016, 0.040, 0.12), 6, 0.05, bscale=50)
+        return o, o, dark
     o = textured(mat('rubber', (0.01, 0.11, 0.8), 0.3, coat=0.4), (0.006, 0.09, 0.66), (0.012, 0.15, 0.9), 5, 0.08, bscale=40)
     return o, o, dark
 
@@ -202,6 +205,8 @@ def shape(n):
     elif n == 'jelly':
         bm = rbox(1.6, 1.3, h, 0.36, 8)
         bmesh.ops.subdivide_edges(bm, edges=list(bm.edges), cuts=2, use_grid_fill=True)
+    elif n == 'phone':
+        bm = rbox(0.98, 0.55, h, 0.22, 8)
     elif n == 'brick':
         bm = rbox(1.8, 1.0, h, 0.05, 2)
     elif n == 'wood':
@@ -294,23 +299,23 @@ def smooth(u):
     return u * u * (3 - 2 * u)
 
 
-def timeline(names, trap):
+def timeline(names, trap, pace=1.0):
     plan, t = [], 0.0
     for i, n in enumerate(names):
         surv = n in SURVIVORS
-        move = 0.0 if i == 0 else 0.34
+        move = 0.0 if i == 0 else 0.34 * pace
         if trap == 'press':
-            down = 0.16 if i == 0 else 0.34
+            down = 0.16 if i == 0 else 0.34 * pace
             load = 0.85 if surv else {'brick': 0.65, 'can': 0.8, 'wood': 0.65}.get(n, 0.55)
         else:
-            down = 0.42 if i == 0 else 0.62
+            down = 0.42 if i == 0 else 0.62 * pace
             load = 0.5 if surv else 0.07
-        after = 0.55
+        after = 0.55 * pace
         p = dict(i=i, n=n, move=t, down=t + move, touch=t + move + down, burst=t + move + down + load)
         p['end'] = p['burst'] + after
-        p['up'] = p['end'] + 0.26
+        p['up'] = p['end'] + 0.26 * pace
         plan.append(p)
-        t = p['up'] - 0.10
+        t = p['up'] - 0.10 * pace
     return plan, plan[-1]['up'] + 0.95
 
 
@@ -319,7 +324,7 @@ def head_height(p, t, trap):
     n = p['n']
     h = HEIGHT[n]
     surv = n in SURVIVORS
-    end_y = {'jelly': h * 0.30, 'rubber': h * 0.42, 'steel': h - 0.015, 'can': h * 0.18}.get(n, h * 0.13)
+    end_y = {'jelly': h * 0.30, 'rubber': h * 0.42, 'steel': h - 0.015, 'phone': h - 0.012, 'can': h * 0.18}.get(n, h * 0.13)
     burst_y = h if surv else h * (1 - STRAIN[n])
     if t < p['down']:
         return REST
@@ -356,7 +361,7 @@ class Scene:
         sc = self.sc = bpy.context.scene
         N = len(self.names)
         self.xs = [(i - (N - 1) / 2) * SPACING for i in range(N)]
-        self.plan, self.dur = timeline(self.names, args.trap)
+        self.plan, self.dur = timeline(self.names, args.trap, args.pace)
         self.nfr = int(self.dur * FPS)
         sc.frame_start, sc.frame_end = 0, self.nfr - 1
         sc.render.fps = FPS
@@ -571,6 +576,23 @@ class Scene:
                     bm.faces.new((ra[k], ra[(k + 1) % seg], rb_[(k + 1) % seg], rb_[k]))
                 o = new_obj('band', bm, [white], True)
                 add.append(o)
+        if n == 'phone':
+            face = -0.279
+            bezel = mat('p_bezel', (0.35, 0.37, 0.40), 0.25, metal=1.0)
+            screen = mat('p_screen', (0.22, 0.42, 0.14), 0.12, coat=0.8, emit=0.55)
+            key = mat('p_key', (0.55, 0.57, 0.60), 0.35)
+            black = mat('p_slot', (0.004, 0.004, 0.004), 0.6)
+            def part(size, loc, m, r):
+                o = new_obj('pp', rbox(*size, r, 3), [m])
+                o.location = loc
+                add.append(o)
+            part((0.70, 0.04, 0.66), (0, face, 1.22), bezel, 0.018)
+            part((0.60, 0.04, 0.54), (0, face - 0.012, 1.22), screen, 0.012)
+            part((0.28, 0.03, 0.05), (0, face, 1.67), black, 0.012)
+            part((0.34, 0.06, 0.11), (0, face, 0.78), key, 0.028)
+            for row in range(4):
+                for col in range(3):
+                    part((0.18, 0.06, 0.09), ((col - 1) * 0.23, face, 0.61 - row * 0.135), key, 0.028)
         for o in add:
             o.parent = body
         rec['extra'] = add
@@ -713,7 +735,7 @@ class Scene:
                 self.show(ob, fb, True)
             if not surv:
                 self.splash(p, rec, fb, sq)
-            if n == 'steel':
+            if n in ('steel', 'phone'):
                 self.head_cracks(p, ft, fb)
         # camera punch and shake on every impact
         hits = [(p['burst'], 0.09 if p['n'] not in SURVIVORS else 0.06) for p in plan]
@@ -868,6 +890,7 @@ def main():
     ap.add_argument('--hook2', default='SURVIVES')
     ap.add_argument('--trap', default='press', choices=['press', 'weight'])
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--pace', type=float, default=1.0)   # <1 tightens the gaps between tests
     ap.add_argument('--bg', type=int, default=0)
     ap.add_argument('--preview', default='')
     ap.add_argument('--res', type=int, default=648)

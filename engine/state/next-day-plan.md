@@ -12,3 +12,4 @@ First comments:
 - P68: Did the brick fool you? 1, 2 or 3 👇
 - P69: Egg, ice or jelly: which did you pick first? 👇
 Hypothesis: new 2D look + 'CAN ANYTHING BEAT IT?'. P67 compare loosely with P59 (YT stayed >=65, object comments). P68/P69 differ in objects too: rough signals only. Part 66 (3D) held.
+P67 EXPERIMENT (user's idea): 3s frozen 'guess which survives' countdown before the normal 7s. Compare TikTok 1/2/3s retention (countdown period), watch-through and comments with P68/P69; note it is 10s long, not 7s.

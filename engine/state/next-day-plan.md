@@ -1,16 +1,14 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-04 (ET) - SCHEDULED/POSTED (user approved). 'Which one survives?', new ray-traced 3D look (build_survive3d.py)
-vidIQ post IDs: P62 3bced7f5-2649-4ea1-9a7a-5c89a8f045db | P63 1123f34a-e4d7-4aa5-ac0c-58af2f6c71b1 | P64 c8f5f3b2-2357-4884-8928-6c2a81e10713 | P65 44a071ad-060e-4320-8d5d-470df239e77c
-Slots: P62 7:30 AM CONTROL (melon, steel, glass; steel survives) | P63 12:30 PM hook 'CAN ANYTHING BEAT IT?' (brick, ice, rubber) | P64 5:30 PM drop weight (egg, jelly, wood; jelly survives) | P65 9:30 PM look-alike shiny materials (glass, ice, steel; TikTok+IG only)
+## 2026-12-05 (ET) - DRAFTS ONLY until the user says 'post it'. 'Which one survives?', 2D (build_survive.py)
+vidIQ post IDs: P67 8b83c328-5a67-445c-b0dc-d15a91385bd1 | P68 02e02f2a-bec4-4255-b429-d099a2502258 | P69 e9cfc298-77c4-4636-a0bb-c1cf0c8480d9
+Slots: P67 12:30 PM CONTROL (egg, glass, rubber; rubber survives) | P68 5:30 PM faster gaps (melon, steel, brick; steel survives) | P69 9:30 PM drop weight (egg, ice, jelly; jelly survives; TikTok+IG only)
 Captions:
-- P62: Pick one before the press does 👀 Part 62 #whichonesurvives #hydraulicpress #satisfying #fyp
-- P63: Brick, ice or rubber: which one beats the press? Part 63 #whichonesurvives #hydraulicpress #satisfying #fyp
-- P64: The weight drops on all three. Which did you pick? Part 64 #whichonesurvives #satisfying #simulation #fyp
-- P65: Glass, ice, steel. Three shiny things, one survivor. Part 65 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P67: Egg, glass or rubber: can anything beat the press? Part 67 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P68: Melon, steel, brick. Quick round, one survivor. Part 68 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P69: The weight drops on egg, ice and jelly. Which one makes it? Part 69 #whichonesurvives #satisfying #simulation #fyp
 First comments:
-- P62: Who trusted the watermelon? Name an object for the next round 👇
-- P63: Brick fans, explain yourselves 😄 What should face the press next? 👇
-- P64: Did you think the crate would hold? What goes under the weight next? 👇
-- P65: Glass, ice or steel: which did you pick first? 👇
-Hypothesis: the 3D look raises 2s retention and watch-through vs Dec 3 (compare same slot and age; first day of the look, so no baseline of its own). P62-63 rendered at 648px/14 samples, P64-65 at 540px/10.
+- P67: Did you trust the glass? Name what should face the press next 👇
+- P68: Did the brick fool you? 1, 2 or 3 👇
+- P69: Egg, ice or jelly: which did you pick first? 👇
+Hypothesis: 2D with 'CAN ANYTHING BEAT IT?' holds 2s better than the 12/4 3D set. P68 pass: TikTok 2s >=58 and full +5 pts vs P67. P69 pass: IG views >=1.5x P67 or TikTok full >=33%. Part 66 (3D old phone) is built but held, not uploaded.

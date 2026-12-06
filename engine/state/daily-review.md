@@ -1,5 +1,24 @@
 # Daily reviews (newest first)
 
+## 2026-12-05 (read ~9:15 PM ET). Nothing was posted today (P67-69 drafts never approved). Reviewed yesterday: P62 (38h), P63 (33h), P64 (28h), P65 (23h)
+Sources: TikTok Studio insight data, YouTube Studio, IG grid, dashboard (stale: last sync 06:10Z). Not read: IG insights/retention, YT 1/2/3/5s points.
+TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes/1K; shares, follows 0):
+ P62 193 | 4.51 | 25% | 73/49/43/35/27 ; 21 || P63 933 | 6.49 | 52% | 85/73/69/60/53 ; 3 (1 save)
+ P64 200 | 5.04 | 28% | 73/52/47/31/23 ; 15 || P65 202 | 5.11 | 32% | 75/56/51/36/32 ; 5
+ Biggest drop 0-1s (P63 15 pts, others 25-27). P63 traffic 76% Search (others 95%+ For You): its retention is a different audience, not proof of a better video.
+YouTube (views | stayed | avg % viewed | likes): P62 8,226 | 67.0 | 151 | 16 ; P63 9.2-11.7K (still climbing) | 60.6 | 206 | 29, +1 sub ; P64 2,802 | 63.3 | 151 | 8.
+ Recheck: P59 (2.4d) 31,921 | 75.6 | 124 | 41 likes ; P58 9,084 ; P60 5,256 ; P50 (3d) 1,732, stayed 56.1. 7-day: P35 10,237 flat (dashboard, retention not re-read).
+Instagram views: P62 523 | P63 915 | P64 242 | P65 210 ; older P59 1,065, P61 2,227.
+Followers: TikTok 40 (flat) | IG 17 (flat) | YT 66 (+2). Too small to credit a video.
+Comments (real): YT '3.' on P60 (viewer playing the pick), 'Where is the nokia' on P59; older ball videos: song guesses, 'make a circle'. TikTok P58-65: only our own. No disputes/spam.
+Won: 'CAN ANYTHING BEAT IT?' videos (P59, P63) are the top two on YT; the survive format beats the last ball videos (YT 3-5K at 3-5d). P62 'Only one survives' also did 8.2K, so hook credit is unproven.
+Weaker: P64 weight drop on YT and IG (5:30 slot, 5h younger): unclear, but rest it tomorrow. 3D vs 2D: unclear; 3D is dropped anyway (cost).
+Not tested: P66 (never uploaded) and P67-69 (not published): countdown, phone, faster pace carry to tomorrow. Not counted against the ideas.
+Tomorrow 12/6, 2D new look, press, hook 'CAN ANYTHING BEAT IT?', P72 5:30 = control (jelly, ice, wood). One change each (line-ups also differ, so rough):
+ P70 7:30 old-phone survivor (viewer request). Pass: YT stayed >=65 at 12h or any object comment.
+ P71 12:30 3s countdown (user's idea; 10.3s). Pass: YT stayed >=65, TikTok still-watching at 5s >=41 (2s of the main clip), any pick comment.
+ P73 9:30 faster gaps --pace 0.65 (TikTok+IG). Pass: TikTok full >= P72 +5 pts at equal age.
+
 ## 2026-12-04 (read ~11:55 PM ET; P62 7:30 [16h], P63 12:30 [11h], P64 5:30 [6h], P65 9:30 [2h, not final]; first 3D day) + 12/3 recheck
 Sources: TikTok Studio (+insight data), YouTube Studio, IG grid/posts, dashboard (IG/TikTok synced 19:06Z). Not read: IG insights screens, YT 1/2/3/5s points.
 TikTok (views | avg watch | full | ret 1/2/3/5s/end %; likes/1K; shares/saves/follows all 0; biggest drop 0-1s, then 1-2s):

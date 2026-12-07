@@ -1,18 +1,18 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-06 (ET) - DRAFTS ONLY until the user says 'post it'. 'Which one survives?', 2D (build_survive.py)
-vidIQ post IDs: P70 b752ace3-af88-49c9-b800-d7cd49576fd0 | P71 a7e13055-dc72-49b6-bc2a-2c7ca858d6c7 | P72 5bb86c76-b470-4cb2-ba75-869361a07baf | P73 9802eb9f-1d7d-460b-b26b-adb01bc2efc8
-YouTube publication IDs: P70 94a5b5be-96df-4418-9f48-479a2d3f4d0b | P71 24316a84-8685-4c59-9f8e-424618029b4f | P72 6c483ba1-0725-4f12-aef3-8feaea0b8789
-Slots: P70 7:30 AM old phone, viewer request (melon, glass, phone; phone survives) | P71 12:30 PM 3s countdown (brick, rubber, glass; rubber survives) | P72 5:30 PM CONTROL (jelly, ice, wood; jelly survives) | P73 9:30 PM faster gaps (wood, steel, egg; steel survives; TikTok+IG only)
+## 2026-12-07 (ET) - AUTO-PUBLISHED by the nightly run (user removed the approval step 12/5). 'Which one survives?', 2D (build_survive.py)
+vidIQ post IDs: P74 43d93634-89cd-4624-bf2b-ad6d2fb4d549 | P75 99da88cf-83e9-4feb-b922-b5ca763703b3 | P76 6cdb51cd-d6e4-4671-9bda-e1662eda139a | P77 353dcdef-1302-4761-8003-11321f619491
+YouTube publication IDs: P74 8e5c960b-8ab2-4f4d-a02f-6053148823d1 | P75 5002c072-e9d0-4cc0-9f39-63ddf94af7ca | P76 c634f3af-82b4-4ae6-944e-009ba395a0c1 (P77 has no YouTube)
+Slots: P74 7:30 AM hook text test (brick, phone, glass; phone survives, pos 2) | P75 12:30 PM CONTROL (ice, egg, rubber; rubber survives, pos 3) | P76 5:30 PM weight drop (can, jelly, glass; jelly survives, pos 2) | P77 9:30 PM survivor first (steel, egg, wood; steel survives, pos 1; TikTok+IG only)
 Captions:
-- P70: Someone asked where the old phone was. Melon, glass or phone: which one beats the press? Part 70 #whichonesurvives #hydraulicpress #satisfying #fyp
-- P71: 3 seconds to lock in your pick: brick, rubber or glass? Part 71 #whichonesurvives #hydraulicpress #satisfying #fyp
-- P72: Jelly, ice or wood. Which one is still standing at the end? Part 72 #whichonesurvives #hydraulicpress #satisfying #fyp
-- P73: Quick one: wood, steel, egg. Only one makes it. Part 73 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P74: Pick one before it drops: brick, phone or glass? Part 74 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P75: Ice, egg or rubber. Which one is still standing at the end? Part 75 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P76: The weight drops on can, jelly and glass. Which one makes it? Part 76 #whichonesurvives #satisfying #simulation #fyp
+- P77: Steel, egg, wood. The press picks one survivor. Part 77 #whichonesurvives #hydraulicpress #satisfying #fyp
 First comments:
-- P70: The phone cracked the press. What should try to beat it next? 👇
-- P71: Did you lock in 1, 2 or 3 before the countdown ended? 👇
-- P72: Jelly just bounced back. Did you pick it, or the wood? 👇
-- P73: The press lost to the steel ball. What should it face next? 👇
-Hypothesis (pass bars in daily-review.md): phone request lifts comments / holds YT stayed >=65; countdown lifts watch-through to the first burst and pick comments; faster gaps lift TikTok full vs P72. Line-ups differ, so one day is a rough signal.
+- P74: Did you pick the phone before the press dropped? What should it face next? 👇
+- P75: The rubber bounced back. Did you pick it, or the egg? 👇
+- P76: The weight crushed the can and the glass. Did you pick the jelly? 👇
+- P77: The steel ball never moved. What should the press try next? 👇
+Hypothesis (pass bars in daily-review.md): hook 'PICK ONE / BEFORE IT DROPS' lifts TikTok 1s >=80 and YT stayed >=60; weight drop lifts IG views or TikTok full >=35%; survivor first lifts TikTok 2s >=60. Line-ups differ, so one day is a rough signal. P73 (faster gaps, 12/6 9:30 PM) is judged vs P72 in the next review.
 Held, not published: P66 (3D), P67-69 (12/5 drafts).

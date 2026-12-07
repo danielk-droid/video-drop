@@ -481,7 +481,7 @@ def finish(img, S, args, t):
         cv2.circle(fx, (int(x / 4), (FLOOR - 160) // 4), 30, tuple(float(v) for v in col * 0.35 * math.exp(-q * 14)), -1)
         fx = cv2.GaussianBlur(fx, (0, 0), 0.7)
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.float32)
-    bloom = cv2.GaussianBlur(np.clip(small - 188, 0, None), (0, 0), 7) * 1.1
+    bloom = cv2.GaussianBlur(np.clip(small - 214, 0, None), (0, 0), 6) * 0.7
     glow = bloom + fx * 1.2 + cv2.GaussianBlur(fx, (0, 0), 5) * 1.6
     out = img.astype(np.float32) + cv2.resize(glow, (W, H)) + flash * 28
     out *= finish.vig
@@ -490,7 +490,10 @@ def finish(img, S, args, t):
     M = cv2.getRotationMatrix2D((W / 2, 1180), 0, z)
     M[0, 2] += shake * math.sin(t * 95)
     M[1, 2] += shake * math.cos(t * 71)
-    return cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    out = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
+    # crispness: unsharp mask (the camera zoom and the platforms' re-encode both soften the frame)
+    soft = cv2.GaussianBlur(out, (0, 0), 1.6)
+    return cv2.addWeighted(out, 1.7, soft, -0.7, 0)
 
 
 _y, _x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -824,7 +827,7 @@ def main():
     if args.countdown:
         countdown_audio(wav, args.countdown)
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                           '-i', wav, '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
+                           '-i', wav, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '13', '-maxrate', '20M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                            '-movflags', '+faststart', args.out], stdin=subprocess.PIPE)
     if args.countdown:
         still = render_frame(S, args, bg, head, rod, 0, plain=True)

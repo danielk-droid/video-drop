@@ -2,7 +2,8 @@
 
 ## 2026-12-07 (ET) - AUTO-PUBLISHED by the nightly run (user removed the approval step 12/5). 'Which one survives?', 2D (build_survive.py)
 vidIQ post IDs: P74 43d93634-89cd-4624-bf2b-ad6d2fb4d549 | P75 99da88cf-83e9-4feb-b922-b5ca763703b3 | P76 6cdb51cd-d6e4-4671-9bda-e1662eda139a | P77 353dcdef-1302-4761-8003-11321f619491
-YouTube publication IDs: P74 8e5c960b-8ab2-4f4d-a02f-6053148823d1 | P75 5002c072-e9d0-4cc0-9f39-63ddf94af7ca | P76 c634f3af-82b4-4ae6-944e-009ba395a0c1 (P77 has no YouTube)
+YouTube TO PUBLISH at 3:10 AM ET (mixed volume, P75 control skipped on YouTube): P74 8e5c960b-8ab2-4f4d-a02f-6053148823d1 + P76 c634f3af-82b4-4ae6-944e-009ba395a0c1 (postIds: P74 43d93634-89cd-4624-bf2b-ad6d2fb4d549, P76 6cdb51cd-d6e4-4671-9bda-e1662eda139a). Do NOT publish P75's YouTube (5002c072-e9d0-4cc0-9f39-63ddf94af7ca).
+Old line - YouTube publication IDs: P74 8e5c960b-8ab2-4f4d-a02f-6053148823d1 | P75 5002c072-e9d0-4cc0-9f39-63ddf94af7ca | P76 c634f3af-82b4-4ae6-944e-009ba395a0c1 (P77 has no YouTube)
 Slots: P74 7:30 AM hook text test (brick, phone, glass; phone survives, pos 2) | P75 12:30 PM CONTROL (ice, egg, rubber; rubber survives, pos 3) | P76 5:30 PM weight drop (can, jelly, glass; jelly survives, pos 2) | P77 9:30 PM survivor first (steel, egg, wood; steel survives, pos 1; TikTok+IG only)
 Captions:
 - P74: Pick one before it drops: brick, phone or glass? Part 74 #whichonesurvives #hydraulicpress #satisfying #fyp

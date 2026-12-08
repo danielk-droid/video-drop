@@ -1,5 +1,23 @@
 # Daily reviews (newest first)
 
+## 2026-12-07 (read ~9:15 PM ET). Posted: P74 7:30 AM (14h), P75 12:30 PM (9h), P76 5:30 PM (4h, not final); P73 (12/6 9:30 PM, 24h). P77 not live yet. No YouTube post today (P74/76 YT were refused last night, still drafts).
+Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read (fetch permission unanswered).
+TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes/1K): P74 541 | 6.27 | 38.7% | 78/63/57/49/33 ; 2
+ P75 179 | 4.59 | 29.5% | 74/51/50/39/25 ; 11 || P76 555 | 4.47 | 36.5% | 79/60/57/39/29 ; 7 || P73 183 | 5.35 | 44.7% | 82/63/57/46/36 ; 0
+ Older, now: P70 768 | 39% full | 16 ; P71 531 | 37% ; P72 561 | 35%. Shares, saves 0 everywhere; 99%+ For You. Biggest drop still 0-2s.
+YouTube (views | stayed | likes | subs): P70 (38h) 1,611 | 57.9% | 6 | +1 ; P71 1,065 | 30.7% | 4 | 0 ; P72 982 | 43.5% | 3 | 0.
+ Recheck (views): P62 28,419 ; P63 21,251 ; P64 7,598 (3.3d) ; P59 31,954 ; P58 9,351 ; P60 5,584. 7-day: P35 10,247 flat. 2D 12/6 posts are well behind the 3D 12/4 ones at the same age: cause unclear.
+Instagram views: P72 1,088 | P74 649 | P75 625 | P70 547 | P71 437 | P73 201 | P76 137 (4h).
+Followers: TikTok 38 (was 40) | IG 17 (flat) | YT +1 from P70. Bios on TikTok and IG still say 'Guess the song' (old format): likely hurts follows; user to change (not done by the run).
+Comments (real): first genre TikTok comment, P74: 'Nokia is still the hardest materail on earth' (viewer engaging with the phone). Nothing else; no disputes/spam.
+Verdicts: P74 hook 'PICK ONE / BEFORE IT DROPS' 1s 78 (bar 80 missed), but 2s 63 / full 39 beat control P75 (51/30): promising, one sample. YT bar not testable.
+ P76 weight: TikTok full 36.5 (bar 35 met), 555 views in 4h. IG bar not final. P73 faster gaps: full 44.7 vs P72 35 (bar met) on only 183 views: unclear.
+ Phone videos (P70, P74) carry the best hooks/likes/comment of the genre: follow up. Countdown stays off YouTube.
+Tomorrow 12/8 (one change each vs control P79 12:30, press, CAN ANYTHING BEAT IT?):
+ P78 7:30 NEW TRAP steel roller (TT+IG+YT). Pass: TikTok 3s >=55 and full >=40; YT stayed >=55 at 24h.
+ P80 5:30 2-object duel, brick vs old phone, weight, viewer-credited (TT+IG+YT). Pass: any real comment; likes/1K >= P79; full >=45 (4.5s video).
+ P81 9:30 four objects (TT+IG). Pass: TikTok avg watch >= P79 +0.8s and 3s >= P79.
+
 ## 2026-12-06 (read ~9:45 PM ET). Posted today: P70 7:30 AM (14h), P71 12:30 PM (9h), P72 5:30 PM (4h, not final); P73 9:30 PM not live yet. First day of 2D new look live.
 Sources: TikTok Studio insight data, YouTube Studio (overview + content list), dashboard (P70 only; TikTok synced 17:12Z). Not read: IG retention (none on web), TikTok/YT comments beyond inbox (YT inbox empty). vidIQ analytics tools not used (credits, auto-mode refusal).
 TikTok (views | avg s | full | ret 1/2/3/5s/end %): P70 phone 765 | 6.07 | 39.1% | 89/71/65/51/33 (7s) ; likes 12 -> 16/1K

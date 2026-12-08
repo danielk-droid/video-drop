@@ -5,7 +5,7 @@ Brittle things crack along their own fracture lines, then burst into textured sh
 rigid bodies (pymunk). Soft things squash and rebound; hard things beat the press.
 
 usage: build_survive.py --objects melon,glass,jelly --part 58 --out out.mp4
-       [--hook1 "ONLY ONE" --hook2 "SURVIVES"] [--trap press|weight] [--seed 1] [--bg 0..3]
+       [--hook1 "ONLY ONE" --hook2 "SURVIVES"] [--trap press|weight|roller] [--seed 1] [--bg 0..3]
        [--preview 0.5,2.0]   (writes PNG frames to --out as a folder)
 Exactly one object should be a survivor (jelly, rubber, steel); the script refuses otherwise.
 """
@@ -223,18 +223,190 @@ def paste(canvas, rgba, M):
     roi[:] = (roi * (1 - al) + wr[..., :3] * al).astype(np.uint8)
 
 
-# ------------------------------------------------------------ simulation
-def simulate(args):
+def spawn_burst(space, rng, pieces, x, hy, sy, scale, size, kind, f, shards, juice, push=0.0):
+    """turn an object into rigid shards plus liquid/dust; push = extra forward speed (roller)"""
+    for poly, c, img, off in pieces:
+        wx = x + (c[0] - OW / 2) * scale
+        wy = FLOOR - (OW - c[1]) * scale * sy
+        pts = [(float(a * scale), float(b * scale * sy)) for a, b in poly]
+        mass = max(0.2, cv2.contourArea(np.array(pts, np.float32)) / 600)
+        body = pymunk.Body(mass, pymunk.moment_for_poly(mass, pts, radius=1) + 1)
+        body.position = (float(wx), float(wy))
+        shp = pymunk.Poly(body, pts, radius=1)
+        shp.friction, shp.elasticity = 0.7, 0.25
+        spread = (c[0] - OW / 2) / (OW / 2)
+        sp = {'wet': 700, 'glass': 1300, 'egg': 600, 'stone': 650, 'metal': 300, 'ice': 1100, 'wood': 900}[kind]
+        body.velocity = (float(spread * sp + rng.uniform(-220, 220) + push), float(rng.uniform(-sp, -80) * 0.7))
+        body.angular_velocity = float(rng.uniform(-9, 9))
+        space.add(body, shp)
+        shards.append((body, img, off, scale, sy, f))
+    col, cnt = {'wet': ((214, 40, 60), 260), 'egg': ((255, 190, 30), 120), 'metal': ((150, 70, 30), 170),
+                'glass': ((225, 248, 255), 130), 'ice': ((220, 244, 255), 130), 'stone': ((176, 110, 84), 220),
+                'wood': ((206, 164, 108), 90)}[kind]
+    for _ in range(cnt):
+        a = rng.uniform(math.pi * 1.0, math.pi * 2.0)
+        v = rng.gamma(2.2, 230)
+        juice.append([x + rng.uniform(-size / 2, size / 2), hy + rng.uniform(0, FLOOR - hy), math.cos(a) * v * 1.4 + push,
+                      math.sin(a) * v * 0.8, rng.uniform(2, 8), col, False])
+
+
+def step_juice(juice):
+    for d_ in juice:
+        if not d_[6]:
+            d_[2] *= 0.99
+            d_[3] += 2600 / FPS
+            d_[0] += d_[2] / FPS
+            d_[1] += d_[3] / FPS
+            if d_[1] > FLOOR - 2 + (d_[4] % 3) * 5:
+                d_[1] = FLOOR - 2 + (d_[4] % 3) * 5
+                d_[6] = True
+
+
+# ------------------------------------------------------------ steam roller trap
+RR = 165                       # drum radius
+
+
+def simulate_roller(args):
+    """A heavy drum sweeps left to right. Brittle things burst, soft ones flatten and pop back, hard ones are climbed over."""
     rng = np.random.RandomState(args.seed)
     names = args.objects.split(',')
-    surv = [n for n in names if MAT[n][0] is None]
-    if len(surv) != 1:
-        raise SystemExit('need exactly one survivor (jelly, rubber or steel)')
-    N = len(names)
-    xs = [W / 2 + (i - (N - 1) / 2) * (352 if N == 3 else 264) for i in range(N)]
-    scale = 1.0 if N == 3 else 0.82
+    if len([n for n in names if MAT[n][0] is None]) != 1 or len(names) != 3:
+        raise SystemExit('roller needs 3 objects with exactly one survivor')
+    xs = [430.0, 685.0, 940.0]
+    scale = 0.76
     size = OW * scale
-    top = FLOOR - size
+    spr, frac = prepare(names, rng, args)
+    heights = [size - np.argmax(s[0][..., 3].max(1) > 127) * scale for s in spr]
+    space = pymunk.Space()
+    space.gravity = (0, 3200)
+    fl = pymunk.Segment(space.static_body, (-200, FLOOR + 20), (W + 400, FLOOR + 20), 20)
+    fl.friction, fl.elasticity = 0.9, 0.25
+    space.add(fl)
+    # drum path: eases in, then steady
+    path, x, t = [], 95.0, 0.0
+    while x < 1290:
+        path.append(x)
+        x += (130 + 105 * min(1, t / 1.0) / args.pace) / FPS
+        t += 1 / FPS
+    path += [1290.0] * int(1.0 * FPS)
+    nfr = len(path)
+
+    def when(cond):
+        return next((k / FPS for k, v in enumerate(path) if cond(v)), (nfr - 1) / FPS)
+
+    plan = []
+    for i, n in enumerate(names):
+        left = xs[i] - size * 0.40
+        touch = when(lambda v: v + RR >= left)
+        if MAT[n][0] is not None:
+            burst = when(lambda v: v + RR >= left + 42)
+        else:
+            burst = when(lambda v: v - xs[i] >= (RR * 0.80 if n not in HARD else RR * 1.05))
+        plan.append(dict(i=i, n=n, kind=MAT[n][1], x=xs[i], move=touch, down=touch, touch=touch, burst=burst, end=burst, up=burst))
+    frames, events, shards, juice = [], [('rumble', 0.0, when(lambda v: v >= 1280))], [], []
+    state = [dict(broken=False, sq=1.0, crack=0.0) for _ in names]
+    roll, prev_cy, air = 0.0, RR, False
+    for f in range(nfr):
+        t = f / FPS
+        x = path[f]
+        cy = RR                                            # drum centre height above the floor
+        for p in plan:
+            i, n, st = p['i'], p['n'], state[p['i']]
+            strain = MAT[n][0]
+            if t >= p['touch'] and 'tc' not in st:
+                st['tc'] = True
+                events.append(('contact', t, p['kind']))
+                if strain is not None:
+                    events.append(('creak', t, p['kind'], max(0.06, p['burst'] - p['touch'])))
+            if strain is not None:
+                if p['touch'] <= t < p['burst']:
+                    u = (t - p['touch']) / max(1e-3, p['burst'] - p['touch'])
+                    st['crack'] = u ** 0.7
+                    st['sq'] = 1 - min(0.22, strain + 0.08) * u
+                if t >= p['burst'] and not st['broken']:
+                    st['broken'] = True
+                    events.append(('burst', t, p['kind']))
+                    spawn_burst(space, rng, frac[i][0], xs[i], FLOOR - heights[i] * st['sq'], max(0.5, st['sq']), scale, size,
+                                p['kind'], f, shards, juice, push=110.0)
+            else:
+                if n not in HARD:
+                    if t < p['burst']:
+                        u = np.clip((x + RR + size * 0.10 - xs[i]) / (RR * 0.95), 0, 1)
+                        st['sq'] = float(1 - 0.74 * u * u * (3 - 2 * u))
+                    else:
+                        q = t - p['burst']
+                        st['sq'] = float(1 - 0.74 * math.exp(-q * 4.0) * math.cos(q * 17))
+                d = max(0.0, abs(x - xs[i]) - size * 0.22)
+                if d < RR and (n in HARD or t < p['burst']):
+                    cy = max(cy, heights[i] * min(1.0, st['sq']) + math.sqrt(RR * RR - d * d))
+                if t >= p['burst'] and 'br' not in st:
+                    st['br'] = True
+                    events.append(('survive', t, p['kind']))
+        if cy < prev_cy - 22:                              # gravity: the drum drops back, it does not teleport
+            cy = prev_cy - 22
+        if cy > RR + 30:
+            air = True
+        if air and cy <= RR + 1:
+            air = False
+            events.append(('contact', t, 'stone'))
+        prev_cy = cy
+        if f:
+            roll += (x - path[f - 1]) / RR
+        for _ in range(8):
+            space.step(1 / FPS / 8)
+        step_juice(juice)
+        frames.append(dict(t=t, hx=x, hy=FLOOR - cy, roll=roll, state=[dict(s) for s in state], head_crack=0.0,
+                           shards=[(s[0].position.x, s[0].position.y, s[0].angle) for s in shards],
+                           juice=[(d_[0], d_[1], d_[2], d_[3], d_[4], d_[5], d_[6]) for d_ in juice]))
+    return dict(names=names, xs=xs, scale=scale, spr=spr, frac=frac, plan=plan, dur=nfr / FPS, frames=frames,
+                events=events, shards=shards, heights=heights)
+
+
+def draw_roller(img, F, rng_seed=5):
+    """steel drum on a yellow fork hanging from the rail; face details rotate, lighting stays put"""
+    x, cy, roll = F['hx'], F['hy'], F['roll']
+    S2 = RR * 2 + 8
+    if draw_roller.base is None:
+        yy, xx = np.mgrid[0:S2, 0:S2].astype(np.float32)
+        dx, dy = xx - S2 / 2, yy - S2 / 2
+        rad = np.sqrt(dx * dx + dy * dy)
+        ang = np.arctan2(dy, dx)
+        rng = np.random.RandomState(rng_seed)
+        light = 0.62 + 0.55 * np.clip((-dx * 0.55 - dy * 0.8) / RR, -0.6, 1) + 0.12 * np.sin(rad / 2.3)
+        steel = np.dstack([light * 150, light * 158, light * 172]) + noise(rng, S2, S2, 3)[..., None] * 18
+        spec = np.exp(-(((dx + RR * 0.45) / 26) ** 2 + ((dy + RR * 0.62) / 40) ** 2)) * 150
+        steel += spec[..., None]
+        face = rad < RR * 0.76
+        yl = 0.78 + 0.34 * np.clip((-dx * 0.5 - dy * 0.8) / RR, -0.7, 1)
+        steel[face] = np.dstack([yl * 244, yl * 180, yl * 34])[face]
+        for r0, shade in ((RR * 0.76, 0.35), (RR - 3, 0.45)):
+            ring = np.abs(rad - r0) < 4
+            steel[ring] *= shade
+        alpha = np.clip(RR - rad + 0.5, 0, 1) * 255
+        draw_roller.base = np.dstack([np.clip(steel, 0, 255), alpha]).astype(np.uint8)
+    # fork from the rail down to the hub
+    for off, w_, col in ((0, 62, (70, 56, 20)), (0, 50, (232, 170, 30)), (-14, 8, (255, 214, 96))):
+        cv2.line(img, (int(x - 40 + off), 440), (int(x + off), int(cy)), col, w_, cv2.LINE_AA)
+    cv2.rectangle(img, (int(x - 130), 420), (int(x + 50), 486), (62, 66, 80), -1)
+    paste(img, draw_roller.base, np.array([[1, 0, x - S2 / 2], [0, 1, cy - S2 / 2]], np.float32))
+    for k in range(5):                                      # lightening holes and bolts turn with the drum
+        a = roll + k * 2 * math.pi / 5
+        hx_, hy_ = x + math.cos(a) * RR * 0.46, cy + math.sin(a) * RR * 0.46
+        cv2.circle(img, (int(hx_), int(hy_)), 28, (120, 84, 12), -1, cv2.LINE_AA)
+        cv2.circle(img, (int(hx_ + 3), int(hy_ + 4)), 22, (34, 28, 24), -1, cv2.LINE_AA)
+        bx, by = x + math.cos(a + 0.63) * RR * 0.66, cy + math.sin(a + 0.63) * RR * 0.66
+        cv2.circle(img, (int(bx), int(by)), 9, (90, 92, 104), -1, cv2.LINE_AA)
+        cv2.circle(img, (int(bx - 2), int(by - 3)), 3, (235, 238, 245), -1, cv2.LINE_AA)
+    cv2.circle(img, (int(x), int(cy)), 34, (74, 78, 92), -1, cv2.LINE_AA)
+    cv2.circle(img, (int(x), int(cy)), 20, (176, 182, 196), -1, cv2.LINE_AA)
+    cv2.circle(img, (int(x - 6), int(cy - 7)), 6, (250, 252, 255), -1, cv2.LINE_AA)
+
+
+draw_roller.base = None
+
+
+# ------------------------------------------------------------ simulation
+def prepare(names, rng, args):
     spr = [sprite(n, rng) for n in names]
     spr = [(relight(a, NEON[args.bg % 4]), c) for a, c in spr]
     frac = [fracture(s[0], rng, {'glass': 34, 'ice': 26, 'egg': 18, 'melon': 24, 'brick': 16, 'wood': 14, 'can': 9}.get(n, 20))
@@ -250,6 +422,21 @@ def simulate(args):
                 cut[..., 3] = img[..., 3]
                 new.append((poly, c, cut, off))
             frac[i] = (new, edges)
+    return spr, frac
+
+
+def simulate(args):
+    rng = np.random.RandomState(args.seed)
+    names = args.objects.split(',')
+    surv = [n for n in names if MAT[n][0] is None]
+    if len(surv) != 1:
+        raise SystemExit('need exactly one survivor (jelly, rubber or steel)')
+    N = len(names)
+    xs = [W / 2 + (i - (N - 1) / 2) * {2: 470, 3: 352}.get(N, 264) for i in range(N)]
+    scale = 1.0 if N <= 3 else 0.82
+    size = OW * scale
+    top = FLOOR - size
+    spr, frac = prepare(names, rng, args)
     space = pymunk.Space()
     space.gravity = (0, 3200)
     fl = pymunk.Segment(space.static_body, (-200, FLOOR + 20), (W + 200, FLOOR + 20), 20)
@@ -347,31 +534,8 @@ def simulate(args):
             else:
                 events.append(('burst', t, p['kind']))
                 st['broken'] = True
-                pieces, _ = frac[i]
                 sy = max(0.35, (FLOOR - hy) / heights[i])
-                for poly, c, img, off in pieces:
-                    wx = x + (c[0] - OW / 2) * scale
-                    wy = FLOOR - (OW - c[1]) * scale * sy
-                    pts = [(float(a * scale), float(b * scale * sy)) for a, b in poly]
-                    mass = max(0.2, cv2.contourArea(np.array(pts, np.float32)) / 600)
-                    body = pymunk.Body(mass, pymunk.moment_for_poly(mass, pts, radius=1) + 1)
-                    body.position = (float(wx), float(wy))
-                    shp = pymunk.Poly(body, pts, radius=1)
-                    shp.friction, shp.elasticity = 0.7, 0.25
-                    spread = (c[0] - OW / 2) / (OW / 2)
-                    sp = {'wet': 700, 'glass': 1300, 'egg': 600, 'stone': 650, 'metal': 300, 'ice': 1100, 'wood': 900}[p['kind']]
-                    body.velocity = (float(spread * sp + rng.uniform(-220, 220)), float(rng.uniform(-sp, -80) * 0.7))
-                    body.angular_velocity = float(rng.uniform(-9, 9))
-                    space.add(body, shp)
-                    shards.append((body, img, off, scale, sy, f))
-                col, cnt = {'wet': ((214, 40, 60), 260), 'egg': ((255, 190, 30), 120), 'metal': ((150, 70, 30), 170),
-                            'glass': ((225, 248, 255), 130), 'ice': ((220, 244, 255), 130), 'stone': ((176, 110, 84), 220),
-                            'wood': ((206, 164, 108), 90)}[p['kind']]
-                for _ in range(cnt):
-                    a = rng.uniform(math.pi * 1.0, math.pi * 2.0)
-                    v = rng.gamma(2.2, 230)
-                    juice.append([x + rng.uniform(-size / 2, size / 2), hy + rng.uniform(0, FLOOR - hy), math.cos(a) * v * 1.4,
-                                  math.sin(a) * v * 0.8, rng.uniform(2, 8), col, False])
+                spawn_burst(space, rng, frac[i][0], x, hy, sy, scale, size, p['kind'], f, shards, juice)
         if strain_b is None:
             if p['touch'] <= t < p['end'] + 0.05 and n not in HARD:
                 st['sq'] = min(1.0, (FLOOR - hy) / heights[i])
@@ -524,6 +688,7 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
     sh = cv2.resize(cv2.GaussianBlur(sh, (0, 0), 3), (W, H))
     img = (img * (1 - sh[..., None])).astype(np.uint8)
     # intact objects
+    front = []
     for i, n in enumerate(S['names']):
         st = F['state'][i]
         if st['broken']:
@@ -531,7 +696,7 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
         spr = S['spr'][i][0]
         p = S['plan'][i]
         sy = st['sq']
-        if MAT[n][0] is not None and st['crack'] > 0:
+        if MAT[n][0] is not None and st['crack'] > 0 and args.trap != 'roller':
             sy = max(0.2, min(1.0, (FLOOR - F['hy']) / S['heights'][i]))
         if st['crack'] > 0.12:
             edges = S['frac'][i][1]
@@ -547,7 +712,10 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
         if p['touch'] <= t < p['burst'] and MAT[n][0] is not None:
             shake = math.sin(t * 140) * 4 * st['crack']
         M = np.array([[sc * sx, 0, S['xs'][i] - OW * sc * sx / 2 + shake], [0, sc * sy, FLOOR - OW * sc * sy]], np.float32)
-        paste(img, spr, M)
+        if args.trap == 'roller' and MAT[n][0] is None and t > p['burst']:
+            front.append((spr, M))          # the survivor stands clear of the debris
+        else:
+            paste(img, spr, M)
     # shards
     drawn = []
     for (body, pimg, off, s_, sy, born), pos in zip(S['shards'], F['shards']):
@@ -568,6 +736,8 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
                                                 [A[1, 0], A[1, 1], tr[1] - (y - prev[j][1]) * u_]], np.float32))
         drawn.append(1)
         paste(img, pimg, np.array([[A[0, 0], A[0, 1], tr[0]], [A[1, 0], A[1, 1], tr[1]]], np.float32))
+    for spr_, M_ in front:
+        paste(img, spr_, M_)
     # liquid and dust
     for x, y, vx, vy, r, col, stuck in F['juice']:
         if stuck:
@@ -579,12 +749,15 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
     hw, hh = head_img.shape[1], head_img.shape[0]
     if args.trap == 'press':
         paste(img, rod_img, np.array([[1, 0, hx - rod_img.shape[1] / 2], [0, (hy - hh - 430) / rod_img.shape[0], 430]], np.float32))
-    else:
+    elif args.trap == 'weight':
         cv2.line(img, (int(hx), 430), (int(hx), int(max(430, hy - hh))), (150, 150, 155), 8, cv2.LINE_AA)
-    paste(img, head_img, np.array([[1, 0, hx - hw / 2], [0, 1, hy - hh]], np.float32))
+    if args.trap != 'roller':
+        paste(img, head_img, np.array([[1, 0, hx - hw / 2], [0, 1, hy - hh]], np.float32))
+    else:
+        draw_roller(img, F)
     cv2.rectangle(img, (0, 408), (W, 450), (44, 47, 58), -1)
     cv2.line(img, (0, 449), (W, 449), tuple(int(c) for c in NEON[args.bg % 4]), 4)
-    for k in range(7):
+    for k in range(7 if args.trap != 'roller' else 0):
         x = hx - hw / 2 + 12 + k * (hw - 24) / 7
         cv2.fillConvexPoly(img, np.array([[x, hy - 8], [x + 18, hy - 8], [x + 36, hy - 32], [x + 18, hy - 32]], np.int32), (240, 188, 40), cv2.LINE_AA)
     if F['head_crack'] > 0.35:
@@ -607,7 +780,7 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
         p = S['plan'][i]
         if t > p['burst'] + (0.15 if MAT[S['names'][i]][0] is not None else 0.75):
             dead = MAT[S['names'][i]][0] is not None
-            text(img, 'GONE' if dead else 'SURVIVED', 1565, 54 if n == 3 else 46, (255, 92, 92) if dead else (110, 240, 130), x=int(x))
+            text(img, 'GONE' if dead else 'SURVIVED', 1565, 54 if n <= 3 else 46, (255, 92, 92) if dead else (110, 240, 130), x=int(x))
     if not args.countdown and t < S['plan'][0]['burst'] + 0.1:
         text(img, 'PICK NOW', 1580, 70, (255, 255, 255), k=1 + 0.06 * math.sin(t * 14))
     if t > S['plan'][-1]['burst'] + 0.9:
@@ -721,7 +894,16 @@ def synth(S, args, path):
 
     for e in S['events']:
         kind, at = e[0], e[1]
-        if kind == 'motor' and args.trap == 'press':
+        if kind == 'rumble':
+            d = e[2]
+            x = np.arange(int(d * SR)) / SR
+            env = np.minimum(1, x / 0.15) * np.minimum(1, np.maximum(0, d - x) / 0.2)
+            turn = 1 + 0.45 * np.sin(2 * np.pi * 3.1 * x)
+            add(at, (band(d, 35, 220, 99) * 0.34 * turn + band(d, 500, 1600, 99) * 0.03
+                     + np.sin(2 * np.pi * 47 * x) * 0.06) * env)
+            for k_ in np.arange(0.05, d, 0.32):
+                add(at + k_, band(0.06, 200, 1100, 0.012), 0.16)
+        elif kind == 'motor' and args.trap == 'press':
             d = e[2]
             x = np.arange(int(d * SR)) / SR
             env = np.minimum(1, x / 0.08) * np.minimum(1, (d - x) / 0.05)
@@ -733,7 +915,7 @@ def synth(S, args, path):
             thud(at, 0.35 if args.trap == 'press' else 0.8, 90)
             if e[2] == 'steel':
                 add(at, modes([410, 1130, 2210, 3640], [0.5, 0.3, 0.2, 0.1], 1.2), 0.35)
-        elif kind == 'creak' and args.trap == 'press':
+        elif kind == 'creak' and args.trap != 'weight':
             k, d = e[2], e[3]
             if k in ('wood', 'stone', 'metal'):
                 clicks(at, d, 46, 300, 2500, 0.45, 0.6)
@@ -803,14 +985,14 @@ def main():
     ap.add_argument('--out', required=True)
     ap.add_argument('--hook1', default='ONLY ONE')
     ap.add_argument('--hook2', default='SURVIVES')
-    ap.add_argument('--trap', default='press', choices=['press', 'weight'])
+    ap.add_argument('--trap', default='press', choices=['press', 'weight', 'roller'])
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--countdown', type=int, default=0)   # seconds of frozen guess-time before the start
     ap.add_argument('--pace', type=float, default=1.0)   # <1 tightens the gaps between tests
     ap.add_argument('--bg', type=int, default=0)
     ap.add_argument('--preview', default='')
     args = ap.parse_args()
-    S = simulate(args)
+    S = simulate_roller(args) if args.trap == 'roller' else simulate(args)
     rng = np.random.RandomState(args.seed + 9)
     bg = background(args.bg, rng)
     head = metal_block(int(OW * S['scale'] * 1.22), 110, rng)

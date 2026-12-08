@@ -1,0 +1,10 @@
+{"ep": 1, "part": 82, "shots": [
+ {"cam": "two", "who": "egg", "with": "brick", "mood": "sad", "say": "Brick. Where were you last night?", "pause": 0.25},
+ {"cam": "close", "who": "brick", "mood": "nervous", "say": "Me? I was working. At the wall."},
+ {"cam": "two", "who": "phone", "with": "brick", "mood": "smug", "say": "Funny. Because I saw you at the park."},
+ {"cam": "close", "who": "egg", "mood": "sad", "say": "The park? With who?", "pause": 0.15},
+ {"cam": "close", "who": "brick", "mood": "angry", "say": "Phone. Don't.", "pause": 0.1},
+ {"cam": "close", "who": "phone", "mood": "smug", "say": "Too late. I took a picture.", "pause": 0.15},
+ {"cam": "photo", "people": ["brick", "sister"], "pause": 1.1},
+ {"cam": "close", "who": "egg", "mood": "shock", "crack": true, "say": "Is that my sister?!", "show": "Is that my SISTER?!", "pause": 0.45}
+]}

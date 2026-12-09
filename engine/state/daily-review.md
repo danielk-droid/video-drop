@@ -15,7 +15,7 @@ Drama (YT only, one episode): lowest stayed of the day (35.3%) but most likes (1
  DRAMA NEXT EPISODE (Ep. 2): open on the surprise (the photo of Brick with Sister, or Egg's cracked face) in the first second, talking starts at once, 30-40s, a turn every ~8s.
 Tomorrow 12/9: P83 7:30 control (press: crate, melon, rubber; TT+IG+YT). P84 12:30 viewer request: 3-2-1 while the weight travels, no freeze (glass, jelly, brick).
  Pass: P84 TikTok full >= P83 at equal age and any pick comment; YouTube (if published) stayed >= P83 -5 pts. P82 drama Ep.1 5:30 TikTok+IG: first read on TikTok retention and follows.
-Note: Ep.1 is public on YouTube (Part 79) and a second copy (Part 82) is scheduled 12/9: duplicate, user to decide.
+Correction: the YouTube drama numbers above are the OLD Part 79 cut with no spoken voices (tones only); Part 82 (12/9) is the voiced version, so do not read 35% stayed as a verdict on voiced drama. User keeps Part 82 and will delete Part 79 on YouTube.
 
 ## 2026-12-07 (read ~9:15 PM ET). Posted: P74 7:30 AM (14h), P75 12:30 PM (9h), P76 5:30 PM (4h, not final); P73 (12/6 9:30 PM, 24h). P77 not live yet. No YouTube post today (P74/76 YT were refused last night, still drafts).
 Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read (fetch permission unanswered).

@@ -675,8 +675,8 @@ def metal_block(w, h, rng):
     return np.dstack([np.clip(rgb, 0, 255), np.full((h, w), 255)]).astype(np.uint8)
 
 
-def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
-    F = S['frames'][f]
+def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
+    F = pre or S['frames'][f]
     t = F['t']
     img = bg.copy()
     sc, size = S['scale'], OW * S['scale']
@@ -772,20 +772,48 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False):
     if plain:
         return img
     # text
-    text(img, args.hook1, 190, 100, (255, 255, 255))
-    text(img, args.hook2, 316, 128, (255, 214, 60))
+    if pre:                                  # moving countdown: the weight is still working its way over the row
+        text(img, args.hook1, 165, 92, (255, 255, 255))
+        text(img, str(pre['num']), 310, 170, [(255, 80, 80), (255, 214, 60), (80, 255, 140)][min(pre['num'], 3) - 1],
+             k=1 + 0.35 * math.exp(-pre['q'] * 9))
+    else:
+        text(img, args.hook1, 190, 100, (255, 255, 255))
+        text(img, args.hook2, 316, 128, (255, 214, 60))
     n = len(S['names'])
     for i, x in enumerate(S['xs']):
-        text(img, str(i + 1), 1465, 104, (255, 214, 60), x=int(x))
+        text(img, str(i + 1), 1465, 104, (255, 214, 60), x=int(x), k=1.45 if pre and pre['over'] == i else 1.0)
         p = S['plan'][i]
         if t > p['burst'] + (0.15 if MAT[S['names'][i]][0] is not None else 0.75):
             dead = MAT[S['names'][i]][0] is not None
             text(img, 'GONE' if dead else 'SURVIVED', 1565, 54 if n <= 3 else 46, (255, 92, 92) if dead else (110, 240, 130), x=int(x))
-    if not args.countdown and t < S['plan'][0]['burst'] + 0.1:
+    if not args.countdown and not args.moving and t < S['plan'][0]['burst'] + 0.1:
         text(img, 'PICK NOW', 1580, 70, (255, 255, 255), k=1 + 0.06 * math.sin(t * 14))
+    if pre:
+        text(img, 'LOCK IN 1, 2 OR 3', 1585, 70, (255, 255, 255))
+    elif args.moving and t < S['plan'][0]['burst'] + 0.1:
+        text(img, 'LOCKED IN', 1585, 70, (110, 240, 130))
     if t > S['plan'][-1]['burst'] + 0.9:
         text(img, 'DID YOU PICK IT?', 1690, 70, (255, 255, 255))
     return img
+
+
+def moving_frame(S, args, bg, head_img, rod_img, k, total):
+    """guess time without a freeze: the weight travels from the last object to the first, feinting a drop on each"""
+    t = k / FPS
+    j = min(total - 1, int(t))
+    q = t - j
+    n = len(S['names'])
+    order = [max(0, n - 1 - int(round(a * (n - 1) / max(1, total - 1)))) for a in range(total)]
+    i = order[j]
+    prev = S['xs'][order[max(0, j - 1)]]
+    u = min(1.0, q / 0.28)
+    x = prev + (S['xs'][i] - prev) * u * u * (3 - 2 * u)
+    rest = S['frames'][0]['hy']
+    v = q if j == 0 else max(0.0, (q - 0.28) / 0.72)
+    low = FLOOR - S['heights'][i] - 70
+    hy = rest + (low - rest) * math.sin(math.pi * min(1.0, v)) ** 1.5
+    F = dict(S['frames'][0], t=t - total, hx=x, hy=hy, num=total - j, q=q, over=i)
+    return render_frame(S, args, bg, head_img, rod_img, 0, pre=F)
 
 
 def countdown_frame(S, args, still, k, total):
@@ -988,10 +1016,13 @@ def main():
     ap.add_argument('--trap', default='press', choices=['press', 'weight', 'roller'])
     ap.add_argument('--seed', type=int, default=1)
     ap.add_argument('--countdown', type=int, default=0)   # seconds of frozen guess-time before the start
+    ap.add_argument('--moving', type=int, default=0)     # seconds of guess-time while the drop weight travels (weight only)
     ap.add_argument('--pace', type=float, default=1.0)   # <1 tightens the gaps between tests
     ap.add_argument('--bg', type=int, default=0)
     ap.add_argument('--preview', default='')
     args = ap.parse_args()
+    if args.moving and (args.trap != 'weight' or args.countdown):
+        raise SystemExit('--moving needs --trap weight and no --countdown')
     S = simulate_roller(args) if args.trap == 'roller' else simulate(args)
     rng = np.random.RandomState(args.seed + 9)
     bg = background(args.bg, rng)
@@ -1000,14 +1031,18 @@ def main():
     if args.preview:
         os.makedirs(args.out, exist_ok=True)
         for s in args.preview.split(','):
-            f = min(len(S['frames']) - 1, int(float(s) * FPS))
-            cv2.imwrite(os.path.join(args.out, f'f{float(s):05.2f}.png'), render_frame(S, args, bg, head, rod, f)[..., ::-1])
+            k = int(float(s) * FPS)
+            if args.moving and k < args.moving * FPS:
+                img = moving_frame(S, args, bg, head, rod, k, args.moving)
+            else:
+                img = render_frame(S, args, bg, head, rod, min(len(S['frames']) - 1, k - args.moving * FPS))
+            cv2.imwrite(os.path.join(args.out, f'f{float(s):05.2f}.png'), img[..., ::-1])
         print(json.dumps({'duration': round(S['dur'], 2), 'bursts': [round(p['burst'], 2) for p in S['plan']]}))
         return
     wav = args.out + '.wav'
     synth(S, args, wav)
-    if args.countdown:
-        countdown_audio(wav, args.countdown)
+    if args.countdown or args.moving:
+        countdown_audio(wav, args.countdown or args.moving)
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-i', wav, '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '13', '-maxrate', '20M', '-bufsize', '40M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest',
                            '-movflags', '+faststart', args.out], stdin=subprocess.PIPE)
@@ -1015,12 +1050,14 @@ def main():
         still = render_frame(S, args, bg, head, rod, 0, plain=True)
         for k in range(args.countdown * FPS):
             pr.stdin.write(countdown_frame(S, args, still, k, args.countdown).tobytes())
+    for k in range(args.moving * FPS):
+        pr.stdin.write(moving_frame(S, args, bg, head, rod, k, args.moving).tobytes())
     for f in range(len(S['frames'])):
         pr.stdin.write(render_frame(S, args, bg, head, rod, f).tobytes())
     pr.stdin.close()
     pr.wait()
     os.remove(wav)
-    print(json.dumps({'part': args.part, 'objects': args.objects, 'duration': round(S['dur'], 2),
+    print(json.dumps({'part': args.part, 'objects': args.objects, 'duration': round(S['dur'] + args.moving + args.countdown, 2),
                       'size_mb': round(os.path.getsize(args.out) / 1e6, 1)}))
 
 

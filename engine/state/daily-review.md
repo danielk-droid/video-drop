@@ -1,5 +1,22 @@
 # Daily reviews (newest first)
 
+## 2026-12-08 (read ~9:15-9:30 PM ET). Posted: P78 7:30 AM (14h), P80 5:30 PM (4h), drama Ep.1 on YouTube only 12:30 PM (Part 79 upload, 9h); P77 (12/7 9:30 PM, 24h). P81 due 9:30 PM, not judged.
+Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read.
+TikTok (views | avg s | full | ret 1/2/3/5s %; likes): P78 730 | 5.23 | 33.5% | 83/67/62/40 ; 6 (1 save) || P77 461 | 5.74 | 40.7% | 82/66/59/51 ; 5 (1 share)
+ P76 570 | 5.84 | 36.8% | 81/63/59/41 || P75 188 | 4.71 | 28.6% | 73/51/49/38 || P80 5 views at 4h, none from For You (not distributed; cause unknown, recheck).
+YouTube (views | stayed | likes | subs): drama 917 | 35.3% | 12 | +1 ; P78 998 | 40.5% | 6 | 0 ; P80 1.0K | 43.6% | 0 | 0.
+ Recheck: P70 1,613 ; P71 1,101 ; P72 1,068 (~2.5d) | P62 28,438 ; P63 21,255 ; P64 7,597 (4d) | 7-day: P39-41 1,925/3,680/5,246 flat.
+IG views: P78 403 | P80 140 (4h) | P77 192 | P76 140 | P75 651 | P74 699.
+Followers: TikTok 38 (flat) | IG 17 (flat) | YT 71. TikTok and IG bios still say 'Guess the song'.
+Comments (real): TikTok P77 'give us some time' (asks for more guess time). None on P78/P80/drama.
+Verdicts: P78 roller: TikTok 3s 62 (bar 55 met), full 33.5 (bar 40 missed), YT stayed 40.5 (bar 55 missed at 14h). P80 duel: failed on comments; TikTok untestable.
+ P77 survivor first: 2s 66 and full 40.7 beat P75 (bar met), one sample.
+Drama (YT only, one episode): lowest stayed of the day (35.3%) but most likes (13/1K) and +1 sub (1.1/1K; one sub = noise). ~8s average of 20s.
+ DRAMA NEXT EPISODE (Ep. 2): open on the surprise (the photo of Brick with Sister, or Egg's cracked face) in the first second, talking starts at once, 30-40s, a turn every ~8s.
+Tomorrow 12/9: P83 7:30 control (press: crate, melon, rubber; TT+IG+YT). P84 12:30 viewer request: 3-2-1 while the weight travels, no freeze (glass, jelly, brick).
+ Pass: P84 TikTok full >= P83 at equal age and any pick comment; YouTube (if published) stayed >= P83 -5 pts. P82 drama Ep.1 5:30 TikTok+IG: first read on TikTok retention and follows.
+Note: Ep.1 is public on YouTube (Part 79) and a second copy (Part 82) is scheduled 12/9: duplicate, user to decide.
+
 ## 2026-12-07 (read ~9:15 PM ET). Posted: P74 7:30 AM (14h), P75 12:30 PM (9h), P76 5:30 PM (4h, not final); P73 (12/6 9:30 PM, 24h). P77 not live yet. No YouTube post today (P74/76 YT were refused last night, still drafts).
 Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read (fetch permission unanswered).
 TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes/1K): P74 541 | 6.27 | 38.7% | 78/63/57/49/33 ; 2

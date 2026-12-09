@@ -13,3 +13,8 @@ Measured (plays | likes | shares | comments | length | posted | caption start):
 - bongballs 7716595863463709991: 70K | 928 | 34 | 35 | 61s | 12/07 | '1,000,000,000 balls vs 1,000 balls x2 vs 1 ball x3'
 - bongballs 7716328239341243681: 34K | 384 | 10 | 13 | 61s | 12/06 | '1,000,000 balls or 1 ball that doubles every 10 floors?'
 Guesses (not measured): big ones are 30-66s with an accumulating payoff and a question about the ending; a long accumulation build (multiplying balls under the roller/press) is worth one test.
+
+## 2026-12-08 ~9:10 PM ET (gains since last night, ~24h). Run cost: free credit.
+Measured: clipperke254 'Will it overflow? Every hit splits a ball' 5.2M -> 5.8M (+600K, 48s) ; '#BrickBreak splitting until it overflows' 2.9M -> 3.2M (+300K, 50s) ; satisfyinglaboratory1 'Will midas crush you ?' 2.0M -> 2.2M (+200K, 66s) ; its 'ball crusher' 1.0M -> 1.1M ; nexusboxlab crusher 14.0M -> 14.1M ; others flat.
+New: bongballs '10,000 vs 1,000 vs 100 vs 10 vs 1' 24.3K at 15h (61s) ; '1,500 ants vs 1 queen that doubles' 3.2K at 2h (63s).
+Guess (not measured): 'will it overflow' with a splitting/accumulating payoff keeps travelling for weeks; worth one longer accumulation test.

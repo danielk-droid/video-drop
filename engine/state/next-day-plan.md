@@ -1,18 +1,17 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-08 (ET) - AUTO-PUBLISHED by the nightly run (no approval step). 'Which one survives?', 2D (build_survive.py)
-vidIQ post IDs: P78 2bfb28a4-1b66-4d23-ace5-e7495032f920 | P79 cc8f70f2-eb81-447d-8092-1e7ef96da151 | P80 3817cd2b-9f79-46ee-91c1-b881a717a5d6 | P81 41eb8892-be96-4439-bf2c-18e6ac5a8013
-YouTube publication IDs: P78 a22577b2-451e-412e-9434-36943a08dcfa | P80 e345fb5d-8b7c-4aea-9382-e27dfe4e60e5 | P79 b34f3c4f-0888-4a61-9661-b54dfcdda196 (P81 has no YouTube)
-Slots: P78 7:30 AM NEW steel roller (melon, rubber, glass; rubber survives, pos 2) | P79 12:30 PM DRAMA TEST Ep. 1 (Egg, Brick, Old Phone; swapped in 12/8 at user request; TikTok+IG+YouTube) | P80 5:30 PM duel under weight (brick, phone; phone survives, pos 2) | P81 9:30 PM four objects, press (glass, wood, jelly, egg; jelly survives, pos 3; TikTok+IG only)
+## 2026-12-09 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
+vidIQ post IDs: P83 604c06e5-3d6e-4dd0-806e-f147f71b5996 | P84 f662d132-58d4-4b98-b182-e8a0d74e21e4 | P82 (drama) 52dabfe9-42be-43c4-b638-740e4b04d8f2
+YouTube: P83 scheduled (Q4iXG3HZCBk, publication 18aa23bb-45ca-4704-827c-a0369aa0ac44) | P84 DRAFT ONLY (publication 11a1d703-e53f-45da-bb0d-1d9bdd465096; daily limit, publishable after 3 AM ET) | P82 scheduled (YsLoFx8I8Oc)
+Slots: P83 7:30 AM CONTROL press (wooden crate, watermelon, rubber ball; rubber survives, pos 3) | P84 12:30 PM VIEWER REQUEST drop weight with moving 3-2-1 (glass, jelly, brick; jelly survives, pos 2) | P82 5:30 PM DRAMA Ep. 1 (scheduled earlier; not touched)
 Captions:
-- P78: New test: the steel roller. Watermelon, rubber ball or glass: which one survives? Part 78 #whichonesurvives #satisfying #simulation #fyp
-- P79: Egg has no idea what Brick did last night… Ep. 1 | Part 79 #drama #animation #story #fyp
-- P80: A viewer said the old phone is still the hardest material on earth. So: brick vs old phone. Part 80 #whichonesurvives #satisfying #simulation #fyp
-- P81: Four go in: glass, crate, jelly, egg. Only one comes out. Part 81 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P83: Crate, watermelon or rubber ball: can anything beat the press? Part 83 #whichonesurvives #hydraulicpress #satisfying #fyp
+- P84: A viewer asked for more time to guess. You get 3 seconds: glass, jelly or brick? Part 84 #whichonesurvives #satisfying #simulation #fyp
+- P82: Egg has no idea where Brick was last night… Ep. 1 | Part 82 #drama #animation #story #fyp
 First comments:
-- P78: The rubber ball got flattened and popped right back. What should the roller try next? 👇
-- P79: What do you think Brick is hiding? 👀
-- P80: The brick crumbled, the old phone did not. What could actually beat it? 👇
-- P81: Only the jelly made it out of four. Did you call it? 👇
-Hypothesis (pass bars in daily-review.md): a visibly new trap (roller) holds more viewers at 3s; a viewer-credited phone duel draws comments; four objects lengthen watch time. P77 (survivor first, 12/7 9:30 PM) is judged in the next review.
-Held, not published: P66, P67-69, YouTube drafts of P74-76.
+- P83: The crate and the watermelon never stood a chance. What should face the press next? 👇
+- P84: Was 3 seconds enough? Tell me which number you locked in 👇
+- P82: What was Brick doing at the park with Egg's sister? 👀
+Hypothesis (pass bars in daily-review.md): guess time over a moving weight keeps viewers (no frozen opening) and draws pick comments.
+Next drama = Ep. 2 (see daily-review drama line). Next Part number = 85.
+Held, not published: P66, P67-69, YouTube drafts of P74-76, P79 TikTok/IG drafts.

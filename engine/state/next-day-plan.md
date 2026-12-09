@@ -13,5 +13,5 @@ First comments:
 - P84: Was 3 seconds enough? Tell me which number you locked in 👇
 - P82: What was Brick doing at the park with Egg's sister? 👀
 Hypothesis (pass bars in daily-review.md): guess time over a moving weight keeps viewers (no frozen opening) and draws pick comments.
-Ep. 2 is built (ep02.json, Part 85) for 12/10 12:30 PM. From 12/10: 1 regular (7:30) + 2 drama (12:30, 5:30). Next Part number after Ep. 2 = 86.
+Ep. 2 is already built (engine/drama/ep02.json, Part 85, not posted): use it as is for the next drama slot. Next Part number after Ep. 2 = 86.
 Held, not published: P66, P67-69, YouTube drafts of P74-76, P79 TikTok/IG drafts.

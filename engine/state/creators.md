@@ -18,3 +18,7 @@ Guesses (not measured): big ones are 30-66s with an accumulating payoff and a qu
 Measured: clipperke254 'Will it overflow? Every hit splits a ball' 5.2M -> 5.8M (+600K, 48s) ; '#BrickBreak splitting until it overflows' 2.9M -> 3.2M (+300K, 50s) ; satisfyinglaboratory1 'Will midas crush you ?' 2.0M -> 2.2M (+200K, 66s) ; its 'ball crusher' 1.0M -> 1.1M ; nexusboxlab crusher 14.0M -> 14.1M ; others flat.
 New: bongballs '10,000 vs 1,000 vs 100 vs 10 vs 1' 24.3K at 15h (61s) ; '1,500 ants vs 1 queen that doubles' 3.2K at 2h (63s).
 Guess (not measured): 'will it overflow' with a splitting/accumulating payoff keeps travelling for weeks; worth one longer accumulation test.
+
+## 2026-12-08 late: one-off AI drama search (user request), TikTok search, free credit. Measured (plays | length):
+fruitstory692 10.2M | 108s ; anthrocat.drama 'He already had a wife...' 9.0M | 72s ; mr.skelly170 talking-object sad story 2.9M | 60s ; aivideostar4 2.2M | 94s ; hashu_clips 'She had 1% left...' 1.5M | 83s ; fruitystories36 1.3M | 122s.
+Guesses: long-running betrayal/family-secret plots, stakes stated in the caption, 'Part N' series, a question to the viewer.

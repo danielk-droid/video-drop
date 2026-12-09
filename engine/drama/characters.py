@@ -57,7 +57,7 @@ def legs(d, x1, x2, y):
         d.line(P(x, y - 30, x, y + 38), fill=INK, width=20 * S)
         d.ellipse(P(x - 38, y + 24, x + 38, y + 58), fill=INK)
 
-def egg(mood, op=0, crack=0, bow=(235, 60, 110), tint=(255, 244, 222)):
+def egg(mood, op=0, crack=0, bow=(235, 60, 110), tint=(255, 244, 222), blink=0, tear=0):
     im, d = canvas()
     legs(d, 245, 355, 630)
     pts = []
@@ -72,7 +72,11 @@ def egg(mood, op=0, crack=0, bow=(235, 60, 110), tint=(255, 244, 222)):
     d.polygon(P(330, 135, 440, 75, 440, 195), fill=bow, outline=INK, width=8 * S)
     d.polygon(P(330, 135, 225, 75, 225, 195), fill=bow, outline=INK, width=8 * S)
     d.ellipse(P(302, 107, 358, 163), fill=bow, outline=INK, width=8 * S)
-    eyes(d, 300, 345, 78, mood)
+    eyes(d, 300, 345, 78, "blink" if blink else mood)
+    if tear:
+        for x in (190, 412):
+            d.polygon(P(x, 385, x - 17, 425, x + 17, 425), fill=(120, 195, 255))
+            d.ellipse(P(x - 18, 408, x + 18, 444), fill=(120, 195, 255), outline=INK, width=4 * S)
     for x in (165, 435):
         d.ellipse(P(x - 34, 420, x + 34, 455), fill=(250, 165, 160))
     mouth(d, 300, 455, mood, op)
@@ -80,14 +84,14 @@ def egg(mood, op=0, crack=0, bow=(235, 60, 110), tint=(255, 244, 222)):
         d.line(P(430, 190, 395, 240, 440, 270, 400, 320, 448, 350)[: 4 + 2 * crack], fill=INK, width=10 * S, joint="curve")
     return im
 
-def brick(mood, op=0, sweat=0):
+def brick(mood, op=0, sweat=0, blink=0):
     im, d = canvas()
     legs(d, 210, 390, 630)
     d.rounded_rectangle(P(75, 150, 525, 615), radius=34 * S, fill=(196, 78, 52), outline=INK, width=12 * S)
     d.rounded_rectangle(P(100, 170, 500, 215), radius=18 * S, fill=(220, 105, 74))
     for x, y in ((120, 250), (470, 540), (140, 560), (455, 245), (300, 580)):
         d.ellipse(P(x - 12, y - 8, x + 12, y + 8), fill=(160, 56, 40))
-    eyes(d, 300, 345, 90, mood, look=-0.9 if mood == "nervous" else 0)
+    eyes(d, 300, 345, 90, "blink" if blink else mood, look=-0.9 if mood == "nervous" else 0)
     mouth(d, 300, 460, mood, op)
     if sweat:
         for x, y in ((495, 230), (95, 300)):
@@ -162,7 +166,7 @@ def banner(d, text, y, size, fill="white", hi=None):
         color = hi if (hi and i > 0) else fill
         d.text((W / 2, y + i * size * 1.18), line, font=f, fill=color, anchor="ma", stroke_width=10, stroke_fill=INK)
 
-def bubble(im, name, color, text, shown, tail_x, pop):
+def bubble(im, name, color, text, shown, tail_x, pop, live=True):
     f = font(72)
     lines = wrap(text, f, 820)
     h = 130 + len(lines) * 92
@@ -175,12 +179,14 @@ def bubble(im, name, color, text, shown, tail_x, pop):
     tw = font(46).getlength(name)
     d.rounded_rectangle((110, top - 34, 160 + tw, top + 42), 30, fill=color, outline=INK, width=7)
     d.text((135, top + 4), name, font=font(46), fill="white", anchor="lm")
-    words_left = shown
+    idx = 0
     for i, line in enumerate(lines):
-        ws = line.split()
-        vis = " ".join(ws[:max(0, words_left)])
-        words_left -= len(ws)
-        d.text((W / 2 - f.getlength(line) / 2, top + 72 + i * 92), vis, font=f, fill=INK)
+        x = W / 2 - f.getlength(line) / 2
+        for w in line.split():
+            if idx < shown:
+                d.text((x, top + 72 + i * 92), w, font=f, fill=color if (live and idx == shown - 1) else INK)
+            idx += 1
+            x += f.getlength(w + " ")
     im.alpha_composite(layer)
 
 def put(im, spr, cx, foot, sq=0.0, shadow=True):

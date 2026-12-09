@@ -2,7 +2,10 @@
 usage: python3 build_drama.py episode.json out.mp4   (model files: see README.md)"""
 import json, math, os, random, subprocess, sys, tempfile, wave
 import numpy as np
-from PIL import Image, ImageDraw
+import cv2
+from PIL import Image, ImageDraw, ImageFilter
+from scipy.signal import butter, lfilter
+from scipy.ndimage import uniform_filter1d
 from kokoro_onnx import Kokoro
 import characters as C
 from characters import W, H, FPS, sprite, put, tag, banner, bubble, BG, PINK, RED, SLATE
@@ -12,13 +15,15 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "egg":    ("egg",   {},                      "EGG",       PINK,           "af_bella",   1.05),
     "brick":  ("brick", {},                      "BRICK",     RED,            "am_michael", 1.0),
     "phone":  ("phone", {},                      "OLD PHONE", SLATE,          "bm_george",  1.08),
-    "sister": ("egg",   {"bow": (60, 140, 235)}, "SISTER",    (50, 110, 200), "af_nicole",  1.05),
+    "sister": ("egg",   {"bow": (60, 140, 235)}, "SISTER",    (50, 110, 200), "af_nicole",  1.12),
+    "third":  ("egg",   {"bow": (250, 190, 30)}, "???",       (150, 100, 10), "bf_emma",    0.98),
 }
 
-def spr(who, scale, mood, op=0, crack=0):
+def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0):
     kind, extra = CAST[who][:2]
     kw = dict(extra, mood=mood, op=op)
-    if kind == "egg": kw["crack"] = crack
+    if kind == "egg": kw.update(crack=crack, tear=tear)
+    if kind != "phone": kw["blink"] = blink
     if kind == "brick" and mood == "nervous": kw["sweat"] = 1
     return sprite(kind, scale, **kw)
 
@@ -28,108 +33,260 @@ def card(shot):
     d.rectangle((40, 40, 860, 850), fill=(255, 196, 150))
     d.ellipse((-100, 700, 1000, 1100), fill=(240, 150, 120))
     d.rectangle((0, 850, 900, 1000), fill=(250, 246, 238))
-    who = shot["people"]
-    xs = [450] if len(who) == 1 else [300, 620]
+    who = shot.get("people", [])
+    if shot.get("item") == "box":       # night, a dug hole and an old tin box
+        d.rectangle((40, 40, 860, 850), fill=(24, 30, 66))
+        d.ellipse((650, 90, 770, 210), fill=(255, 236, 170))
+        d.rectangle((40, 560, 860, 850), fill=(70, 46, 38))
+        d.ellipse((170, 560, 730, 800), fill=(30, 18, 16))
+        for x, r in ((140, 80), (215, 55), (760, 95)):
+            d.ellipse((x - r, 600 - r // 2, x + r, 600 + r // 2), fill=(110, 74, 54))
+        d.rounded_rectangle((290, 520, 610, 720), 22, fill=(176, 150, 96), outline=C.INK, width=9)
+        d.rounded_rectangle((290, 500, 610, 570), 22, fill=(206, 182, 122), outline=C.INK, width=9)
+        d.rounded_rectangle((425, 550, 475, 615), 10, fill=(240, 205, 80), outline=C.INK, width=6)
+        d.line((120, 260, 330, 590), fill=(150, 105, 60), width=24)
+        d.polygon((300, 540, 360, 560, 375, 650, 320, 640), fill=(150, 156, 170), outline=C.INK)
+    xs = {0: [], 1: [450], 2: [300, 620], 3: [210, 450, 690]}[len(who)]
     for w, x in zip(who, xs):
-        put(im, spr(w, .72, "happy"), x, 805, shadow=False)
+        put(im, spr(w, .72 if len(who) < 3 else .55, "happy"), x, 805 if len(who) < 3 else 780, shadow=False)
     d = ImageDraw.Draw(im)
     d.text((450, 920), shot.get("label", "last night  11:47 PM"), font=C.font(54), fill=C.INK, anchor="mm")
     d.rectangle((0, 0, 899, 999), outline=C.INK, width=10)
     return im
 
+def park():
+    y = np.linspace(0, 1, H)[:, None]
+    arr = (np.array([12, 18, 48]) * (1 - y[..., None]) + np.array([46, 70, 104]) * y[..., None]).repeat(W, 1)
+    im = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
+    d, r = ImageDraw.Draw(im), random.Random(7)
+    for _ in range(90):
+        x, yy, s = r.randint(0, W), r.randint(0, 900), r.choice((3, 4, 6))
+        d.ellipse((x, yy, x + s, yy + s), fill=(235, 238, 255))
+    d.ellipse((760, 230, 950, 420), fill=(255, 240, 180))
+    for x in (60, 330, 1030):
+        d.rectangle((x - 22, 1050, x + 22, 1420), fill=(30, 24, 30))
+        for dx, dy, rr in ((0, 960, 150), (-100, 1050, 105), (100, 1050, 105)):
+            d.ellipse((x + dx - rr, dy - rr, x + dx + rr, dy + rr), fill=(18, 44, 46))
+    d.rectangle((0, 1400, W, H), fill=(28, 70, 48))
+    for x in range(0, W, 38):
+        d.polygon((x, 1402, x + 19, 1360 - r.randint(0, 22), x + 38, 1402), fill=(40, 96, 62))
+    return im
+
+def door():
+    im = Image.new("RGBA", (W, H), (22, 14, 30, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((250, 560, 830, 1410), fill=(255, 214, 140), outline=(120, 80, 60), width=34)
+    d.polygon((250, 1410, 830, 1410, 1010, H, 70, H), fill=(96, 66, 52))
+    return im
+
+SETS = {"room": BG, "park": park(), "door": door()}
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VIG = np.clip(1.1 - .5 * (((_xx - W / 2) / (W * .72)) ** 2 + ((_yy - 1000) / (H * .6)) ** 2), .4, 1.04)[..., None]
+
+# ---------- sound (all synthesised, free) ----------
+rs = np.random.RandomState(3)
+
+def tone(f, d, decay=0.0, harm=0.3):
+    x = np.arange(int(d * SR)) / SR
+    return (np.sin(math.tau * f * x) + harm * np.sin(math.tau * 2 * f * x)) * np.exp(-decay * x) * np.minimum(1, x / .006) * np.clip((d - x) / .02, 0, 1)
+
+def noise(d, lo, hi):
+    n = int(d * SR)
+    b, a = butter(2, [lo / (SR / 2), hi / (SR / 2)], "band")
+    y = lfilter(b, a, rs.randn(n))
+    return y / (np.abs(y).max() + 1e-9)
+
+def mix(buf, at, sig, g=1.0):
+    i = max(0, int(at * SR)); m = min(len(sig), len(buf) - i)
+    if m > 0: buf[i:i + m] += sig[:m] * g
+
+def sfx(name):
+    z = np.zeros(int(2.2 * SR))
+    x = lambda d: np.arange(int(d * SR)) / SR
+    if name == "whoosh":
+        t = x(.28); mix(z, 0, noise(.28, 400, 5000) * np.sin(math.pi * t / .28) ** 3, .22)
+    elif name == "pop":
+        t = x(.09); mix(z, 0, np.sin(math.tau * np.cumsum(500 + 5000 * t) / SR) * np.exp(-t * 45), .22)
+    elif name == "boom":
+        t = x(1.3); mix(z, 0, np.sin(math.tau * np.cumsum(42 + 90 * np.exp(-t * 18)) / SR) * np.exp(-t * 3.2), .85)
+        mix(z, 0, noise(.35, 60, 2500) * np.exp(-x(.35) * 14), .4)
+    elif name == "shutter":
+        for at in (0, .09): mix(z, at, noise(.045, 1500, 9000) * np.exp(-x(.045) * 90), .55)
+    elif name == "scratch":
+        t = x(.5); mix(z, 0, noise(.5, 500, 4000) * (.5 + .5 * np.sin(math.tau * (28 - 30 * t) * t)) * np.exp(-t * 3), .55)
+    elif name == "knock":
+        for at in (0, .26, .52):
+            mix(z, at, tone(130, .16, 30, .7), .8); mix(z, at, noise(.05, 300, 2500) * np.exp(-x(.05) * 80), .5)
+    elif name == "buzz":
+        for at in (0, .22): mix(z, at, np.sign(np.sin(math.tau * 155 * x(.14))) * .5 + noise(.14, 100, 600) * .3, .22)
+    elif name == "sparkle":
+        for k, f in enumerate((1318, 1568, 1976, 2637, 3136)): mix(z, k * .07, tone(f, .6, 7, .15), .13)
+    elif name == "heart":
+        for at in (0, .22, .85, 1.07): mix(z, at, tone(55, .2, 20), .9)
+    elif name == "riser":
+        t = x(1.2); mix(z, 0, (noise(1.2, 800, 7000) * .5 + np.sin(math.tau * np.cumsum(200 + 700 * (t / 1.2) ** 2) / SR) * .4) * (t / 1.2) ** 2, .34)
+    elif name == "sting":
+        for f in (207.7, 246.9, 293.7, 415.3): mix(z, 0, tone(f, 1.6, 2.0, .6), .13)
+    elif name == "gasp":
+        t = x(.45); mix(z, 0, noise(.45, 700, 3500) * (t / .45) ** 2 * np.clip((.45 - t) / .05, 0, 1), .3)
+    elif name == "crack":
+        for at in sorted(rs.rand(14) * .45): mix(z, at, noise(.025, 1800, 9000) * np.exp(-x(.025) * 150), .55)
+    else:
+        raise SystemExit("unknown sfx " + name)
+    return z
+
+def score(shots, dur, n):
+    """music bed per shot: tense (plucks + low drone), soft (warm chords), off (silence before a reveal)"""
+    music = np.zeros(n)
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
+    at, i = 0.0, 0
+    while at < dur - .3:
+        s = next(s for s in shots if s["start"] <= at < s["end"])
+        mood = s.get("music", "tense")
+        if mood == "tense":
+            ch = ((45, 57, 60, 64), (41, 53, 57, 60), (38, 50, 53, 57), (40, 52, 56, 59))[(i // 8) % 4]
+            mix(music, at, tone(hz(ch[1 + (0, 1, 2, 1)[i % 4]]), .5, 7), .5)
+            if i % 4 == 0: mix(music, at, tone(hz(ch[0]), 1.2, 2.2, .5), .9)
+        elif mood == "soft" and i % 4 == 0:
+            for m in (60, 64, 67, 72): mix(music, at + (m - 60) * .012, tone(hz(m), 1.5, 1.8, .12), .32)
+        i += 1; at += .3
+    return music * .075
+
 def build(spec, out):
     k = Kokoro(os.environ.get("KOKORO_MODEL", "kokoro-v1.0.onnx"), os.environ.get("KOKORO_VOICES", "voices-v1.0.bin"))
     t, shots = 0.0, []
     for s in spec["shots"]:
-        s = dict(s, start=t, speech=0.0, audio=None)
+        s = dict(s, start=t, speech=0.0, audio=None, lead=s.get("lead", 0.0))
         if s.get("say"):
             v, sp = CAST[s["who"]][4:]
             a, sr = k.create(s["say"], voice=v, speed=sp, lang="en-gb" if v.startswith("b") else "en-us")
             assert sr == SR
             nz = np.nonzero(np.abs(a) > .008)[0]
             a = a[max(0, nz[0] - 600): nz[-1] + 1800]
-            s["audio"] = a * (.8 / np.abs(a).max())
+            s["audio"] = a * (.85 / np.abs(a).max())
             s["speech"] = len(a) / SR
-        t += s["speech"] + s.get("pause", .2)
+        t += s["lead"] + s["speech"] + s.get("pause", .2)
         s["end"] = t
         shots.append(s)
     dur = t
     cards = {}
+    r = random.Random(11)
+    dots = [(r.uniform(0, W), r.uniform(0, H), r.uniform(3, 9), r.uniform(20, 70)) for _ in range(26)]
 
     def frame(t):
         i, s = next(((i, x) for i, x in enumerate(shots) if x["start"] <= t < x["end"]), (len(shots) - 1, shots[-1]))
         cam, who, kk = s["cam"], s.get("who"), t - s["start"]
         mood = s.get("mood", "happy")
-        op = 0
-        if s["audio"] is not None:
-            j = int(kk * SR); seg = s["audio"][max(0, j - 400): j + 400]
-            op = int(len(seg) > 0 and np.sqrt(np.mean(seg ** 2)) > .07)
-        punch = 1 + .07 * max(0, 1 - kk / .22)
+        sk = kk - s["lead"]                       # time since the line began
+        amp = 0.0
+        if s["audio"] is not None and sk >= 0:
+            j = int(sk * SR); seg = s["audio"][max(0, j - 500): j + 500]
+            amp = float(np.sqrt(np.mean(seg ** 2))) if len(seg) else 0.0
+        op = int(amp > .07)
+        talk = -min(.05, amp * .16)               # stretch up on loud syllables
+        blink = int((t + i * .7) % 2.9 < .12)
         bob = .01 * math.sin(t * 4.2)
-        im = BG.copy()
+        hop = -60 * abs(math.sin(math.pi * min(1, kk / .3))) if kk < .3 else 0
+        im = SETS[s.get("set", "room")].copy()
         tail = 540
         if cam == "photo":
+            im = im.filter(ImageFilter.GaussianBlur(10))
             im.alpha_composite(Image.new("RGBA", (W, H), (10, 4, 18, 170)))
             if i not in cards: cards[i] = card(s)
-            z = (.6 + .4 * min(1, kk / .18)) * (1 + .04 * kk)
-            c = cards[i].resize((int(900 * z), int(1000 * z)), Image.BILINEAR).rotate(-4, Image.BICUBIC, expand=True)
-            im.alpha_composite(c, (int(W / 2 - c.width / 2), int(970 - c.height / 2)))
+            z = (1.5 - .5 * min(1, kk / .16)) * (1 + .035 * kk) * .96
+            c = cards[i].resize((int(900 * z), int(1000 * z)), Image.BICUBIC).rotate(-4 + 1.2 * kk, Image.BICUBIC, expand=True)
+            im.alpha_composite(c, (int(W / 2 - c.width / 2), int(1030 - c.height / 2)))
         elif cam == "two":
             other = s["with"]
-            put(im, spr(other, .8, s.get("with_mood", "nervous")), 780, 1400, -bob)
-            put(im, spr(who, .9 * punch, mood, op), 300, 1400, bob)
+            put(im, spr(other, .8, s.get("with_mood", "nervous"), blink=int((t + 1.3) % 3.3 < .12)), 790, 1400, -bob)
+            put(im, spr(who, .9, mood, op, blink=blink, tear=int(s.get("tear", 0))), 300, 1400 + hop, bob + talk)
             d = ImageDraw.Draw(im)
-            tag(d, CAST[who][2], 300, 1455, CAST[who][3]); tag(d, CAST[other][2], 780, 1455, CAST[other][3])
+            tag(d, CAST[who][2], 300, 1455, CAST[who][3]); tag(d, CAST[other][2], 790, 1455, CAST[other][3])
             tail = 300
+        elif cam == "silhouette":                 # someone in the lit doorway
+            sh = spr(who, .92, "happy")
+            flat = Image.new("RGBA", sh.size, (14, 8, 20, 255)); flat.putalpha(sh.getchannel("A"))
+            reveal = min(1, max(0, (kk - s["lead"]) / .5))
+            put(im, flat, 540, 1410 + int((1 - reveal) * 30), bob + talk)
+            d = ImageDraw.Draw(im)
+            for ex in (470, 610):                 # only the eyes show
+                if not blink: d.ellipse((ex - 20, 1015, ex + 20, 1065), fill=(255, 250, 220))
         else:  # close
-            shake = 14 * max(0, 1 - kk / .8) if mood == "shock" else 0
-            crack = min(4, int(kk / .2)) if s.get("crack") else 0
+            shake = 22 * max(0, 1 - kk / .6) if mood == "shock" else 0
+            crack = min(4, int(kk / .15)) if s.get("crack") else 0
             scale = 1.18 if CAST[who][0] == "phone" else 1.27
-            put(im, spr(who, scale * punch, mood, op, crack), 540 + random.uniform(-shake, shake), 1500 + random.uniform(-shake, shake), 0 if shake else bob)
-        if s.get("say"):
+            put(im, spr(who, scale, mood, op, crack, blink, int(s.get("tear", 0))), 540 + random.uniform(-shake, shake),
+                1500 + hop + random.uniform(-shake, shake), 0 if shake else bob + talk)
+        # camera: punch in on the cut, then a slow push
+        a = np.asarray(im.convert("RGB"))
+        zoom = 1 + .075 * max(0, 1 - kk / .2) + (.028 if cam != "photo" else 0) * kk
+        zoom = min(zoom, 1.14)
+        M = cv2.getRotationMatrix2D((W / 2 if cam != "two" else W * .44, 1150), 0, zoom)
+        a = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+        a *= VIG
+        if mood == "shock" and cam == "close":    # red alarm light and speed lines
+            a = a * np.array([1.12, .86, .9]) + max(0, 1 - kk / .18) * 120
+        elif mood == "sad":
+            a = a * np.array([.86, .93, 1.14])
+        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
+        fx = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(fx)
+        if mood == "shock" and cam == "close":
+            rr = random.Random(int(t * 15))
+            for _ in range(34):
+                ang = rr.uniform(0, math.tau); r0 = rr.uniform(620, 800)
+                p0 = (540 + math.cos(ang) * r0, 1130 + math.sin(ang) * r0 * 1.4)
+                p1 = (540 + math.cos(ang) * 1500, 1130 + math.sin(ang) * 2100)
+                d.line((p0, p1), fill=(255, 255, 255, 120), width=rr.randint(3, 9))
+        if s.get("music") == "soft":
+            for x0, y0, sz, v in dots:
+                y = (y0 - v * t) % H
+                d.ellipse((x0 - sz, y - sz, x0 + sz, y + sz), fill=(255, 225, 150, 150))
+        if s.get("set") == "park" and cam != "photo":
+            for x0, y0, sz, v in dots[:12]:
+                y = 700 + (y0 % 650) + 14 * math.sin(t * 2 + x0)
+                d.ellipse((x0 - sz / 2, y - sz / 2, x0 + sz / 2, y + sz / 2), fill=(250, 255, 150, int(120 + 100 * math.sin(t * 3 + v))))
+        im.alpha_composite(fx)
+        if s.get("say") and sk >= 0:
             text = s.get("show", s["say"])
             words = text.split()
             total, acc, shown = sum(len(w) + 2 for w in words), 0, 0
             for w in words:
-                if kk >= acc / total * s["speech"] * .9: shown += 1
+                if sk >= acc / total * s["speech"] * .9: shown += 1
                 acc += len(w) + 2
-            bubble(im, CAST[who][2], CAST[who][3], text, shown, tail, min(1, kk / .15))
-        banner(ImageDraw.Draw(im), f"EP. {spec['ep']}", 190, 60, fill=(255, 222, 70))
+            bubble(im, CAST[who][2], CAST[who][3], text, shown, tail, min(1, sk / .12), sk < s["speech"])
+        banner(ImageDraw.Draw(im), s.get("title") or f"EP. {spec['ep']}", 190, 60, fill=(255, 222, 70))
         return im.convert("RGB")
 
     n = int(dur * SR) + 1
-    voice, music = np.zeros(n), np.zeros(n)
-    for s in shots:
+    voice, fx = np.zeros(n), np.zeros(n)
+    for i, s in enumerate(shots):
         if s["audio"] is not None:
-            i = int(s["start"] * SR); voice[i:i + len(s["audio"])] += s["audio"][:n - i]
-    def add(at, f, d, g, decay):
-        x = np.arange(max(1, int(d * SR))) / SR
-        w = (np.sin(math.tau * f * x) + .35 * np.sin(math.tau * 2 * f * x)) * np.exp(-decay * x) * np.minimum(1, x / .01) * np.clip((d - x) / .03, 0, 1)
-        i = int(at * SR); music[i:i + len(w)] += g * w[:max(0, n - i)]
-    hz = lambda m: 440 * 2 ** ((m - 69) / 12)
-    i, at = 0, 0.0
-    while at < dur - 1.5:
-        ch = ((57, 60, 64), (53, 57, 60), (50, 53, 57), (52, 56, 59))[(i // 8) % 4]
-        add(at, hz(ch[(0, 1, 2, 1)[i % 4]]), .8, .035, 4)
-        i += 1; at += .32
-    for s in shots:
-        if s["cam"] == "photo" or s.get("sting"):
-            for m in (0, 3, 6, 12): add(s["start"], hz(56 + m), min(1.4, dur - s["start"]), .09, 2.2)
-    a = voice + music
-    a *= .9 / np.abs(a).max()
+            mix(voice, s["start"] + s["lead"], s["audio"])
+            mix(fx, s["start"] + s["lead"], sfx("pop"), .6)
+        if i: mix(fx, s["start"] - .1, sfx("whoosh"))
+        if s["cam"] == "photo": mix(fx, s["start"], sfx("shutter"))
+        if s.get("crack"): mix(fx, s["start"], sfx("crack"))
+        for name, at in s.get("sfx", []):          # at < 0 counts back from the end of the shot
+            mix(fx, (s["start"] if at >= 0 else s["end"]) + at, sfx(name))
+    music = score(shots, dur, n)
+    env = uniform_filter1d(np.abs(voice), int(.18 * SR))
+    duck = 1 - .55 * np.clip(env / .08, 0, 1)
+    a = voice + (music + fx * .8) * duck
+    a = np.tanh(a / (np.abs(a).max() + 1e-9) * 1.4) * .9
     tmp = tempfile.mkdtemp()
     wav, vid = os.path.join(tmp, "a.wav"), out + ".part.mp4"
     with wave.open(wav, "wb") as f:
         f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((a * 32767).astype(np.int16).tobytes())
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
-        "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-movflags", "+faststart", vid], stdin=subprocess.PIPE)
+        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-tune", "animation", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-movflags", "+faststart", vid], stdin=subprocess.PIPE)
     for i in range(int(dur * FPS)):
         p.stdin.write(frame(i / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0
     os.replace(vid, out)
-    sheet = Image.new("RGB", (270 * min(6, len(shots)), 480 * ((len(shots) + 5) // 6)))
+    cols = 5
+    sheet = Image.new("RGB", (270 * cols, 480 * ((len(shots) + cols - 1) // cols)))
     for i, s in enumerate(shots):
-        sheet.paste(frame(s["start"] + (s["end"] - s["start"]) * .8).resize((270, 480)), (270 * (i % 6), 480 * (i // 6)))
+        sheet.paste(frame(s["start"] + (s["end"] - s["start"]) * .8).resize((270, 480), Image.LANCZOS), (270 * (i % cols), 480 * (i // cols)))
     sheet.save(out + ".preview.png")
     print(f"{out}: {dur:.1f}s, preview {out}.preview.png")
 

@@ -1,0 +1,17 @@
+{"ep": 2, "part": 85, "shots": [
+ {"cam": "photo", "people": ["brick", "sister"], "label": "last night  11:47 PM", "who": "egg", "say": "My SISTER?!", "mood": "shock", "sfx": [["boom", 0]], "pause": 0.15},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "nervous", "with_mood": "angry", "say": "Wait! It is not what it looks like."},
+ {"cam": "close", "who": "egg", "mood": "angry", "say": "Then why are there hearts on it?"},
+ {"cam": "close", "who": "phone", "mood": "smug", "say": "Oh, I added those. For drama.", "sfx": [["buzz", 0]], "pause": 0.35},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "happy", "with_mood": "sad", "say": "I was buying you a ring. She helped me pick it.", "music": "soft", "sfx": [["sparkle", 0]]},
+ {"cam": "close", "who": "egg", "mood": "happy", "say": "A ring? For me?", "music": "soft", "pause": 0.4},
+ {"cam": "close", "who": "sister", "mood": "smug", "lead": 0.8, "say": "Is that what he told you?", "set": "door", "music": "off", "sfx": [["scratch", 0], ["knock", 0.1]]},
+ {"cam": "two", "who": "brick", "with": "sister", "mood": "angry", "with_mood": "smug", "say": "You promised you would never tell."},
+ {"cam": "close", "who": "phone", "mood": "smug", "say": "Ring shops close at six. These two were at the park, digging.", "sfx": [["riser", -1.2]]},
+ {"cam": "photo", "item": "box", "label": "last night  11:58 PM", "set": "park", "music": "off", "sfx": [["boom", 0], ["heart", 0.3]], "pause": 1.5},
+ {"cam": "close", "who": "egg", "mood": "nervous", "say": "What was in the box?", "set": "park"},
+ {"cam": "close", "who": "sister", "mood": "sad", "tear": 1, "say": "A picture of us. The day we hatched.", "set": "park", "music": "soft", "pause": 0.35},
+ {"cam": "photo", "people": ["egg", "third", "sister"], "label": "HATCH DAY", "set": "park", "music": "off", "sfx": [["sting", 0]], "pause": 1.3},
+ {"cam": "close", "who": "egg", "mood": "shock", "crack": true, "say": "Why are there three of us?!", "sfx": [["gasp", 0]], "pause": 0.5},
+ {"cam": "silhouette", "who": "third", "set": "door", "lead": 1.35, "say": "Hi, sis. Did you miss me?", "music": "off", "sfx": [["knock", 0], ["boom", -1.3]], "title": "WHO IS SHE?", "pause": 1.3}
+]}

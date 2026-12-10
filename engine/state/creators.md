@@ -22,3 +22,9 @@ Guess (not measured): 'will it overflow' with a splitting/accumulating payoff ke
 ## 2026-12-08 late: one-off AI drama search (user request), TikTok search, free credit. Measured (plays | length):
 fruitstory692 10.2M | 108s ; anthrocat.drama 'He already had a wife...' 9.0M | 72s ; mr.skelly170 talking-object sad story 2.9M | 60s ; aivideostar4 2.2M | 94s ; hashu_clips 'She had 1% left...' 1.5M | 83s ; fruitystories36 1.3M | 122s.
 Guesses: long-running betrayal/family-secret plots, stakes stated in the caption, 'Part N' series, a question to the viewer.
+
+## 2026-12-09 ~11:06 PM ET (gains since last night, ~26h). Free credit, one run.
+Measured: nexusboxlab crusher 14.1M -> 14.2M (31s) ; clipperke254 'Will it overflow?' 5.8M -> 6.1M (48s) ; its 'splitting until overflows' 3.2M -> 3.4M (50s).
+First time for the drama accounts (no gain yet): viral_fruitdrama 7.8M (101s) and 1.3M (87s, #cheater) ; hashu_clips 466K 'He Forgave Her Curse a Little Too Quickly' (106s), 251K 'She Watched His Feet' (94s) ; anthrocat.drama latest 57K and 23K ('| Part 1', 63-68s; posted late Sep).
+Guesses: hashu hooks are one suspicious-behaviour sentence plus a question to the viewer; the clue is a visible detail (worth using: 'check her bow'). Dramas run longer than ours; try ~45s once 30s episodes hold.
+

@@ -1,5 +1,20 @@
 # Daily reviews (newest first)
 
+## 2026-12-09 (read ~11:05 PM ET). Posted: P83 7:30 AM (15h), P84 12:30 PM (10h), drama Ep.1 voiced P82 5:30 PM (5.5h). Plus P81 (12/8 9:30 PM, 25h).
+Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read.
+TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes): P82 drama 275 | 7.49 (13s) | 37% | 78/66/55/45/28 ; 1 || P84 270 | 6.74 | 33% | 81/68/61/53/28 ; 1
+ P83 187 | 5.28 | 31% | 78/58/53/45/31 ; 0 || P81 283 | 6.27 | 33% | 79/59/53/48/27 ; 1 || P78 now 750 | P80 still 8 (profile only, never reached For You).
+YouTube (views | stayed | likes | subs): P82 drama 1.1K | 49.8% | 6 | +2 ; P83 2.4K | 58.9% | 12 | +1 ; P80 1.0K | 45.1% | 1 | 0 ; P78 1.0K | 40.8% | 6 | 0.
+ Recheck (views): ~3d P70 1,621 ; P71 1,107 ; P72 1,070 | ~6d P58 9,355 ; P59 31,957 ; P60 5,580 | ~5d P62 28,443 ; P63 21,259 ; P64 7,602 (all flat).
+IG views: P82 drama 1,936 at 5.5h (best IG post seen) | P83 830 | P84 580 | P81 170 | P80 145 | P78 667. P82: 8 likes.
+Followers: TikTok 38 (flat) | IG 17 (flat; bio still says 'Guess the song') | YT +3 (P82 +2, P83 +1). TikTok bio now empty.
+Comments: no real viewer comments on any of today's videos (ours only). No disputes or spam.
+Won: drama Ep.1 (IG reach, YT subs 1.8 per 1K on YT; about 0.6 per 1K across 3.3K views on all platforms; tiny sample, no verdict until 12/14). P83 press control: best YT stayed of the 2D week.
+Lost: P84 moving 3-2-1: TikTok full 33 vs P83 31 and 5s 53 vs 45 (bar met, different ages), but no pick comment (bar failed). Not repeating tomorrow.
+Drama: TikTok loses 45% in the first 3s of a 13s talking open. Ep.2 opens on the photo + boom; Ep.3 opens on the new sister in the door, 32s, with rimshot/womp on the jokes.
+Tomorrow 12/10: P86 7:30 press, faster gaps --pace 0.65 (re-test of P73), old phone survivor. Pass: TikTok full >= 36 and YT stayed >= 55 at ~14h.
+ P85 12:30 Ep.2 and P87 5:30 Ep.3. Pass: TikTok 3s >= 60, average watch >= 10s, any viewer comment; follows per 1K tracked for the 12/14 verdict.
+
 ## 2026-12-08 (read ~9:15-9:30 PM ET). Posted: P78 7:30 AM (14h), P80 5:30 PM (4h), drama Ep.1 on YouTube only 12:30 PM (Part 79 upload, 9h); P77 (12/7 9:30 PM, 24h). P81 due 9:30 PM, not judged.
 Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read.
 TikTok (views | avg s | full | ret 1/2/3/5s %; likes): P78 730 | 5.23 | 33.5% | 83/67/62/40 ; 6 (1 save) || P77 461 | 5.74 | 40.7% | 82/66/59/51 ; 5 (1 share)
@@ -112,58 +127,6 @@ Won/lost: P59 best (1s 83, YT stayed 70%, most IG/YT views) but one sample and a
 Next tests (one each vs control, 3 objects, press): (1) 'CAN ANYTHING BEAT IT?' repeat, pass TikTok 1s >=80 and YT stayed >=65; (2) weight drop repeat, pass full >=32% at 12h; (3) faster first crush (before 2s), pass 2s >=65.
 Also: TikTok and IG bios still say 'guess the song before the ball escapes': needs the user's OK to change.
 
-## 2026-12-02 (read ~11:05 PM ET; posts: P51 7:30 AM, P50 12:30 PM, P53 5:30 PM, P52 9:30 PM)
-USER CORRECTION (12/2 night): the rings videos (P52, P53) were flawed in design (graphics, unrealistic/unsatisfying ball motion, unclear concept). DISCOUNT them: ignore the rings lines below, draw no conclusion about the idea, no rings repeat test for 12/3. (One-time call, not a permanent ban on rings.)
-Sources: TikTok Studio (+ its insight data for retention), YouTube Studio, Instagram profile grid, dashboard (synced 21:00Z), vidIQ post list. Not read: YouTube/IG comment text, IG insights screens, YT 1/2/3/5s points, TikTok saves/shares per video today.
-TikTok (views | avg watch | full | ret 1/2/3/5s/end %; biggest drop is 0-1s on all):
- P51 hook test (15.5h) 282 | 6.49s | 46% | 69/61/53/46/39 ; P50 control (10.5h) 17 | 3.89s | 33% | stuck at 17, cause unknown
- P53 13 rings 18s (5.5h) 164 | 5.21s | 6% | 70/48/42/34/6 ; P52 14 rings 20s (1.5h) 118 | 7.54s | 10% | 72/57/52/41/12
- Same slot, day before: P46 7:30 AM 1009 | 5.85s | 43% | 73/62/57/47/40 ; P48 5:30 PM 1048 | 36% | 71/61/54/41/32 ; P49 9:30 PM 606 | 38% | 72/60/54/43/35
-Per 1K (TikTok likes): P51 14, P53 18, P52 0, P50 0. Viewer comments today 0 (only our own).
-Instagram views: P51 499, P50 410, P53 323 (5.5h), P52 178 (1.5h). Likes 0-1, saves/shares 0.
-YouTube: P50 1,021 (10.5h, stayed to watch 57%, 4.9 likes/1K) | P53 834 (5.5h, stayed 37%) | P48 2.6K (60%) | P47 2.9K (61%) | P41 4.8K (56%, +2 subs).
-YT P51 did NOT publish (still a vidIQ draft; Instagram/TikTok P51 are live).
-3-day / 7-day recheck: P39 1,665->1,838 | P40 2,479->3,536 | P41 2,920->4,722 (still growing at 2.5d). P23 9,749, P26 35,186, P18 14,197 flat at 7-9d. P35 10,236 flat at 4.5d. Retention for those not re-read except P41.
-Followers: TikTok 39->40 | IG 17 (flat) | YT 54->55. Too few to credit a video.
-Comments (older videos, 2 new on TikTok): both song guesses ('Little lamb' P35, 'Jingle bells' P37). No disputes, no spam. Note: our account has a comment 'What did you think of this video? Comment for part 51' on P50.
-Won/lost: V1 hook 'NAME IT BEFORE...' 1s 69 vs P46 73: FAIL on pass bar (+5); full 46 vs 43 is noise. Rings: same 1s, but 2s 48-57 vs ~61, full 6-10% vs 36-46%, YT stayed 37% vs 57%: LOSING so far (views unclear, ages differ), so the shift to mostly-rings is NOT triggered. P53 slower-ramp and P52 tail tests were never run.
-Tomorrow (one change each vs control P56): P54 rings repeat (YT stayed >=50% and 2s >=57, else drop rings) | P55 --tail 0.9 (full +5 pts) | P57 bottom 'KNOW THIS ONE?' (1s +5 pts). Inside +-25% views at this size = unclear.
-
-## 2026-12-01 evening (run ~9:10 PM ET; posts today: P46 7:30 AM, P47 12:30 PM, P48 5:30 PM TikTok+IG, P47/P48 also YouTube; P49 is scheduled 9:30 PM, not live yet)
-Sources: TikTok Studio (content + per-video analytics), YouTube Studio Shorts list, vidIQ post list. NOT read: dashboard (browser fetch of the dashboard URL was blocked this run), Instagram insights, vidIQ analytics (no credits), numeric retention points (Studio shows only the chart: every video says 'most viewers stopped watching at 0:01'), follower totals. Comments: TikTok shows 1 comment per video = our own first comment; YouTube comment text not opened, so no viewer comments classified.
-TikTok (views | avg watch | watched full | new followers | age): P46 7:30 AM 963 | 5.83s | 43.3% | 0 | ~13.5h; P47 12:31 PM 350 | 4.79s | 36.6% | 0 | ~8.5h; P48 5:30 PM 329 | 5.12s | 33.0% | 0 | ~3.5h. 97-99% For You. Likes 0-1 each.
-Slot: P46 (7:30 AM) got ~3x the views of the 12:30 PM/5:30 PM posts and of P39-45 (all ~290-330 at 12-45h). P48 already equals P47's 8.5h total at 3.5h, so later posts are not clearly weaker; one sample each = unclear whether early slot or noise.
-Ramp test (P47 faster 0.30 vs P46 0.33): watched-full 36.6 vs 43.3, avg watch 4.79 vs 5.83s, but ages differ (8.5h vs 13.5h) and slot differs: unclear, lean 'no gain'. No-counter test (P48): 33.0% at 3.5h, too young; compare at ~12h.
-Retention: biggest drop at 0:01 on every video (hook cliff, same as 11/27). Numeric 1/2/3/5s not readable from text.
-YouTube (views): P47 1,450 and P48 745 (both uploaded 8:16 AM ET, so no slot difference there; ~13h); P39 1,694 | P40 2,552 | P41 2,873 (were 1,316 | 1,906 | 1,556 at ~16h on 12/1 AM: +29%, +34%, +85% in ~16h). Older, for 3-7 day comparison: P33 1,218 -> 6,300 (4d), P35 10,180 (4d; P36/P37 same day stuck at 26/11, the lottery again), P26 35,184 (5d), P18 14,197 and P23 9,749 (6-8d). Late growth happens on some YouTube Shorts; early views do not predict it.
-Followers: new followers on P46-48 = 0 on TikTok. Totals not re-read (last: TikTok 39, IG 17, YT 53).
-Comment themes: none to classify (no viewer comments seen on TikTok).
-Late update (~9:55 PM ET, redo run after Part 49 posted at 9:30 PM; dashboard synced 02:50Z, followers TikTok 39 | IG 17 | YouTube 54): TikTok P46 963 (13h, avg 5.83s, 43.3% full), P47 358 (9h), P48 631 (4.5h, up from 329 at 3.5h, so still growing and ahead of P47 at a younger age), P49 131 at 20 min (too young); Instagram P46 179 | P47 302 | P48 158 | P49 0 (new). YouTube P47 1,468, P48 843, P39-41 now 1,665 | 2,479 | 2,920. Parts 39-45 still ~295-335 on TikTok. Slots: 7:30 AM 963 vs 12:30 PM 358 vs 5:30 PM 631 at unequal ages: still one sample, unclear. No new followers on TikTok today (39 flat all day); YouTube 53->54.
-Redo decision: Parts 50-53 NOT rebuilt (the full-day data matches the 9:10 PM review, so the one-change tests stand; a rebuild would only duplicate drafts). Fixed instead: YouTube drafts for P51/P50/P53 had lost their planned slot times (would have gone public at 3:10 AM); each now has publishAt 7:30 AM / 12:30 PM / 5:30 PM ET 12/2, public.
-Tomorrow (12/2): Parts 50-53 were already built this morning and sit as vidIQ drafts for 7:30/12:30/5:30/9:30; no rebuild (would double the slots). Their one-change tests stand: P51 hook line (1s cliff confirmed by today's data), P52 --tail 0.9, P53 slower ramp, P50 control.
-Read-out rule: judge P51 (7:30 AM) against P46 (7:30 AM control, 963 views / 43.3% full), not against P50 (12:30 PM), because the early slot looks stronger.
-Pass bars unchanged: P51 1s retention +5 pts vs control, P52 watched-full +5 pts, P53 views/watched-full outside +-20%; inside +-25% of ~300 views is noise.
-Avoid: judging on <6h data; follow cues; shape change; reading P47/P48 as ramp/counter results before 12h matched ages.
-TODO: get numeric retention (hover the Studio chart or use the dashboard if the user allows it); open YouTube comment text for P40/P41.
-
-## 2026-11-27 (reviewed 11/28 ~2:50 AM ET; Posts: 8:57 AM, 12:29 PM, 2:42 PM, 8:38 PM (Part 33), 11:15 PM (Part 34); Part 32 was 2:42 PM)
-Sources: dashboard (synced 07:30Z) + TikTok Studio + YouTube Studio list. Not read: comment text, YouTube/IG retention curves.
-TikTok (age ~6-18h, views | avg watch | watched full | new followers):
-- 12:29 PM (no part no. in caption): 25K | 9.31s on a 6s video | 59.8% | +10 | 157 likes, 51 comments, 6 shares, 17 saves
-- Part 33 (8:38 PM): 9.6K | 6.45s | 43.8% | +1 | 21 likes, 9 comments
-- Part 32 (2:42 PM): 1.4K | 5.98s | 51% | 0 | 2 likes
-- 8:57 AM: 305 | 7.64s | 55.7% | 0
-- Part 34 (11:15 PM, only ~3h old): 875 | 4.76s | 35% | 0 (too young to judge)
-TikTok curve: every video's biggest drop is at 0:01. ~99% of views are For You; profile views ~0, so growth is all algorithm.
-YouTube: bimodal. Part 32 and Part 34 stuck at 5 views, while the others got 1.2K-4K (Part 33 1,218; 12:29 PM 4,018; 8:57 AM 3,027). Earlier: Part 26 29,642. Looks like a test-audience lottery, no content pattern found.
-Instagram: flat ~185-380 views per video regardless of content.
-Followers (total): TikTok 35, YouTube 45, Instagram 17. Yesterday's TikTok posts: ~37K views, +11 followers = ~0.3 followers per 1K views. Even the 25K video converted at only 0.4 per 1K.
-Findings:
-1. Views are not the bottleneck on TikTok, follows are. Viewers watch (avg watch above length = replays) and almost none follow.
-2. The 25K winner had the highest watched-full (59.8%) and by far the most comments (51); Part 33 (9.6K) had 43.8% and 9 comments. One winner = 67% of the day's views, so do not over-learn from it; treat as "completion + comments help" until repeated.
-3. YouTube 5-view results are noise until shown otherwise; do not change the video because of them.
-Comment read (12:29 PM video, 51 comments; read the 19 top-level ones plus notification replies): ~16 of 19 are people guessing the song (Barney x3, Mary Had a Little Lamb x4 incl. mishearings, Bingo x3, Itsy Bitsy Spider x2, Pop Goes the Weasel, Jeffrey, a dreidel mishearing); 0 plain praise; 2 star disputes ("devil star", "ITS JUST A FUCKING STAR") plus a couple of replies arguing; 1 helpful spoiler ("it ends on 24"); 1 is our own first comment. Disputes are a small minority, so no shape change. Wrong guesses and disagreement over what the song is appear to drive comments and replays; one viewer only noticed the bottom text after commenting. So "NAME THE SONG" must STAY. Hypothesis (not proven): the song being hard to name raises comments; compare comment counts vs. how famous the melody is in future reviews.
-Change to test next (one): keep "NAME THE SONG" and add a follow cue to it, e.g. bottom text "NAME THE SONG - FOLLOW FOR THE NEXT ONE" (do NOT remove the guess prompt), for 2 videos in a row; everything else unchanged, new song as always.
-Metric: new TikTok followers per 1,000 views at the same age (~12h). Baseline 0.3. Pass: at least 1.0 per 1K on two videos over 1,000 views each, with watched-full not dropping more than 5 points below the 50% norm. Fail/unclear: revert to "NAME THE SONG" and test an end-card follow cue instead.
-Avoid: judging Part 34 before it is ~12h old; blaming the YouTube 5-view videos on the content.
-TODO next review: classify comments on Part 33 and the new follow-cue videos; check whether harder-to-name songs get more comments.
+## Older (rolled up)
+11/27-12/2: ball-escape song videos. Watch-through was good, follows were the bottleneck (~0.3 per 1K); song-guess prompts drew the comments.
+Rings variant rejected by the user. Genre switched to 'Which one survives?' on 12/3.

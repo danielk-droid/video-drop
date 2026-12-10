@@ -1,0 +1,15 @@
+{"ep": 3, "part": 87, "shots": [
+ {"cam": "close", "who": "goldie", "mood": "happy", "set": "door", "say": "Surprise! I am your OTHER sister.", "music": "off", "sfx": [["boom", 0]], "pause": 0.15},
+ {"cam": "close", "who": "egg", "mood": "shock", "say": "I only have one sister. I counted!", "sfx": [["gasp", 0]], "pause": 0.15},
+ {"cam": "close", "who": "phone", "mood": "smug", "say": "On your fingers? You do not have fingers.", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "sister", "mood": "sad", "tear": 1, "say": "On hatch day, she rolled off the table.", "music": "soft", "sfx": [["whoosh", 1.6]], "pause": 0.25},
+ {"cam": "close", "who": "goldie", "mood": "angry", "say": "Ever tried rolling back UPHILL? It takes years.", "sfx": [["womp", -0.95]], "pause": 1.0},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "happy", "with_mood": "sad", "say": "That box had her address. I found her for you.", "music": "soft"},
+ {"cam": "close", "who": "egg", "mood": "happy", "say": "You found my sister AND got me a ring?", "music": "soft", "sfx": [["sparkle", -0.7]], "pause": 0.35},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "nervous", "with_mood": "happy", "say": "Yes! The ring is right here. Uh oh.", "music": "off", "sfx": [["scratch", -0.9], ["womp", -0.35]], "pause": 0.85},
+ {"cam": "close", "who": "phone", "mood": "smug", "say": "Zoom in on her bow.", "sfx": [["riser", -1.2]], "pause": 0.35},
+ {"cam": "photo", "item": "ring", "label": "her bow  right now", "music": "off", "sfx": [["boom", 0], ["sparkle", 0.2]], "pause": 1.3},
+ {"cam": "close", "who": "egg", "mood": "shock", "crack": true, "say": "That is MY ring!", "sfx": [["gasp", 0]], "pause": 0.3},
+ {"cam": "close", "who": "goldie", "mood": "smug", "set": "door", "lead": 0.6, "say": "Is it? Ask Brick who he gave it to FIRST.", "music": "off", "sfx": [["heart", 0]], "pause": 0.3},
+ {"cam": "close", "who": "brick", "mood": "nervous", "music": "off", "title": "WHO WAS FIRST?", "sfx": [["boom", 0], ["heart", 0.35]], "pause": 1.7}
+]}

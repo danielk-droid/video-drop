@@ -17,6 +17,7 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "phone":  ("phone", {},                      "OLD PHONE", SLATE,          "bm_george",  1.08),
     "sister": ("egg",   {"bow": (60, 140, 235)}, "SISTER",    (50, 110, 200), "af_nicole",  1.12),
     "third":  ("egg",   {"bow": (250, 190, 30)}, "???",       (150, 100, 10), "bf_emma",    0.98),
+    "goldie": ("egg",   {"bow": (250, 190, 30)}, "GOLDIE",    (150, 100, 10), "bf_emma",    1.05),
 }
 
 def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0):
@@ -46,6 +47,17 @@ def card(shot):
         d.rounded_rectangle((425, 550, 475, 615), 10, fill=(240, 205, 80), outline=C.INK, width=6)
         d.line((120, 260, 330, 590), fill=(150, 105, 60), width=24)
         d.polygon((300, 540, 360, 560, 375, 650, 320, 640), fill=(150, 156, 170), outline=C.INK)
+    if shot.get("item") == "ring":      # close-up: a ring hanging from the yellow bow
+        d.rectangle((40, 40, 860, 850), fill=(58, 30, 90))
+        put(im, spr("goldie", 1.45, "smug"), 450, 1080, shadow=False)
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 850, 900, 1000), fill=(250, 246, 238))
+        d.ellipse((505, 225, 665, 385), outline=C.INK, width=36)
+        d.ellipse((512, 232, 658, 378), outline=(255, 205, 50), width=22)
+        d.polygon((585, 150, 645, 205, 585, 270, 525, 205), fill=(190, 240, 255), outline=C.INK)
+        d.line((525, 205, 645, 205), fill=C.INK, width=5)
+        for x, y, r in ((690, 150, 40), (480, 330, 28), (700, 340, 22)):
+            d.polygon((x, y - r, x + r // 4, y - r // 4, x + r, y, x + r // 4, y + r // 4, x, y + r, x - r // 4, y + r // 4, x - r, y, x - r // 4, y - r // 4), fill=(255, 255, 255))
     xs = {0: [], 1: [450], 2: [300, 620], 3: [210, 450, 690]}[len(who)]
     for w, x in zip(who, xs):
         put(im, spr(w, .72 if len(who) < 3 else .55, "happy"), x, 805 if len(who) < 3 else 780, shadow=False)
@@ -129,6 +141,13 @@ def sfx(name):
         for f in (207.7, 246.9, 293.7, 415.3): mix(z, 0, tone(f, 1.6, 2.0, .6), .13)
     elif name == "gasp":
         t = x(.45); mix(z, 0, noise(.45, 700, 3500) * (t / .45) ** 2 * np.clip((.45 - t) / .05, 0, 1), .3)
+    elif name == "rimshot":                    # ba-dum-tss after a joke
+        mix(z, 0, tone(190, .14, 28, .5), .55); mix(z, .15, tone(135, .16, 24, .5), .6)
+        mix(z, .36, noise(.8, 3500, 11000) * np.exp(-x(.8) * 5.5), .35)
+    elif name == "womp":                       # sad trombone
+        for k, (f, d) in enumerate(((233, .22), (220, .22), (196, .7))):
+            t = x(d); ph = math.tau * np.cumsum(f * (1 + .02 * np.sin(math.tau * 6 * t) * (k == 2))) / SR
+            mix(z, k * .24, (np.sin(ph) + .5 * np.sin(2 * ph) + .33 * np.sin(3 * ph)) * np.minimum(1, t / .03) * np.clip((d - t) / .08, 0, 1), .16)
     elif name == "crack":
         for at in sorted(rs.rand(14) * .45): mix(z, at, noise(.025, 1800, 9000) * np.exp(-x(.025) * 150), .55)
     else:

@@ -15,7 +15,7 @@ Lost: drama TikTok bars (3s 54 vs 60; avg 14.8 met >=10; no viewer comment). Ep3
 DRAMA CHANGE (Ep4 + Ep5): first line + picture must make sense to someone who never saw the show (Ep4 'Brick proposed to a PHONE?!' photo; Ep5 'Give me my ring, or someone gets TOASTED'). New character and a 'ding'.
  Pass: YT stayed >= 45% and subs >= 3 per 1K at ~14h; TikTok 3s >= 60.
 Drama check toward 12/14 (voiced Ep1-3, running): YT ~2.7K views, ~9 subs (~3.3/1K; Ep1 count from 12/9). All platforms ~5.6K views, ~1.6/1K (TikTok/IG gained 0).
-Tomorrow 12/11: P88 7:30 weight drop, drama-cast crossover (egg, brick, jelly), pace 0.65, hook 'EGG OR BRICK? / WHO SURVIVES?'. Pass: TikTok 3s >= 56 and YT stayed >= 63 at ~14h.
+Tomorrow 12/11: P88 7:30 weight drop, drama-cast crossover (egg, brick, jelly), pace 0.65, hook 'EGG, BRICK OR JELLY? / WHO SURVIVES?'. Pass: TikTok 3s >= 56 and YT stayed >= 63 at ~14h.
 
 ## 2026-12-09 (read ~11:05 PM ET). Posted: P83 7:30 AM (15h), P84 12:30 PM (10h), drama Ep.1 voiced P82 5:30 PM (5.5h). Plus P81 (12/8 9:30 PM, 25h).
 Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read.

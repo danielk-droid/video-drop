@@ -28,3 +28,6 @@ Measured: nexusboxlab crusher 14.1M -> 14.2M (31s) ; clipperke254 'Will it overf
 First time for the drama accounts (no gain yet): viral_fruitdrama 7.8M (101s) and 1.3M (87s, #cheater) ; hashu_clips 466K 'He Forgave Her Curse a Little Too Quickly' (106s), 251K 'She Watched His Feet' (94s) ; anthrocat.drama latest 57K and 23K ('| Part 1', 63-68s; posted late Sep).
 Guesses: hashu hooks are one suspicious-behaviour sentence plus a question to the viewer; the clue is a visible detail (worth using: 'check her bow'). Dramas run longer than ours; try ~45s once 30s episodes hold.
 
+## 2026-12-10 ~9:13 PM ET (gains since last night, ~22h). Free credit, one run.
+Measured: clipperke254 'Will it overflow?' 6.1M -> 6.3M (48s) ; 'splitting until it overflows' 3.4M -> 3.6M (50s) ; viral_fruitdrama 7.8M -> 8.0M (101s) ; hashu_clips 466K -> 471K (106s), 'She Watched His Feet' 251K -> 253K (94s) ; nexusboxlab 14.2M -> 14.3M ; anthrocat.drama flat (57K, 23K). No new uploads in the 5 profiles.
+Guesses: hashu captions state the situation in plain words then ask 'Would you...?': usable for our first comments.

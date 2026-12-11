@@ -1,5 +1,22 @@
 # Daily reviews (newest first)
 
+## 2026-12-10 (read ~9:15 PM ET). Posted: P86 7:30 AM press fast (14h), drama Ep.2 P85 12:30 PM (9h), Ep.3 P87 5:30 PM (4h, not final). Plus 12/9 posts rechecked.
+Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid + reel pages (views, comments). Dashboard not read.
+TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes): P86 174 | 5.25 (6s) | 44% | 79/60/56/50/39 ; 2 || Ep2 78 | 14.8 (33s) | 15% | 76/63/54/44/7 (8s 34, 16s 22, 24s 11) ; 0
+ Ep3 1 view at 3.7h (not distributed, as P80 was; cause unknown, recheck). Older: Ep1 276 | 37% ; P84 308 | 34% ; P83 193 | 31%.
+YouTube (views | stayed | likes | subs): P86 1.3K | 63.5% | 3 | 0 ; Ep2 892 | 44.6% | 5 | +3 ; Ep3 645 | 30.0% | 6 | +4 ; P83 (38h) 3,244 | 61.1% | 14 | +1 ; Ep1 1,194.
+ Recheck views: P78 1,082 ; P70 1,623 ; P71 1,107 ; P72 1,070 | P62 28,450 ; P63 21,258 ; P64 7,602 ; P58 9,355 ; P59 31,957 (~7d, flat).
+IG views: P86 399 | Ep2 364 (3 likes) | Ep3 145 (4h) | Ep1 1,984 | P84 2,030 (was 580) | P83 950.
+Followers: TikTok 38 (flat) | IG 17 (flat) | YT 77. TikTok and IG bios still say 'Guess the song' (user's to change).
+Comments: no real viewer comments on any video (ours only).
+Won: drama on YouTube subscriptions: Ep2 3.4 and Ep3 6.2 subs per 1K views vs P86 0 and P83 0.3. Small numbers, but both episodes agree.
+ P86 faster gaps: TikTok full 44 (bar 36) and YT stayed 63.5 (bar 55) both met -> --pace 0.65 is now the default.
+Lost: drama TikTok bars (3s 54 vs 60; avg 14.8 met >=10; no viewer comment). Ep3 opening on a stranger ('I am your OTHER sister') held only 30% on YT: it needs earlier episodes to mean anything.
+DRAMA CHANGE (Ep4 + Ep5): first line + picture must make sense to someone who never saw the show (Ep4 'Brick proposed to a PHONE?!' photo; Ep5 'Give me my ring, or someone gets TOASTED'). New character and a 'ding'.
+ Pass: YT stayed >= 45% and subs >= 3 per 1K at ~14h; TikTok 3s >= 60.
+Drama check toward 12/14 (voiced Ep1-3, running): YT ~2.7K views, ~9 subs (~3.3/1K; Ep1 count from 12/9). All platforms ~5.6K views, ~1.6/1K (TikTok/IG gained 0).
+Tomorrow 12/11: P88 7:30 weight drop, drama-cast crossover (egg, brick, jelly), pace 0.65, hook 'EGG OR BRICK? / WHO SURVIVES?'. Pass: TikTok 3s >= 56 and YT stayed >= 63 at ~14h.
+
 ## 2026-12-09 (read ~11:05 PM ET). Posted: P83 7:30 AM (15h), P84 12:30 PM (10h), drama Ep.1 voiced P82 5:30 PM (5.5h). Plus P81 (12/8 9:30 PM, 25h).
 Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read.
 TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes): P82 drama 275 | 7.49 (13s) | 37% | 78/66/55/45/28 ; 1 || P84 270 | 6.74 | 33% | 81/68/61/53/28 ; 1
@@ -110,23 +127,7 @@ Tomorrow (12/5), all 3D, all hook 'CAN ANYTHING BEAT IT?': P67 12:30 control (eg
  Egg opens P66/67/69 (P59 repeat; materials differ in P68, so judge pace on retention shape only).
 Open: if 3D stays below 2D at 2s after two days, offer the user a 2D-look comparison. Bios still say 'guess the song' (needs user OK).
 
-## 2026-12-03 (read ~11:10 PM ET; first day of 'Which one survives?': P58 7:30, P59 12:30, P60 5:30, P61 9:30 [1.7h, not final; no YouTube])
-Sources: TikTok Studio, YouTube Studio, IG insights. Dashboard NOT read (browser navigation blocked by permission check). IG gives no retention/watch time on web.
-TikTok (age; views | avg watch | full | ret 1/2/3/5s/end %):
- P58 control (15.5h) 46 | 6.32s | 22% | 73/53/49/45/20 (distribution stuck, noise) ; P59 hook (10.5h) 281 | 6.19s | 34% | 83/65/60/48/32
- P60 four objects (5.5h, 9.6s) 271 | 5.00s | 19% | 75/57/47/35/17 ; P61 weight (1.7h) 638 | 4.77s | 32% | 78/61/55/38/28
- Biggest drop 0-1s (P59: 0-2s about even). Likes/1K 0 | 4 | 11 | 5. Shares, saves, followers 0.
- Ball baseline (P51, 1.6d, 762 views): 71/63/57/46/40. New format: better 1s, weaker end.
-YouTube (views | stayed | likes | subs): P58 (15h) 1.4K | 66.5% | 5 | 0 ; P59 (11h) 1.7K | 69.6% | 4 | 0 ; P60 (6h) 1.0K | 50% | 4 | +1. Ball videos stayed 57-61%.
-Instagram (views | viewers | likes): P58 494|192|1 ; P59 1,051|550|2 ; P60 335|138|1 ; P61 633|386|1 (1.7h). Above ball videos' usual 150-500. Saves/shares/follows 0.
-Comments: no viewer comments found on TikTok P58-61 (only ours). YT unresponded list empty on P58/P60; IG counts of 1 not opened (likely ours). YT older: song guesses and one question, no disputes.
-Yesterday rechecked (TikTok): P51 282->762 (40% reach end), P50 17->34, P53 164->245, P52 118->568. Rings remain discounted.
-3-day: P47 3,292, P48 3,043 (still growing). 6-7 day: P26 35,187 flat; 11/27 posts 36,315 / 13,018. Older retention not re-read.
-Followers: TikTok 40 | IG 17 | YT 55 (about flat).
-Won/lost: P59 best (1s 83, YT stayed 70%, most IG/YT views) but one sample and also fewest/most-contrasting objects: promising, not proven. Four objects weakest (end 17%, YT 50%): drop it. Slot/age differ.
-Next tests (one each vs control, 3 objects, press): (1) 'CAN ANYTHING BEAT IT?' repeat, pass TikTok 1s >=80 and YT stayed >=65; (2) weight drop repeat, pass full >=32% at 12h; (3) faster first crush (before 2s), pass 2s >=65.
-Also: TikTok and IG bios still say 'guess the song before the ball escapes': needs the user's OK to change.
-
 ## Older (rolled up)
+12/3: first 'Which one survives?' day: best 3-object press (YT stayed 70%); four objects weakest.
 11/27-12/2: ball-escape song videos. Watch-through was good, follows were the bottleneck (~0.3 per 1K); song-guess prompts drew the comments.
 Rings variant rejected by the user. Genre switched to 'Which one survives?' on 12/3.

@@ -120,11 +120,26 @@ def phone(mood, op=0):
     mouth(d, 300, 310, "smug", op)
     return im
 
+def toaster(mood, op=0, blink=0):
+    im, d = canvas()
+    legs(d, 215, 385, 630)
+    d.rounded_rectangle(P(490, 330, 560, 372), radius=14 * S, fill=(60, 60, 70), outline=INK, width=8 * S)   # lever
+    d.rounded_rectangle(P(80, 190, 520, 610), radius=110 * S, fill=(186, 196, 210), outline=INK, width=12 * S)
+    for x in (200, 340):                                                                                      # glowing slots
+        d.rounded_rectangle(P(x - 62, 162, x + 62, 222), radius=26 * S, fill=INK)
+        d.rounded_rectangle(P(x - 44, 180, x + 44, 202), radius=11 * S, fill=(255, 120, 40))
+    d.rounded_rectangle(P(118, 245, 158, 470), radius=20 * S, fill=(238, 243, 250))                           # chrome shine
+    d.rounded_rectangle(P(80, 540, 520, 610), radius=34 * S, fill=(70, 74, 88), outline=INK, width=10 * S)
+    d.ellipse(P(410, 555, 450, 595), fill=(255, 150, 60))
+    eyes(d, 300, 340, 80, "blink" if blink else mood)
+    mouth(d, 300, 450, mood, op)
+    return im
+
 CACHE = {}
 def sprite(kind, scale, **kw):
     key = (kind, round(scale, 3), tuple(sorted(kw.items())))
     if key not in CACHE:
-        im = {"egg": egg, "brick": brick, "phone": phone}[kind](**kw)
+        im = {"egg": egg, "brick": brick, "phone": phone, "toaster": toaster}[kind](**kw)
         CACHE[key] = im.resize((int(600 * scale), int(700 * scale)), Image.LANCZOS)
     return CACHE[key]
 

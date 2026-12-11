@@ -18,6 +18,7 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "sister": ("egg",   {"bow": (60, 140, 235)}, "SISTER",    (50, 110, 200), "af_nicole",  1.12),
     "third":  ("egg",   {"bow": (250, 190, 30)}, "???",       (150, 100, 10), "bf_emma",    0.98),
     "goldie": ("egg",   {"bow": (250, 190, 30)}, "GOLDIE",    (150, 100, 10), "bf_emma",    1.05),
+    "toaster": ("toaster", {},                   "TOASTER",   (180, 80, 20),  "bf_isabella", 0.95),
 }
 
 def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0):
@@ -49,7 +50,7 @@ def card(shot):
         d.polygon((300, 540, 360, 560, 375, 650, 320, 640), fill=(150, 156, 170), outline=C.INK)
     if shot.get("item") == "ring":      # close-up: a ring hanging from the yellow bow
         d.rectangle((40, 40, 860, 850), fill=(58, 30, 90))
-        put(im, spr("goldie", 1.45, "smug"), 450, 1080, shadow=False)
+        put(im, spr(shot.get("wearer", "goldie"), 1.45, "smug"), 450, 1080, shadow=False)
         d = ImageDraw.Draw(im)
         d.rectangle((0, 850, 900, 1000), fill=(250, 246, 238))
         d.ellipse((505, 225, 665, 385), outline=C.INK, width=36)
@@ -58,11 +59,35 @@ def card(shot):
         d.line((525, 205, 645, 205), fill=C.INK, width=5)
         for x, y, r in ((690, 150, 40), (480, 330, 28), (700, 340, 22)):
             d.polygon((x, y - r, x + r // 4, y - r // 4, x + r, y, x + r // 4, y + r // 4, x, y + r, x - r // 4, y + r // 4, x - r, y, x - r // 4, y - r // 4), fill=(255, 255, 255))
+    if shot.get("item") == "propose":   # night: Brick holds a ring up to Old Phone
+        d.rectangle((40, 40, 860, 850), fill=(36, 24, 74))
+        d.ellipse((120, 90, 220, 190), fill=(255, 236, 170))
+        d.rectangle((40, 690, 860, 850), fill=(40, 90, 60))
+        put(im, spr("brick", .66, "nervous"), 255, 835, shadow=False)
+        put(im, spr("phone", .72, "smug"), 665, 835, shadow=False)
+        d = ImageDraw.Draw(im)
+        d.ellipse((398, 470, 502, 574), outline=C.INK, width=28)
+        d.ellipse((404, 476, 496, 568), outline=(255, 205, 50), width=16)
+        d.polygon((450, 410, 490, 448, 450, 490, 410, 448), fill=(190, 240, 255), outline=C.INK)
+        for x, y, r in ((330, 230, 34), (480, 150, 50), (620, 250, 28)):
+            d.ellipse((x - r, y - r, x, y), fill=(255, 90, 130)); d.ellipse((x, y - r, x + r, y), fill=(255, 90, 130))
+            d.polygon((x - r, y - r // 2, x + r, y - r // 2, x, y + r), fill=(255, 90, 130))
+    if shot.get("item") == "engraving":  # huge ring with words cut into the band
+        d.rectangle((40, 40, 860, 850), fill=(24, 18, 44))
+        d.ellipse((90, 150, 810, 830), outline=C.INK, width=190)
+        d.ellipse((102, 162, 798, 818), outline=(255, 205, 50), width=166)
+        d.polygon((450, 55, 545, 140, 450, 225, 355, 140), fill=(190, 240, 255), outline=C.INK)
+        d.rounded_rectangle((130, 385, 770, 600), 30, fill=(255, 224, 110), outline=C.INK, width=8)
+        d.text((450, 445), "PROPERTY OF", font=C.font(62), fill=C.INK, anchor="mm")
+        d.text((450, 535), "TOASTER", font=C.font(100), fill=(180, 60, 20), anchor="mm")
     xs = {0: [], 1: [450], 2: [300, 620], 3: [210, 450, 690]}[len(who)]
     for w, x in zip(who, xs):
         put(im, spr(w, .72 if len(who) < 3 else .55, "happy"), x, 805 if len(who) < 3 else 780, shadow=False)
     d = ImageDraw.Draw(im)
-    d.text((450, 920), shot.get("label", "last night  11:47 PM"), font=C.font(54), fill=C.INK, anchor="mm")
+    if shot.get("numbers"):             # a big 1 2 3 right under the faces, for guess-who shots
+        for k, x in enumerate(xs): d.text((x, 920), str(k + 1), font=C.font(90), fill=C.INK, anchor="mm")
+    else:
+        d.text((450, 920), shot.get("label", "last night  11:47 PM"), font=C.font(54), fill=C.INK, anchor="mm")
     d.rectangle((0, 0, 899, 999), outline=C.INK, width=10)
     return im
 
@@ -148,6 +173,9 @@ def sfx(name):
         for k, (f, d) in enumerate(((233, .22), (220, .22), (196, .7))):
             t = x(d); ph = math.tau * np.cumsum(f * (1 + .02 * np.sin(math.tau * 6 * t) * (k == 2))) / SR
             mix(z, k * .24, (np.sin(ph) + .5 * np.sin(2 * ph) + .33 * np.sin(3 * ph)) * np.minimum(1, t / .03) * np.clip((d - t) / .08, 0, 1), .16)
+    elif name == "ding":                       # toaster lever pop and bell
+        mix(z, 0, noise(.06, 200, 2500) * np.exp(-x(.06) * 60), .6)
+        for f, g in ((2093, .3), (4186, .1), (5600, .06)): mix(z, .07, tone(f, 1.5, 3.2, 0), g)
     elif name == "crack":
         for at in sorted(rs.rand(14) * .45): mix(z, at, noise(.025, 1800, 9000) * np.exp(-x(.025) * 150), .55)
     else:

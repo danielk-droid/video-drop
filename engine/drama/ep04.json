@@ -1,0 +1,16 @@
+{"ep": 4, "part": 89, "shots": [
+ {"cam": "photo", "item": "propose", "label": "last week  9:02 PM", "who": "egg", "mood": "shock", "say": "Brick proposed to a PHONE?!", "sfx": [["boom", 0]], "pause": 0.15},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "nervous", "with_mood": "angry", "say": "That was practice! For you!"},
+ {"cam": "close", "who": "phone", "mood": "smug", "say": "Practice? You cried. Twice.", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "egg", "mood": "angry", "say": "And what did you say?"},
+ {"cam": "close", "who": "phone", "mood": "smug", "lead": 0.5, "say": "I said I would think about it.", "music": "off", "sfx": [["scratch", 0]], "pause": 0.4},
+ {"cam": "close", "who": "goldie", "mood": "smug", "say": "He never bought it. He dug it out of the dirt.", "set": "park", "sfx": [["whoosh", 0]]},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "nervous", "with_mood": "sad", "say": "It was free! I am very romantic.", "sfx": [["womp", -0.95]], "pause": 1.0},
+ {"cam": "close", "who": "sister", "mood": "sad", "tear": 1, "say": "Egg, do not put that ring on.", "music": "off", "sfx": [["heart", 0]], "pause": 0.3},
+ {"cam": "close", "who": "egg", "mood": "angry", "say": "Why? Because YOU want it?"},
+ {"cam": "close", "who": "sister", "mood": "nervous", "say": "Because of what is written inside.", "music": "off", "sfx": [["riser", -1.2]], "pause": 0.35},
+ {"cam": "photo", "item": "engraving", "label": "inside the ring", "music": "off", "sfx": [["boom", 0], ["sting", 0.15]], "pause": 1.5},
+ {"cam": "close", "who": "egg", "mood": "shock", "crack": true, "say": "Who is TOASTER?!", "sfx": [["gasp", 0]], "pause": 0.35},
+ {"cam": "close", "who": "brick", "mood": "nervous", "say": "Did anybody else hear that?", "music": "off", "sfx": [["ding", 0]], "lead": 1.0, "pause": 0.3},
+ {"cam": "silhouette", "who": "toaster", "set": "door", "lead": 1.2, "say": "Somebody has my ring.", "music": "off", "sfx": [["knock", 0], ["ding", -0.55]], "title": "WHO IS THAT?", "pause": 1.2}
+]}

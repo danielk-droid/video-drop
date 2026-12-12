@@ -1,5 +1,17 @@
 # Daily reviews (newest first)
 
+## 2026-12-11 (read ~9:20 PM ET). Posted: P88 7:30 AM (14h), Ep.4 P89 12:30 PM (9h), Ep.5 P90 5:30 PM (4h, not final). Plus 12/10 posts rechecked.
+Sources: TikTok Studio (content list + Ep.4 analytics page), YouTube Studio Shorts list (views only), IG profile (views not loaded). Dashboard and per-video YT retention not read this run (kept light).
+TikTok (views): P88 0 (never distributed, like Ep.3 with 2) ; Ep.4 147 | avg 10.8s (31s) | full 16.6% | 0 followers | 100% For You ; Ep.5 34 at 4h ; Ep.2 134.
+YouTube (views): P88 1,201 (14h) ; Ep.4 570 (9h) ; Ep.5 964 (4h) ; Ep.3 919 ; Ep.2 894 ; P86 1,477 ; P83 3,400 ; Ep.1 P82 1,206. Subs per video not read.
+Followers: IG 17 (flat; bio still says 'Guess the song'). TikTok and YouTube not read.
+Comments: no real viewer comments seen (TikTok counts of 1 are our first comments). Vote test starts with tonight's last episode.
+Won: nothing clear. Drama YouTube views are on par with the regular videos (570-964 vs 1.2-1.5K at younger ages).
+Lost: TikTok distribution is the problem: P88 0 and Ep.3 2 views mean 2 of the last 5 TikTok posts never reached anyone. Cause unclear (no content flag visible). Ep.4 held 10.8s avg, above the 10s bar, but full-watch only 16.6%.
+DRAMA CHANGE (Ep.6 + Ep.7): Ep.6 opens on 'The Toaster says she is MY mom' (a stranger understands), delivers the proof/hum, then a turn: Old Phone sent Brick to dig. Ep.7 ends on the A/B vote (README). New: a toast message, a hum. Sfx on every joke.
+ Pass: TikTok avg watch >= 10s on both, any viewer comment on Ep.7 (A or B), YT 12h views >= 900.
+Tomorrow 12/12: P91 7:30 regular; Ep.6 (P92) 12:30; Ep.7 (P93) 5:30 with vote.
+
 ## 2026-12-10 (read ~9:15 PM ET). Posted: P86 7:30 AM press fast (14h), drama Ep.2 P85 12:30 PM (9h), Ep.3 P87 5:30 PM (4h, not final). Plus 12/9 posts rechecked.
 Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid + reel pages (views, comments). Dashboard not read.
 TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes): P86 174 | 5.25 (6s) | 44% | 79/60/56/50/39 ; 2 || Ep2 78 | 14.8 (33s) | 15% | 76/63/54/44/7 (8s 34, 16s 22, 24s 11) ; 0

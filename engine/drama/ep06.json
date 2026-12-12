@@ -1,0 +1,14 @@
+{"ep": 6, "part": 92, "shots": [
+ {"cam": "close", "who": "egg", "mood": "shock", "crack": true, "set": "door", "say": "The TOASTER says she is my MOM!", "music": "off", "sfx": [["boom", 0]], "pause": 0.2},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "smug", "with_mood": "shock", "say": "To be fair, she is very warm.", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "phone", "mood": "smug", "say": "Fact check: I have no record of any toaster mother.", "sfx": [["womp", -0.9]], "pause": 0.6},
+ {"cam": "close", "who": "toaster", "mood": "sad", "say": "I do not need records. Ask what I hummed every night.", "music": "soft", "pause": 0.4},
+ {"cam": "close", "who": "toaster", "mood": "happy", "lead": 0.5, "say": "Mmm, mmm, mm, mmm, ding.", "music": "off", "sfx": [["ding", -0.5], ["sparkle", 0.3]], "pause": 0.8},
+ {"cam": "close", "who": "egg", "mood": "happy", "tear": 1, "say": "I KNOW that song. I have always known it.", "music": "soft", "sfx": [["heart", 0]], "pause": 0.4},
+ {"cam": "close", "who": "sister", "mood": "angry", "say": "Anyone can hum! Why was her ring buried in a box?", "music": "off", "sfx": [["scratch", 0]], "pause": 0.4},
+ {"cam": "close", "who": "toaster", "mood": "nervous", "say": "I buried it so nobody could find it. Somebody did.", "sfx": [["riser", -1.0]], "pause": 0.5},
+ {"cam": "two", "who": "brick", "with": "goldie", "mood": "nervous", "with_mood": "angry", "say": "Why is everyone looking at me?", "sfx": [["gasp", 0]]},
+ {"cam": "close", "who": "toaster", "mood": "angry", "say": "Brick. Tell them who told you where to dig.", "music": "off", "sfx": [["sting", 0]], "pause": 0.6},
+ {"cam": "close", "who": "brick", "mood": "nervous", "lead": 0.4, "say": "...Old Phone drew me a map.", "sfx": [["womp", 0.2]], "pause": 0.7},
+ {"cam": "close", "who": "phone", "mood": "smug", "lead": 0.8, "say": "Surprise.", "title": "OLD PHONE?!", "music": "off", "sfx": [["boom", 0], ["ding", 0.3]], "pause": 1.4}
+]}

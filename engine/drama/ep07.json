@@ -1,13 +1,197 @@
-{"ep": 7, "part": 93, "shots": [
- {"cam": "close", "who": "phone", "mood": "smug", "set": "door", "say": "Fine. I told Brick where to dig up the ring.", "music": "off", "sfx": [["scratch", 0], ["boom", 0.1]], "pause": 0.3},
- {"cam": "close", "who": "egg", "mood": "angry", "say": "You KNEW about the ring?!", "sfx": [["gasp", 0]]},
- {"cam": "close", "who": "phone", "mood": "smug", "say": "I know everything. It is literally my job.", "sfx": [["rimshot", -0.85]], "pause": 0.9},
- {"cam": "close", "who": "toaster", "mood": "sad", "say": "I asked him. Mom could not come herself.", "music": "soft", "pause": 0.4},
- {"cam": "close", "who": "goldie", "mood": "shock", "say": "Wait. Are you Mom, or Mom's friend?", "music": "off", "sfx": [["sting", 0]], "pause": 0.4},
- {"cam": "close", "who": "toaster", "mood": "happy", "lead": 0.4, "say": "Let me show you. Look at this toast.", "sfx": [["ding", 0], ["whoosh", 0.3]], "pause": 0.6},
- {"cam": "close", "who": "egg", "mood": "shock", "crack": true, "say": "It says MOM. In burnt letters.", "sfx": [["sparkle", 0]], "pause": 0.5},
- {"cam": "close", "who": "sister", "mood": "angry", "say": "A toaster can burn any word it wants!", "music": "off", "sfx": [["scratch", 0]], "pause": 0.4},
- {"cam": "two", "who": "brick", "with": "goldie", "mood": "smug", "with_mood": "nervous", "say": "I say we ask the toast.", "sfx": [["rimshot", -0.85]], "pause": 0.9},
- {"cam": "close", "who": "toaster", "mood": "sad", "tear": 1, "say": "I would never lie to my eggs.", "music": "soft", "sfx": [["heart", 0]], "pause": 0.6},
- {"cam": "close", "who": "phone", "mood": "smug", "lead": 0.6, "say": "A: she really is Mom. B: it's a trick. You decide.", "title": "A or B?", "music": "off", "sfx": [["riser", -1.2], ["boom", 0]], "pause": 1.6}
-]}
+{
+ "ep": 7,
+ "part": 93,
+ "auto": false,
+ "shots": [
+  {
+   "cam": "photo",
+   "item": "ring",
+   "label": "Mom's ring",
+   "who": "egg",
+   "mood": "shock",
+   "say": "Mom's letter says this ring OPENS.",
+   "music": "off",
+   "sfx": [
+    [
+     "boom",
+     0
+    ],
+    [
+     "sparkle",
+     0.3
+    ]
+   ],
+   "pause": 0.4,
+   "wearer": "egg"
+  },
+  {
+   "cam": "two",
+   "who": "brick",
+   "with": "egg",
+   "mood": "smug",
+   "with_mood": "nervous",
+   "say": "You are welcome. I dug it out of the dirt.",
+   "music": "tense",
+   "sfx": [
+    [
+     "bonk",
+     0.4
+    ],
+    [
+     "rimshot",
+     -0.85
+    ]
+   ],
+   "pause": 0.9
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "nervous",
+   "say": "Okay. Everybody quiet. Twisting it now.",
+   "music": "off",
+   "sfx": [
+    [
+     "tick",
+     0.9
+    ],
+    [
+     "tick",
+     1.3
+    ],
+    [
+     "riser",
+     -1.1
+    ]
+   ],
+   "pause": 0.6
+  },
+  {
+   "cam": "photo",
+   "item": "ring",
+   "label": "a tiny note inside",
+   "who": "goldie",
+   "mood": "shock",
+   "say": "It says: Park at sunrise. Or the old farm.",
+   "music": "off",
+   "sfx": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "sting",
+     0.2
+    ]
+   ],
+   "pause": 0.7,
+   "wearer": "egg"
+  },
+  {
+   "cam": "close",
+   "who": "sister",
+   "mood": "angry",
+   "say": "Two places? Mom could not pick one?",
+   "sfx": [
+    [
+     "slide_down",
+     0.3
+    ]
+   ],
+   "pause": 0.4
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "nervous",
+   "say": "Mom wrote both. One is real. One is not.",
+   "music": "tense",
+   "sfx": [
+    [
+     "heart",
+     0.3
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "close",
+   "who": "goldie",
+   "mood": "nervous",
+   "say": "How do we know which one?",
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "phone",
+   "mood": "smug",
+   "lead": 0.4,
+   "say": "I know. And I am not telling.",
+   "sfx": [
+    [
+     "womp",
+     -0.8
+    ],
+    [
+     "ding",
+     0.8
+    ]
+   ],
+   "pause": 0.8
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "angry",
+   "say": "Then we go. All of us. Together.",
+   "music": "soft",
+   "sfx": [
+    [
+     "sparkle",
+     0.2
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "two",
+   "who": "brick",
+   "with": "toaster",
+   "mood": "nervous",
+   "with_mood": "happy",
+   "say": "Can we bring snacks?",
+   "music": "soft",
+   "sfx": [
+    [
+     "boing",
+     0.3
+    ],
+    [
+     "rimshot",
+     -0.85
+    ]
+   ],
+   "pause": 0.9
+  },
+  {
+   "cam": "close",
+   "who": "phone",
+   "mood": "smug",
+   "lead": 0.5,
+   "say": "A: the park at sunrise. B: the old farm. You decide.",
+   "title": "A or B?",
+   "music": "off",
+   "sfx": [
+    [
+     "riser",
+     -1.2
+    ],
+    [
+     "boom",
+     0
+    ]
+   ],
+   "pause": 1.6
+  }
+ ]
+}

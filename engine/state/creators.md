@@ -35,3 +35,6 @@ Guesses: hashu captions state the situation in plain words then ask 'Would you..
 ## 2026-12-11 ~9:12 PM ET. Free credit, no charge seen.
 Measured: viral_fruitdrama fruit soap 8.2M plays (101s, 10/23) and 1.4M (87s); clipperke254 'Will it overflow' 6.8M (was 5.8M) and 3.8M; nexusboxlab crusher 14.4M; hashu_clips animated stories 253K-473K (94-106s); anthrocat.drama 22-58K (63-68s).
 Guess: fruit-soap hits are 90-100s with almost no caption text; the story, not the hook line, carries it. Not copying anything.
+
+## How to use this file (rule added 2026-12-12 at the user's request)
+Run the creator watch BEFORE writing the day's episodes. Write 2 lines at the top of the night's entry: 'Story lesson: ...' and 'Applied: ...' (what in tomorrow's scripts came from it). The scraper gives numbers and captions only; see drama/STORY_CRAFT.md.

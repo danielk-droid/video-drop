@@ -137,10 +137,48 @@ def mix(buf, at, sig, g=1.0):
     i = max(0, int(at * SR)); m = min(len(sig), len(buf) - i)
     if m > 0: buf[i:i + m] += sig[:m] * g
 
+SFX_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sfx")
+
+def sample(name):
+    """real recorded clip engine/drama/sfx/<name>.wav (mono or stereo, any rate) overrides the synthesized sound"""
+    p = os.path.join(SFX_DIR, name + ".wav")
+    if not os.path.exists(p): return None
+    from scipy.io import wavfile
+    from scipy.signal import resample_poly
+    sr, d = wavfile.read(p); d = d.astype(np.float32)
+    if d.ndim > 1: d = d.mean(1)
+    d /= max(1.0, float(np.abs(d).max()))
+    if sr != SR: g = math.gcd(int(sr), SR); d = resample_poly(d, SR // g, int(sr) // g)
+    return d * .8
+
 def sfx(name):
+    smp = sample(name)
+    if smp is not None: return smp
     z = np.zeros(int(2.2 * SR))
     x = lambda d: np.arange(int(d * SR)) / SR
-    if name == "whoosh":
+    if name == "bonk":                          # wooden-hollow head bonk
+        t = x(.35); mix(z, 0, np.sin(math.tau * np.cumsum(260 * np.exp(-t * 9) + 90) / SR) * np.exp(-t * 11), .9)
+        mix(z, 0, noise(.04, 800, 3500) * np.exp(-x(.04) * 90), .4)
+    elif name == "boing":                       # springy wobble
+        t = x(.7); mix(z, 0, np.sin(math.tau * np.cumsum(180 + 140 * np.sin(math.tau * 11 * t) * np.exp(-t * 4) + 60 * np.exp(-t * 3)) / SR) * np.exp(-t * 4), .5)
+    elif name == "thud":
+        t = x(.4); mix(z, 0, np.sin(math.tau * np.cumsum(90 * np.exp(-t * 7) + 40) / SR) * np.exp(-t * 9), .95)
+        mix(z, 0, noise(.12, 80, 900) * np.exp(-x(.12) * 40), .35)
+    elif name == "slide_up":                    # slide whistle up (surprise)
+        t = x(.45); mix(z, 0, np.sin(math.tau * np.cumsum(500 + 1700 * (t / .45) ** 1.5) / SR) * np.minimum(1, t / .02) * np.clip((.45 - t) / .05, 0, 1), .22)
+    elif name == "slide_down":                  # slide whistle down (let-down, lighter than womp)
+        t = x(.6); mix(z, 0, np.sin(math.tau * np.cumsum(2000 - 1600 * (t / .6) ** .8) / SR) * np.minimum(1, t / .02) * np.clip((.6 - t) / .08, 0, 1), .22)
+    elif name == "squeak":
+        t = x(.18); mix(z, 0, np.sin(math.tau * np.cumsum(1800 + 900 * t / .18) / SR) * np.exp(-t * 10), .25)
+    elif name == "clunk":                       # toaster lever down
+        mix(z, 0, tone(110, .18, 22, .6), .8); mix(z, .02, noise(.05, 500, 4000) * np.exp(-x(.05) * 70), .5)
+        mix(z, .11, tone(70, .2, 18), .6)
+    elif name == "spring":                      # toast popping up: clack then boing
+        mix(z, 0, noise(.03, 1500, 7000) * np.exp(-x(.03) * 120), .6)
+        t = x(.5); mix(z, .02, np.sin(math.tau * np.cumsum(300 + 120 * np.sin(math.tau * 16 * t) * np.exp(-t * 7)) / SR) * np.exp(-t * 7), .35)
+    elif name == "tick":
+        mix(z, 0, noise(.02, 2500, 8000) * np.exp(-x(.02) * 160), .5)
+    elif name == "whoosh":
         t = x(.28); mix(z, 0, noise(.28, 400, 5000) * np.sin(math.pi * t / .28) ** 3, .22)
     elif name == "pop":
         t = x(.09); mix(z, 0, np.sin(math.tau * np.cumsum(500 + 5000 * t) / SR) * np.exp(-t * 45), .22)
@@ -306,12 +344,13 @@ def build(spec, out):
 
     n = int(dur * SR) + 1
     voice, fx = np.zeros(n), np.zeros(n)
+    auto = spec.get("auto", True)          # "auto": false = no automatic pop/whoosh/shutter, only the sounds written in each shot
     for i, s in enumerate(shots):
         if s["audio"] is not None:
             mix(voice, s["start"] + s["lead"], s["audio"])
-            mix(fx, s["start"] + s["lead"], sfx("pop"), .6)
-        if i: mix(fx, s["start"] - .1, sfx("whoosh"))
-        if s["cam"] == "photo": mix(fx, s["start"], sfx("shutter"))
+            if auto: mix(fx, s["start"] + s["lead"], sfx("pop"), .6)
+        if i and auto: mix(fx, s["start"] - .1, sfx("whoosh"))
+        if s["cam"] == "photo" and auto: mix(fx, s["start"], sfx("shutter"))
         if s.get("crack"): mix(fx, s["start"], sfx("crack"))
         for name, at in s.get("sfx", []):          # at < 0 counts back from the end of the shot
             mix(fx, (s["start"] if at >= 0 else s["end"]) + at, sfx(name))

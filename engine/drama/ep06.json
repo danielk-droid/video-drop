@@ -1,14 +1,218 @@
-{"ep": 6, "part": 92, "shots": [
- {"cam": "close", "who": "egg", "mood": "shock", "crack": true, "set": "door", "say": "The TOASTER says she is my MOM!", "music": "off", "sfx": [["boom", 0]], "pause": 0.2},
- {"cam": "two", "who": "brick", "with": "egg", "mood": "smug", "with_mood": "shock", "say": "To be fair, she is very warm.", "sfx": [["rimshot", -0.85]], "pause": 0.9},
- {"cam": "close", "who": "phone", "mood": "smug", "say": "Fact check: I have no record of any toaster mother.", "sfx": [["womp", -0.9]], "pause": 0.6},
- {"cam": "close", "who": "toaster", "mood": "sad", "say": "I do not need records. Ask what I hummed every night.", "music": "soft", "pause": 0.4},
- {"cam": "close", "who": "toaster", "mood": "happy", "lead": 0.5, "say": "Mmm, mmm, mm, mmm, ding.", "music": "off", "sfx": [["ding", -0.5], ["sparkle", 0.3]], "pause": 0.8},
- {"cam": "close", "who": "egg", "mood": "happy", "tear": 1, "say": "I KNOW that song. I have always known it.", "music": "soft", "sfx": [["heart", 0]], "pause": 0.4},
- {"cam": "close", "who": "sister", "mood": "angry", "say": "Anyone can hum! Why was her ring buried in a box?", "music": "off", "sfx": [["scratch", 0]], "pause": 0.4},
- {"cam": "close", "who": "toaster", "mood": "nervous", "say": "I buried it so nobody could find it. Somebody did.", "sfx": [["riser", -1.0]], "pause": 0.5},
- {"cam": "two", "who": "brick", "with": "goldie", "mood": "nervous", "with_mood": "angry", "say": "Why is everyone looking at me?", "sfx": [["gasp", 0]]},
- {"cam": "close", "who": "toaster", "mood": "angry", "say": "Brick. Tell them who told you where to dig.", "music": "off", "sfx": [["sting", 0]], "pause": 0.6},
- {"cam": "close", "who": "brick", "mood": "nervous", "lead": 0.4, "say": "...Old Phone drew me a map.", "sfx": [["womp", 0.2]], "pause": 0.7},
- {"cam": "close", "who": "phone", "mood": "smug", "lead": 0.8, "say": "Surprise.", "title": "OLD PHONE?!", "music": "off", "sfx": [["boom", 0], ["ding", 0.3]], "pause": 1.4}
-]}
+{
+ "ep": 6,
+ "part": 92,
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "angry",
+   "set": "door",
+   "say": "The Toaster says she is my MOM. Prove it!",
+   "music": "off",
+   "sfx": [
+    [
+     "boom",
+     0
+    ],
+    [
+     "whoosh",
+     0.05
+    ]
+   ],
+   "pause": 0.2
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "happy",
+   "say": "Easy. Turn around and look at your back.",
+   "sfx": [
+    [
+     "clunk",
+     0.05
+    ],
+    [
+     "ding",
+     0.9
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "shock",
+   "say": "A little brown spot?!",
+   "sfx": [
+    [
+     "slide_up",
+     0
+    ],
+    [
+     "gasp",
+     0.1
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "two",
+   "who": "goldie",
+   "with": "sister",
+   "mood": "happy",
+   "with_mood": "shock",
+   "say": "I have one too! Shaped like a heart!",
+   "sfx": [
+    [
+     "squeak",
+     0
+    ],
+    [
+     "sparkle",
+     0.3
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "sad",
+   "say": "Every egg I kept warm gets one. Three slots. Three eggs.",
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "two",
+   "who": "brick",
+   "with": "phone",
+   "mood": "happy",
+   "with_mood": "smug",
+   "say": "I have a brown spot too!",
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0
+    ]
+   ],
+   "pause": 0.2
+  },
+  {
+   "cam": "close",
+   "who": "phone",
+   "mood": "smug",
+   "say": "That is rust, Brick.",
+   "sfx": [
+    [
+     "rimshot",
+     -0.85
+    ],
+    [
+     "thud",
+     0.1
+    ]
+   ],
+   "pause": 0.9
+  },
+  {
+   "cam": "close",
+   "who": "phone",
+   "mood": "smug",
+   "lead": 0.4,
+   "say": "A spot proves she kept you warm. It does not prove she is your mother.",
+   "music": "off",
+   "sfx": [
+    [
+     "scratch",
+     0
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "sad",
+   "tear": 1,
+   "lead": 0.5,
+   "say": "He is right. I did not lay you. I raised you.",
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ]
+   ],
+   "pause": 0.7
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "sad",
+   "tear": 1,
+   "say": "Then where is my real mom?",
+   "music": "soft",
+   "pause": 0.5
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "nervous",
+   "say": "She left a letter in my crumb tray. It says, open when they ask.",
+   "music": "tense",
+   "sfx": [
+    [
+     "spring",
+     0.1
+    ],
+    [
+     "sparkle",
+     0.9
+    ]
+   ],
+   "pause": 0.4
+  },
+  {
+   "cam": "close",
+   "who": "sister",
+   "mood": "nervous",
+   "say": "It says the ring opens.",
+   "music": "off",
+   "sfx": [
+    [
+     "sting",
+     0.0
+    ]
+   ],
+   "pause": 0.8
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "shock",
+   "crack": true,
+   "say": "The RING opens?!",
+   "title": "IT OPENS?!",
+   "music": "off",
+   "sfx": [
+    [
+     "boom",
+     0
+    ],
+    [
+     "ding",
+     0.3
+    ]
+   ],
+   "pause": 1.5
+  }
+ ]
+}

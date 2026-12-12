@@ -1,5 +1,7 @@
 # Mini drama: object soap opera
 
+READ engine/drama/STORY_CRAFT.md FIRST (story rules, viral-creator lessons, sound rules). Episodes use "auto": false (only hand-placed sounds).
+
 Cast: Egg (dating Brick), Brick (hiding things), Old Phone (knows everything), Sister (Egg's sister, blue bow), Goldie (Egg's other sister, yellow bow; cast key `goldie`), Toaster (warm, scary at first; kept the three eggs warm on hatch day; cast key `toaster`).
 Each episode follows from the last one, has a new turn about every 8 seconds, ends on a cliffhanger, and is 30-60 s from Ep. 2 on. The surprise comes in the first second, and the first line + picture must make sense to someone who never saw the show (12/10 data: a stranger-dependent opener held only 30% on YouTube).
 Daily mix (12/8 evening): 1 regular video 7:30 AM, 2 drama episodes 12:30 and 5:30 PM, in story order.
@@ -45,6 +47,6 @@ Caption: `<hook line> Ep. N | Part P #drama #animation #story #fyp`
 - Ep. 3 (Part 87, posts 2026-12-10 5:30): The visitor is Goldie, who rolled off the table on hatch day. Brick says the box had her address and he found her for Egg. The ring is missing; it is hanging on Goldie's bow. Goldie: "Ask Brick who he gave it to FIRST." Brick sweats.
 - Ep. 4 (Part 89, posts 2026-12-11 12:30): Brick practised proposing on Old Phone ("I would think about it"). Goldie: he dug the ring out of the dirt. Sister: don't put it on. Engraved inside: PROPERTY OF TOASTER. A ding; Toaster at the door: "Somebody has my ring."
 - Ep. 5 (Part 90, posts 2026-12-11 5:30): "Give me my ring or someone gets TOASTED." Guess which sister has it: Sister took it to protect Egg. Egg: "Take ME." Toaster: "Who do you think kept you warm on hatch day?" Egg: "MOM?!"
-- Ep. 6 (Part 92, posts 2026-12-12 12:30): "The TOASTER says she is my MOM!" Phone: no record. Toaster hums (ding); Egg knows the song. Sister: anyone can hum, why was the ring buried? Toaster buried it so nobody could find it. Brick: Old Phone drew him a map. Phone: "Surprise."
-- Ep. 7 (Part 93, posts 2026-12-12 5:30, VOTE): Phone admits it; Toaster asked him because Mom could not come herself. Goldie: Mom, or Mom's friend? Toaster pops a toast that says MOM. Sister: a toaster can burn any word. Ends on the vote: A: she really is Mom. B: it's a trick.
-- Next (Ep. 8): follow the winning vote (count real comments; say so in the first line or caption only if there is a clear winner). If A: where Mom is and why she could not come. If B: who really sent the Toaster. Open on a line a first-time viewer understands.
+- Ep. 6 (Part 92, posts 2026-12-12 12:30; rewritten 12/12 for clarity): Egg: "The Toaster says she is my MOM. Prove it!" Toaster: look at your back; a brown spot. Goldie and Sister have one too (three slots, three eggs); Brick's is rust. Phone: a spot proves she kept them warm, not that she is their mother. Toaster: "I did not lay you. I raised you." Egg: where is my real mom? Toaster: a letter in her crumb tray says the ring opens.
+- Ep. 7 (Part 93, posts 2026-12-12 5:30, VOTE): The ring opens and holds a tiny note: "Park at sunrise. Or the old farm." Toaster: Mom wrote both, one is real. Phone knows and will not tell. Egg: we go together. Brick asks for snacks. Vote: A: the park at sunrise. B: the old farm.
+- Next (Ep. 8): follow the winning vote (count real comments; say so in the first line or caption only if there is a clear winner). A = the park at sunrise, B = the old farm: the winner is where they go; Mom is there (or a clue to her). Open on a line a first-time viewer understands.

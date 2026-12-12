@@ -31,3 +31,7 @@ Guesses: hashu hooks are one suspicious-behaviour sentence plus a question to th
 ## 2026-12-10 ~9:13 PM ET (gains since last night, ~22h). Free credit, one run.
 Measured: clipperke254 'Will it overflow?' 6.1M -> 6.3M (48s) ; 'splitting until it overflows' 3.4M -> 3.6M (50s) ; viral_fruitdrama 7.8M -> 8.0M (101s) ; hashu_clips 466K -> 471K (106s), 'She Watched His Feet' 251K -> 253K (94s) ; nexusboxlab 14.2M -> 14.3M ; anthrocat.drama flat (57K, 23K). No new uploads in the 5 profiles.
 Guesses: hashu captions state the situation in plain words then ask 'Would you...?': usable for our first comments.
+
+## 2026-12-11 ~9:12 PM ET. Free credit, no charge seen.
+Measured: viral_fruitdrama fruit soap 8.2M plays (101s, 10/23) and 1.4M (87s); clipperke254 'Will it overflow' 6.8M (was 5.8M) and 3.8M; nexusboxlab crusher 14.4M; hashu_clips animated stories 253K-473K (94-106s); anthrocat.drama 22-58K (63-68s).
+Guess: fruit-soap hits are 90-100s with almost no caption text; the story, not the hook line, carries it. Not copying anything.

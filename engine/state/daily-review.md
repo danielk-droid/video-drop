@@ -1,5 +1,21 @@
 # Daily reviews (newest first)
 
+## 2026-12-12 (read ~9:15 PM ET). Posted: P91 7:30 AM (14h), Ep.6 P92 12:30 PM (9h), Ep.7 P93 5:30 PM (4h, not final). 12/11 rechecked.
+Sources: TikTok Studio (list + analytics pages), YouTube Studio (list + per-video), IG reels grid. Comments read on TikTok/IG/YT. Dashboard not read.
+TikTok (views | avg s | full | ret 1/2/3/5s %; likes): P91 548 | 6.64 (6s) | 55% | 87/76/72/53 ; 2 || Ep6 147 | 21.8 (37s) | 7.1% | 74/56/48/40 (8s 36, 16s 20, end 5) ; 2
+ Ep7 64 (4h) | 5.4 (33s) | 2.8% | 78/63/45/26 (8s 16). Recheck: Ep4 182, Ep5 35, P88 still 0, Ep3 2.
+YouTube (views | stayed | likes | subs): P91 2.9K (14h) | 68.1% | 4 | 0 || P88 1.2K | 56.0% | 2 | 0 || Ep5 1.0K | 61.9% | 14 | +1 || Ep4 603 | 42.9% | 7 | 0. Subs 78.
+ !! Ep.6 and Ep.7 are PRIVATE on YouTube (uploaded, never scheduled, after the 12/12 rewrite). Not changed; user's call.
+IG views: Ep6 1,603 (18 likes) | P91 251 | Ep5 201 | Ep4 140 | Ep7 139 (4h). Followers: IG 17, TikTok 38 (both flat; IG bio still says 'Guess the song').
+Comments: ZERO real viewer comments (ours only). Ep.7 vote: 0 answers on TikTok and IG; YouTube not public.
+Won: P91 roller + egg: best regular video of the 2D run on TikTok (3s 72, full 55) and YT stayed (68.1; bar 63 met).
+ Ep6 opener 'The Toaster says she is my MOM' beat the Ep7 opener ('this ring OPENS'): TikTok avg watch 21.8s vs 5.4s, IG views 1,603 vs 139 (Ep7 younger).
+Guess (small sample): a claim or threat with conflict in line 1 works; an object or letter opener does not (Ep4 photo opener YT 42.9 vs Ep5 threat 61.9).
+Pass bars 12/12: TikTok avg >= 10s: Ep6 pass, Ep7 fail; viewer comment on vote: fail so far; YT 12h views: untestable (private).
+DRAMA CHANGE (Ep8 + Ep9): line 1 states the conflict cold ('A TOASTER raised me. Today I meet my real mom!' / 'Mom laid ONE egg. There are THREE of us!'); new Mama Hen, sunrise set, cluck/birds sfx; one dilemma + vote (farm or sisters).
+ Pass: TikTok 3s >= 55 and avg >= 10s on both, YT stayed >= 55, any real vote on Ep9.
+Tomorrow 12/13: P94 7:30 roller with FOUR objects (brick, egg, rubber ball, ice). One change: 3 -> 4. Pass: TikTok 3s >= 70 and YT stayed >= 65 at ~14h.
+
 ## 2026-12-11 (read ~9:20 PM ET). Posted: P88 7:30 AM (14h), Ep.4 P89 12:30 PM (9h), Ep.5 P90 5:30 PM (4h, not final). Plus 12/10 posts rechecked.
 Sources: TikTok Studio (content list + Ep.4 analytics page), YouTube Studio Shorts list (views only), IG profile (views not loaded). Dashboard and per-video YT retention not read this run (kept light).
 TikTok (views): P88 0 (never distributed, like Ep.3 with 2) ; Ep.4 147 | avg 10.8s (31s) | full 16.6% | 0 followers | 100% For You ; Ep.5 34 at 4h ; Ep.2 134.
@@ -99,47 +115,8 @@ Tomorrow 12/7 (P74-77, 2D, one change each; P75 12:30 = control, hook CAN ANYTHI
  P73 (faster gaps) goes live 9:30 PM tonight: judge next review vs P72 (TikTok full >= P72 +5 pts).
 Avoid: countdown on YouTube.
 
-## 2026-12-05 (read ~9:15 PM ET). Nothing was posted today (P67-69 drafts never approved). Reviewed yesterday: P62 (38h), P63 (33h), P64 (28h), P65 (23h)
-Sources: TikTok Studio insight data, YouTube Studio, IG grid, dashboard (stale: last sync 06:10Z). Not read: IG insights/retention, YT 1/2/3/5s points.
-TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes/1K; shares, follows 0):
- P62 193 | 4.51 | 25% | 73/49/43/35/27 ; 21 || P63 933 | 6.49 | 52% | 85/73/69/60/53 ; 3 (1 save)
- P64 200 | 5.04 | 28% | 73/52/47/31/23 ; 15 || P65 202 | 5.11 | 32% | 75/56/51/36/32 ; 5
- Biggest drop 0-1s (P63 15 pts, others 25-27). P63 traffic 76% Search (others 95%+ For You): its retention is a different audience, not proof of a better video.
-YouTube (views | stayed | avg % viewed | likes): P62 8,226 | 67.0 | 151 | 16 ; P63 9.2-11.7K (still climbing) | 60.6 | 206 | 29, +1 sub ; P64 2,802 | 63.3 | 151 | 8.
- Recheck: P59 (2.4d) 31,921 | 75.6 | 124 | 41 likes ; P58 9,084 ; P60 5,256 ; P50 (3d) 1,732, stayed 56.1. 7-day: P35 10,237 flat (dashboard, retention not re-read).
-Instagram views: P62 523 | P63 915 | P64 242 | P65 210 ; older P59 1,065, P61 2,227.
-Followers: TikTok 40 (flat) | IG 17 (flat) | YT 66 (+2). Too small to credit a video.
-Comments (real): YT '3.' on P60 (viewer playing the pick), 'Where is the nokia' on P59; older ball videos: song guesses, 'make a circle'. TikTok P58-65: only our own. No disputes/spam.
-Won: 'CAN ANYTHING BEAT IT?' videos (P59, P63) are the top two on YT; the survive format beats the last ball videos (YT 3-5K at 3-5d). P62 'Only one survives' also did 8.2K, so hook credit is unproven.
-Weaker: P64 weight drop on YT and IG (5:30 slot, 5h younger): unclear, but rest it tomorrow. 3D vs 2D: unclear; 3D is dropped anyway (cost).
-Not tested: P66 (never uploaded) and P67-69 (not published): countdown, phone, faster pace carry to tomorrow. Not counted against the ideas.
-Tomorrow 12/6, 2D new look, press, hook 'CAN ANYTHING BEAT IT?', P72 5:30 = control (jelly, ice, wood). One change each (line-ups also differ, so rough):
- P70 7:30 old-phone survivor (viewer request). Pass: YT stayed >=65 at 12h or any object comment.
- P71 12:30 3s countdown (user's idea; 10.3s). Pass: YT stayed >=65, TikTok still-watching at 5s >=41 (2s of the main clip), any pick comment.
- P73 9:30 faster gaps --pace 0.65 (TikTok+IG). Pass: TikTok full >= P72 +5 pts at equal age.
-
-## 2026-12-04 (read ~11:55 PM ET; P62 7:30 [16h], P63 12:30 [11h], P64 5:30 [6h], P65 9:30 [2h, not final]; first 3D day) + 12/3 recheck
-Sources: TikTok Studio (+insight data), YouTube Studio, IG grid/posts, dashboard (IG/TikTok synced 19:06Z). Not read: IG insights screens, YT 1/2/3/5s points.
-TikTok (views | avg watch | full | ret 1/2/3/5s/end %; likes/1K; shares/saves/follows all 0; biggest drop 0-1s, then 1-2s):
- P62 189 | 4.53 | 25% | 73/49/42/35/27 ; 21 || P63 207 | 5.26 | 30% | 76/56/52/41/32 ; 0
- P64 196 | 5.08 | 28% | 73/52/47/31/23 ; 15 || P65 197 | 5.04 | 32% | 75/56/51/36/32 ; 5
- 12/3 now: P58(40h) 51 25% 73/54/51/43/21 | P59(35h) 291 33% 83/65/60/48/31 | P60(30h) 281 18% 75/57/47/36/16 | P61(26h) 840 33% 79/62/57/40/29
-YouTube (views | stayed | likes | subs): P62 2,069 | 66% | 6 | +2 ; P63 1,416 | 48% | 2 | 0 ; P64 1,164 | 60% | 4 | 0
- 12/3 now: P59 31,921 | 76% | 41 | +5 (Shorts feed took off ~1 day after posting) ; P58 7,003 | 64% | 26 | +4 ; P60 3,740 | 59% | 10 | +1
-Instagram views: P62 519 | P63 418 | P64 242 | P65 209 ; 12/3: P58 517 | P59 1,063 | P60 421 | P61 2,220 (best IG, weight)
-3-day YT: P47 3,358 | P48 3,298 | P50 1,590 | P53 1,061. 5-day: P39-41 1,919/3,672/5,242. 7-day: P35 10.2K (62.5% stayed, flat); 11/27 36,317.
-Followers: TikTok 40 (flat) | IG 17 (flat) | YT 64 (55 on 12/2).
-Comments: P59 YT "Where is the nokia" (object request). No viewer comments on 12/4 posts. Older YT ball videos: song guesses, one "make a circle". No disputes/spam.
-Won: P59 ('CAN ANYTHING BEAT IT?', egg first, press, 2D) is the breakout on YT and best TikTok 1s/2s. 'Four objects' (P60) weakest.
-3D day: TikTok 2s 49-56 vs 54-65 for 2D on 12/3 and views ~200 at all ages: not an improvement so far; one day, unequal ages = unclear. P63 reused P59's hook with brick first: YT stayed 48% vs 76%, so the hook alone is not the win.
-Tomorrow (12/5), all 3D, all hook 'CAN ANYTHING BEAT IT?': P67 12:30 control (egg, glass, rubber). One change each:
- P66 7:30 survivor = old phone (viewer request; egg, phone, can). Pass: YT stayed >=65, any object comment.
- P68 5:30 faster gaps (--pace 0.65; melon, steel, brick). Pass: TikTok 2s >=58, full +5 pts vs P67.
- P69 9:30 drop weight (egg, ice, jelly; TikTok+IG). Pass: IG views >=1.5x P67 or TikTok full >=33%.
- Egg opens P66/67/69 (P59 repeat; materials differ in P68, so judge pace on retention shape only).
-Open: if 3D stays below 2D at 2s after two days, offer the user a 2D-look comparison. Bios still say 'guess the song' (needs user OK).
-
 ## Older (rolled up)
+12/4-12/5: first 3D day did not beat 2D (dropped for cost); "CAN ANYTHING BEAT IT?" (P59, P63) led YT; views ~200 on TikTok at all ages.
 12/3: first 'Which one survives?' day: best 3-object press (YT stayed 70%); four objects weakest.
 11/27-12/2: ball-escape song videos. Watch-through was good, follows were the bottleneck (~0.3 per 1K); song-guess prompts drew the comments.
 Rings variant rejected by the user. Genre switched to 'Which one survives?' on 12/3.

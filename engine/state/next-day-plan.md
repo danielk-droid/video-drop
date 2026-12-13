@@ -1,17 +1,17 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-12 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
-vidIQ post IDs: P91 91c2831a-5783-492a-a3f5-0bba8790de03 | P92 (drama Ep.6) 6cfdd67c-26f4-4b03-95c3-14e12c44396a | P93 (drama Ep.7, VOTE) 35617cb4-4690-4500-8bf0-613b0672d7f6
-Slots: P91 7:30 AM roller, egg/steel/can (steel survives, pos 2) | P92 12:30 PM DRAMA Ep. 6 | P93 5:30 PM DRAMA Ep. 7 (ends on A/B vote)
+## 2026-12-13 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
+vidIQ post IDs: P94 50d3b817-f7b5-43dc-a7bf-f2c745e940eb | P95 (drama Ep.8) 70d5b2da-532c-47a2-8487-aa0b3c19a217 | P96 (drama Ep.9, VOTE) 6ab091ea-8843-493e-8fca-559cc91aa3e5
+YouTube IDs: P94 HgT3fI3AOXE | P95 CW3nSzhkr6s | P96 2E7OZAnE3UY
+Slots: P94 7:30 AM roller, brick/egg/rubber/ice (rubber survives, pos 3) | P95 12:30 PM DRAMA Ep. 8 | P96 5:30 PM DRAMA Ep. 9 (ends on A/B vote)
 Captions:
-- P91: Egg, steel or can: who survives the roller? Part 91 #whichonesurvives #satisfying #simulation #fyp
-- P92: The Toaster says she is my MOM. Prove it! Ep. 6 | Part 92 #drama #animation #story #fyp
-- P93: Where is Mom: the park or the old farm? Ep. 7 | Part 93 Vote A or B 👇 #drama #animation #story #fyp
+- P94: Four go under the roller, one comes out. Which did you pick? Part 94 #whichonesurvives #oddlysatisfying #simulation #fyp
+- P95: A TOASTER raised me. Today I meet my real mom. Ep. 8 | Part 95 #drama #animation #story #fyp
+- P96: Mom only laid ONE egg… so which one is hers? Ep. 9 | Part 96 Vote A or B 👇 #drama #animation #story #fyp
 First comments (not pinned):
-- P91: Did you pick the steel ball? Which two should face the roller next? 👇
-- P92: The ring OPENS? What do you think is inside? 👀
-- P93: A or B? A: the park at sunrise. B: the old farm. The next episode follows the top answer 👇
-Hypothesis: Ep.6 opening on 'The TOASTER says she is my MOM' makes sense cold (TikTok avg watch >= 10s); the vote gets the first real viewer comments (any A/B answer). Regular video: roller trap with a drama-cast crossover.
-(12/12 9:2x AM ET: P92/P93 captions and first comments above updated to match the rewritten Ep. 6/7 videos; P93 YouTube title and description switched to the park/farm vote.)
-Next Part number = 94. Next episode = Ep. 8 (follow the vote winner if there is a clear one).
-Held, not published: P66, P67-69, P79 TikTok/IG drafts, old YouTube drafts.
+- P94: Which number did you pick: 1, 2, 3 or 4? Name something for the roller next 👇
+- P95: Would you still call the Toaster Mom? 🍞🐔
+- P96: A or B? A: the farm with Mom. B: home with her sisters. The next episode follows the top answer 👇
+Hypothesis: P94 four objects keeps P91-level TikTok 3s (>= 70) and YT stayed (>= 65). Drama: cold-conflict openers give TikTok 3s >= 55, avg >= 10s, YT stayed >= 55; the farm-or-sisters dilemma gets the first real vote.
+Next Part number = 97. Next episode = Ep. 10 (follow the vote winner only if there is a clear one).
+Held, not published: P66, P67-69, P79 TikTok/IG drafts, old YouTube drafts. YouTube Ep.6 (nrtjQ8WEqC0) and Ep.7 (0-dX6ADe1A4) are private.

@@ -1,5 +1,11 @@
 # Creator watch (Apify clockworks/tiktok-scraper, free credit only; keep last 7 nights)
 
+## 2026-12-12 ~9:12 PM ET. Free credit, no charge seen.
+Story lesson: the biggest story videos hang on one plain relationship conflict or one suspicious act, then a question to the viewer.
+Applied: Ep.8/9 state the conflict in line 1; Ep.9 ends on one dilemma (farm with Mom or sisters).
+Measured (gains ~24h): viral_fruitdrama 8.2M -> 8.5M (101s), 1.4M (87s) ; clipperke254 'Will it overflow' 6.8M -> 7.5M (48s), 'splitting' 3.9M ; nexusboxlab 14.4M -> 14.6M (31s), gear 6.0M ; hashu 253K, 476K (94-106s) ; anthrocat.drama 58K, 23K. No new uploads.
+Guess: accumulating/overflow payoffs keep travelling for weeks (a build-up structure is still worth one test).
+
 ## 2026-12-07 ~9:16 PM ET (first night: baseline, no gains to compare yet). Latest 2 videos per profile.
 Measured (plays | likes | shares | comments | length | posted | caption start):
 - nexusboxlab 7708668029529246989: 14.0M | 576K | 24.2K | 4,045 | 31s | 11/16 | 'Satisfying ball crusher'

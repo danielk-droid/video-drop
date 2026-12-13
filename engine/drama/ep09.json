@@ -1,0 +1,13 @@
+{"ep": 9, "part": 96, "auto": false, "shots": [
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "sunrise", "say": "Mom laid ONE egg. There are THREE of us!", "music": "off", "sfx": [["boom", 0], ["cluck", 0.1]], "pause": 0.15},
+ {"cam": "two", "who": "sister", "with": "goldie", "mood": "smug", "with_mood": "angry", "set": "sunrise", "say": "Obviously it is me. I am the nice one.", "sfx": [["slide_up", 0], ["bonk", -0.45]], "pause": 0.5},
+ {"cam": "close", "who": "hen", "mood": "sad", "set": "sunrise", "say": "My egg rolled away from me on hatch day.", "music": "soft", "sfx": [["heart", 0.2]], "pause": 0.5},
+ {"cam": "close", "who": "egg", "mood": "sad", "tear": 1, "set": "sunrise", "say": "I never rolled anywhere. So I am not yours?", "music": "soft", "pause": 0.6},
+ {"cam": "close", "who": "goldie", "mood": "shock", "crack": true, "set": "sunrise", "lead": 0.8, "say": "I rolled off the table.", "music": "off", "sfx": [["tick", 0], ["tick", 0.4], ["sting", 0.8]], "pause": 0.7},
+ {"cam": "two", "who": "hen", "with": "goldie", "mood": "happy", "with_mood": "happy", "set": "sunrise", "say": "My baby! I looked everywhere for you.", "music": "soft", "sfx": [["sparkle", 0.1], ["birds", 0.4]], "pause": 0.4},
+ {"cam": "close", "who": "hen", "mood": "happy", "set": "sunrise", "say": "Come home to the farm with me.", "music": "tense", "sfx": [["cluck", -0.6]], "pause": 0.4},
+ {"cam": "close", "who": "goldie", "mood": "sad", "set": "sunrise", "say": "The farm? I just got my sisters back.", "music": "soft", "sfx": [["slide_down", 0.1]], "pause": 0.4},
+ {"cam": "close", "who": "egg", "mood": "sad", "tear": 1, "set": "sunrise", "say": "But we only just found you.", "music": "soft", "pause": 0.6},
+ {"cam": "close", "who": "sister", "mood": "happy", "set": "sunrise", "say": "Can I have your bed?", "music": "off", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "goldie", "mood": "nervous", "set": "sunrise", "lead": 0.5, "say": "A: the farm with Mom. B: home with my sisters. You choose!", "title": "A or B?", "music": "off", "sfx": [["riser", -1.2], ["boom", 0]], "pause": 1.5}
+]}

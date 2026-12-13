@@ -1,0 +1,14 @@
+{"ep": 8, "part": 95, "auto": false, "shots": [
+ {"cam": "close", "who": "egg", "mood": "happy", "set": "sunrise", "say": "A TOASTER raised me. Today I meet my real mom!", "music": "off", "sfx": [["boom", 0], ["birds", 0.1]], "pause": 0.15},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "nervous", "with_mood": "happy", "set": "sunrise", "say": "The park? The note said farm, too.", "sfx": [["tick", 0]]},
+ {"cam": "photo", "item": "box", "who": "egg", "mood": "happy", "label": "we dug it up HERE", "say": "Mom's box was buried here. She has been here.", "sfx": [["slide_up", 0]], "pause": 0.3},
+ {"cam": "close", "who": "toaster", "mood": "sad", "set": "sunrise", "say": "If she wants you back... I will let you go.", "music": "soft", "sfx": [["heart", 0.2]], "pause": 0.6},
+ {"cam": "close", "who": "egg", "mood": "sad", "tear": 1, "set": "sunrise", "say": "Toasty, you are not getting rid of me.", "music": "soft", "sfx": [["sparkle", 0.4]], "pause": 0.4},
+ {"cam": "two", "who": "brick", "with": "toaster", "mood": "happy", "with_mood": "shock", "set": "sunrise", "say": "I made toast for everybody!", "music": "off", "sfx": [["spring", 0], ["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "silhouette", "who": "stranger", "set": "sunrise", "lead": 0.9, "say": "Is that... my egg?", "music": "off", "sfx": [["thud", 0.1], ["thud", 0.5], ["cluck", 0.85]], "pause": 0.3},
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "sunrise", "say": "You are a CHICKEN?!", "music": "off", "sfx": [["gasp", 0], ["sting", 0.1]], "pause": 0.25},
+ {"cam": "close", "who": "hen", "mood": "happy", "set": "sunrise", "say": "What did you think laid you? A toaster?", "sfx": [["ding", -0.9]], "pause": 0.9},
+ {"cam": "close", "who": "toaster", "mood": "angry", "set": "sunrise", "say": "Excuse me. I kept that egg VERY warm.", "sfx": [["clunk", 0]], "pause": 0.35},
+ {"cam": "two", "who": "egg", "with": "hen", "mood": "happy", "with_mood": "happy", "set": "sunrise", "say": "Wait till you meet my two sisters!", "music": "soft", "sfx": [["birds", 0.1]], "pause": 0.3},
+ {"cam": "close", "who": "hen", "mood": "shock", "set": "sunrise", "lead": 0.8, "say": "Sisters? I only laid ONE egg.", "title": "ONLY ONE?!", "music": "off", "sfx": [["scratch", 0], ["cluck", 0.55], ["boom", -1.0]], "pause": 1.4}
+]}

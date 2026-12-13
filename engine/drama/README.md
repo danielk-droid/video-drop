@@ -2,6 +2,7 @@
 
 READ engine/drama/STORY_CRAFT.md FIRST (story rules, viral-creator lessons, sound rules). Episodes use "auto": false (only hand-placed sounds).
 
+Mama Hen (cast `hen`): Goldie's mom, laid exactly one egg.
 Cast: Egg (dating Brick), Brick (hiding things), Old Phone (knows everything), Sister (Egg's sister, blue bow), Goldie (Egg's other sister, yellow bow; cast key `goldie`), Toaster (warm, scary at first; kept the three eggs warm on hatch day; cast key `toaster`).
 Each episode follows from the last one, has a new turn about every 8 seconds, ends on a cliffhanger, and is 30-60 s from Ep. 2 on. The surprise comes in the first second, and the first line + picture must make sense to someone who never saw the show (12/10 data: a stranger-dependent opener held only 30% on YouTube).
 Daily mix (12/8 evening): 1 regular video 7:30 AM, 2 drama episodes 12:30 and 5:30 PM, in story order.
@@ -30,12 +31,12 @@ Copy ep01.json to epNN.json, write the new shots, then
     python3 build_drama.py epNN.json /tmp/epNN.mp4
 Look at the .preview.png before posting. Shot types: "two" (who + with), "close", "photo" (people, label).
 Moods: happy, sad, nervous, angry, shock, smug (phone is always smug). "crack": true cracks an egg.
-Also: cam "silhouette" (who stands in a lit doorway); "set": room|park|door; "music": tense (default)|soft|off;
+Also: cam "silhouette" (who stands in a lit doorway); "set": room|park|door|sunrise; "music": tense (default)|soft|off;
 "sfx": [["name", seconds]] (negative = before the shot ends): boom, whoosh, pop, shutter, scratch, knock, buzz, sparkle,
 heart, riser, sting, gasp, rimshot (after a joke), womp (let-down), ding (Toaster), crack (whoosh, pop, shutter and crack are added automatically). Also "lead" (silence before
 the line), "tear": 1, "title" (replaces the EP. banner), photo "item": "box", "ring" or up to 3 "people". A photo shot may have a spoken line.
 Photo items also: "propose", "engraving"; "ring" takes "wearer"; "numbers": true puts 1 2 3 under three people (guess-who).
-Characters: egg, brick, phone, sister, goldie; third = Goldie before she was named (Ep. 2 only).
+Characters: egg, brick, phone, sister, goldie, toaster, hen (stranger = unnamed hen); third = Goldie before she was named (Ep. 2 only).
 New characters or sets: add them in characters.py / CAST.
 
 ## Posting
@@ -49,4 +50,6 @@ Caption: `<hook line> Ep. N | Part P #drama #animation #story #fyp`
 - Ep. 5 (Part 90, posts 2026-12-11 5:30): "Give me my ring or someone gets TOASTED." Guess which sister has it: Sister took it to protect Egg. Egg: "Take ME." Toaster: "Who do you think kept you warm on hatch day?" Egg: "MOM?!"
 - Ep. 6 (Part 92, posts 2026-12-12 12:30; rewritten 12/12 for clarity): Egg: "The Toaster says she is my MOM. Prove it!" Toaster: look at your back; a brown spot. Goldie and Sister have one too (three slots, three eggs); Brick's is rust. Phone: a spot proves she kept them warm, not that she is their mother. Toaster: "I did not lay you. I raised you." Egg: where is my real mom? Toaster: a letter in her crumb tray says the ring opens.
 - Ep. 7 (Part 93, posts 2026-12-12 5:30, VOTE): The ring opens and holds a tiny note: "Park at sunrise. Or the old farm." Toaster: Mom wrote both, one is real. Phone knows and will not tell. Egg: we go together. Brick asks for snacks. Vote: A: the park at sunrise. B: the old farm.
-- Next (Ep. 8): follow the winning vote (count real comments; say so in the first line or caption only if there is a clear winner). A = the park at sunrise, B = the old farm: the winner is where they go; Mom is there (or a clue to her). Open on a line a first-time viewer understands.
+- Ep. 8 (Part 95, posts 2026-12-13 12:30; vote on Ep. 7 got 0 real answers, so no winner was claimed): at the park at sunrise (Mom's hatch-day box was buried there). Toaster: "If she wants you back, I will let you go." Mom is a CHICKEN (Mama Hen, new character `hen`, `stranger` = same hen before she is named; new set "sunrise", sfx cluck and birds). Toaster is jealous. "Sisters? I only laid ONE egg."
+- Ep. 9 (Part 96, posts 2026-12-13 5:30, VOTE): Mama Hen's egg rolled away on hatch day; Goldie rolled off the table (clue from Ep. 3), so Goldie is hers. "Come home to the farm with me." Egg: "We only just found you." Vote: A: the farm with Mom. B: home with my sisters.
+- Next (Ep. 10): follow the winning vote (real comments only; say "You voted A/B" only if there is a clear winner). Egg and Sister still have no egg-layer: they are the Toaster's in every way that counts (do not reopen as a new mystery unless it is the single question of the episode).

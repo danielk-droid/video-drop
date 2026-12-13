@@ -18,6 +18,8 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "sister": ("egg",   {"bow": (60, 140, 235)}, "SISTER",    (50, 110, 200), "af_nicole",  1.12),
     "third":  ("egg",   {"bow": (250, 190, 30)}, "???",       (150, 100, 10), "bf_emma",    0.98),
     "goldie": ("egg",   {"bow": (250, 190, 30)}, "GOLDIE",    (150, 100, 10), "bf_emma",    1.05),
+    "stranger": ("hen", {},                     "???",       (150, 40, 50),  "af_sarah",   0.98),
+    "hen":    ("hen",   {},                      "MAMA HEN",  (170, 40, 50),  "af_sarah",   0.98),
     "toaster": ("toaster", {},                   "TOASTER",   (180, 80, 20),  "bf_isabella", 0.95),
 }
 
@@ -116,7 +118,25 @@ def door():
     d.polygon((250, 1410, 830, 1410, 1010, H, 70, H), fill=(96, 66, 52))
     return im
 
-SETS = {"room": BG, "park": park(), "door": door()}
+def sunrise():                              # the same park as the sun comes up
+    y = np.linspace(0, 1, H)[:, None]
+    arr = (np.array([88, 72, 150]) * (1 - y[..., None]) + np.array([255, 168, 104]) * y[..., None]).repeat(W, 1)
+    im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert("RGBA")
+    d, r = ImageDraw.Draw(im), random.Random(7)
+    d.ellipse((330, 830, 750, 1250), fill=(255, 226, 130))
+    for x, yy in ((160, 760), (840, 640), (520, 560)):                        # clouds
+        for dx, dy, rr in ((0, 0, 70), (80, 14, 55), (-78, 18, 50)):
+            d.ellipse((x + dx - rr, yy + dy - rr * .7, x + dx + rr, yy + dy + rr * .7), fill=(255, 190, 170))
+    for x in (40, 1040):
+        d.rectangle((x - 22, 1050, x + 22, 1420), fill=(74, 44, 52))
+        for dx, dy, rr in ((0, 960, 150), (-100, 1050, 105), (100, 1050, 105)):
+            d.ellipse((x + dx - rr, dy - rr, x + dx + rr, dy + rr), fill=(70, 92, 80))
+    d.rectangle((0, 1400, W, H), fill=(96, 138, 72))
+    for x in range(0, W, 38):
+        d.polygon((x, 1402, x + 19, 1360 - r.randint(0, 22), x + 38, 1402), fill=(128, 170, 80))
+    return im
+
+SETS = {"room": BG, "park": park(), "door": door(), "sunrise": sunrise()}
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = np.clip(1.1 - .5 * (((_xx - W / 2) / (W * .72)) ** 2 + ((_yy - 1000) / (H * .6)) ** 2), .4, 1.04)[..., None]
 
@@ -214,6 +234,13 @@ def sfx(name):
     elif name == "ding":                       # toaster lever pop and bell
         mix(z, 0, noise(.06, 200, 2500) * np.exp(-x(.06) * 60), .6)
         for f, g in ((2093, .3), (4186, .1), (5600, .06)): mix(z, .07, tone(f, 1.5, 3.2, 0), g)
+    elif name == "cluck":                      # two short clucks and a squawk
+        for at, f0, d_ in ((0, 520, .09), (.14, 500, .09), (.3, 700, .24)):
+            t = x(d_); ph = math.tau * np.cumsum(f0 * (1 + .35 * np.sin(math.pi * t / d_))) / SR
+            mix(z, at, (np.sin(ph) + .6 * np.sin(2 * ph) + .4 * np.sin(3 * ph)) * np.minimum(1, t / .008) * np.clip((d_ - t) / .03, 0, 1), .2)
+    elif name == "birds":                      # morning chirps
+        for k, at in enumerate((0, .16, .55, .7, .84)):
+            t = x(.11); mix(z, at, np.sin(math.tau * np.cumsum(3200 + 900 * np.sin(math.pi * t / .11) + 120 * (k % 3)) / SR) * np.sin(math.pi * t / .11) ** 2, .14)
     elif name == "crack":
         for at in sorted(rs.rand(14) * .45): mix(z, at, noise(.025, 1800, 9000) * np.exp(-x(.025) * 150), .55)
     else:

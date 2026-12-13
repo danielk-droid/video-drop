@@ -135,11 +135,33 @@ def toaster(mood, op=0, blink=0):
     mouth(d, 300, 450, mood, op)
     return im
 
+def hen(mood, op=0, blink=0):
+    im, d = canvas()
+    for x in (235, 365):                                                    # yellow feet
+        d.line(P(x, 590, x, 668), fill=(236, 160, 30), width=20 * S)
+        for dx in (-42, 0, 42): d.line(P(x, 662, x + dx, 684), fill=(236, 160, 30), width=15 * S)
+    d.polygon(P(470, 400, 575, 270, 560, 420, 590, 470, 500, 520), fill=(250, 240, 224), outline=INK, width=10 * S)   # tail
+    for cx, cy, r in ((252, 128, 46), (305, 98, 54), (360, 130, 44)):       # comb
+        d.ellipse(P(cx - r, cy - r, cx + r, cy + r), fill=(222, 48, 52), outline=INK, width=9 * S)
+    d.ellipse(P(85, 140, 515, 625), fill=(255, 250, 238), outline=INK, width=12 * S)
+    for x0, x1 in ((62, 170), (430, 538)):                                  # wings
+        d.ellipse(P(x0, 385, x1, 545), fill=(244, 232, 212), outline=INK, width=9 * S)
+    eyes(d, 300, 290, 76, "blink" if blink else mood)
+    for x in (168, 432):
+        d.ellipse(P(x - 30, 352, x + 30, 386), fill=(250, 165, 160))
+    if op or mood == "shock":
+        d.polygon(P(252, 362, 348, 362, 300, 402), fill=(245, 172, 36), outline=INK, width=8 * S)
+        d.polygon(P(270, 424, 330, 424, 300, 466), fill=(225, 140, 30), outline=INK, width=8 * S)
+    else:
+        d.polygon(P(252, 366, 348, 366, 300, 436), fill=(245, 172, 36), outline=INK, width=9 * S)
+    d.ellipse(P(276, 444 if not op else 468, 324, 508 if not op else 525), fill=(222, 48, 52), outline=INK, width=7 * S)  # wattle
+    return im
+
 CACHE = {}
 def sprite(kind, scale, **kw):
     key = (kind, round(scale, 3), tuple(sorted(kw.items())))
     if key not in CACHE:
-        im = {"egg": egg, "brick": brick, "phone": phone, "toaster": toaster}[kind](**kw)
+        im = {"egg": egg, "brick": brick, "phone": phone, "toaster": toaster, "hen": hen}[kind](**kw)
         CACHE[key] = im.resize((int(600 * scale), int(700 * scale)), Image.LANCZOS)
     return CACHE[key]
 

@@ -270,10 +270,10 @@ def simulate_roller(args):
     """A heavy drum sweeps left to right. Brittle things burst, soft ones flatten and pop back, hard ones are climbed over."""
     rng = np.random.RandomState(args.seed)
     names = args.objects.split(',')
-    if len([n for n in names if MAT[n][0] is None]) != 1 or len(names) != 3:
-        raise SystemExit('roller needs 3 objects with exactly one survivor')
-    xs = [430.0, 685.0, 940.0]
-    scale = 0.76
+    if len([n for n in names if MAT[n][0] is None]) != 1 or len(names) not in (3, 4):
+        raise SystemExit('roller needs 3 or 4 objects with exactly one survivor')
+    xs = [430.0, 685.0, 940.0] if len(names) == 3 else [385.0, 578.0, 771.0, 964.0]
+    scale = 0.76 if len(names) == 3 else 0.60
     size = OW * scale
     spr, frac = prepare(names, rng, args)
     heights = [size - np.argmax(s[0][..., 3].max(1) > 127) * scale for s in spr]

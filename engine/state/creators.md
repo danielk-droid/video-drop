@@ -1,5 +1,11 @@
 # Creator watch (Apify clockworks/tiktok-scraper, free credit only; keep last 7 nights)
 
+## 2026-12-13 ~9:17 PM ET. Free credit, no charge seen.
+Story lesson: the top story captions name one suspicious act or clue, then ask the viewer a question; the toy videos show a build-up you want to see finish.
+Applied: Ep.10 opens on a visible act (a sister leaving with a suitcase); Ep.11 ends on a whodunit question.
+Measured (gains ~24h): viral_fruitdrama 8.5M -> 8.8M (101s) ; clipperke254 'Will it overflow' 7.5M -> 8.6M (48s), 'splitting' 4.0M ; nexusboxlab 14.8M (31s), gear 6.0M ; hashu 253K, 478K ; anthrocat.drama 58K, 23K. No new uploads.
+Guess: the overflow build-up is still accelerating after 3 weeks; worth a longer accumulation test.
+
 ## 2026-12-12 ~9:12 PM ET. Free credit, no charge seen.
 Story lesson: the biggest story videos hang on one plain relationship conflict or one suspicious act, then a question to the viewer.
 Applied: Ep.8/9 state the conflict in line 1; Ep.9 ends on one dilemma (farm with Mom or sisters).

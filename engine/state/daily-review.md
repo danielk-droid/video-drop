@@ -1,5 +1,20 @@
 # Daily reviews (newest first)
 
+## 2026-12-13 (read ~9:15 PM ET). Posted: P94 7:30 AM (14h), Ep.8 P95 12:30 PM (9h), Ep.9 P96 5:30 PM (4h, not final). 12/12 rechecked.
+Sources: TikTok Studio (list, retention fetch, comment list), YouTube Studio, IG reels grid + comments. Dashboard not read.
+TikTok (views | avg s | full | ret 1/2/3/5s %): P94 862 | 6.2 (5s) | 48% | 83/71/63/44 || Ep8 96 | 6.6 (33s) | 7% | 76/53/36/25 (8s 10) || Ep9 0 views at 4h (not distributed; cause unknown).
+ Recheck: P91 551 (72 at 3s) ; Ep6 233, avg 19.2s ; Ep7 124 (55 at 3s).
+YouTube (views | stayed | likes | subs): P94 1,264 | 48.6% | 4 | 0 || Ep8 1,101 | 55.6% | 16 | +2 || Ep9 1,129 | 61.6% (86% avg viewed) | 17 | +2 || P91 (2d) 7,093 | 70.5% | 11 | +1. Ep6/Ep7 still private.
+ Recheck: Ep5 1,041 ; Ep4 603 ; P88 1,219 ; P83 3,452.
+IG views: Ep9 591 (4h) | Ep8 368 | P94 457 | Ep7 359 | Ep6 1,848 (20 likes) | P91 252.
+Followers: TikTok 38 (flat) | IG 17 (flat) | YT 80 (+3 or so). Bios still say 'Guess the song' (user's to change).
+Comments: P94 YouTube has 2 real ones (a pick of '3'; one calls it 'vibe coded bullshit'). Drama: none. Vote on Ep.9: 0 A / 0 B on all three.
+Won: drama on YouTube subscriptions (about 1.8 per 1K views on Ep8+9 vs 0 on P94). P91 is the best video of the 2D run.
+Lost: P94 four objects: TikTok 3s 63 (bar 70) and YT stayed 48.6 (bar 65), both fail. Ep8 lost TikTok viewers in 1-3s (36% left at 3s; bar 55 fail).
+Pass bars Ep8/9: YT stayed >= 55 pass both; TikTok avg >= 10s fail; real vote fail.
+ONE CHANGE each: regular = back to 3 objects, press instead of roller (no same trap twice). Drama = open on a visible action with a short command line (suitcase walking off; egg 'we ALL stay'), not exposition. Pass: TikTok 3s >= 55, YT stayed >= 55, any real vote on Ep.11 (whodunit).
+Drama: Ep.10 (Goldie leaves) + Ep.11 (who made the DING, vote). No vote winner last night, so none was claimed.
+
 ## 2026-12-12 (read ~9:15 PM ET). Posted: P91 7:30 AM (14h), Ep.6 P92 12:30 PM (9h), Ep.7 P93 5:30 PM (4h, not final). 12/11 rechecked.
 Sources: TikTok Studio (list + analytics pages), YouTube Studio (list + per-video), IG reels grid. Comments read on TikTok/IG/YT. Dashboard not read.
 TikTok (views | avg s | full | ret 1/2/3/5s %; likes): P91 548 | 6.64 (6s) | 55% | 87/76/72/53 ; 2 || Ep6 147 | 21.8 (37s) | 7.1% | 74/56/48/40 (8s 36, 16s 20, end 5) ; 2
@@ -94,26 +109,6 @@ Tomorrow 12/8 (one change each vs control P79 12:30, press, CAN ANYTHING BEAT IT
  P78 7:30 NEW TRAP steel roller (TT+IG+YT). Pass: TikTok 3s >=55 and full >=40; YT stayed >=55 at 24h.
  P80 5:30 2-object duel, brick vs old phone, weight, viewer-credited (TT+IG+YT). Pass: any real comment; likes/1K >= P79; full >=45 (4.5s video).
  P81 9:30 four objects (TT+IG). Pass: TikTok avg watch >= P79 +0.8s and 3s >= P79.
-
-## 2026-12-06 (read ~9:45 PM ET). Posted today: P70 7:30 AM (14h), P71 12:30 PM (9h), P72 5:30 PM (4h, not final); P73 9:30 PM not live yet. First day of 2D new look live.
-Sources: TikTok Studio insight data, YouTube Studio (overview + content list), dashboard (P70 only; TikTok synced 17:12Z). Not read: IG retention (none on web), TikTok/YT comments beyond inbox (YT inbox empty). vidIQ analytics tools not used (credits, auto-mode refusal).
-TikTok (views | avg s | full | ret 1/2/3/5s/end %): P70 phone 765 | 6.07 | 39.1% | 89/71/65/51/33 (7s) ; likes 12 -> 16/1K
- P71 countdown 526 | 6.58 | 37.1% | 74/57/52/47/31 (10s) ; likes 4 || P72 control 459 | 5.34 | 35.4% | 77/59/52/44/29 (7s) ; likes 1 (4h old, still climbing)
- Follows 0 on all three; biggest drop is 0-2s on every video (P70 2s, P71/P72 1s); P71 is flat 52->46 from 3 to 6s (countdown wait did not bleed more viewers).
-YouTube (views | stayed | likes | subs): P70 1.37K (13.5h) | 56.5% | 5 | +1 ; P71 1.03K (8.5h) | 30.3% | 3 | 0 ; P72 941 (3.5h) | 43.7% | 3 | 0.
-Instagram: P70 230 views, avg watch 5.0s (P71/P72 not synced).
-Recheck YT (views, ~2.5d): P62 26,695 (was 9K yesterday) ; P63 21,209 ; P64 7,257 ; 3d: P58 9,307 | P59 31,950 | P60 5,561 (flat since 12/5). 7-day recheck not read.
-Comments: no real viewer comments on any video (TikTok comment counts 1-2 are ours). No disputes or spam. Followers TikTok 40, IG 17 (flat), YT +1.
-Won: P70 old-phone survivor has the best TikTok hook of the genre (89% at 1s, 39% full) and best YT stayed of the day (56.5%); phone survived is a viewer request, keep as a recurring survivor. Caveat: 14h vs 4-9h ages, different slots.
-Lost: countdown (P71) swipes YT viewers away (stayed 30.3%, worst of the genre; pass bar 65 failed) although TikTok 5s still-watching 47% (pass bar 41 met). YT Shorts feed punishes a still opening; do not repeat on YT; unclear on TikTok.
-Surprise: 3D day 12/4 (P62/P63) is now the YT best of its age (26.7K/21.2K vs 2D P58/P60 9.3K/5.6K at 3d); last review called 3D 'not an improvement' on day 1 data. Unclear (P59 2D got 32K): feed lag is ~1-2 days, judge YT at 2.5d+, not day 1.
-Pass bars missed: P70 YT stayed >=65 (56.5), no object comment. P72 control is the baseline for P73's pass bar.
-Tomorrow 12/7 (P74-77, 2D, one change each; P75 12:30 = control, hook CAN ANYTHING / BEAT IT?, press; line-ups differ so rough):
- P74 7:30 hook text 'PICK ONE / BEFORE IT DROPS' (phone survives, brick, glass). Pass: TikTok 1s >=80 and YT stayed >=60 at 12h.
- P76 5:30 weight drop (can, jelly, glass; jelly survives). Pass: IG views >= 1.5x P75 or TikTok full >=35%.
- P77 9:30 survivor in position 1 (steel, egg, wood; TikTok+IG only). Pass: TikTok 2s >=60 and full >= P75 at equal age.
- P73 (faster gaps) goes live 9:30 PM tonight: judge next review vs P72 (TikTok full >= P72 +5 pts).
-Avoid: countdown on YouTube.
 
 ## Older (rolled up)
 12/4-12/5: first 3D day did not beat 2D (dropped for cost); "CAN ANYTHING BEAT IT?" (P59, P63) led YT; views ~200 on TikTok at all ages.

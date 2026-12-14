@@ -1,17 +1,18 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-13 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
-vidIQ post IDs: P94 50d3b817-f7b5-43dc-a7bf-f2c745e940eb | P95 (drama Ep.8) 70d5b2da-532c-47a2-8487-aa0b3c19a217 | P96 (drama Ep.9, VOTE) 6ab091ea-8843-493e-8fca-559cc91aa3e5
-YouTube IDs: P94 HgT3fI3AOXE | P95 CW3nSzhkr6s | P96 2E7OZAnE3UY
-Slots: P94 7:30 AM roller, brick/egg/rubber/ice (rubber survives, pos 3) | P95 12:30 PM DRAMA Ep. 8 | P96 5:30 PM DRAMA Ep. 9 (ends on A/B vote)
+## 2026-12-14 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
+vidIQ post IDs: P97 ee96fbe5-a344-4716-bccb-e9e302cff4c9 | P98 (drama Ep.10) e0e906b4-7c26-485d-bcfe-dc49584ffcf3 | P99 (drama Ep.11, VOTE) 45b3cfa7-09d9-4659-8546-7b1e674c2ac0
+YouTube IDs: P97 3AqaMsfJ-wk | P98 fkRQBx6NDVg | P99 uBKBVQV24-4
+Slots: P97 7:30 AM press, brick/jelly/melon (jelly survives, pos 2) | P98 12:30 PM DRAMA Ep. 10 | P99 5:30 PM DRAMA Ep. 11 (ends on A/B vote)
 Captions:
-- P94: Four go under the roller, one comes out. Which did you pick? Part 94 #whichonesurvives #oddlysatisfying #simulation #fyp
-- P95: A TOASTER raised me. Today I meet my real mom. Ep. 8 | Part 95 #drama #animation #story #fyp
-- P96: Mom only laid ONE egg… so which one is hers? Ep. 9 | Part 96 Vote A or B 👇 #drama #animation #story #fyp
+- P97: Brick, jelly or melon: pick one before the press does. Part 97 #whichonesurvives #oddlysatisfying #simulation #fyp
+- P98: Goldie is packing for the farm… and someone is not invited. Ep. 10 | Part 98 #drama #animation #story #fyp
+- P99: A DING in the barn at midnight… who did it? Ep. 11 | Part 99 Vote A or B 👇 #drama #animation #story #fyp
 First comments (not pinned):
-- P94: Which number did you pick: 1, 2, 3 or 4? Name something for the roller next 👇
-- P95: Would you still call the Toaster Mom? 🍞🐔
-- P96: A or B? A: the farm with Mom. B: home with her sisters. The next episode follows the top answer 👇
-Hypothesis: P94 four objects keeps P91-level TikTok 3s (>= 70) and YT stayed (>= 65). Drama: cold-conflict openers give TikTok 3s >= 55, avg >= 10s, YT stayed >= 55; the farm-or-sisters dilemma gets the first real vote.
-Next Part number = 97. Next episode = Ep. 10 (follow the vote winner only if there is a clear one).
+- P97: Did you trust the brick? Which number did you pick: 1, 2 or 3?
+- P98: Would you go to the farm without the Toaster? 🧳
+- P99: A or B? A: the Toaster did it. B: Brick did it. The next episode follows the top answer 👇
+Hypothesis: P97 back to 3 objects on the press: TikTok 3s >= 70, YT stayed >= 60. Drama: openers with a visible action and a short command give TikTok 3s >= 55 and YT stayed >= 55; a whodunit gets the first real vote.
+Next Part number = 100. Next episode = Ep. 12 (follow the vote winner only if there is a clear one).
+12/14 run: DRAMA VERDICT due (followers per 1,000 views, drama vs other videos, same window; pass bar 1 per 1K).
 Held, not published: P66, P67-69, P79 TikTok/IG drafts, old YouTube drafts. YouTube Ep.6 (nrtjQ8WEqC0) and Ep.7 (0-dX6ADe1A4) are private.

@@ -2,6 +2,8 @@
 
 READ engine/drama/STORY_CRAFT.md FIRST (story rules, viral-creator lessons, sound rules). Episodes use "auto": false (only hand-placed sounds).
 
+CHECKS (added 2026-12-14 at the user's request; advice only, see engine/extras/README.md): after writing each new epNN.json, run `python3 engine/extras/hook_check.py --episode engine/drama/epNN.json` and rewrite a flagged opener or cliffhanger once (a vote ending counts as a good cliffhanger). After rendering, run `python3 engine/extras/review_frames.py <episode.mp4> --kind drama` and fix anything it flags once. Never block, delay or skip publishing because of a check; if a check script errors, note it in one log line and continue.
+
 Mama Hen (cast `hen`): Goldie's mom, laid exactly one egg.
 Cast: Egg (dating Brick), Brick (hiding things), Old Phone (knows everything), Sister (Egg's sister, blue bow), Goldie (Egg's other sister, yellow bow; cast key `goldie`), Toaster (warm, scary at first; kept the three eggs warm on hatch day; cast key `toaster`).
 Each episode follows from the last one, has a new turn about every 8 seconds, ends on a cliffhanger, and is 30-60 s from Ep. 2 on. The surprise comes in the first second, and the first line + picture must make sense to someone who never saw the show (12/10 data: a stranger-dependent opener held only 30% on YouTube).

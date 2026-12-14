@@ -1,8 +1,8 @@
 # Extras (optional; added 2026-12-11)
 
 Two stand-alone checks from Dan's saved-reels review. They only read files and print a report.
-Nothing in the nightly run, the Like + Comment run, RUNBOOK.md or drama/README.md calls them,
-so the current workflow runs exactly as before. They start being used only if Dan says yes.
+Since 2026-12-14 (Dan's yes) the nightly run uses them through one CHECKS line in RUNBOOK.md
+(regular video) and one in drama/README.md (drama). Advice only: they never block publishing.
 
 ## hook_check.py: score the opening line before rendering
 Idea from a reel: score each hook against hook formulas before recording.
@@ -27,7 +27,7 @@ stretches, silent stretches, and long gaps with no new shot (drama: aim for a tu
 Checked on Parts 85-90: no frozen or silent stretches, longest drama stretch without a cut 6.2 s.
 So the drama's steady drop-off is about the story, not dead air; this mainly catches broken renders.
 
-## How they would plug in (only with Dan's yes)
+## How they plug in (live since 2026-12-14, via RUNBOOK.md and drama/README.md)
 One sentence in the nightly prompt, step 3b/3c: "Before rendering, run engine/extras/hook_check.py on
 the episode or hook and rewrite any line it flags; after rendering, run engine/extras/review_frames.py
 and fix anything it flags once. Never block publishing on either."

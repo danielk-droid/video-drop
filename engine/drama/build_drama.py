@@ -136,7 +136,42 @@ def sunrise():                              # the same park as the sun comes up
         d.polygon((x, 1402, x + 19, 1360 - r.randint(0, 22), x + 38, 1402), fill=(128, 170, 80))
     return im
 
-SETS = {"room": BG, "park": park(), "door": door(), "sunrise": sunrise()}
+def barn():                                 # inside Mama Hen's barn at night
+    im = Image.new("RGBA", (W, H), (96, 38, 40, 255))
+    d, r = ImageDraw.Draw(im), random.Random(5)
+    for x in range(0, W, 120):
+        d.line((x, 0, x, 1400), fill=(62, 22, 28), width=10)
+    d.ellipse((380, 560, 700, 880), fill=(24, 30, 66), outline=(230, 205, 160), width=22)
+    d.ellipse((530, 610, 620, 700), fill=(255, 236, 170))
+    d.line((540, 570, 540, 870), fill=(230, 205, 160), width=12); d.line((390, 720, 690, 720), fill=(230, 205, 160), width=12)
+    for y in (980, 1010):
+        d.line((0, y, W, y), fill=(132, 66, 52), width=14)
+    d.rectangle((0, 1400, W, H), fill=(178, 132, 50))
+    for _ in range(520):                    # straw
+        x, y = r.randint(0, W), r.randint(1375, H)
+        d.line((x, y, x + r.randint(-55, 55), y - r.randint(4, 30)), fill=r.choice(((230, 190, 80), (210, 165, 60), (246, 212, 112))), width=6)
+    return im
+
+def prop(name):
+    """hand-drawn object on the floor, returned with its bottom centre at the bottom centre of the image"""
+    im = Image.new("RGBA", (300, 280), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    if name == "suitcase":
+        d.rounded_rectangle((105, 40, 195, 110), 22, outline=C.INK, width=16)
+        d.rounded_rectangle((35, 85, 265, 265), 30, fill=(150, 92, 52), outline=C.INK, width=10)
+        for x in (90, 195): d.rectangle((x, 90, x + 24, 260), fill=(222, 178, 96), outline=C.INK, width=5)
+        d.ellipse((128, 135, 178, 185), fill=(250, 240, 224), outline=C.INK, width=5)
+        d.polygon((140, 160, 168, 150, 162, 172), fill=(222, 48, 52))
+    elif name == "bread":
+        d.rounded_rectangle((60, 110, 240, 265), 26, fill=(238, 196, 126), outline=(150, 92, 40), width=18)
+        d.ellipse((50, 65, 160, 165), fill=(238, 196, 126), outline=(150, 92, 40), width=18)
+        d.ellipse((140, 65, 250, 165), fill=(238, 196, 126), outline=(150, 92, 40), width=18)
+        d.rectangle((72, 120, 228, 200), fill=(238, 196, 126))
+    else:
+        raise SystemExit("unknown prop " + name)
+    return im
+
+SETS = {"room": BG, "park": park(), "door": door(), "sunrise": sunrise(), "barn": barn()}
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = np.clip(1.1 - .5 * (((_xx - W / 2) / (W * .72)) ** 2 + ((_yy - 1000) / (H * .6)) ** 2), .4, 1.04)[..., None]
 
@@ -310,10 +345,14 @@ def build(spec, out):
             im.alpha_composite(c, (int(W / 2 - c.width / 2), int(1030 - c.height / 2)))
         elif cam == "two":
             other = s["with"]
-            put(im, spr(other, .8, s.get("with_mood", "nervous"), blink=int((t + 1.3) % 3.3 < .12)), 790, 1400, -bob)
+            ox, ohop = 790, 0
+            if s.get("walk"):                 # the second character is on the way out
+                ox = int(690 + 150 * min(1, kk / max(.1, s["end"] - s["start"])))
+                ohop = -34 * abs(math.sin(kk * 9))
+            put(im, spr(other, .8, s.get("with_mood", "nervous"), blink=int((t + 1.3) % 3.3 < .12)), ox, 1400 + ohop, -bob)
             put(im, spr(who, .9, mood, op, blink=blink, tear=int(s.get("tear", 0))), 300, 1400 + hop, bob + talk)
             d = ImageDraw.Draw(im)
-            tag(d, CAST[who][2], 300, 1455, CAST[who][3]); tag(d, CAST[other][2], 790, 1455, CAST[other][3])
+            tag(d, CAST[who][2], 300, 1455, CAST[who][3]); tag(d, CAST[other][2], ox, 1455, CAST[other][3])
             tail = 300
         elif cam == "silhouette":                 # someone in the lit doorway
             sh = spr(who, .92, "happy")
@@ -329,6 +368,19 @@ def build(spec, out):
             scale = 1.18 if CAST[who][0] == "phone" else 1.27
             put(im, spr(who, scale, mood, op, crack, blink, int(s.get("tear", 0))), 540 + random.uniform(-shake, shake),
                 1500 + hop + random.uniform(-shake, shake), 0 if shake else bob + talk)
+        if s.get("prop") and cam != "photo":
+            p_ = prop(s["prop"])
+            px = s.get("prop_x", 905 if cam == "two" else 850)
+            if s.get("walk"): px += int(150 * min(1, kk / max(.1, s["end"] - s["start"]))) - 110
+            im.alpha_composite(p_, (int(px - 150), 1400 + 45 - 265))
+        if s.get("smoke"):                    # puffs rising from the given x
+            puff = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pd = ImageDraw.Draw(puff)
+            for j in range(14):
+                a_ = (kk * .8 + j / 14) % 1
+                cx = s["smoke"] + 90 * math.sin(j * 2.4 + kk * 2) * a_
+                cy, rad = 1050 - 520 * a_, 34 + 110 * a_
+                pd.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=(196, 196, 204, int(190 * (1 - a_) * min(1, kk / .25))))
+            im.alpha_composite(puff.filter(ImageFilter.GaussianBlur(9)))
         # camera: punch in on the cut, then a slow push
         a = np.asarray(im.convert("RGB"))
         zoom = 1 + .075 * max(0, 1 - kk / .2) + (.028 if cam != "photo" else 0) * kk

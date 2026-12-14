@@ -1,0 +1,14 @@
+{"ep": 10, "part": 98, "auto": false, "shots": [
+ {"cam": "two", "who": "egg", "with": "goldie", "mood": "shock", "with_mood": "sad", "set": "sunrise", "walk": true, "prop": "suitcase", "say": "Goldie! Put DOWN that suitcase!", "music": "off", "sfx": [["thud", 0], ["slide_up", 0.05]], "pause": 0.1},
+ {"cam": "close", "who": "goldie", "mood": "sad", "set": "sunrise", "prop": "suitcase", "say": "I picked the farm. Mom waited so long.", "music": "soft", "pause": 0.35},
+ {"cam": "close", "who": "egg", "mood": "sad", "tear": 1, "set": "sunrise", "say": "But I only just got you back.", "music": "soft", "sfx": [["heart", 0.1]], "pause": 0.5},
+ {"cam": "two", "who": "sister", "with": "goldie", "mood": "smug", "with_mood": "shock", "set": "sunrise", "say": "Fine. Go. I never liked you anyway.", "music": "off", "sfx": [["bonk", -0.4]], "pause": 0.45},
+ {"cam": "close", "who": "sister", "mood": "sad", "tear": 1, "set": "sunrise", "lead": 0.4, "say": "Write to me every single day.", "music": "soft", "sfx": [["squeak", 0]], "pause": 0.45},
+ {"cam": "two", "who": "brick", "with": "goldie", "mood": "nervous", "with_mood": "nervous", "set": "sunrise", "prop": "suitcase", "prop_x": 570, "say": "This suitcase is SO light. What did you pack?", "music": "off", "sfx": [["slide_up", 0], ["clunk", 0.35]], "pause": 0.25},
+ {"cam": "photo", "people": ["sister", "egg", "goldie"], "who": "goldie", "mood": "sad", "label": "all she packed", "say": "Just one thing. So I never forget your faces.", "music": "soft", "sfx": [["sparkle", 0.1]], "pause": 0.6},
+ {"cam": "close", "who": "egg", "mood": "happy", "set": "sunrise", "say": "Then we are ALL coming with you!", "music": "tense", "sfx": [["riser", -1.2]], "pause": 0.2},
+ {"cam": "two", "who": "hen", "with": "goldie", "mood": "happy", "with_mood": "happy", "set": "sunrise", "say": "Wonderful! Everyone is welcome.", "sfx": [["cluck", -0.6], ["birds", 0.1]], "pause": 0.2},
+ {"cam": "close", "who": "toaster", "mood": "happy", "set": "sunrise", "say": "Lovely! I will pack the bread.", "sfx": [["ding", -0.9]], "pause": 0.6},
+ {"cam": "close", "who": "hen", "mood": "angry", "set": "sunrise", "lead": 0.7, "say": "No. Not the toaster.", "title": "NO TOASTERS?!", "music": "off", "sfx": [["scratch", 0], ["boom", 0.65]], "pause": 0.5},
+ {"cam": "close", "who": "toaster", "mood": "sad", "tear": 1, "set": "sunrise", "lead": 0.6, "say": "Oh. Go on, girls. I will be fine.", "title": "NO TOASTERS?!", "music": "soft", "sfx": [["slide_down", 0]], "pause": 1.3}
+]}

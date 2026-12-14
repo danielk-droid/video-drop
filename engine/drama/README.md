@@ -36,6 +36,7 @@ Also: cam "silhouette" (who stands in a lit doorway); "set": room|park|door|sunr
 heart, riser, sting, gasp, rimshot (after a joke), womp (let-down), ding (Toaster), crack (whoosh, pop, shutter and crack are added automatically). Also "lead" (silence before
 the line), "tear": 1, "title" (replaces the EP. banner), photo "item": "box", "ring" or up to 3 "people". A photo shot may have a spoken line.
 Photo items also: "propose", "engraving"; "ring" takes "wearer"; "numbers": true puts 1 2 3 under three people (guess-who).
+Shot extras (added 12/13): "set": "barn" (night barn), "prop": "suitcase"|"bread" (+"prop_x"), "walk": true (two-shot: second character walks off, prop follows), "smoke": x (puffs rising).
 Characters: egg, brick, phone, sister, goldie, toaster, hen (stranger = unnamed hen); third = Goldie before she was named (Ep. 2 only).
 New characters or sets: add them in characters.py / CAST.
 
@@ -52,4 +53,6 @@ Caption: `<hook line> Ep. N | Part P #drama #animation #story #fyp`
 - Ep. 7 (Part 93, posts 2026-12-12 5:30, VOTE): The ring opens and holds a tiny note: "Park at sunrise. Or the old farm." Toaster: Mom wrote both, one is real. Phone knows and will not tell. Egg: we go together. Brick asks for snacks. Vote: A: the park at sunrise. B: the old farm.
 - Ep. 8 (Part 95, posts 2026-12-13 12:30; vote on Ep. 7 got 0 real answers, so no winner was claimed): at the park at sunrise (Mom's hatch-day box was buried there). Toaster: "If she wants you back, I will let you go." Mom is a CHICKEN (Mama Hen, new character `hen`, `stranger` = same hen before she is named; new set "sunrise", sfx cluck and birds). Toaster is jealous. "Sisters? I only laid ONE egg."
 - Ep. 9 (Part 96, posts 2026-12-13 5:30, VOTE): Mama Hen's egg rolled away on hatch day; Goldie rolled off the table (clue from Ep. 3), so Goldie is hers. "Come home to the farm with me." Egg: "We only just found you." Vote: A: the farm with Mom. B: home with my sisters.
-- Next (Ep. 10): follow the winning vote (real comments only; say "You voted A/B" only if there is a clear winner). Egg and Sister still have no egg-layer: they are the Toaster's in every way that counts (do not reopen as a new mystery unless it is the single question of the episode).
+- Ep. 10 (Part 98, posts 2026-12-14 12:30; Ep.9 vote got 0 real answers, no winner claimed): Goldie leaves for the farm with a suitcase holding only a photo of her sisters. Egg: then we ALL come. Mama Hen: "Not the toaster." Toaster: "Go on, girls. I will be fine."
+- Ep. 11 (Part 99, posts 2026-12-14 5:30, VOTE): Egg: "If Toaster stays, we ALL stay!" Hen: toast burned her old barn. Goldie shows her brown spot; one night, no toasting. In the barn Brick brings bread, a DING, smoke. Vote: A: the Toaster did it. B: Brick did it.
+- Next (Ep. 12): follow the winning vote (real comments only; say "You voted A/B" only if there is a clear winner). The hen's rule: one night, no toasting.

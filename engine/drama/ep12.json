@@ -1,0 +1,14 @@
+{"ep": 12, "part": 101, "auto": false, "shots": [
+ {"cam": "close", "who": "hen", "mood": "angry", "set": "barn", "smoke": 860, "say": "You broke your promise. GET OUT!", "music": "off", "sfx": [["boom", 0], ["cluck", -0.5]], "pause": 0.15},
+ {"cam": "close", "who": "toaster", "mood": "sad", "set": "barn", "say": "Okay. Goodbye, my girls.", "music": "soft", "sfx": [["heart", 0.1]], "pause": 0.45},
+ {"cam": "close", "who": "egg", "mood": "angry", "set": "barn", "say": "Stop! It was Brick. He gave her the BREAD!", "music": "tense", "sfx": [["scratch", 0]], "pause": 0.3},
+ {"cam": "two", "who": "brick", "with": "hen", "mood": "nervous", "with_mood": "angry", "set": "barn", "prop": "bread", "prop_x": 545, "say": "She looked hungry! Was that wrong?", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "toaster", "mood": "sad", "set": "barn", "say": "I cannot see bread and not toast it.", "music": "soft", "sfx": [["clunk", -0.4]], "pause": 0.45},
+ {"cam": "close", "who": "hen", "mood": "angry", "set": "barn", "say": "Then the brick sleeps outside.", "music": "off", "sfx": [["cluck", 0]], "pause": 0.3},
+ {"cam": "two", "who": "egg", "with": "brick", "mood": "angry", "with_mood": "shock", "set": "barn", "say": "You let her take the blame. We are DONE.", "music": "off", "sfx": [["sting", 0.1]], "pause": 0.55},
+ {"cam": "close", "who": "brick", "mood": "sad", "set": "barn", "say": "I wanted her to make you breakfast. So she could stay.", "music": "soft", "pause": 0.45},
+ {"cam": "close", "who": "brick", "mood": "sad", "set": "park", "say": "Done? Like... toast done?", "music": "soft", "sfx": [["womp", -0.9]], "pause": 1.0},
+ {"cam": "close", "who": "sister", "mood": "smug", "set": "park", "lead": 0.5, "say": "Poor Brick. You can come with ME.", "music": "off", "sfx": [["slide_up", 0]], "pause": 0.3},
+ {"cam": "two", "who": "sister", "with": "brick", "mood": "happy", "with_mood": "nervous", "set": "park", "walk": true, "prop": "suitcase", "prop_x": 940, "say": "Come on. My place is warm.", "music": "tense", "sfx": [["tick", 0], ["tick", 0.45]], "pause": 0.5},
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "park", "lead": 0.3, "say": "Not with my SISTER!", "music": "off", "sfx": [["riser", -1.2], ["boom", 0]], "pause": 1.0}
+]}

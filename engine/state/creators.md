@@ -1,5 +1,11 @@
 # Creator watch (Apify clockworks/tiktok-scraper, free credit only; keep last 7 nights)
 
+## 2026-12-14 ~9:22 PM ET. Free credit, no charge seen.
+Story lesson: the hashu captions name one suspicious act in the hook ('She watched his feet', 'He forgave her a little too quickly') and end on a yes/no question to the viewer.
+Applied: Ep.12/13 open on a face saying one plain accusation; Ep.13 ends on a two-choice question.
+Measured (gains ~24h): clipperke254 'Will it overflow' 8.6M -> 9.7M (48s), 'splitting' 4.0M -> 4.1M ; viral_fruitdrama 8.8M -> 9.0M (101s), 1.4M (87s) ; nexusboxlab 15.0M (31s), gear 6.1M ; hashu 254K (94s), 484K (106s) ; anthrocat.drama 58K, 23K. No new uploads.
+Guess: the overflow build-up is the biggest mover; a longer accumulation test is still untried.
+
 ## 2026-12-13 ~9:17 PM ET. Free credit, no charge seen.
 Story lesson: the top story captions name one suspicious act or clue, then ask the viewer a question; the toy videos show a build-up you want to see finish.
 Applied: Ep.10 opens on a visible act (a sister leaving with a suitcase); Ep.11 ends on a whodunit question.
@@ -40,13 +46,3 @@ Measured: nexusboxlab crusher 14.1M -> 14.2M (31s) ; clipperke254 'Will it overf
 First time for the drama accounts (no gain yet): viral_fruitdrama 7.8M (101s) and 1.3M (87s, #cheater) ; hashu_clips 466K 'He Forgave Her Curse a Little Too Quickly' (106s), 251K 'She Watched His Feet' (94s) ; anthrocat.drama latest 57K and 23K ('| Part 1', 63-68s; posted late Sep).
 Guesses: hashu hooks are one suspicious-behaviour sentence plus a question to the viewer; the clue is a visible detail (worth using: 'check her bow'). Dramas run longer than ours; try ~45s once 30s episodes hold.
 
-## 2026-12-10 ~9:13 PM ET (gains since last night, ~22h). Free credit, one run.
-Measured: clipperke254 'Will it overflow?' 6.1M -> 6.3M (48s) ; 'splitting until it overflows' 3.4M -> 3.6M (50s) ; viral_fruitdrama 7.8M -> 8.0M (101s) ; hashu_clips 466K -> 471K (106s), 'She Watched His Feet' 251K -> 253K (94s) ; nexusboxlab 14.2M -> 14.3M ; anthrocat.drama flat (57K, 23K). No new uploads in the 5 profiles.
-Guesses: hashu captions state the situation in plain words then ask 'Would you...?': usable for our first comments.
-
-## 2026-12-11 ~9:12 PM ET. Free credit, no charge seen.
-Measured: viral_fruitdrama fruit soap 8.2M plays (101s, 10/23) and 1.4M (87s); clipperke254 'Will it overflow' 6.8M (was 5.8M) and 3.8M; nexusboxlab crusher 14.4M; hashu_clips animated stories 253K-473K (94-106s); anthrocat.drama 22-58K (63-68s).
-Guess: fruit-soap hits are 90-100s with almost no caption text; the story, not the hook line, carries it. Not copying anything.
-
-## How to use this file (rule added 2026-12-12 at the user's request)
-Run the creator watch BEFORE writing the day's episodes. Write 2 lines at the top of the night's entry: 'Story lesson: ...' and 'Applied: ...' (what in tomorrow's scripts came from it). The scraper gives numbers and captions only; see drama/STORY_CRAFT.md.

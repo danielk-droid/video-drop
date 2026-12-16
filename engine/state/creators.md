@@ -1,5 +1,11 @@
 # Creator watch (Apify clockworks/tiktok-scraper, free credit only; keep last 7 nights)
 
+## 2026-12-15 ~9:14 PM ET. Free credit, no charge seen.
+Story lesson: nothing new posted; the hashu captions still name one suspicious act, then ask the viewer a yes/no question.
+Applied: Ep.14/15 open on a very short accusation or refusal; Ep.15 ends on a two-choice question.
+Measured (gains ~24h): clipperke254 'Will it overflow' 9.7M -> 10.8M (+1.1M, 48s), 'splitting' 4.1M -> 4.2M ; viral_fruitdrama 9.0M -> 9.2M (101s), 1.4M (87s) ; nexusboxlab 15.0M -> 15.1M (31s), gear 6.1M ; hashu 254K (94s), 488K (106s) ; anthrocat.drama 59K, 23K. No new uploads.
+Guess: the overflow/splitting build-up is still the biggest mover.
+
 ## 2026-12-14 ~9:22 PM ET. Free credit, no charge seen.
 Story lesson: the hashu captions name one suspicious act in the hook ('She watched his feet', 'He forgave her a little too quickly') and end on a yes/no question to the viewer.
 Applied: Ep.12/13 open on a face saying one plain accusation; Ep.13 ends on a two-choice question.
@@ -40,9 +46,3 @@ Guess (not measured): 'will it overflow' with a splitting/accumulating payoff ke
 ## 2026-12-08 late: one-off AI drama search (user request), TikTok search, free credit. Measured (plays | length):
 fruitstory692 10.2M | 108s ; anthrocat.drama 'He already had a wife...' 9.0M | 72s ; mr.skelly170 talking-object sad story 2.9M | 60s ; aivideostar4 2.2M | 94s ; hashu_clips 'She had 1% left...' 1.5M | 83s ; fruitystories36 1.3M | 122s.
 Guesses: long-running betrayal/family-secret plots, stakes stated in the caption, 'Part N' series, a question to the viewer.
-
-## 2026-12-09 ~11:06 PM ET (gains since last night, ~26h). Free credit, one run.
-Measured: nexusboxlab crusher 14.1M -> 14.2M (31s) ; clipperke254 'Will it overflow?' 5.8M -> 6.1M (48s) ; its 'splitting until overflows' 3.2M -> 3.4M (50s).
-First time for the drama accounts (no gain yet): viral_fruitdrama 7.8M (101s) and 1.3M (87s, #cheater) ; hashu_clips 466K 'He Forgave Her Curse a Little Too Quickly' (106s), 251K 'She Watched His Feet' (94s) ; anthrocat.drama latest 57K and 23K ('| Part 1', 63-68s; posted late Sep).
-Guesses: hashu hooks are one suspicious-behaviour sentence plus a question to the viewer; the clue is a visible detail (worth using: 'check her bow'). Dramas run longer than ours; try ~45s once 30s episodes hold.
-

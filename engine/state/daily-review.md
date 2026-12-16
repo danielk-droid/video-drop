@@ -1,5 +1,18 @@
 # Daily reviews (newest first)
 
+## 2026-12-15 (read ~9:20 PM ET). Posted: P100 7:30 AM (14h), Ep.12 P101 12:30 PM (9h), Ep.13 P102 5:30 PM (4h, not final). 12/12-14 rechecked.
+Sources: TikTok Studio (retention fetch, comments), YouTube Studio (per video, inbox), IG reels grid. Dashboard not read. One vidiq_video_comments call used (5 credits).
+TikTok (views | avg s | full | ret 1/2/3/5s %): P100 216 | 6.1 (6s) | 49% | 84/70/66/53 || Ep12 166 | 7.3 (30s) | 8% | 66/51/40/32 || Ep13 105 | 10.2 (30s) | 12% | 81/69/56/47. 0-1 likes on dramas, followers 38 (flat).
+YouTube (views | stayed | likes | subs): P100 1.4K | 60.1% | 9 | +1 || Ep12 1.0K | 62.1% | 22 | +1 || Ep13 1.1K | 67.0% | 20 | +2 (at 4h). Subs 86 (82 yesterday).
+IG views: P100 527 | Ep12 397 | Ep13 157 (4h). Followers 17 (flat).
+Recheck: P97 YT 5.2K / 68.2%, IG 1,543 ; Ep11 996 / 54.6% / +1 ; Ep10 1.0K / 51.6% ; P94 1.3K / 49.3% ; P91 (3d) 7.7K.
+Comments: FIRST REAL VOTE: 1 viewer on YouTube picked A (forgive Brick) on Ep.13. 0 B. TikTok/IG no new viewer picks seen.
+Won: dramas on YouTube (best stayed % and likes of any drama so far; Ep13 face accusing in line 1 also TikTok 3s 56, pass). Plain relationship conflict helps (only 2 episodes, small sample).
+Lost: Ep12 TikTok 3s 40 (opens on a parent shouting, not the couple; bar 55 fail). P100 'PICK 1, 2 OR 3' YT 60.1 (bar 65 fail) and TikTok 3s 66 (bar 70 fail); named-object hook on P97 did better (68 / 64).
+ONE CHANGE each: drama = line 1 is 5 words or fewer, about the couple. Regular = hook names the three objects again (roller trap for variety).
+ Pass: drama TikTok 3s >= 55 and YT stayed >= 62; regular YT stayed >= 65 and TikTok 3s >= 70.
+Drama: Ep.14 follows vote A (forgive Brick, one vote); Ep.15 ends on a new A/B vote.
+
 ## 2026-12-14 (read ~9:20 PM ET). Posted: P97 7:30 AM (14h), Ep.10 P98 12:30 PM (9h), Ep.11 P99 5:30 PM (4h, not final). 12/9-13 rechecked.
 Sources: TikTok Studio (retention fetch, comments), YouTube Studio (per video + subscriber table to 12/13), IG web insights per reel. Dashboard not read.
 TikTok (views | avg s | full | ret 1/2/3/5s %; follows): P97 834 | 6.2 (6s) | 49% | 83/69/64/51 ; +2 || Ep10 120 | 7.8 (32s) | 8% | 81/61/49/31 ; 0 || Ep11 95 | 4.3 (30s) | 0% | 80/56/36/22 ; 0.
@@ -92,25 +105,9 @@ Drama: TikTok loses 45% in the first 3s of a 13s talking open. Ep.2 opens on the
 Tomorrow 12/10: P86 7:30 press, faster gaps --pace 0.65 (re-test of P73), old phone survivor. Pass: TikTok full >= 36 and YT stayed >= 55 at ~14h.
  P85 12:30 Ep.2 and P87 5:30 Ep.3. Pass: TikTok 3s >= 60, average watch >= 10s, any viewer comment; follows per 1K tracked for the 12/14 verdict.
 
-## 2026-12-08 (read ~9:15-9:30 PM ET). Posted: P78 7:30 AM (14h), P80 5:30 PM (4h), drama Ep.1 on YouTube only 12:30 PM (Part 79 upload, 9h); P77 (12/7 9:30 PM, 24h). P81 due 9:30 PM, not judged.
-Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5s %; likes): P78 730 | 5.23 | 33.5% | 83/67/62/40 ; 6 (1 save) || P77 461 | 5.74 | 40.7% | 82/66/59/51 ; 5 (1 share)
- P76 570 | 5.84 | 36.8% | 81/63/59/41 || P75 188 | 4.71 | 28.6% | 73/51/49/38 || P80 5 views at 4h, none from For You (not distributed; cause unknown, recheck).
-YouTube (views | stayed | likes | subs): drama 917 | 35.3% | 12 | +1 ; P78 998 | 40.5% | 6 | 0 ; P80 1.0K | 43.6% | 0 | 0.
- Recheck: P70 1,613 ; P71 1,101 ; P72 1,068 (~2.5d) | P62 28,438 ; P63 21,255 ; P64 7,597 (4d) | 7-day: P39-41 1,925/3,680/5,246 flat.
-IG views: P78 403 | P80 140 (4h) | P77 192 | P76 140 | P75 651 | P74 699.
-Followers: TikTok 38 (flat) | IG 17 (flat) | YT 71. TikTok and IG bios still say 'Guess the song'.
-Comments (real): TikTok P77 'give us some time' (asks for more guess time). None on P78/P80/drama.
-Verdicts: P78 roller: TikTok 3s 62 (bar 55 met), full 33.5 (bar 40 missed), YT stayed 40.5 (bar 55 missed at 14h). P80 duel: failed on comments; TikTok untestable.
- P77 survivor first: 2s 66 and full 40.7 beat P75 (bar met), one sample.
-Drama (YT only, one episode): lowest stayed of the day (35.3%) but most likes (13/1K) and +1 sub (1.1/1K; one sub = noise). ~8s average of 20s.
- DRAMA NEXT EPISODE (Ep. 2): open on the surprise (the photo of Brick with Sister, or Egg's cracked face) in the first second, talking starts at once, 30-40s, a turn every ~8s.
-Tomorrow 12/9: P83 7:30 control (press: crate, melon, rubber; TT+IG+YT). P84 12:30 viewer request: 3-2-1 while the weight travels, no freeze (glass, jelly, brick).
- Pass: P84 TikTok full >= P83 at equal age and any pick comment; YouTube (if published) stayed >= P83 -5 pts. P82 drama Ep.1 5:30 TikTok+IG: first read on TikTok retention and follows.
-Correction: the YouTube drama numbers above are the OLD Part 79 cut with no spoken voices (tones only); Part 82 (12/9) is the voiced version, so do not read 35% stayed as a verdict on voiced drama. User keeps Part 82 and will delete Part 79 on YouTube.
-
 ## Older (rolled up)
 12/4-12/5: first 3D day did not beat 2D (dropped for cost); "CAN ANYTHING BEAT IT?" (P59, P63) led YT; views ~200 on TikTok at all ages.
 12/3: first 'Which one survives?' day: best 3-object press (YT stayed 70%); four objects weakest.
 11/27-12/2: ball-escape song videos. Watch-through was good, follows were the bottleneck (~0.3 per 1K); song-guess prompts drew the comments.
 Rings variant rejected by the user. Genre switched to 'Which one survives?' on 12/3.
+12/8: regular 2D videos ran 7:30/5:30 (P78, P80) with a first YouTube drama upload (Ep.1); see git history.

@@ -373,6 +373,17 @@ def build(spec, out):
             px = s.get("prop_x", 905 if cam == "two" else 850)
             if s.get("walk"): px += int(150 * min(1, kk / max(.1, s["end"] - s["start"]))) - 110
             im.alpha_composite(p_, (int(px - 150), 1400 + 45 - 265))
+        if s.get("pile"):                     # suitcases that keep multiplying: 1, 2, 4, 8 ... until they bury the floor
+            case = prop("suitcase"); rr = random.Random(5)
+            count = min(64, int(2 ** (kk * 3.2)))
+            for j in range(count):
+                side = -1 if j % 2 else 1
+                px = 540 + side * rr.randint(230, 520) if j % 3 else rr.randint(60, 1020)
+                py = 1560 - (rr.randint(0, 140) if not j % 3 else rr.randint(0, 120 + 7 * j))
+                born = math.log2(j + 1) / 3.2
+                drop = int(900 * max(0, 1 - (kk - born) / .22) ** 2)
+                c_ = case.rotate(rr.uniform(-24, 24), Image.BICUBIC)
+                im.alpha_composite(c_, (int(px - 150), max(0, int(py - 265 - drop))))
         if s.get("smoke"):                    # puffs rising from the given x
             puff = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pd = ImageDraw.Draw(puff)
             for j in range(14):

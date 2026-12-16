@@ -1,5 +1,11 @@
 # Creator watch (Apify clockworks/tiktok-scraper, free credit only; keep last 7 nights)
 
+## 2026-12-16 dissection (user asked: watch the winners, not just count them). Free credit; frames viewed in the browser, no audio.
+- @rlabbiy_ 7718773246480403742 (164K, 35K likes, 3.4K shares, 16.5s, this week): huge word-by-word lyrics, bouncing characters, a new character joins every few seconds (1 -> 5), bright flat panels. Fan characters from an existing show: borrow the build-up only.
+- @viral_fruitdrama 9.2M (101s): a bizarre visible change in the first 3s (a tree grows out of a sleeping mouth), understandable with no words; no speech bubbles.
+- @clipperke254 10.8M (48s): starts with one dot, multiplies until the container overflows and breaks; payoff is at the very end.
+- Shared (guess): something visible starts changing by second 3 and keeps growing. Test made: "pile": true in build_drama.py (suitcases multiply in the opening shot).
+
 ## 2026-12-15 ~9:14 PM ET. Free credit, no charge seen.
 Story lesson: nothing new posted; the hashu captions still name one suspicious act, then ask the viewer a yes/no question.
 Applied: Ep.14/15 open on a very short accusation or refusal; Ep.15 ends on a two-choice question.

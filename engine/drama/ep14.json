@@ -1,0 +1,15 @@
+{"ep": 14, "part": 104, "auto": false, "shots": [
+ {"cam": "close", "who": "egg", "mood": "angry", "set": "barn", "say": "Brick! I am SO mad!", "music": "off", "sfx": [["boom", 0]], "pause": 0.15},
+ {"cam": "two", "who": "brick", "with": "egg", "mood": "sad", "with_mood": "angry", "set": "barn", "say": "I know. I hid the truth. I am so sorry.", "music": "soft", "sfx": [["clunk", 0]], "pause": 0.35},
+ {"cam": "close", "who": "egg", "mood": "happy", "set": "barn", "lead": 0.5, "say": "Okay. A. I forgive you.", "music": "soft", "sfx": [["sparkle", 0.3]], "pause": 0.35},
+ {"cam": "close", "who": "brick", "mood": "happy", "set": "barn", "say": "Really?! Best day of my whole life!", "music": "soft", "sfx": [["boing", 0]], "pause": 0.3},
+ {"cam": "two", "who": "toaster", "with": "egg", "mood": "happy", "with_mood": "happy", "set": "barn", "say": "A hug! This calls for toast.", "music": "soft", "sfx": [["ding", 0]], "pause": 0.4},
+ {"cam": "close", "who": "egg", "mood": "angry", "set": "barn", "say": "But one rule. NO more secrets.", "music": "off", "sfx": [["sting", 0.1]], "pause": 0.4},
+ {"cam": "close", "who": "brick", "mood": "happy", "set": "barn", "say": "No secrets. Brick promise.", "music": "soft", "sfx": [["pop", 0]], "pause": 0.4},
+ {"cam": "close", "who": "egg", "mood": "happy", "set": "barn", "say": "Good. Then I can trust you again.", "music": "soft", "sfx": [["heart", 0.1]], "pause": 0.6},
+ {"cam": "close", "who": "sister", "mood": "nervous", "set": "barn", "say": "Um... what is behind your back?", "music": "off", "sfx": [["scratch", 0]], "pause": 0.4},
+ {"cam": "two", "who": "brick", "with": "sister", "mood": "nervous", "with_mood": "smug", "set": "barn", "prop": "suitcase", "prop_x": 140, "say": "Behind me? Nothing. Just some air.", "music": "tense", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "barn", "prop": "suitcase", "prop_x": 870, "lead": 0.3, "say": "Is that a SUITCASE?!", "music": "off", "sfx": [["riser", -1.2], ["boom", 0]], "pause": 0.45},
+ {"cam": "close", "who": "brick", "mood": "sad", "set": "barn", "prop": "suitcase", "prop_x": 200, "lead": 0.6, "say": "I can not tell you. It is a secret.", "music": "off", "sfx": [["womp", -0.9]], "pause": 0.6},
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "barn", "say": "ANOTHER secret?!", "music": "off", "sfx": [["boom", 0], ["gasp", 0]], "pause": 1.0}
+]}

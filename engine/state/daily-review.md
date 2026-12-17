@@ -1,5 +1,17 @@
 # Daily reviews (newest first)
 
+## 2026-12-16 (read ~9:15 PM ET). Posted: P103 7:30 AM (14h), Ep.14 P104 12:30 PM (9h), Ep.15 P105 5:30 PM (4h, not final). 12/15 rechecked.
+Sources: TikTok Studio (retention fetch, avg/full, comments), YouTube Studio (per video), IG reels grid. Dashboard not read.
+TikTok (views | avg s | full | ret 1/2/3/5s %): P103 847 | 6.0 (5.4s) | 45% | 86/74/64/43, +1 follow || Ep14 101 | 9.8 (31s) | 14% | 83/67/60/46 || Ep15 100 | 13.1 (33s) | 22% | 82/66/65/60.
+YouTube (views | stayed | likes | subs): P103 1.3K | 57.8% | 3 | 0 || Ep14 1.0K | 55.3% | 14 | +2 || Ep15 526 (4h) | 61.0% | 5 | 0. Recheck Ep13 1.1K | 66.9% | 20 | +2 ; P100 1.7K. Subs 88 (86).
+IG views: P103 1,445 | Ep14 484 | Ep15 455. Followers 17 (flat).
+Comments (real): TikTok Ep.13 one 'B' and 'stop cracking her then'; TikTok P103 'didn't give me enough time to even see the options'. Ep.13 final vote A 1 / B 1 (tie). Ep.15 vote so far 0/0 on all three.
+Won: drama openers of a few words: TikTok 3s 60 and 65 (bar 55 pass); Ep15 best drama TikTok retention so far (60% at 5s). First real back-and-forth comments on the drama.
+Lost: drama YT stayed 55 / 61 (bar 62 fail). P103: YT stayed 57.8 (bar 65 fail), TikTok 3s 64 (bar 70 fail). Proposal vote 2+ answers: fail so far.
+ONE CHANGE each: regular = about 1.3s longer look at the objects before the roller/press arrives, trap moving, no freeze (viewer complaint). Drama = line 1 is an action the viewer can see happening (not an accusation held on a face).
+ Pass: regular TikTok 3s >= 68 and full >= 40%; drama YT stayed >= 60 and TikTok 3s >= 55.
+Drama: Ep.15 has no vote winner, so Ep.16 takes the stronger story and does not claim a vote. Sample sizes are small (TikTok dramas ~100 views): unclear beyond direction.
+
 ## 2026-12-15 (read ~9:20 PM ET). Posted: P100 7:30 AM (14h), Ep.12 P101 12:30 PM (9h), Ep.13 P102 5:30 PM (4h, not final). 12/12-14 rechecked.
 Sources: TikTok Studio (retention fetch, comments), YouTube Studio (per video, inbox), IG reels grid. Dashboard not read. One vidiq_video_comments call used (5 credits).
 TikTok (views | avg s | full | ret 1/2/3/5s %): P100 216 | 6.1 (6s) | 49% | 84/70/66/53 || Ep12 166 | 7.3 (30s) | 8% | 66/51/40/32 || Ep13 105 | 10.2 (30s) | 12% | 81/69/56/47. 0-1 likes on dramas, followers 38 (flat).

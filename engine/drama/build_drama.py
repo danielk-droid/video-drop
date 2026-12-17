@@ -31,6 +31,11 @@ def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0):
     if kind == "brick" and mood == "nervous": kw["sweat"] = 1
     return sprite(kind, scale, **kw)
 
+def crack_of(shot, kk):
+    """true: the crack spreads during the shot (with sound); a number: already cracked to that stage"""
+    c = shot.get("crack", 0)
+    return min(4, int(kk / .15)) if c is True else int(c)
+
 def card(shot):
     im = Image.new("RGBA", (900, 1000), (250, 246, 238, 255))
     d = ImageDraw.Draw(im)
@@ -167,6 +172,10 @@ def prop(name):
         d.ellipse((50, 65, 160, 165), fill=(238, 196, 126), outline=(150, 92, 40), width=18)
         d.ellipse((140, 65, 250, 165), fill=(238, 196, 126), outline=(150, 92, 40), width=18)
         d.rectangle((72, 120, 228, 200), fill=(238, 196, 126))
+    elif name == "ring":
+        d.ellipse((75, 105, 225, 265), outline=C.INK, width=38)
+        d.ellipse((82, 112, 218, 258), outline=(255, 205, 50), width=24)
+        d.polygon((150, 40, 205, 92, 150, 148, 95, 92), fill=(190, 240, 255), outline=C.INK)
     else:
         raise SystemExit("unknown prop " + name)
     return im
@@ -276,6 +285,9 @@ def sfx(name):
     elif name == "birds":                      # morning chirps
         for k, at in enumerate((0, .16, .55, .7, .84)):
             t = x(.11); mix(z, at, np.sin(math.tau * np.cumsum(3200 + 900 * np.sin(math.pi * t / .11) + 120 * (k % 3)) / SR) * np.sin(math.pi * t / .11) ** 2, .14)
+    elif name == "peep":                       # a tiny chick voice from inside
+        for at in (0, .28):
+            t = x(.16); mix(z, at, np.sin(math.tau * np.cumsum(2300 + 1100 * np.sin(math.pi * t / .16)) / SR) * np.sin(math.pi * t / .16) ** 2, .3)
     elif name == "crack":
         for at in sorted(rs.rand(14) * .45): mix(z, at, noise(.025, 1800, 9000) * np.exp(-x(.025) * 150), .55)
     else:
@@ -350,7 +362,7 @@ def build(spec, out):
                 ox = int(690 + 150 * min(1, kk / max(.1, s["end"] - s["start"])))
                 ohop = -34 * abs(math.sin(kk * 9))
             put(im, spr(other, .8, s.get("with_mood", "nervous"), blink=int((t + 1.3) % 3.3 < .12)), ox, 1400 + ohop, -bob)
-            put(im, spr(who, .9, mood, op, blink=blink, tear=int(s.get("tear", 0))), 300, 1400 + hop, bob + talk)
+            put(im, spr(who, .9, mood, op, crack=crack_of(s, kk), blink=blink, tear=int(s.get("tear", 0))), 300, 1400 + hop, bob + talk)
             d = ImageDraw.Draw(im)
             tag(d, CAST[who][2], 300, 1455, CAST[who][3]); tag(d, CAST[other][2], ox, 1455, CAST[other][3])
             tail = 300
@@ -364,7 +376,7 @@ def build(spec, out):
                 if not blink: d.ellipse((ex - 20, 1015, ex + 20, 1065), fill=(255, 250, 220))
         else:  # close
             shake = 22 * max(0, 1 - kk / .6) if mood == "shock" else 0
-            crack = min(4, int(kk / .15)) if s.get("crack") else 0
+            crack = crack_of(s, kk)
             scale = 1.18 if CAST[who][0] == "phone" else 1.27
             put(im, spr(who, scale, mood, op, crack, blink, int(s.get("tear", 0))), 540 + random.uniform(-shake, shake),
                 1500 + hop + random.uniform(-shake, shake), 0 if shake else bob + talk)
@@ -441,7 +453,7 @@ def build(spec, out):
             if auto: mix(fx, s["start"] + s["lead"], sfx("pop"), .6)
         if i and auto: mix(fx, s["start"] - .1, sfx("whoosh"))
         if s["cam"] == "photo" and auto: mix(fx, s["start"], sfx("shutter"))
-        if s.get("crack"): mix(fx, s["start"], sfx("crack"))
+        if s.get("crack") is True: mix(fx, s["start"], sfx("crack"))
         for name, at in s.get("sfx", []):          # at < 0 counts back from the end of the shot
             mix(fx, (s["start"] if at >= 0 else s["end"]) + at, sfx(name))
     music = score(shots, dur, n)

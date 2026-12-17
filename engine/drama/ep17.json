@@ -1,0 +1,14 @@
+{"ep": 17, "part": 108, "auto": false, "shots": [
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "barn", "crack": 4, "say": "My crack just PEEPED!", "music": "off", "sfx": [["peep", 0]], "pause": 0.25},
+ {"cam": "close", "who": "brick", "mood": "shock", "set": "barn", "say": "Did it say my name?", "music": "tense", "sfx": [["gasp", 0]], "pause": 0.35},
+ {"cam": "close", "who": "egg", "mood": "nervous", "say": "No. It said peep. Twice.", "sfx": [["peep", -0.7]], "set": "barn", "crack": 4, "music": "off", "pause": 0.7},
+ {"cam": "two", "who": "hen", "with": "egg", "mood": "nervous", "with_mood": "nervous", "set": "barn", "say": "Hold still. Let a hen listen.", "music": "off", "sfx": [["tick", 0.1], ["tick", 0.6], ["peep", -0.5]], "pause": 0.55},
+ {"cam": "close", "who": "hen", "mood": "shock", "set": "barn", "say": "Oh dear. You are HATCHING.", "music": "off", "sfx": [["sting", 0.1]], "pause": 0.5},
+ {"cam": "close", "who": "egg", "mood": "sad", "set": "barn", "crack": 4, "say": "Hatching? Into WHAT?", "music": "soft", "sfx": [["heart", 0.1]], "pause": 0.35},
+ {"cam": "close", "who": "hen", "mood": "sad", "set": "barn", "say": "Nobody knows. One more warm hug, and out it comes.", "music": "tense", "sfx": [["cluck", -0.4]], "pause": 0.4},
+ {"cam": "close", "who": "egg", "mood": "nervous", "say": "What if I come out as a waffle?", "sfx": [["rimshot", -0.85]], "set": "barn", "crack": 4, "music": "soft", "pause": 0.9},
+ {"cam": "close", "who": "brick", "mood": "sad", "set": "barn", "say": "Then I will never hug you again.", "music": "soft", "sfx": [["clunk", 0]], "pause": 0.45},
+ {"cam": "close", "who": "egg", "mood": "sad", "tear": 1, "set": "barn", "crack": 4, "say": "Never? That hurts more than the crack.", "music": "soft", "sfx": [["heart", 0.1]], "pause": 0.6},
+ {"cam": "close", "who": "brick", "mood": "happy", "set": "barn", "say": "I could wave. From very far away.", "music": "soft", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "egg", "mood": "nervous", "set": "barn", "crack": 4, "say": "A: hug me. B: stay back. You decide.", "show": "A: hug me. B: stay back.", "music": "off", "sfx": [["peep", -1.4], ["riser", -1.2]], "title": "A or B?", "pause": 3.0}
+]}

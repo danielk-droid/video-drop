@@ -1,0 +1,15 @@
+{"ep": 16, "part": 107, "auto": false, "shots": [
+ {"cam": "two", "who": "egg", "with": "brick", "mood": "happy", "with_mood": "happy", "set": "park", "prop": "ring", "prop_x": 540, "say": "YES! Hug me, Brick!", "music": "soft", "sfx": [["sparkle", 0]], "pause": 0.15},
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "park", "crack": true, "say": "OW! Too HARD!", "music": "off", "sfx": [["thud", 0]], "pause": 0.35},
+ {"cam": "close", "who": "brick", "mood": "shock", "set": "park", "say": "I cracked her?! I only hugged!", "music": "tense", "sfx": [["gasp", 0]], "pause": 0.35},
+ {"cam": "close", "who": "egg", "mood": "sad", "say": "Look! A line right down my middle.", "sfx": [["scratch", 0]], "set": "park", "crack": 3, "music": "tense", "pause": 0.4},
+ {"cam": "close", "who": "toaster", "mood": "angry", "set": "park", "say": "You cracked my GIRL! No wedding!", "music": "off", "sfx": [["clunk", 0], ["sting", 0.2]], "pause": 0.4},
+ {"cam": "close", "who": "brick", "mood": "nervous", "say": "No wedding? I already practised my dance.", "sfx": [["boing", -0.7]], "set": "park", "music": "soft", "pause": 0.6},
+ {"cam": "close", "who": "egg", "mood": "sad", "set": "park", "crack": 3, "say": "It is one little crack. I still want him.", "music": "soft", "sfx": [["heart", 0.1]], "pause": 0.55},
+ {"cam": "close", "who": "brick", "mood": "sad", "set": "park", "say": "I am a brick. I do not come in soft.", "music": "soft", "sfx": [["rimshot", -0.85]], "pause": 0.9},
+ {"cam": "close", "who": "toaster", "mood": "sad", "say": "I kept you warm all that time. I can't lose you.", "sfx": [["heart", 0.2]], "set": "park", "music": "soft", "pause": 0.6},
+ {"cam": "close", "who": "goldie", "mood": "smug", "set": "park", "say": "Stop cracking her, and get some tape.", "music": "soft", "sfx": [["squeak", 0]], "pause": 0.35},
+ {"cam": "close", "who": "egg", "mood": "nervous", "set": "park", "crack": 4, "say": "Um... the crack is getting BIGGER.", "music": "off", "sfx": [["riser", 0]], "pause": 0.5},
+ {"cam": "close", "who": "brick", "mood": "shock", "set": "park", "say": "Nobody move! Nobody breathe!", "music": "off", "sfx": [["heart", 0.1]], "pause": 0.45},
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "park", "crack": 4, "lead": 0.7, "say": "Did my crack just say PEEP?!", "music": "off", "sfx": [["peep", 0.05], ["boom", 0.7]], "title": "PEEP?!", "pause": 1.0}
+]}

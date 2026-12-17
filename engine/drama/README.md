@@ -35,7 +35,7 @@ Look at the .preview.png before posting. Shot types: "two" (who + with), "close"
 Moods: happy, sad, nervous, angry, shock, smug (phone is always smug). "crack": true cracks an egg.
 Also: cam "silhouette" (who stands in a lit doorway); "set": room|park|door|sunrise; "music": tense (default)|soft|off;
 "sfx": [["name", seconds]] (negative = before the shot ends): boom, whoosh, pop, shutter, scratch, knock, buzz, sparkle,
-heart, riser, sting, gasp, rimshot (after a joke), womp (let-down), ding (Toaster), crack (whoosh, pop, shutter and crack are added automatically). Also "lead" (silence before
+heart, riser, sting, gasp, rimshot (after a joke), womp (let-down), ding (Toaster), crack (whoosh, pop, shutter and crack are added automatically). Shot "crack": true spreads a crack (with sound), a number 1-4 keeps it. Prop "ring", sfx "peep" (added 12/16). Also "lead" (silence before
 the line), "tear": 1, "title" (replaces the EP. banner), photo "item": "box", "ring" or up to 3 "people". A photo shot may have a spoken line.
 Photo items also: "propose", "engraving"; "ring" takes "wearer"; "numbers": true puts 1 2 3 under three people (guess-who).
 Shot extras (added 12/13): "set": "barn" (night barn), "prop": "suitcase"|"bread" (+"prop_x"), "walk": true (two-shot: second character walks off, prop follows), "smoke": x (puffs rising).
@@ -61,4 +61,6 @@ Caption: `<hook line> Ep. N | Part P #drama #animation #story #fyp`
 - Ep. 13 (Part 102, posts 2026-12-15 5:30, VOTE): Sister found Brick crying, not stealing him. Brick apologises to Toaster and is forgiven; Egg is hurt. Vote: A: forgive Brick. B: dump him.
 - Ep. 14 (Part 104, posts 2026-12-16 12:30; Ep.13 vote: 1 real comment picked A, 0 B): Egg forgives Brick with one rule, no more secrets. Toaster celebrates. Sister spots a suitcase behind Brick; he says it is a secret.
 - Ep. 15 (Part 105, posts 2026-12-16 5:30, VOTE): the suitcase is because Hen said bricks sleep outside. Egg will sleep outside with him; Toaster gives Brick her ring; Brick proposes. Vote: A: yes. B: not yet.
-- Next (Ep. 16): follow the winning vote (real comments only). If "yes", the wedding plans start with one new conflict; if "not yet", Egg names the one thing Brick must do first.
+- Ep. 16 (Part 107, posts 2026-12-17 12:30; Ep.15 vote got 0 real answers, no winner claimed): Egg says YES, Brick hugs too hard and CRACKS her. Toaster bans the wedding (she cannot lose her girl). Goldie: get some tape. The crack grows and says PEEP.
+- Ep. 17 (Part 108, posts 2026-12-17 5:30, VOTE): Mama Hen listens: Egg is HATCHING; one more warm hug and it comes out. Brick says he will never hug her again. Vote: A: he hugs her. B: he stays back.
+- Next (Ep. 18): follow the winning vote (real comments only). Either way the hatching moves on; do not show what comes out until a later episode pays it off.

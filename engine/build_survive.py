@@ -454,7 +454,7 @@ def simulate(args):
         kind = MAT[n][1]
         move = 0.0 if i == 0 else 0.38 * args.pace
         if args.trap == 'press':
-            down = 0.22 if i == 0 else 0.55 * args.pace
+            down = 0.22 + args.lead if i == 0 else 0.55 * args.pace
             load = {'glass': 0.55, 'brick': 0.65, 'egg': 0.35, 'steel': 1.1, 'jelly': 0.7, 'rubber': 0.7, 'can': 0.8}.get(n, 0.6)
         else:                  # drop weight: pause, free fall
             down = 0.30 if i == 0 else 0.55 * args.pace
@@ -490,9 +490,9 @@ def simulate(args):
             hy = REST
         elif t < p['touch']:
             u = (t - p['down']) / (p['touch'] - p['down'])
-            start = REST if i else objtop - 90
+            start = REST if i or args.lead else objtop - 90
             if args.trap == 'press':
-                hy = start + (objtop - start) * (1 - (1 - u) ** 1.6)
+                hy = start + (objtop - start) * (u ** 1.25 if i == 0 and args.lead else 1 - (1 - u) ** 1.6)
             else:
                 start = REST
                 hold = 0.5
@@ -1019,6 +1019,7 @@ def main():
     ap.add_argument('--moving', type=int, default=0)     # seconds of guess-time while the drop weight travels (weight only)
     ap.add_argument('--pace', type=float, default=1.0)   # <1 tightens the gaps between tests
     ap.add_argument('--bg', type=int, default=0)
+    ap.add_argument('--lead', type=float, default=0.0)   # press only: extra seconds of visible, moving approach before the first test
     ap.add_argument('--preview', default='')
     args = ap.parse_args()
     if args.moving and (args.trap != 'weight' or args.countdown):

@@ -1,0 +1,198 @@
+{
+ "ep": 19,
+ "part": 111,
+ "auto": false,
+ "shots": [
+  {
+   "cam": "two",
+   "who": "hen",
+   "with": "toaster",
+   "mood": "angry",
+   "with_mood": "angry",
+   "set": "barn",
+   "say": "Toaster! It called ME!",
+   "music": "tense",
+   "sfx": [
+    [
+     "buzz",
+     0.1
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "angry",
+   "set": "barn",
+   "say": "I warmed it. It is MINE.",
+   "music": "tense",
+   "sfx": [
+    [
+     "ding",
+     0.1
+    ]
+   ],
+   "pause": 0.4
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "shock",
+   "set": "barn",
+   "crack": 4,
+   "say": "Hello? I am RIGHT HERE.",
+   "music": "tense",
+   "sfx": [
+    [
+     "boing",
+     0.1
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "brick",
+   "mood": "nervous",
+   "set": "barn",
+   "say": "I pick nobody. Both are scary.",
+   "music": "tense",
+   "sfx": [
+    [
+     "rimshot",
+     -0.6
+    ]
+   ],
+   "pause": 0.9
+  },
+  {
+   "cam": "close",
+   "who": "hen",
+   "mood": "sad",
+   "tear": 1,
+   "set": "barn",
+   "say": "I waited all winter for a little one to call me Mama.",
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "sad",
+   "tear": 1,
+   "set": "barn",
+   "say": "I stood in a kitchen every morning, hoping for one.",
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "pause": 0.6
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "nervous",
+   "set": "barn",
+   "crack": 4,
+   "say": "Stop crying on my crack!",
+   "music": "soft",
+   "sfx": [
+    [
+     "squeak",
+     -0.5
+    ],
+    [
+     "rimshot",
+     -0.1
+    ]
+   ],
+   "pause": 0.9
+  },
+  {
+   "cam": "close",
+   "who": "toaster",
+   "mood": "happy",
+   "set": "barn",
+   "say": "Either way, I will love it. Lightly toasted.",
+   "music": "soft",
+   "sfx": [
+    [
+     "ding",
+     0.1
+    ],
+    [
+     "rimshot",
+     -0.1
+    ]
+   ],
+   "pause": 0.9
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "nervous",
+   "set": "barn",
+   "crack": 4,
+   "say": "Little voice? Who do you want?",
+   "music": "off",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ],
+   "pause": 0.8
+  },
+  {
+   "cam": "close",
+   "who": "hen",
+   "mood": "shock",
+   "set": "barn",
+   "say": "It is taking a breath.",
+   "music": "off",
+   "sfx": [
+    [
+     "peep",
+     0.1
+    ],
+    [
+     "riser",
+     0.3
+    ]
+   ],
+   "pause": 0.4
+  },
+  {
+   "cam": "close",
+   "who": "egg",
+   "mood": "nervous",
+   "set": "barn",
+   "crack": 4,
+   "say": "A: the Hen. B: the Toaster. Who does it call?",
+   "show": "A: the Hen. B: the Toaster.",
+   "music": "off",
+   "sfx": [
+    [
+     "peep",
+     -1.4
+    ],
+    [
+     "riser",
+     -1.2
+    ]
+   ],
+   "title": "A or B?",
+   "pause": 3.0
+  }
+ ]
+}

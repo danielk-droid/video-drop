@@ -1,5 +1,16 @@
 # Daily reviews (newest first)
 
+## 2026-12-17 (read ~9:20 PM ET). Posted: P106 7:30 AM (14h), Ep.16 P107 12:30 PM (9h), Ep.17 P108 5:30 PM (4h, not final). Light review: TikTok Studio list, YouTube Studio Shorts list + comment inbox; no retention fetch tonight, dashboard not read.
+TikTok views (likes/comments): P106 204 (2/1) | Ep16 44 (1/2) | Ep17 102 (0/1). Followers not re-read.
+YouTube views (comments): P106 1.5K (2) | Ep16 930 (1) | Ep17 960 (1). Rechecks: Ep15 933, Ep14 1.2K, P103 1.4K, Ep13 1.1K, P100 1.8K, P97 5.3K.
+Comments (real): Ep.17 vote 0 A / 0 B on all platforms. YouTube P106 'Two' (a pick). Ep.13 still only 1 x A. Votes remain near zero after 6 vote episodes.
+Won: drama YouTube views steady 0.9-1.2K per episode; regular videos still the top YouTube reach (P106 1.5K).
+Lost: TikTok drama views tiny (44-102); P106 TikTok 204 vs P103 847 (longer look did not help reach, unclear, one sample).
+Not measured tonight (no retention numbers): the 12/16 'action first' opener and the 1.3s longer look. Judge them next run.
+ONE CHANGE each: regular = new trap, weight drop (glass, steel, melon), keep the longer look. Drama = Ep.18 opens on Brick waving from far away (visible action) and answers the cliffhanger with warmth, ends on a new question ('Which one of us is MAMA?'); Ep.19 vote is one a child can answer (Hen or Toaster).
+ Pass: regular TikTok 3s >= 68, YT stayed >= 65; drama YT stayed >= 60, TikTok 3s >= 55; vote: at least 2 real answers.
+Drama: Ep.17 vote had no winner, so Ep.18 does not claim one. Payoff to the hatching is still held back; only a tiny voice is heard.
+
 ## 2026-12-16 (read ~9:15 PM ET). Posted: P103 7:30 AM (14h), Ep.14 P104 12:30 PM (9h), Ep.15 P105 5:30 PM (4h, not final). 12/15 rechecked.
 Sources: TikTok Studio (retention fetch, avg/full, comments), YouTube Studio (per video), IG reels grid. Dashboard not read.
 TikTok (views | avg s | full | ret 1/2/3/5s %): P103 847 | 6.0 (5.4s) | 45% | 86/74/64/43, +1 follow || Ep14 101 | 9.8 (31s) | 14% | 83/67/60/46 || Ep15 100 | 13.1 (33s) | 22% | 82/66/65/60.

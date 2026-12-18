@@ -1,0 +1,15 @@
+{"ep": 18, "part": 110, "auto": false, "shots": [
+ {"cam": "close", "who": "egg", "mood": "sad", "set": "barn", "crack": 4, "say": "Brick! Why so far away?", "music": "off", "sfx": [["peep", 0]], "pause": 0.3},
+ {"cam": "close", "who": "brick", "mood": "happy", "set": "barn", "say": "I am waving. Hello. Very safe.", "music": "tense", "sfx": [["squeak", 0.2]], "pause": 0.4},
+ {"cam": "close", "who": "egg", "mood": "sad", "tear": 1, "set": "barn", "crack": 4, "say": "A wave cannot keep me warm.", "music": "soft", "sfx": [["heart", 0.1]], "pause": 0.5},
+ {"cam": "two", "who": "hen", "with": "egg", "mood": "nervous", "with_mood": "sad", "set": "barn", "say": "She is shivering. A cold egg cracks faster.", "music": "soft", "sfx": [["tick", 0.2], ["peep", -0.5]], "pause": 0.5},
+ {"cam": "close", "who": "brick", "mood": "nervous", "set": "barn", "say": "I would warm her, but I am a brick.", "music": "soft", "sfx": [["clunk", -0.6], ["rimshot", -0.1]], "pause": 0.8},
+ {"cam": "close", "who": "toaster", "mood": "happy", "set": "barn", "say": "Step aside. Warm is my job.", "music": "tense", "sfx": [["ding", 0.1]], "pause": 0.4},
+ {"cam": "close", "who": "egg", "mood": "nervous", "set": "barn", "crack": 4, "say": "Not too toasty, please!", "music": "tense", "sfx": [["boing", -0.7]], "pause": 0.4},
+ {"cam": "close", "who": "toaster", "mood": "happy", "set": "barn", "say": "Setting one. Hold still.", "music": "soft", "sfx": [["slide_up", 0.1], ["sparkle", -0.7]], "pause": 0.5},
+ {"cam": "close", "who": "egg", "mood": "happy", "set": "barn", "crack": 4, "say": "Ahh. That is lovely.", "music": "soft", "sfx": [["sparkle", 0.1]], "pause": 0.6},
+ {"cam": "close", "who": "hen", "mood": "happy", "set": "barn", "say": "The crack stopped growing! It worked!", "music": "soft", "sfx": [["cluck", 0.2]], "pause": 0.4},
+ {"cam": "close", "who": "egg", "mood": "shock", "set": "barn", "crack": 4, "say": "Wait. Something inside me just MOVED.", "music": "off", "sfx": [["peep", -1.1], ["heart", 0.4]], "pause": 0.6},
+ {"cam": "close", "who": "brick", "mood": "shock", "set": "barn", "say": "It said... MAMA?", "music": "off", "sfx": [["gasp", 0], ["riser", 0.3]], "pause": 0.5},
+ {"cam": "two", "who": "hen", "with": "toaster", "mood": "smug", "with_mood": "smug", "set": "barn", "say": "Which one of us is MAMA?!", "music": "tense", "sfx": [["sting", 0.1]], "title": "WHO IS MAMA?", "pause": 1.8}
+]}

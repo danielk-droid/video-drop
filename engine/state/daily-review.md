@@ -1,5 +1,16 @@
 # Daily reviews (newest first)
 
+## 2026-12-18 (read ~9:20 PM ET). Posted: P109 7:30 AM (14h), Ep.18 P110 12:30 PM (9h), Ep.19 P111 5:30 PM (4h, not final). Light review: TikTok Studio list + comment inbox, YouTube Studio Shorts list. No retention fetch tonight (kept light), dashboard not read, IG not read.
+TikTok views (likes/comments): P109 4 (0/1) | Ep18 118 (0/1) | Ep19 182 (9/2). Followers not re-read.
+YouTube views (comments): P109 1,416 (1) | Ep18 436 (0) | Ep19 258 (0) at 4-9h. Rechecks: P106 1.7K, Ep17 994, Ep16 934, Ep15 1.0K, Ep14 1.3K, P103 1.4K, Ep13 1.1K, P100 1.8K.
+Comments (real): Ep.19 vote = 1 x B (TikTok, 'B': the voice calls the Toaster), 0 A. Ep.17/18: one TikTok comment 'a' under Ep.18 (maybe a late A for Ep.17; ambiguous, not counted). YouTube/IG: none seen. First time the vote drew a clear answer on its own post, still only 1.
+Won: Ep.19 TikTok 9 likes on 182 views (best like rate of any drama, 49/1K) with the Hen-vs-Toaster dilemma a child can answer; P109 YouTube 1.4K on par with other regular videos.
+Lost: P109 TikTok 4 views = not distributed (the 5th near-zero TikTok regular in 2 weeks); drama YouTube views trending down (Ep.18 436, Ep.19 258 at 4-9h, vs ~1K at the same age for Ep.14-17). Unclear whether it is the story or the 'Part N' title pattern; one night.
+Not measured (no retention): the 12/17 action-first opener (Ep.18) and the weight trap.
+ONE CHANGE each: regular = back to the press with a new line-up (can, ice, rubber; rubber survives at 3), same longer look. Drama = Ep.20 follows the one real vote (B: the voice calls the Toaster; it said 'toast', which is funnier than a plain win) and flips the cliffhanger to the Hen leaving; Ep.21 ends on a silly-but-simple vote (baby chick or tiny toaster).
+ Pass: regular TikTok views >= 150 and YT stayed >= 65 (retention to be read next run); drama YT views >= 700 at 9h, TikTok likes/1K >= 20, vote >= 2 real answers.
+Drama: Ep.20 says 'one viewer voted B' only in the notes, not on screen (1 vote is not 'viewers chose'). Payoff (what hatches) is set up in Ep.21; paid off in Ep.22 following the vote.
+
 ## 2026-12-17 (read ~9:20 PM ET). Posted: P106 7:30 AM (14h), Ep.16 P107 12:30 PM (9h), Ep.17 P108 5:30 PM (4h, not final). Light review: TikTok Studio list, YouTube Studio Shorts list + comment inbox; no retention fetch tonight, dashboard not read.
 TikTok views (likes/comments): P106 204 (2/1) | Ep16 44 (1/2) | Ep17 102 (0/1). Followers not re-read.
 YouTube views (comments): P106 1.5K (2) | Ep16 930 (1) | Ep17 960 (1). Rechecks: Ep15 933, Ep14 1.2K, P103 1.4K, Ep13 1.1K, P100 1.8K, P97 5.3K.
@@ -83,54 +94,3 @@ Pass bars 12/12: TikTok avg >= 10s: Ep6 pass, Ep7 fail; viewer comment on vote: 
 DRAMA CHANGE (Ep8 + Ep9): line 1 states the conflict cold ('A TOASTER raised me. Today I meet my real mom!' / 'Mom laid ONE egg. There are THREE of us!'); new Mama Hen, sunrise set, cluck/birds sfx; one dilemma + vote (farm or sisters).
  Pass: TikTok 3s >= 55 and avg >= 10s on both, YT stayed >= 55, any real vote on Ep9.
 Tomorrow 12/13: P94 7:30 roller with FOUR objects (brick, egg, rubber ball, ice). One change: 3 -> 4. Pass: TikTok 3s >= 70 and YT stayed >= 65 at ~14h.
-
-## 2026-12-11 (read ~9:20 PM ET). Posted: P88 7:30 AM (14h), Ep.4 P89 12:30 PM (9h), Ep.5 P90 5:30 PM (4h, not final). Plus 12/10 posts rechecked.
-Sources: TikTok Studio (content list + Ep.4 analytics page), YouTube Studio Shorts list (views only), IG profile (views not loaded). Dashboard and per-video YT retention not read this run (kept light).
-TikTok (views): P88 0 (never distributed, like Ep.3 with 2) ; Ep.4 147 | avg 10.8s (31s) | full 16.6% | 0 followers | 100% For You ; Ep.5 34 at 4h ; Ep.2 134.
-YouTube (views): P88 1,201 (14h) ; Ep.4 570 (9h) ; Ep.5 964 (4h) ; Ep.3 919 ; Ep.2 894 ; P86 1,477 ; P83 3,400 ; Ep.1 P82 1,206. Subs per video not read.
-Followers: IG 17 (flat; bio still says 'Guess the song'). TikTok and YouTube not read.
-Comments: no real viewer comments seen (TikTok counts of 1 are our first comments). Vote test starts with tonight's last episode.
-Won: nothing clear. Drama YouTube views are on par with the regular videos (570-964 vs 1.2-1.5K at younger ages).
-Lost: TikTok distribution is the problem: P88 0 and Ep.3 2 views mean 2 of the last 5 TikTok posts never reached anyone. Cause unclear (no content flag visible). Ep.4 held 10.8s avg, above the 10s bar, but full-watch only 16.6%.
-DRAMA CHANGE (Ep.6 + Ep.7): Ep.6 opens on 'The Toaster says she is MY mom' (a stranger understands), delivers the proof/hum, then a turn: Old Phone sent Brick to dig. Ep.7 ends on the A/B vote (README). New: a toast message, a hum. Sfx on every joke.
- Pass: TikTok avg watch >= 10s on both, any viewer comment on Ep.7 (A or B), YT 12h views >= 900.
-Tomorrow 12/12: P91 7:30 regular; Ep.6 (P92) 12:30; Ep.7 (P93) 5:30 with vote.
-
-## 2026-12-10 (read ~9:15 PM ET). Posted: P86 7:30 AM press fast (14h), drama Ep.2 P85 12:30 PM (9h), Ep.3 P87 5:30 PM (4h, not final). Plus 12/9 posts rechecked.
-Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid + reel pages (views, comments). Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes): P86 174 | 5.25 (6s) | 44% | 79/60/56/50/39 ; 2 || Ep2 78 | 14.8 (33s) | 15% | 76/63/54/44/7 (8s 34, 16s 22, 24s 11) ; 0
- Ep3 1 view at 3.7h (not distributed, as P80 was; cause unknown, recheck). Older: Ep1 276 | 37% ; P84 308 | 34% ; P83 193 | 31%.
-YouTube (views | stayed | likes | subs): P86 1.3K | 63.5% | 3 | 0 ; Ep2 892 | 44.6% | 5 | +3 ; Ep3 645 | 30.0% | 6 | +4 ; P83 (38h) 3,244 | 61.1% | 14 | +1 ; Ep1 1,194.
- Recheck views: P78 1,082 ; P70 1,623 ; P71 1,107 ; P72 1,070 | P62 28,450 ; P63 21,258 ; P64 7,602 ; P58 9,355 ; P59 31,957 (~7d, flat).
-IG views: P86 399 | Ep2 364 (3 likes) | Ep3 145 (4h) | Ep1 1,984 | P84 2,030 (was 580) | P83 950.
-Followers: TikTok 38 (flat) | IG 17 (flat) | YT 77. TikTok and IG bios still say 'Guess the song' (user's to change).
-Comments: no real viewer comments on any video (ours only).
-Won: drama on YouTube subscriptions: Ep2 3.4 and Ep3 6.2 subs per 1K views vs P86 0 and P83 0.3. Small numbers, but both episodes agree.
- P86 faster gaps: TikTok full 44 (bar 36) and YT stayed 63.5 (bar 55) both met -> --pace 0.65 is now the default.
-Lost: drama TikTok bars (3s 54 vs 60; avg 14.8 met >=10; no viewer comment). Ep3 opening on a stranger ('I am your OTHER sister') held only 30% on YT: it needs earlier episodes to mean anything.
-DRAMA CHANGE (Ep4 + Ep5): first line + picture must make sense to someone who never saw the show (Ep4 'Brick proposed to a PHONE?!' photo; Ep5 'Give me my ring, or someone gets TOASTED'). New character and a 'ding'.
- Pass: YT stayed >= 45% and subs >= 3 per 1K at ~14h; TikTok 3s >= 60.
-Drama check toward 12/14 (voiced Ep1-3, running): YT ~2.7K views, ~9 subs (~3.3/1K; Ep1 count from 12/9). All platforms ~5.6K views, ~1.6/1K (TikTok/IG gained 0).
-Tomorrow 12/11: P88 7:30 weight drop, drama-cast crossover (egg, brick, jelly), pace 0.65, hook 'EGG, BRICK OR JELLY? / WHO SURVIVES?'. Pass: TikTok 3s >= 56 and YT stayed >= 63 at ~14h.
-
-## 2026-12-09 (read ~11:05 PM ET). Posted: P83 7:30 AM (15h), P84 12:30 PM (10h), drama Ep.1 voiced P82 5:30 PM (5.5h). Plus P81 (12/8 9:30 PM, 25h).
-Sources: TikTok Studio insight data + comments, YouTube Studio, IG reels grid (views only). Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5s/end %; likes): P82 drama 275 | 7.49 (13s) | 37% | 78/66/55/45/28 ; 1 || P84 270 | 6.74 | 33% | 81/68/61/53/28 ; 1
- P83 187 | 5.28 | 31% | 78/58/53/45/31 ; 0 || P81 283 | 6.27 | 33% | 79/59/53/48/27 ; 1 || P78 now 750 | P80 still 8 (profile only, never reached For You).
-YouTube (views | stayed | likes | subs): P82 drama 1.1K | 49.8% | 6 | +2 ; P83 2.4K | 58.9% | 12 | +1 ; P80 1.0K | 45.1% | 1 | 0 ; P78 1.0K | 40.8% | 6 | 0.
- Recheck (views): ~3d P70 1,621 ; P71 1,107 ; P72 1,070 | ~6d P58 9,355 ; P59 31,957 ; P60 5,580 | ~5d P62 28,443 ; P63 21,259 ; P64 7,602 (all flat).
-IG views: P82 drama 1,936 at 5.5h (best IG post seen) | P83 830 | P84 580 | P81 170 | P80 145 | P78 667. P82: 8 likes.
-Followers: TikTok 38 (flat) | IG 17 (flat; bio still says 'Guess the song') | YT +3 (P82 +2, P83 +1). TikTok bio now empty.
-Comments: no real viewer comments on any of today's videos (ours only). No disputes or spam.
-Won: drama Ep.1 (IG reach, YT subs 1.8 per 1K on YT; about 0.6 per 1K across 3.3K views on all platforms; tiny sample, no verdict until 12/14). P83 press control: best YT stayed of the 2D week.
-Lost: P84 moving 3-2-1: TikTok full 33 vs P83 31 and 5s 53 vs 45 (bar met, different ages), but no pick comment (bar failed). Not repeating tomorrow.
-Drama: TikTok loses 45% in the first 3s of a 13s talking open. Ep.2 opens on the photo + boom; Ep.3 opens on the new sister in the door, 32s, with rimshot/womp on the jokes.
-Tomorrow 12/10: P86 7:30 press, faster gaps --pace 0.65 (re-test of P73), old phone survivor. Pass: TikTok full >= 36 and YT stayed >= 55 at ~14h.
- P85 12:30 Ep.2 and P87 5:30 Ep.3. Pass: TikTok 3s >= 60, average watch >= 10s, any viewer comment; follows per 1K tracked for the 12/14 verdict.
-
-## Older (rolled up)
-12/4-12/5: first 3D day did not beat 2D (dropped for cost); "CAN ANYTHING BEAT IT?" (P59, P63) led YT; views ~200 on TikTok at all ages.
-12/3: first 'Which one survives?' day: best 3-object press (YT stayed 70%); four objects weakest.
-11/27-12/2: ball-escape song videos. Watch-through was good, follows were the bottleneck (~0.3 per 1K); song-guess prompts drew the comments.
-Rings variant rejected by the user. Genre switched to 'Which one survives?' on 12/3.
-12/8: regular 2D videos ran 7:30/5:30 (P78, P80) with a first YouTube drama upload (Ep.1); see git history.

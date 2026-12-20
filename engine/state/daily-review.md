@@ -1,5 +1,16 @@
 # Daily reviews (newest first)
 
+## 2026-12-19 (read ~9:20 PM ET). Posted: P112 7:30 AM (14h), Ep.20 P113 12:30 PM (9h), Ep.21 P114 5:30 PM (3-4h, not final). Light review: TikTok Studio list + comment inbox, YouTube Studio Shorts list. No retention fetch tonight, dashboard/IG not read.
+TikTok views (likes/comments): P112 575 (2/1) | Ep20 218 (10/1) | Ep21 94 (1/1). Followers not re-read.
+YouTube views (comments): P112 1.55K (0) | Ep20 888 (0) | Ep21 489 at 3h (0). Rechecks: P109 2.0K, P106 1.8K, Ep17 1.0K, Ep16 1.2K, Ep19 759, Ep18 759.
+Comments (real): Ep.21 vote = 0 A / 0 B on TikTok and YouTube (IG not read). Ep.19's single B is still the only fresh vote in 3 days.
+Won: P112 TikTok 575 views (best regular TikTok since P103; press with new line-up passed the 150 bar); Ep.20 TikTok 10 likes on 218 views (46/1K, close to Ep.19) and YT 888 at 9h (passed the 700 bar).
+Lost: Ep.21 vote 0 answers (bar was 2 real answers: fail). Ep.21 TikTok 94 views is low but only 4h old, unclear.
+Not measured: retention (not fetched).
+ONE CHANGE each: regular = new lineup + roller trap after 2 presses/weight. Drama = Ep.22 pays off the hatch (no vote winner, so no claim): what hatches is the funny/warm surprise, both mamas together, then ONE new question; Ep.23 starts the next chapter and ends on a vote with two picture-able choices.
+ Pass: regular TikTok views >= 150 and YT stayed >= 65; drama YT views >= 700 at 9h, TikTok likes/1K >= 20.
+Drama: votes stay near zero after 8 vote episodes (1-2 total real answers); keep the vote as cheap to answer (single letter) and rely on the story, not the vote, for engagement.
+
 ## 2026-12-18 (read ~9:20 PM ET). Posted: P109 7:30 AM (14h), Ep.18 P110 12:30 PM (9h), Ep.19 P111 5:30 PM (4h, not final). Light review: TikTok Studio list + comment inbox, YouTube Studio Shorts list. No retention fetch tonight (kept light), dashboard not read, IG not read.
 TikTok views (likes/comments): P109 4 (0/1) | Ep18 118 (0/1) | Ep19 182 (9/2). Followers not re-read.
 YouTube views (comments): P109 1,416 (1) | Ep18 436 (0) | Ep19 258 (0) at 4-9h. Rechecks: P106 1.7K, Ep17 994, Ep16 934, Ep15 1.0K, Ep14 1.3K, P103 1.4K, Ep13 1.1K, P100 1.8K.

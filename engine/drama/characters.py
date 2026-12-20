@@ -157,11 +157,37 @@ def hen(mood, op=0, blink=0):
     d.ellipse(P(276, 444 if not op else 468, 324, 508 if not op else 525), fill=(222, 48, 52), outline=INK, width=7 * S)  # wattle
     return im
 
+
+def chick(mood, op=0, blink=0):
+    im, d = canvas()
+    for x in (250, 350):
+        d.line(P(x, 585, x, 655), fill=(236, 160, 30), width=18 * S)
+        for dx in (-34, 0, 34): d.line(P(x, 650, x + dx, 672), fill=(236, 160, 30), width=13 * S)
+    d.ellipse(P(105, 190, 495, 610), fill=(255, 218, 70), outline=INK, width=12 * S)
+    for x0, x1 in ((82, 160), (440, 518)):
+        d.ellipse(P(x0, 380, x1, 500), fill=(250, 205, 55), outline=INK, width=9 * S)
+    d.ellipse(P(150, 225, 300, 300), fill=(255, 238, 150))
+    # eggshell hat (zigzag edge)
+    hat = [(150, 235), (190, 185), (225, 235), (265, 175), (300, 235), (340, 175), (375, 235), (410, 185), (450, 235)]
+    top = [(450, 235), (430, 130), (300, 80), (170, 130)]
+    d.polygon(P(*[v for p in hat + top for v in p]), fill=(255, 252, 244), outline=INK, width=9 * S)
+    d.polygon(P(405, 215, 475, 168, 470, 262), fill=(235, 60, 110), outline=INK, width=7 * S)
+    d.polygon(P(405, 215, 335, 168, 340, 262), fill=(235, 60, 110), outline=INK, width=7 * S)
+    eyes(d, 300, 350, 70, "blink" if blink else mood, r=36)
+    for x in (170, 430):
+        d.ellipse(P(x - 28, 410, x + 28, 440), fill=(250, 165, 160))
+    if op or mood in ("shock", "happy"):
+        d.polygon(P(262, 420, 338, 420, 300, 455), fill=(245, 130, 30), outline=INK, width=7 * S)
+        d.polygon(P(272, 462, 328, 462, 300, 492), fill=(225, 110, 25), outline=INK, width=7 * S)
+    else:
+        d.polygon(P(262, 420, 338, 420, 300, 478), fill=(245, 130, 30), outline=INK, width=8 * S)
+    return im
+
 CACHE = {}
 def sprite(kind, scale, **kw):
     key = (kind, round(scale, 3), tuple(sorted(kw.items())))
     if key not in CACHE:
-        im = {"egg": egg, "brick": brick, "phone": phone, "toaster": toaster, "hen": hen}[kind](**kw)
+        im = {"egg": egg, "brick": brick, "phone": phone, "toaster": toaster, "hen": hen, "chick": chick}[kind](**kw)
         CACHE[key] = im.resize((int(600 * scale), int(700 * scale)), Image.LANCZOS)
     return CACHE[key]
 

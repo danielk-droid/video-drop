@@ -20,6 +20,7 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "goldie": ("egg",   {"bow": (250, 190, 30)}, "GOLDIE",    (150, 100, 10), "bf_emma",    1.05),
     "stranger": ("hen", {},                     "???",       (150, 40, 50),  "af_sarah",   0.98),
     "hen":    ("hen",   {},                      "MAMA HEN",  (170, 40, 50),  "af_sarah",   0.98),
+    "chick":  ("chick", {},                      "BABY",      (200, 140, 10), "af_nova",    1.12),
     "toaster": ("toaster", {},                   "TOASTER",   (180, 80, 20),  "bf_isabella", 0.95),
 }
 

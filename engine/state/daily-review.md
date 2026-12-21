@@ -1,5 +1,14 @@
 # Daily reviews (newest first)
 
+## 2026-12-20 (read ~9:15 PM ET). Posted: P115 7:30 AM (14h), Ep.22 P116 12:30 PM (9h), Ep.23 P117 5:30 PM (4h, not final). Sources: TikTok Studio (retention fetch, comments), YouTube Studio, IG reels grid. Dashboard not read.
+TikTok (views | avg s | full | ret 1/2/3/5/end %): P115 556 | 8.8 | 49.5% | 89/74/68/47/47, +2 follows || Ep22 212 | 8.25 | 6.8% | 81/65/52/38/5, 7 likes || Ep23 109 | - | - | 76/51/37/24/7 || Ep21 145 | 82/64/56/43/5 || Ep20 258 | 79/63/50/39/7 || P112 578 | 82/71/63/54/41.
+YouTube (views | stayed): P115 1.6K | 62.3% || Ep22 ~280-310 | 43.0% || Ep23 785 (4h) | 35.7%, +4 subs, 9 likes || Ep21 904, Ep20 881. Rechecks: P112 5.3K, P109 2.0K. Subs 94 (88 on 12/16).
+IG views: P115 1,886 | P112 1,658 | Ep23 134 | Ep22 155 | Ep21 263 | Ep20 188. Followers 16 (17). TikTok follower total not read.
+Comments (real): Ep.23 TikTok 'baby', 0 A/B. Late YouTube votes on Ep.19: 2 x A (TikTok had 1 x B).
+Won: regular videos (IG 1.9K, YT 1.6K, TikTok 3s 68). Lost: object drama (YT stayed 36-43% vs 55-67% on 12/14-16; end retention 5-7%). Object story retired today at the user's request.
+ONE CHANGE each: regular = press again (vs P115 roller) with a new line-up, survivor 3rd. Pass: TikTok 3s >= 68 and full >= 45%, YT stayed >= 65.
+Story: new series The Other Daughter. Ep.1 = new baseline (approved script, 40s). Ep.2 tests longer (47s vs 40s). Pass: Ep.1 TikTok 3s >= 55 and YT stayed >= 55; Ep.2 5s retention >= Ep.1's; any real comment about the family. Verdict run: 12/27.
+
 ## 2026-12-19 (read ~9:20 PM ET). Posted: P112 7:30 AM (14h), Ep.20 P113 12:30 PM (9h), Ep.21 P114 5:30 PM (3-4h, not final). Light review: TikTok Studio list + comment inbox, YouTube Studio Shorts list. No retention fetch tonight, dashboard/IG not read.
 TikTok views (likes/comments): P112 575 (2/1) | Ep20 218 (10/1) | Ep21 94 (1/1). Followers not re-read.
 YouTube views (comments): P112 1.55K (0) | Ep20 888 (0) | Ep21 489 at 3h (0). Rechecks: P109 2.0K, P106 1.8K, Ep17 1.0K, Ep16 1.2K, Ep19 759, Ep18 759.
@@ -75,33 +84,4 @@ ONE CHANGE each: drama = one plain relationship conflict, shouted in line 1 by a
  Pass: drama TikTok 3s >= 55 and YT stayed >= 55; regular YT stayed >= 65 and TikTok 3s >= 70.
 Note: IG and TikTok bios still say 'Guess the song' (stale; only the user should change them).
 
-## 2026-12-13 (read ~9:15 PM ET). Posted: P94 7:30 AM (14h), Ep.8 P95 12:30 PM (9h), Ep.9 P96 5:30 PM (4h, not final). 12/12 rechecked.
-Sources: TikTok Studio (list, retention fetch, comment list), YouTube Studio, IG reels grid + comments. Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5s %): P94 862 | 6.2 (5s) | 48% | 83/71/63/44 || Ep8 96 | 6.6 (33s) | 7% | 76/53/36/25 (8s 10) || Ep9 0 views at 4h (not distributed; cause unknown).
- Recheck: P91 551 (72 at 3s) ; Ep6 233, avg 19.2s ; Ep7 124 (55 at 3s).
-YouTube (views | stayed | likes | subs): P94 1,264 | 48.6% | 4 | 0 || Ep8 1,101 | 55.6% | 16 | +2 || Ep9 1,129 | 61.6% (86% avg viewed) | 17 | +2 || P91 (2d) 7,093 | 70.5% | 11 | +1. Ep6/Ep7 still private.
- Recheck: Ep5 1,041 ; Ep4 603 ; P88 1,219 ; P83 3,452.
-IG views: Ep9 591 (4h) | Ep8 368 | P94 457 | Ep7 359 | Ep6 1,848 (20 likes) | P91 252.
-Followers: TikTok 38 (flat) | IG 17 (flat) | YT 80 (+3 or so). Bios still say 'Guess the song' (user's to change).
-Comments: P94 YouTube has 2 real ones (a pick of '3'; one calls it 'vibe coded bullshit'). Drama: none. Vote on Ep.9: 0 A / 0 B on all three.
-Won: drama on YouTube subscriptions (about 1.8 per 1K views on Ep8+9 vs 0 on P94). P91 is the best video of the 2D run.
-Lost: P94 four objects: TikTok 3s 63 (bar 70) and YT stayed 48.6 (bar 65), both fail. Ep8 lost TikTok viewers in 1-3s (36% left at 3s; bar 55 fail).
-Pass bars Ep8/9: YT stayed >= 55 pass both; TikTok avg >= 10s fail; real vote fail.
-ONE CHANGE each: regular = back to 3 objects, press instead of roller (no same trap twice). Drama = open on a visible action with a short command line (suitcase walking off; egg 'we ALL stay'), not exposition. Pass: TikTok 3s >= 55, YT stayed >= 55, any real vote on Ep.11 (whodunit).
-Drama: Ep.10 (Goldie leaves) + Ep.11 (who made the DING, vote). No vote winner last night, so none was claimed.
-
-## 2026-12-12 (read ~9:15 PM ET). Posted: P91 7:30 AM (14h), Ep.6 P92 12:30 PM (9h), Ep.7 P93 5:30 PM (4h, not final). 12/11 rechecked.
-Sources: TikTok Studio (list + analytics pages), YouTube Studio (list + per-video), IG reels grid. Comments read on TikTok/IG/YT. Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5s %; likes): P91 548 | 6.64 (6s) | 55% | 87/76/72/53 ; 2 || Ep6 147 | 21.8 (37s) | 7.1% | 74/56/48/40 (8s 36, 16s 20, end 5) ; 2
- Ep7 64 (4h) | 5.4 (33s) | 2.8% | 78/63/45/26 (8s 16). Recheck: Ep4 182, Ep5 35, P88 still 0, Ep3 2.
-YouTube (views | stayed | likes | subs): P91 2.9K (14h) | 68.1% | 4 | 0 || P88 1.2K | 56.0% | 2 | 0 || Ep5 1.0K | 61.9% | 14 | +1 || Ep4 603 | 42.9% | 7 | 0. Subs 78.
- !! Ep.6 and Ep.7 are PRIVATE on YouTube (uploaded, never scheduled, after the 12/12 rewrite). Not changed; user's call.
-IG views: Ep6 1,603 (18 likes) | P91 251 | Ep5 201 | Ep4 140 | Ep7 139 (4h). Followers: IG 17, TikTok 38 (both flat; IG bio still says 'Guess the song').
-Comments: ZERO real viewer comments (ours only). Ep.7 vote: 0 answers on TikTok and IG; YouTube not public.
-Won: P91 roller + egg: best regular video of the 2D run on TikTok (3s 72, full 55) and YT stayed (68.1; bar 63 met).
- Ep6 opener 'The Toaster says she is my MOM' beat the Ep7 opener ('this ring OPENS'): TikTok avg watch 21.8s vs 5.4s, IG views 1,603 vs 139 (Ep7 younger).
-Guess (small sample): a claim or threat with conflict in line 1 works; an object or letter opener does not (Ep4 photo opener YT 42.9 vs Ep5 threat 61.9).
-Pass bars 12/12: TikTok avg >= 10s: Ep6 pass, Ep7 fail; viewer comment on vote: fail so far; YT 12h views: untestable (private).
-DRAMA CHANGE (Ep8 + Ep9): line 1 states the conflict cold ('A TOASTER raised me. Today I meet my real mom!' / 'Mom laid ONE egg. There are THREE of us!'); new Mama Hen, sunrise set, cluck/birds sfx; one dilemma + vote (farm or sisters).
- Pass: TikTok 3s >= 55 and avg >= 10s on both, YT stayed >= 55, any real vote on Ep9.
-Tomorrow 12/13: P94 7:30 roller with FOUR objects (brick, egg, rubber ball, ice). One change: 3 -> 4. Pass: TikTok 3s >= 70 and YT stayed >= 65 at ~14h.
+Older days rolled up: object drama ran 12/9-12/20 (verdict 12/14: follows per 1K unclear); votes stayed near zero; regular videos led reach.

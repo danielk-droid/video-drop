@@ -1,4 +1,44 @@
-# Mini drama: object soap opera
+# Story series (from 2026-12-21): "The Other Daughter"
+
+Short, believable family stories with simple 2D cartoon people. The object soap opera is retired (see "Retired" at the bottom); never build or post it again.
+Files: engine/drama/storyNN.json (NN = Ep. number of the new series). Characters: maya (18, narrator, af_bella), chloe (little sister), mom, dad.
+Shots: "close", "scene" (cam "scene", "people": [[who, x, scale, mood, hold?]], "who" = speaker), "photo" (item "tendollar" or "statement" with "rows": [[left, right]] and "label").
+Sets: living, kitchen, hallway, bedroom. Extra sfx: paper, tv, vibrate, clink, creak. Shot "vol": 0.7 for a whisper. Spec "banner" = top title; first shot "title" = whole situation in one line.
+
+## Rules
+- The first on-screen text and first spoken line (within 3 s) state the whole situation for a brand-new viewer. Ep. 2+: one quick recap line, no "Story so far".
+- One clear everyday conflict per episode: setup, escalation, twist, cliffhanger. A new turn about every 8 s. 45-60 s. Hard cut at the end.
+- Friendly for all ages, no violence, nothing graphic or surreal. Caption and end banner invite a follow for the next part.
+- ONE tested change per episode, chosen from the newest review; let comments and stats steer. Arc of about 8-10 episodes, then a new common storyline.
+- Caption: `<hook line> Ep. N | Part P #storytime #family #drama #fyp`; YouTube title also has "Ep. N | Part P"; description starts "Animated story."
+
+CHECKS (advice only): `python3 engine/extras/hook_check.py --episode engine/drama/storyNN.json` before rendering and `python3 engine/extras/review_frames.py <mp4> --kind drama` after; fix a flag once, never block publishing.
+
+## Story so far
+- Ep. 1 (Part 119, posts 2026-12-21 12:30): Chloe gets a new phone, Maya got $10. Mom makes Maya drive Chloe and pay the gas. Dad, on the phone with the bank: an account in Maya's name, she can never find out where the money went. Maya has known about the account for two years.
+- Ep. 2 (Part 120, posts 2026-12-21 5:30): Grandma opened it for college; $12,000 two years ago, $40 tonight; $900 went to the phone store yesterday. Maya says she is going to the bank; Mom demands her card. Chloe: the phone is not the big problem, Dad borrowed money in Maya's name, first bill Friday. "Borrowed how much?"
+- Next (Ep. 3): answer how much and what it was for (believable, e.g. a loan Dad took to cover lost work), keep Chloe's side open, new cliffhanger before Friday.
+
+## Setup (free, local, no account or credits)
+    pip install --break-system-packages kokoro-onnx
+    B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+    curl -sSfL -O $B/kokoro-v1.0.onnx -O $B/voices-v1.0.bin      # ~350 MB, never commit these
+
+## Build
+Copy ep01.json to epNN.json, write the new shots, then
+    python3 build_drama.py epNN.json /tmp/epNN.mp4
+Look at the .preview.png before posting. Shot types: "two" (who + with), "close", "photo" (people, label).
+Moods: happy, sad, nervous, angry, shock, smug (phone is always smug). "crack": true cracks an egg.
+Also: cam "silhouette" (who stands in a lit doorway); "set": room|park|door|sunrise; "music": tense (default)|soft|off;
+"sfx": [["name", seconds]] (negative = before the shot ends): boom, whoosh, pop, shutter, scratch, knock, buzz, sparkle,
+heart, riser, sting, gasp, rimshot (after a joke), womp (let-down), ding (Toaster), crack (whoosh, pop, shutter and crack are added automatically). Shot "crack": true spreads a crack (with sound), a number 1-4 keeps it. Prop "ring", sfx "peep" (added 12/16). Also "lead" (silence before
+the line), "tear": 1, "title" (replaces the EP. banner), photo "item": "box", "ring" or up to 3 "people". A photo shot may have a spoken line.
+Photo items also: "propose", "engraving"; "ring" takes "wearer"; "numbers": true puts 1 2 3 under three people (guess-who).
+Shot extras (added 12/13): "set": "barn" (night barn), "prop": "suitcase"|"bread" (+"prop_x"), "walk": true (two-shot: second character walks off, prop follows), "smoke": x (puffs rising).
+Characters: egg, brick, phone, sister, goldie, toaster, hen (stranger = unnamed hen); third = Goldie before she was named (Ep. 2 only).
+New characters or sets: add them in characters.py / CAST.
+
+# Retired: object soap opera (Ep. 1-23, Parts 82-117, ended 2026-12-20). Old text kept for reference only.
 
 READ engine/drama/STORY_CRAFT.md FIRST (story rules, viral-creator lessons, sound rules). Episodes use "auto": false (only hand-placed sounds).
 

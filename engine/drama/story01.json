@@ -1,0 +1,334 @@
+{
+ "ep": 1,
+ "part": 119,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 1",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     170,
+     0.66,
+     "sad"
+    ],
+    [
+     "chloe",
+     440,
+     0.6,
+     "happy",
+     "phone"
+    ],
+    [
+     "mom",
+     690,
+     0.7,
+     "happy"
+    ],
+    [
+     "dad",
+     915,
+     0.72,
+     "happy"
+    ]
+   ],
+   "who": "maya",
+   "say": "My parents bought my little sister a brand-new phone for her birthday.",
+   "set": "living",
+   "mood": "sad",
+   "music": "soft",
+   "sfx": [
+    [
+     "sparkle",
+     0.05
+    ],
+    [
+     "paper",
+     0.5
+    ]
+   ],
+   "pause": 0.6,
+   "title": "Sister got a new phone. I got $10."
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Mine was in March. They gave me a card with ten dollars.",
+   "set": "living",
+   "item": "tendollar",
+   "label": "My 18th birthday",
+   "sfx": [
+    [
+     "paper",
+     0.05
+    ],
+    [
+     "womp",
+     -0.5
+    ]
+   ],
+   "pause": 1.0
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     250,
+     0.74,
+     "sad",
+     "card"
+    ],
+    [
+     "dad",
+     800,
+     0.82,
+     "happy"
+    ]
+   ],
+   "who": "maya",
+   "say": "Dad didn't even look up from the TV.",
+   "set": "living",
+   "mood": "sad",
+   "sfx": [
+    [
+     "tv",
+     0
+    ]
+   ],
+   "pause": 0.8
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "I just smiled.",
+   "set": "living",
+   "mood": "happy",
+   "music": "off",
+   "pause": 1.3,
+   "sfx": [
+    [
+     "tick",
+     -0.7
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     240,
+     0.72,
+     "happy"
+    ],
+    [
+     "mom",
+     760,
+     0.84,
+     "smug"
+    ]
+   ],
+   "who": "mom",
+   "say": "Maya, you're driving your sister to school now.",
+   "set": "kitchen",
+   "mood": "happy",
+   "sfx": [
+    [
+     "whoosh",
+     0
+    ]
+   ],
+   "pause": 0.1
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "And you're paying for the gas.",
+   "set": "kitchen",
+   "mood": "smug",
+   "sfx": [
+    [
+     "clunk",
+     -0.15
+    ]
+   ],
+   "pause": 0.35
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "I asked, \"With what money?\"",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.25
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     185,
+     0.66,
+     "sad"
+    ],
+    [
+     "mom",
+     545,
+     0.82,
+     "happy"
+    ],
+    [
+     "chloe",
+     895,
+     0.62,
+     "smug",
+     "phone"
+    ]
+   ],
+   "who": "mom",
+   "say": "Get a job. We're not made of money.",
+   "set": "kitchen",
+   "mood": "smug",
+   "sfx": [
+    [
+     "sting",
+     -0.8
+    ]
+   ],
+   "pause": 1.0
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     260,
+     0.74,
+     "nervous"
+    ]
+   ],
+   "who": "maya",
+   "say": "That night, I heard Dad on the phone with the bank.",
+   "set": "hallway",
+   "mood": "nervous",
+   "music": "off",
+   "sfx": [
+    [
+     "vibrate",
+     0
+    ],
+    [
+     "creak",
+     1.4
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "It's the account in Maya's name.",
+   "set": "hallway",
+   "mood": "nervous",
+   "music": "off",
+   "vol": 0.7,
+   "sfx": [
+    [
+     "tick",
+     0
+    ],
+    [
+     "tick",
+     0.8
+    ]
+   ],
+   "pause": 0.3,
+   "show": "\"It's the account in Maya's name.\""
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "She can never find out where the money went.",
+   "set": "hallway",
+   "mood": "nervous",
+   "music": "off",
+   "vol": 0.7,
+   "sfx": [
+    [
+     "tick",
+     0.3
+    ],
+    [
+     "riser",
+     -1.1
+    ]
+   ],
+   "pause": 0.4,
+   "show": "\"She can never find out where the money went.\""
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "I froze in the hallway and held my breath.",
+   "set": "hallway",
+   "mood": "shock",
+   "music": "off",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ],
+    [
+     "heart",
+     1.7
+    ]
+   ],
+   "pause": 1.0
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Because I found that account two years ago.",
+   "set": "hallway",
+   "item": "statement",
+   "rows": [
+    [
+     "Balance",
+     "?????"
+    ],
+    [
+     "Opened for",
+     "MAYA"
+    ]
+   ],
+   "label": "I was 16",
+   "sfx": [
+    [
+     "boom",
+     0
+    ]
+   ],
+   "music": "tense",
+   "pause": 0.7
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "And I've been watching it ever since.",
+   "set": "hallway",
+   "mood": "smug",
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     -0.7
+    ]
+   ],
+   "pause": 0.9,
+   "title": "FOLLOW FOR EP. 2"
+  }
+ ]
+}

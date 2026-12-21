@@ -1,5 +1,11 @@
 # Creator watch (Apify clockworks/tiktok-scraper, free credit only; keep last 7 nights)
 
+## 2026-12-20 ~9:14 PM ET. Free credit (capped at $0.50 of credit), no charge seen. 4 of 8 accounts returned no latest video (swiftdramaland, cadingdingshortdrama2, mazedrama_ca, one blank).
+Story lesson: the only story caption with text (hashu) names one suspicious act in the hook and ends on a yes/no question.
+Applied: The Other Daughter opens on the whole situation in one line and ends on a direct question or threat.
+Measured (plays, length): nexusboxlab 15.6M (31s) ; viral_fruitdrama 10.0M (101s) ; NEW clipperke254 12/14 'Oddly satisfying' 7.5M (33s) ; hashu 263K (94s) ; anthrocat.drama 'Part 1' 60K (63s).
+Guess: a realistic-conflict opening cannot be judged from captions alone.
+
 ## 2026-12-16 ~9:16 PM ET (nightly run). Free credit, no charge seen.
 Story lesson: hashu captions still name one suspicious act, then a yes/no question; nothing new posted by any of the five.
 Applied: Ep.16/17 open on a visible action; endings ask one plain question.

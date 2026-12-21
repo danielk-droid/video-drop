@@ -1,0 +1,381 @@
+{
+ "ep": 2,
+ "part": 120,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 2",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     250,
+     0.74,
+     "nervous"
+    ],
+    [
+     "dad",
+     800,
+     0.8,
+     "nervous"
+    ]
+   ],
+   "who": "maya",
+   "say": "Dad is hiding what happened to my money.",
+   "set": "hallway",
+   "mood": "nervous",
+   "sfx": [
+    [
+     "vibrate",
+     0
+    ]
+   ],
+   "pause": 0.25,
+   "title": "My parents are spending MY money."
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Grandma opened that account for me. For college.",
+   "set": "bedroom",
+   "mood": "sad",
+   "music": "soft",
+   "sfx": [
+    [
+     "paper",
+     0.05
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Two years ago, it had twelve thousand dollars in it.",
+   "set": "bedroom",
+   "item": "statement",
+   "rows": [
+    [
+     "Balance",
+     "$12,000"
+    ],
+    [
+     "From",
+     "Grandma"
+    ]
+   ],
+   "label": "I was 16",
+   "music": "soft",
+   "sfx": [
+    [
+     "sparkle",
+     1.6
+    ]
+   ],
+   "pause": 0.25
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Then money started leaving. Every single month.",
+   "set": "bedroom",
+   "item": "statement",
+   "rows": [
+    [
+     "Jan",
+     "-$600"
+    ],
+    [
+     "Feb",
+     "-$850"
+    ],
+    [
+     "Mar",
+     "-$700"
+    ]
+   ],
+   "label": "I kept watching",
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0.3
+    ],
+    [
+     "tick",
+     0.9
+    ],
+    [
+     "tick",
+     1.5
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Tonight I checked. It had forty dollars.",
+   "set": "bedroom",
+   "item": "statement",
+   "rows": [
+    [
+     "Balance",
+     "$40"
+    ]
+   ],
+   "label": "tonight",
+   "music": "off",
+   "sfx": [
+    [
+     "slide_down",
+     1.3
+    ],
+    [
+     "thud",
+     -0.35
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Yesterday, nine hundred dollars went to the phone store.",
+   "set": "bedroom",
+   "item": "statement",
+   "rows": [
+    [
+     "PHONE STORE",
+     "-$900"
+    ],
+    [
+     "Balance",
+     "$40"
+    ]
+   ],
+   "label": "yesterday",
+   "sfx": [
+    [
+     "boom",
+     0
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "My sister's birthday present came out of my college money.",
+   "set": "bedroom",
+   "mood": "angry",
+   "sfx": [
+    [
+     "sting",
+     -0.8
+    ]
+   ],
+   "pause": 0.45
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     200,
+     0.72,
+     "happy"
+    ],
+    [
+     "mom",
+     545,
+     0.76,
+     "happy"
+    ],
+    [
+     "dad",
+     890,
+     0.78,
+     "happy"
+    ]
+   ],
+   "who": "maya",
+   "say": "At breakfast I smiled and said, \"I'm going to the bank today.\"",
+   "set": "kitchen",
+   "mood": "happy",
+   "music": "off",
+   "sfx": [
+    [
+     "birds",
+     0
+    ]
+   ],
+   "pause": 0.35
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "The bank? Why would you go to the bank?",
+   "set": "kitchen",
+   "mood": "shock",
+   "music": "off",
+   "sfx": [
+    [
+     "clink",
+     0
+    ]
+   ],
+   "pause": 0.45
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     250,
+     0.74,
+     "nervous"
+    ],
+    [
+     "mom",
+     760,
+     0.86,
+     "angry"
+    ]
+   ],
+   "who": "mom",
+   "say": "No, you're not. Give me your bank card. Now.",
+   "set": "kitchen",
+   "mood": "angry",
+   "sfx": [
+    [
+     "thud",
+     0
+    ]
+   ],
+   "pause": 0.25
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "It's my name, Mom. And I'm eighteen.",
+   "set": "kitchen",
+   "mood": "angry",
+   "sfx": [
+    [
+     "riser",
+     -1.0
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     270,
+     0.74,
+     "nervous"
+    ],
+    [
+     "chloe",
+     790,
+     0.68,
+     "nervous",
+     "phone"
+    ]
+   ],
+   "who": "maya",
+   "say": "That night, my sister snuck into my room. She was shaking.",
+   "set": "bedroom",
+   "mood": "nervous",
+   "music": "off",
+   "sfx": [
+    [
+     "creak",
+     0
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "I'm not supposed to tell you this.",
+   "set": "bedroom",
+   "mood": "nervous",
+   "music": "off",
+   "vol": 0.8,
+   "pause": 0.35
+  },
+  {
+   "cam": "scene",
+   "people": [
+    [
+     "maya",
+     300,
+     0.8,
+     "shock"
+    ],
+    [
+     "chloe",
+     800,
+     0.72,
+     "sad",
+     "phone"
+    ]
+   ],
+   "who": "chloe",
+   "say": "Maya, my phone is not the big problem.",
+   "set": "bedroom",
+   "mood": "nervous",
+   "music": "off",
+   "vol": 0.8,
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ],
+   "pause": 0.35
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "Dad borrowed money in your name. The first bill comes Friday.",
+   "set": "bedroom",
+   "mood": "sad",
+   "music": "off",
+   "vol": 0.8,
+   "sfx": [
+    [
+     "heart",
+     0.1
+    ],
+    [
+     "riser",
+     -1.2
+    ]
+   ],
+   "pause": 0.2
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Borrowed how much?",
+   "set": "bedroom",
+   "mood": "shock",
+   "music": "off",
+   "sfx": [
+    [
+     "sting",
+     -0.3
+    ]
+   ],
+   "pause": 0.8,
+   "title": "FOLLOW FOR EP. 3"
+  }
+ ]
+}

@@ -183,11 +183,52 @@ def chick(mood, op=0, blink=0):
         d.polygon(P(262, 420, 338, 420, 300, 478), fill=(245, 130, 30), outline=INK, width=8 * S)
     return im
 
+# ---------- people (story series, added 2026-12-20) ----------
+def person(mood, op=0, blink=0, style="ponytail", hair=(92, 52, 30), skin=(246, 200, 164), shirt=(70, 110, 190), hold=None, glasses=0):
+    im, d = canvas()
+    legs(d, 252, 348, 630)
+    if style == "ponytail":
+        d.ellipse(P(395, 190, 520, 460), fill=hair, outline=INK, width=10 * S)
+    if style == "pigtails":
+        for x in (70, 420):
+            d.ellipse(P(x, 230, x + 115, 420), fill=hair, outline=INK, width=10 * S)
+    if style == "bob":
+        d.rounded_rectangle(P(130, 95, 470, 470), radius=130 * S, fill=hair, outline=INK, width=10 * S)
+    for x in (-1, 1):                                                   # arms
+        d.line(P(300 + x * 105, 465, 300 + x * 160, 565), fill=shirt, width=48 * S)
+        d.ellipse(P(300 + x * 160 - 28, 545, 300 + x * 160 + 28, 601), fill=skin, outline=INK, width=8 * S)
+    d.rounded_rectangle(P(180, 420, 420, 615), radius=70 * S, fill=shirt, outline=INK, width=11 * S)
+    d.ellipse(P(150, 110, 450, 440), fill=skin, outline=INK, width=11 * S)   # head
+    if style in ("ponytail", "pigtails", "bob"):
+        d.chord(P(145, 100, 455, 360), 180, 360, fill=hair, outline=INK, width=10 * S)
+        d.polygon(P(160, 225, 300, 140, 440, 225, 440, 190, 300, 105, 160, 190), fill=hair)
+    else:                                                               # short
+        d.chord(P(148, 104, 452, 320), 185, 355, fill=hair, outline=INK, width=10 * S)
+    if style in ("ponytail", "pigtails"):
+        for x in ((405, 190),) if style == "ponytail" else ((150, 235), (450, 235)):
+            d.ellipse(P(x[0] - 24, x[1] - 24, x[0] + 24, x[1] + 24), fill=(235, 60, 110), outline=INK, width=7 * S)
+    m = "happy" if mood == "smug" else mood
+    eyes(d, 300, 275, 62, "blink" if blink else m, r=34)
+    if glasses:
+        for x in (238, 362):
+            d.ellipse(P(x - 48, 227, x + 48, 323), outline=INK, width=8 * S)
+        d.line(P(286, 268, 314, 268), fill=INK, width=8 * S)
+    for x in (190, 410):
+        d.ellipse(P(x - 24, 320, x + 24, 345), fill=(240, 150, 140))
+    mouth(d, 300, 358, mood, op)
+    if hold == "phone":
+        d.rounded_rectangle(P(425, 455, 525, 625), radius=20 * S, fill=(40, 44, 60), outline=INK, width=9 * S)
+        d.rounded_rectangle(P(440, 475, 510, 598), radius=8 * S, fill=(120, 220, 255))
+    if hold == "card":
+        d.rounded_rectangle(P(400, 495, 545, 600), radius=8 * S, fill=(255, 250, 235), outline=INK, width=8 * S)
+        d.text((472 * S, 548 * S), "$10", font=font(52 * S), fill=(30, 130, 70), anchor="mm")
+    return im
+
 CACHE = {}
 def sprite(kind, scale, **kw):
     key = (kind, round(scale, 3), tuple(sorted(kw.items())))
     if key not in CACHE:
-        im = {"egg": egg, "brick": brick, "phone": phone, "toaster": toaster, "hen": hen, "chick": chick}[kind](**kw)
+        im = {"egg": egg, "brick": brick, "phone": phone, "toaster": toaster, "hen": hen, "chick": chick, "person": person}[kind](**kw)
         CACHE[key] = im.resize((int(600 * scale), int(700 * scale)), Image.LANCZOS)
     return CACHE[key]
 

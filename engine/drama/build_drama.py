@@ -22,11 +22,17 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "hen":    ("hen",   {},                      "MAMA HEN",  (170, 40, 50),  "af_sarah",   0.98),
     "chick":  ("chick", {},                      "BABY",      (200, 140, 10), "af_nova",    1.12),
     "toaster": ("toaster", {},                   "TOASTER",   (180, 80, 20),  "bf_isabella", 0.95),
+    # story series "The Other Daughter" (people, added 2026-12-20)
+    "maya":   ("person", {},                     "MAYA",      (60, 100, 185), "af_bella",   0.96),
+    "chloe":  ("person", {"style": "pigtails", "hair": (214, 150, 60), "shirt": (232, 90, 150)}, "CHLOE", (200, 60, 120), "af_nova", 1.08),
+    "mom":    ("person", {"style": "bob", "hair": (60, 34, 30), "shirt": (60, 150, 130)},        "MOM",   (40, 120, 105), "af_sarah", 1.02),
+    "dad":    ("person", {"style": "short", "hair": (70, 56, 48), "shirt": (112, 118, 132), "glasses": 1}, "DAD", (90, 92, 110), "am_michael", 0.95),
 }
 
-def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0):
+def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0, hold=None):
     kind, extra = CAST[who][:2]
     kw = dict(extra, mood=mood, op=op)
+    if kind == "person" and hold: kw["hold"] = hold
     if kind == "egg": kw.update(crack=crack, tear=tear)
     if kind != "phone": kw["blink"] = blink
     if kind == "brick" and mood == "nervous": kw["sweat"] = 1
@@ -44,6 +50,25 @@ def card(shot):
     d.ellipse((-100, 700, 1000, 1100), fill=(240, 150, 120))
     d.rectangle((0, 850, 900, 1000), fill=(250, 246, 238))
     who = shot.get("people", [])
+    item = shot.get("item")
+    if item == "tendollar":             # a birthday card with a ten dollar bill
+        d.rectangle((40, 40, 860, 850), fill=(120, 170, 215))
+        d.rounded_rectangle((180, 120, 720, 800), 24, fill=(255, 250, 238), outline=C.INK, width=9)
+        d.text((450, 220), "Happy Birthday", font=C.font(62), fill=(200, 60, 120), anchor="mm")
+        d.text((450, 310), "Maya", font=C.font(62), fill=C.INK, anchor="mm")
+        d.rounded_rectangle((235, 420, 665, 640), 16, fill=(170, 215, 160), outline=C.INK, width=8)
+        d.text((450, 530), "$10", font=C.font(120), fill=(30, 110, 60), anchor="mm")
+        d.text((450, 725), "- Mom & Dad", font=C.font(44), fill=C.INK, anchor="mm")
+    if item == "statement":             # a bank screen; rows: [text, amount]
+        d.rectangle((40, 40, 860, 850), fill=(28, 44, 78))
+        d.rounded_rectangle((110, 90, 790, 810), 40, fill=(246, 248, 252), outline=C.INK, width=10)
+        d.text((450, 170), "FIRST TOWN BANK", font=C.font(48), fill=(40, 70, 130), anchor="mm")
+        d.text((450, 250), "Account: MAYA", font=C.font(62), fill=C.INK, anchor="mm")
+        for k, (left, right) in enumerate(shot.get("rows", [])):
+            y = 370 + k * 120
+            d.line((150, y - 55, 750, y - 55), fill=(200, 206, 220), width=5)
+            d.text((160, y), left, font=C.font(44), fill=C.INK, anchor="lm")
+            d.text((740, y), right, font=C.font(56), fill=(190, 40, 50) if right.startswith("-") else (30, 120, 70), anchor="rm")
     if shot.get("item") == "box":       # night, a dug hole and an old tin box
         d.rectangle((40, 40, 860, 850), fill=(24, 30, 66))
         d.ellipse((650, 90, 770, 210), fill=(255, 236, 170))
@@ -88,6 +113,10 @@ def card(shot):
         d.rounded_rectangle((130, 385, 770, 600), 30, fill=(255, 224, 110), outline=C.INK, width=8)
         d.text((450, 445), "PROPERTY OF", font=C.font(62), fill=C.INK, anchor="mm")
         d.text((450, 535), "TOASTER", font=C.font(100), fill=(180, 60, 20), anchor="mm")
+    if item in ("tendollar", "statement"):
+        d.text((450, 920), shot.get("label", ""), font=C.font(54), fill=C.INK, anchor="mm")
+        d.rectangle((0, 0, 899, 999), outline=C.INK, width=10)
+        return im
     xs = {0: [], 1: [450], 2: [300, 620], 3: [210, 450, 690]}[len(who)]
     for w, x in zip(who, xs):
         put(im, spr(w, .72 if len(who) < 3 else .55, "happy"), x, 805 if len(who) < 3 else 780, shadow=False)
@@ -181,7 +210,37 @@ def prop(name):
         raise SystemExit("unknown prop " + name)
     return im
 
-SETS = {"room": BG, "park": park(), "door": door(), "sunrise": sunrise(), "barn": barn()}
+def home(kind):
+    """living room, kitchen, hallway at night, bedroom at night (story series)"""
+    wall, floor = {"living": ((236, 196, 150), (150, 100, 70)), "kitchen": ((180, 216, 210), (168, 128, 92)),
+                   "hallway": ((50, 46, 82), (40, 30, 40)), "bedroom": ((70, 72, 128), (72, 52, 62))}[kind]
+    im = Image.new("RGBA", (W, H), wall + (255,))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 1400, W, H), fill=floor)
+    d.rectangle((0, 1390, W, 1420), fill=C.INK)
+    if kind == "living":
+        d.rounded_rectangle((90, 1060, 990, 1330), 60, fill=(172, 82, 70), outline=C.INK, width=10)
+        d.rounded_rectangle((60, 1240, 1020, 1400), 40, fill=(196, 98, 82), outline=C.INK, width=10)
+        d.rounded_rectangle((110, 760, 330, 920), 12, fill=(250, 240, 220), outline=C.INK, width=9)
+        d.ellipse((190, 800, 250, 860), fill=(255, 190, 80))
+        for x, col in ((820, (255, 100, 120)), (900, (90, 170, 255)), (975, (255, 205, 60))):    # birthday balloons
+            d.line((x, 800, 905, 1080), fill=C.INK, width=4)
+            d.ellipse((x - 55, 670, x + 55, 810), fill=col, outline=C.INK, width=7)
+    elif kind == "kitchen":
+        for x in range(0, W, 270):
+            d.rounded_rectangle((x + 15, 620, x + 255, 900), 14, fill=(244, 228, 196), outline=C.INK, width=8)
+            d.ellipse((x + 205, 840, x + 230, 865), fill=C.INK)
+        d.rectangle((0, 1180, W, 1400), fill=(232, 214, 180), outline=C.INK, width=8)
+    else:
+        d.rectangle((700, 640, 980, 1400), fill=(255, 214, 140) if kind == "hallway" else (20, 24, 62), outline=C.INK, width=14)
+        if kind == "hallway":                  # door left half open, light inside
+            d.polygon((700, 640, 870, 700, 870, 1350, 700, 1400), fill=(96, 66, 72), outline=C.INK)
+        else:
+            d.line((840, 640, 840, 1400), fill=(235, 220, 200), width=12); d.ellipse((860, 700, 940, 780), fill=(255, 236, 170))
+            d.rounded_rectangle((60, 1200, 520, 1400), 40, fill=(120, 90, 160), outline=C.INK, width=10)
+    return im
+
+SETS = {"living": home("living"), "kitchen": home("kitchen"), "hallway": home("hallway"), "bedroom": home("bedroom"), "room": BG, "park": park(), "door": door(), "sunrise": sunrise(), "barn": barn()}
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = np.clip(1.1 - .5 * (((_xx - W / 2) / (W * .72)) ** 2 + ((_yy - 1000) / (H * .6)) ** 2), .4, 1.04)[..., None]
 
@@ -289,6 +348,18 @@ def sfx(name):
     elif name == "peep":                       # a tiny chick voice from inside
         for at in (0, .28):
             t = x(.16); mix(z, at, np.sin(math.tau * np.cumsum(2300 + 1100 * np.sin(math.pi * t / .16)) / SR) * np.sin(math.pi * t / .16) ** 2, .3)
+    elif name == "paper":                      # a card or envelope opening
+        for at in (0, .12, .2): mix(z, at, noise(.09, 2000, 9000) * np.exp(-x(.09) * 40), .22)
+    elif name == "tv":                         # muffled TV chatter
+        t = x(1.6); mix(z, 0, noise(1.6, 250, 1400) * (.55 + .45 * np.sin(math.tau * 5.3 * t) * np.sin(math.tau * 1.7 * t)) * np.minimum(1, t / .1) * np.clip((1.6 - t) / .3, 0, 1), .09)
+    elif name == "vibrate":                    # a phone buzzing on a table
+        for at in (0, .55): mix(z, at, np.sin(math.tau * 170 * x(.35)) * (.6 + .4 * np.sign(np.sin(math.tau * 32 * x(.35)))) * np.minimum(1, x(.35) / .02), .2)
+    elif name == "clink":                      # a fork dropped on a plate
+        for at, g in ((0, .28), (.13, .18), (.22, .1)):
+            for f in (2900, 4350, 6100): mix(z, at, tone(f, .35, 14, 0), g / 2)
+    elif name == "creak":                      # a door or floorboard
+        t = x(.7); ph = math.tau * np.cumsum(230 + 190 * t + 30 * np.sin(math.tau * 9 * t)) / SR
+        mix(z, 0, np.sign(np.sin(ph)) * (.5 + .5 * np.sin(math.tau * 23 * t)) * np.sin(math.pi * t / .7), .07)
     elif name == "crack":
         for at in sorted(rs.rand(14) * .45): mix(z, at, noise(.025, 1800, 9000) * np.exp(-x(.025) * 150), .55)
     else:
@@ -323,7 +394,7 @@ def build(spec, out):
             assert sr == SR
             nz = np.nonzero(np.abs(a) > .008)[0]
             a = a[max(0, nz[0] - 600): nz[-1] + 1800]
-            s["audio"] = a * (.85 / np.abs(a).max())
+            s["audio"] = a * (.85 * s.get("vol", 1.0) / np.abs(a).max())
             s["speech"] = len(a) / SR
         t += s["lead"] + s["speech"] + s.get("pause", .2)
         s["end"] = t
@@ -355,7 +426,22 @@ def build(spec, out):
             if i not in cards: cards[i] = card(s)
             z = (1.5 - .5 * min(1, kk / .16)) * (1 + .035 * kk) * .96
             c = cards[i].resize((int(900 * z), int(1000 * z)), Image.BICUBIC).rotate(-4 + 1.2 * kk, Image.BICUBIC, expand=True)
-            im.alpha_composite(c, (int(W / 2 - c.width / 2), int(1030 - c.height / 2)))
+            low = s.get("item") in ("tendollar", "statement")     # keep bank/card text clear of the bubble
+            if low: c = c.resize((int(c.width * .88), int(c.height * .88)), Image.BICUBIC)
+            im.alpha_composite(c, (int(W / 2 - c.width / 2), int((1300 if low else 1030) - c.height / 2)))
+        elif cam == "scene":                      # several people in a room; "who" is the speaker
+            nb = 0
+            for p_ in s["people"]:
+                name, x, scale, md = p_[:4]
+                hold = p_[4] if len(p_) > 4 else None
+                me = name == who
+                nb += 1
+                put(im, spr(name, scale, mood if me else md, op if me else 0, blink=int((t + nb * .9) % 3.1 < .12), hold=hold),
+                    x, 1420 + (hop if me else 0), (bob + talk) if me else -bob * .5)
+                if me: tail = max(200, min(880, x))
+            d = ImageDraw.Draw(im)
+            for p_ in s["people"]:
+                tag(d, CAST[p_[0]][2], p_[1], 1470, CAST[p_[0]][3])
         elif cam == "two":
             other = s["with"]
             ox, ohop = 790, 0
@@ -378,9 +464,9 @@ def build(spec, out):
         else:  # close
             shake = 22 * max(0, 1 - kk / .6) if mood == "shock" else 0
             crack = crack_of(s, kk)
-            scale = 1.18 if CAST[who][0] == "phone" else 1.27
-            put(im, spr(who, scale, mood, op, crack, blink, int(s.get("tear", 0))), 540 + random.uniform(-shake, shake),
-                1500 + hop + random.uniform(-shake, shake), 0 if shake else bob + talk)
+            scale = {"phone": 1.18, "person": 1.15}.get(CAST[who][0], 1.27)
+            put(im, spr(who, scale, mood, op, crack, blink, int(s.get("tear", 0)), s.get("hold")), 540 + random.uniform(-shake, shake),
+                (1560 if CAST[who][0] == "person" else 1500) + hop + random.uniform(-shake, shake), 0 if shake else bob + talk)
         if s.get("prop") and cam != "photo":
             p_ = prop(s["prop"])
             px = s.get("prop_x", 905 if cam == "two" else 850)
@@ -442,7 +528,8 @@ def build(spec, out):
                 if sk >= acc / total * s["speech"] * .9: shown += 1
                 acc += len(w) + 2
             bubble(im, CAST[who][2], CAST[who][3], text, shown, tail, min(1, sk / .12), sk < s["speech"])
-        banner(ImageDraw.Draw(im), s.get("title") or f"EP. {spec['ep']}", 190, 60, fill=(255, 222, 70))
+        banner(ImageDraw.Draw(im), s.get("title") or spec.get("banner") or f"EP. {spec['ep']}", 160 if spec.get("banner") else 190,
+               s.get("title_size", 60) if s.get("title") else (48 if spec.get("banner") else 60), fill=(255, 222, 70))
         return im.convert("RGB")
 
     n = int(dur * SR) + 1

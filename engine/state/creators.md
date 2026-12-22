@@ -41,3 +41,6 @@ Story lesson: the biggest story videos hang on one plain relationship conflict o
 Applied: Ep.8/9 state the conflict in line 1; Ep.9 ends on one dilemma (farm with Mom or sisters).
 Measured (gains ~24h): viral_fruitdrama 8.2M -> 8.5M (101s), 1.4M (87s) ; clipperke254 'Will it overflow' 6.8M -> 7.5M (48s), 'splitting' 3.9M ; nexusboxlab 14.4M -> 14.6M (31s), gear 6.0M ; hashu 253K, 476K (94-106s) ; anthrocat.drama 58K, 23K. No new uploads.
 Guess: accumulating/overflow payoffs keep travelling for weeks (a build-up structure is still worth one test).
+
+## 2026-12-21 night (free Apify run, numbers measured)
+viral_fruitdrama 10.2M plays 101s (10/23); nexusboxlab hydraulic ball crusher 15.7M 31s (11/16); clipperke254 satisfying 8.0M 33s (12/14); hashu_clips 263K 94s ends 'Would you have paid the $20?'; anthrocat.drama 60K 63s. swiftdramaland, mazedrama_ca, cadingdingshortdrama2 returned no video. Guess (unverified): ending with a direct question to the viewer is a cheap engagement device; Ep.4 tests it.

@@ -1,5 +1,15 @@
 # Daily reviews (newest first)
 
+## 2026-12-21 (read ~9:15 PM ET). Posted: P118 7:30 AM (14h), Ep.1 P119 12:30 PM (9h), Ep.2 P120 5:30 PM (4h, not final). Sources: TikTok Studio analytics pages + comment inbox, YouTube Studio list + per-video Overview. IG not read, retention curve not fetched (endpoint returned 'url doesn't match'; used avg watch / watched-full).
+TikTok (views | avg s | full): P118 849 | 6.7 | 47.1% | Ep1 249 | 16.1 (of 39s) | 21.4% | Ep2 123 | 8.7 (of 47s) | 11.2%. Followers gained 0 on all three; Ep1/Ep2 98-99% For You.
+YouTube (views | stayed): P118 1,118 | Ep1 891 (3h+) | 63.6%, +2 subs, 10 likes | Ep2 ~150-640 (4h) | 36.5%, +1 sub.
+Old object story at the same stage: Ep22/23 TikTok full 5-7%, YT stayed 36-43%. New Ep.1 is clearly better (TikTok full 21%, YT stayed 64%); Ep.2 fell back to the old level.
+Comments (real viewer): none on Ep.1/Ep.2 (only our first comments). One on P118 ('Ball 0.1 seconds', a guess).
+Won: P118 (best regular TikTok views in weeks, full 47%); Ep.1 baseline. Lost: Ep.2: longer (47s) + abstract opener lost viewers (TikTok full 11% vs 21%, YT stayed 36.5% vs 63.6%). One night, 4h old, but both platforms agree.
+ONE CHANGE each: regular P121 = new line-up glass/jelly/brick, survivor 2nd (P118 survivor 3rd). Pass: TikTok full >= 45%, YT stayed >= 65. Ep.3 = back to short (37.7s) with 12 shots (change: length 47s -> ~38s). Ep.4 = ends on a question to the viewer AND a knock-at-the-door cliffhanger (change: ending type) at 37s. Pass: Ep.3 TikTok full >= 20% and YT stayed >= 60; Ep.4 same; any real comment.
+Story: no viewer comments yet, so direction follows the stats: shorter, concrete, money-and-family stakes (screens with numbers did well in Ep.1). Ep.3 reveals Dad lost his job and a $9,000 loan that is really $19,000; Ep.4 Mom learns and apologises, Chloe gives back the phone, dilemma report-Dad vs pay-it, someone knocks.
+Verdict run: 12/27.
+
 ## 2026-12-20 (read ~9:15 PM ET). Posted: P115 7:30 AM (14h), Ep.22 P116 12:30 PM (9h), Ep.23 P117 5:30 PM (4h, not final). Sources: TikTok Studio (retention fetch, comments), YouTube Studio, IG reels grid. Dashboard not read.
 TikTok (views | avg s | full | ret 1/2/3/5/end %): P115 556 | 8.8 | 49.5% | 89/74/68/47/47, +2 follows || Ep22 212 | 8.25 | 6.8% | 81/65/52/38/5, 7 likes || Ep23 109 | - | - | 76/51/37/24/7 || Ep21 145 | 82/64/56/43/5 || Ep20 258 | 79/63/50/39/7 || P112 578 | 82/71/63/54/41.
 YouTube (views | stayed): P115 1.6K | 62.3% || Ep22 ~280-310 | 43.0% || Ep23 785 (4h) | 35.7%, +4 subs, 9 likes || Ep21 904, Ep20 881. Rechecks: P112 5.3K, P109 2.0K. Subs 94 (88 on 12/16).

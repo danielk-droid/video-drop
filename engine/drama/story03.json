@@ -1,0 +1,259 @@
+{
+ "ep": 3,
+ "part": 122,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 3",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Dad secretly took out a loan in MY name. Tonight I asked him how much.",
+   "set": "bedroom",
+   "mood": "nervous",
+   "music": "tense",
+   "sfx": [
+    [
+     "vibrate",
+     0
+    ]
+   ],
+   "pause": 0.3,
+   "title": "Dad took a loan in MY name."
+  },
+  {
+   "cam": "scene",
+   "who": "maya",
+   "say": "At midnight I found him in the kitchen. How much, Dad?",
+   "set": "kitchen",
+   "mood": "nervous",
+   "people": [
+    [
+     "maya",
+     250,
+     0.74,
+     "nervous"
+    ],
+    [
+     "dad",
+     800,
+     0.8,
+     "sad"
+    ]
+   ],
+   "music": "off",
+   "sfx": [
+    [
+     "creak",
+     0
+    ]
+   ],
+   "pause": 0.45
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "Nine thousand dollars.",
+   "set": "kitchen",
+   "mood": "sad",
+   "music": "off",
+   "sfx": [
+    [
+     "boom",
+     0
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Nine thousand? For what?",
+   "set": "kitchen",
+   "mood": "shock",
+   "music": "off",
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "I lost my job in March. I couldn't tell your mom.",
+   "set": "kitchen",
+   "mood": "sad",
+   "music": "soft",
+   "pause": 0.4
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "He had no credit left. So he used mine.",
+   "set": "kitchen",
+   "mood": "angry",
+   "item": "statement",
+   "rows": [
+    [
+     "LOAN",
+     "$9,000"
+    ],
+    [
+     "NAME",
+     "Maya"
+    ],
+    [
+     "FIRST BILL",
+     "Friday"
+    ]
+   ],
+   "label": "in my name",
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0.3
+    ],
+    [
+     "tick",
+     0.9
+    ],
+    [
+     "sting",
+     1.6
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "And Mom thinks you still have a job?",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.25
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "She thinks the phone came from my bonus.",
+   "set": "kitchen",
+   "mood": "sad",
+   "sfx": [
+    [
+     "womp",
+     1.9
+    ]
+   ],
+   "pause": 0.45
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "I wasn't even mad anymore. Just tired.",
+   "set": "kitchen",
+   "mood": "sad",
+   "tear": 1,
+   "music": "soft",
+   "pause": 0.5
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "What loan, Daniel?",
+   "set": "kitchen",
+   "mood": "shock",
+   "music": "off",
+   "sfx": [
+    [
+     "creak",
+     0
+    ],
+    [
+     "thud",
+     0.9
+    ]
+   ],
+   "pause": 0.5
+  },
+  {
+   "cam": "scene",
+   "who": "dad",
+   "say": "Susan, wait. I can explain everything.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "people": [
+    [
+     "maya",
+     250,
+     0.74,
+     "nervous"
+    ],
+    [
+     "mom",
+     545,
+     0.8,
+     "shock"
+    ],
+    [
+     "dad",
+     880,
+     0.8,
+     "nervous"
+    ]
+   ],
+   "music": "off",
+   "sfx": [
+    [
+     "clink",
+     0
+    ]
+   ],
+   "pause": 0.35
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Mom held a bank letter. It didn't say nine thousand.",
+   "set": "kitchen",
+   "mood": "shock",
+   "item": "statement",
+   "rows": [
+    [
+     "FINAL NOTICE",
+     ""
+    ],
+    [
+     "LOAN",
+     "$19,000"
+    ]
+   ],
+   "label": "the letter",
+   "music": "tense",
+   "sfx": [
+    [
+     "riser",
+     -1.2
+    ],
+    [
+     "boom",
+     0
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Dad... you said NINE thousand?!",
+   "set": "kitchen",
+   "mood": "shock",
+   "music": "off",
+   "sfx": [
+    [
+     "sting",
+     -0.3
+    ]
+   ],
+   "pause": 0.8,
+   "title": "FOLLOW FOR EP. 4"
+  }
+ ]
+}

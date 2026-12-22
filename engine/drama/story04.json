@@ -1,0 +1,223 @@
+{
+ "ep": 4,
+ "part": 123,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 4",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "scene",
+   "who": "maya",
+   "say": "Dad took loans in my name, and Mom just found out.",
+   "set": "kitchen",
+   "mood": "angry",
+   "people": [
+    [
+     "maya",
+     200,
+     0.72,
+     "nervous"
+    ],
+    [
+     "mom",
+     545,
+     0.76,
+     "angry"
+    ],
+    [
+     "dad",
+     890,
+     0.78,
+     "sad"
+    ]
+   ],
+   "music": "tense",
+   "sfx": [
+    [
+     "thud",
+     0
+    ]
+   ],
+   "pause": 0.35,
+   "title": "Dad's secret loans"
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Nineteen thousand dollars, Daniel?!",
+   "set": "kitchen",
+   "mood": "angry",
+   "music": "off",
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "The first loan had fees. I borrowed more to cover it.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.4
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "And I thought Maya was the one wasting money.",
+   "set": "kitchen",
+   "mood": "sad",
+   "music": "soft",
+   "sfx": [
+    [
+     "womp",
+     2.0
+    ]
+   ],
+   "pause": 0.45
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Maya, I'm sorry. I blamed you for something you never did.",
+   "set": "kitchen",
+   "mood": "sad",
+   "tear": 1,
+   "music": "soft",
+   "pause": 0.5
+  },
+  {
+   "cam": "scene",
+   "who": "maya",
+   "say": "She hugged me. First time in a long time.",
+   "set": "kitchen",
+   "mood": "sad",
+   "people": [
+    [
+     "maya",
+     330,
+     0.8,
+     "sad"
+    ],
+    [
+     "mom",
+     700,
+     0.82,
+     "sad"
+    ]
+   ],
+   "music": "soft",
+   "sfx": [
+    [
+     "sparkle",
+     0.3
+    ]
+   ],
+   "pause": 0.45
+  },
+  {
+   "cam": "scene",
+   "who": "chloe",
+   "say": "Take back the phone. I don't want it anymore.",
+   "set": "bedroom",
+   "mood": "sad",
+   "people": [
+    [
+     "maya",
+     300,
+     0.78,
+     "shock"
+    ],
+    [
+     "chloe",
+     800,
+     0.72,
+     "sad",
+     "phone"
+    ]
+   ],
+   "music": "off",
+   "vol": 0.85,
+   "sfx": [
+    [
+     "creak",
+     0
+    ]
+   ],
+   "pause": 0.45
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "The bank said I never signed. I could report it. But Dad would be in big trouble.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "item": "statement",
+   "rows": [
+    [
+     "DID YOU SIGN?",
+     "NO"
+    ],
+    [
+     "DEADLINE",
+     "Friday"
+    ]
+   ],
+   "label": "the bank's offer",
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0.3
+    ],
+    [
+     "tick",
+     0.9
+    ]
+   ],
+   "pause": 0.3
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "Do what's right, Maya. I'll understand.",
+   "set": "kitchen",
+   "mood": "sad",
+   "music": "off",
+   "pause": 0.4
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Report my own dad? Or pay his debt myself? What would you do?",
+   "set": "kitchen",
+   "mood": "nervous",
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "pause": 0.5,
+   "title": "REPORT DAD or PAY IT?"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Then someone knocked. Who comes at midnight?!",
+   "set": "door",
+   "mood": "shock",
+   "music": "off",
+   "sfx": [
+    [
+     "knock",
+     0.1
+    ],
+    [
+     "sting",
+     -0.3
+    ]
+   ],
+   "pause": 0.8,
+   "title": "FOLLOW FOR EP. 5"
+  }
+ ]
+}

@@ -17,7 +17,10 @@ CHECKS (advice only): `python3 engine/extras/hook_check.py --episode engine/dram
 ## Story so far
 - Ep. 1 (Part 119, posts 2026-12-21 12:30): Chloe gets a new phone, Maya got $10. Mom makes Maya drive Chloe and pay the gas. Dad, on the phone with the bank: an account in Maya's name, she can never find out where the money went. Maya has known about the account for two years.
 - Ep. 2 (Part 120, posts 2026-12-21 5:30): Grandma opened it for college; $12,000 two years ago, $40 tonight; $900 went to the phone store yesterday. Maya says she is going to the bank; Mom demands her card. Chloe: the phone is not the big problem, Dad borrowed money in Maya's name, first bill Friday. "Borrowed how much?"
-- Next (Ep. 3): answer how much and what it was for (believable, e.g. a loan Dad took to cover lost work), keep Chloe's side open, new cliffhanger before Friday.
+- Ep. 3 (Part 122, 2026-12-22 12:30): Dad lost his job in March, took a $9,000 loan in Maya's name, tells Maya Mom thinks the phone came from his bonus. Mom walks in; the bank letter says $19,000. (37.7s)
+- Ep. 4 (Part 123, 2026-12-22 5:30): Mom learns, apologises to Maya (she thought Maya was wasting money); Chloe offers back the phone. The bank says Maya can report the unsigned loan by Friday (Dad in trouble) or pay it herself: 'What would you do?' Someone knocks at midnight. (37.2s)
+- Next (Ep. 5): who knocked (e.g. Grandma, who opened the college account); Maya's choice and a new twist before Friday.
+- (old plan, done) Ep. 3: answer how much and what it was for (believable, e.g. a loan Dad took to cover lost work), keep Chloe's side open, new cliffhanger before Friday.
 
 ## Setup (free, local, no account or credits)
     pip install --break-system-packages kokoro-onnx

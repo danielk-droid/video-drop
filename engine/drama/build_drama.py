@@ -27,6 +27,9 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "chloe":  ("person", {"style": "pigtails", "hair": (214, 150, 60), "shirt": (232, 90, 150)}, "CHLOE", (200, 60, 120), "af_nova", 1.08),
     "mom":    ("person", {"style": "bob", "hair": (60, 34, 30), "shirt": (60, 150, 130)},        "MOM",   (40, 120, 105), "af_sarah", 1.02),
     "dad":    ("person", {"style": "short", "hair": (70, 56, 48), "shirt": (112, 118, 132), "glasses": 1}, "DAD", (90, 92, 110), "am_michael", 0.95),
+    # added 2026-12-22 (Ep. 5+)
+    "grandma": ("person", {"style": "bob", "hair": (178, 178, 190), "shirt": (150, 90, 170), "glasses": 1}, "GRANDMA", (120, 70, 140), "bf_emma", 0.94),
+    "banker": ("person", {"style": "short", "hair": (120, 120, 130), "shirt": (40, 60, 110), "glasses": 1}, "MR. REYES", (40, 60, 110), "am_adam", 0.98),
 }
 
 def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0, hold=None):

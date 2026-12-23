@@ -1,0 +1,201 @@
+{
+ "ep": 6,
+ "part": 126,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 6",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Dad stole my college money. Grandpa's secret bank box is our last hope!",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "title": "Box 214: what's inside?",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "banker",
+   "say": "Box 214. Ms. Parker, this is all yours.",
+   "set": "kitchen",
+   "mood": "happy",
+   "people": [
+    [
+     "maya",
+     250,
+     0.74,
+     "nervous"
+    ],
+    [
+     "banker",
+     800,
+     0.8,
+     "happy"
+    ]
+   ],
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [
+    [
+     "clink",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Inside: a letter, and twenty thousand dollars. Grandpa saved it just for me.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "item": "statement",
+   "rows": [
+    [
+     "FROM",
+     "GRANDPA"
+    ],
+    [
+     "FOR",
+     "MAYA"
+    ],
+    [
+     "AMOUNT",
+     "$20,000"
+    ]
+   ],
+   "label": "the box",
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [
+    [
+     "sparkle",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "He knew someone might take the first account. He planned for it.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.4,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Now I could pay the whole loan. But Dad would never learn a thing.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.4,
+   "music": "off"
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "There is another way. If whoever signed Maya's name comes forward, the loan is canceled.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.4,
+   "music": "tense"
+  },
+  {
+   "cam": "scene",
+   "who": "dad",
+   "say": "I signed it. It was me. I'm sorry, Maya.",
+   "set": "kitchen",
+   "mood": "sad",
+   "people": [
+    [
+     "maya",
+     200,
+     0.7,
+     "shock"
+    ],
+    [
+     "dad",
+     540,
+     0.76,
+     "sad"
+    ],
+    [
+     "mom",
+     880,
+     0.7,
+     "shock"
+    ]
+   ],
+   "pause": 0.4,
+   "music": "off",
+   "sfx": [
+    [
+     "thud",
+     0
+    ]
+   ],
+   "title": "Dad confesses"
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Daniel, you told me it was your bonus.",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.4,
+   "music": "off"
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "But signing someone else's name is a crime. I have to file a report today.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.4,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "Unless Maya, the victim, signs here and asks me not to.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.3,
+   "music": "off"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Sign to protect Dad, or let the truth come out? I held the pen and froze.",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.8,
+   "music": "off",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ],
+    [
+     "sting",
+     -0.3
+    ]
+   ],
+   "title": "FOLLOW FOR EP. 7"
+  }
+ ]
+}

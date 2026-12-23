@@ -1,0 +1,203 @@
+{
+ "ep": 5,
+ "part": 125,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 5",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Dad secretly took a $19,000 loan in my name. Then, at midnight, someone knocked.",
+   "set": "door",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "knock",
+     0.1
+    ]
+   ],
+   "title": "Dad's secret loan... then a knock"
+  },
+  {
+   "cam": "scene",
+   "who": "grandma",
+   "say": "Maya, sweetheart. The bank called me tonight. Your college money is gone.",
+   "set": "hallway",
+   "mood": "sad",
+   "people": [
+    [
+     "maya",
+     260,
+     0.76,
+     "shock"
+    ],
+    [
+     "grandma",
+     780,
+     0.8,
+     "sad"
+    ]
+   ],
+   "pause": 0.4,
+   "music": "off",
+   "sfx": [
+    [
+     "creak",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "I'm the other name on that account. I opened it for you.",
+   "set": "hallway",
+   "mood": "sad",
+   "pause": 0.4,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "I couldn't lie to Grandma. So I told her everything.",
+   "set": "hallway",
+   "mood": "sad",
+   "pause": 0.5,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "My own son? Daniel did this?",
+   "set": "hallway",
+   "mood": "shock",
+   "pause": 0.4,
+   "music": "off",
+   "sfx": [
+    [
+     "gasp",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "dad",
+   "say": "Mom? What are you doing here?",
+   "set": "kitchen",
+   "mood": "shock",
+   "people": [
+    [
+     "maya",
+     230,
+     0.72,
+     "nervous"
+    ],
+    [
+     "grandma",
+     560,
+     0.76,
+     "angry"
+    ],
+    [
+     "dad",
+     900,
+     0.8,
+     "shock"
+    ]
+   ],
+   "pause": 0.4,
+   "music": "tense",
+   "sfx": [
+    [
+     "thud",
+     0
+    ]
+   ],
+   "title": "Grandma meets Dad"
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "Daniel. Where did Maya's money go?",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.4,
+   "music": "off"
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "I put it in a business with my friend Rick. Rick stopped answering my calls.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [
+    [
+     "womp",
+     2.5
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "Then tonight, you tell the bank the truth. Maya, come with me.",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.4,
+   "music": "off"
+  },
+  {
+   "cam": "photo",
+   "who": "grandma",
+   "say": "Your grandfather left you this. He said: open it if the money ever goes missing.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "item": "statement",
+   "rows": [
+    [
+     "BOX",
+     "214"
+    ],
+    [
+     "OPEN BEFORE",
+     "Friday"
+    ]
+   ],
+   "label": "a key and a note",
+   "pause": 0.4,
+   "music": "tense",
+   "sfx": [
+    [
+     "paper",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Grandpa's note said: There were always TWO accounts. Two?!",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.8,
+   "music": "off",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ],
+    [
+     "sting",
+     -0.3
+    ]
+   ],
+   "title": "FOLLOW FOR EP. 6"
+  }
+ ]
+}

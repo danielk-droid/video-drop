@@ -1,5 +1,15 @@
 # Daily reviews (newest first)
 
+## 2026-12-22 (read ~9:20 PM ET). Posted: P121 7:30 AM (14h), Ep.3 P122 12:30 PM (9h), Ep.4 P123 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, comments: none real (only our first comments).
+TikTok (views | likes): P121 293 | 1 || Ep3 276 | 14 (51/1K) || Ep4 126 | 0 (4h). Ep1 253 | 6, Ep2 224 | 17 (24h).
+YouTube (views): P121 1,166 | Ep3 241 | Ep4 56 (4h). Rechecks: P118 1,276, Ep1 910, Ep2 204, Ep23 834, P115 2.8K, P112 5.4K.
+Measured: story episodes get ~1/4 of regular-video views on YouTube (200-900 vs 1.2-5K) and ~equal views on TikTok. Ep.3 (38s, shorter) did best of the new series on TikTok likes. Ep.2 (47s) YT 204 is the lowest, consistent with 'longer = worse'. Followers/retention not read: unclear.
+Guess (not measured): the Ep.4 'what would you do?' ending did not draw comments yet; 4h old.
+ONE CHANGE each: regular P124 = weight trap, steel survives at position 1 (survivor first), line-up steel/egg/can (P121 press, survivor 2nd). Pass: TikTok views >= 250, YT >= 1,000.
+Ep.5 (Part 125) = one-line recap + $ number in the first line (change: recap style), new character Grandma at the door. Ep.6 = Box 214 payoff, ends on the pen-in-hand decision (change: ending = decision frozen mid-action). Both ~44-47s; pass: TikTok likes/1K >= 30, YT >= 240, any real comment.
+Story: no viewer comments yet, so direction follows stats: concrete money screens and family confrontation. Ep.5 introduces Grandma (Dad's mother) who opened the college account; Dad lost the money in a business with 'Rick'; Grandpa's note says there were two accounts. Ep.6 Box 214 holds $20,000; Dad confesses; the banker must report unless Maya signs.
+Verdict run: 12/27.
+
 ## 2026-12-21 (read ~9:15 PM ET). Posted: P118 7:30 AM (14h), Ep.1 P119 12:30 PM (9h), Ep.2 P120 5:30 PM (4h, not final). Sources: TikTok Studio analytics pages + comment inbox, YouTube Studio list + per-video Overview. IG not read, retention curve not fetched (endpoint returned 'url doesn't match'; used avg watch / watched-full).
 TikTok (views | avg s | full): P118 849 | 6.7 | 47.1% | Ep1 249 | 16.1 (of 39s) | 21.4% | Ep2 123 | 8.7 (of 47s) | 11.2%. Followers gained 0 on all three; Ep1/Ep2 98-99% For You.
 YouTube (views | stayed): P118 1,118 | Ep1 891 (3h+) | 63.6%, +2 subs, 10 likes | Ep2 ~150-640 (4h) | 36.5%, +1 sub.

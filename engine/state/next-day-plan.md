@@ -1,17 +1,17 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-22 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
-vidIQ post IDs: P121 75f1fe80-5af6-43a4-8453-bcc12cfdff80 | P122 (story Ep.3) 2bf6fa3e-94ec-48c8-87a3-fc64472fd782 | P123 (story Ep.4) 99c70342-5f1d-4b10-ae52-c1cafbaa3109
-Slots: P121 7:30 AM press glass/jelly/brick (jelly survives, pos 2) | P122 12:30 PM STORY The Other Daughter Ep. 3 | P123 5:30 PM STORY Ep. 4
+## 2026-12-23 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
+vidIQ post IDs: P124 d618a746-e1a0-41ae-ba90-deb111206707 | P125 (story Ep.5) a6c94236-2d12-49d8-aded-9caf54093f95 | P126 (story Ep.6) 55e0f082-1f50-4e1b-a8f0-1487fbf6634a
+Slots: P124 7:30 AM weight steel/egg/can (steel survives, pos 1) | P125 12:30 PM STORY The Other Daughter Ep. 5 | P126 5:30 PM STORY Ep. 6
 Captions:
-- P121: Glass, jelly or brick: pick one before the press comes down. Part 121 #whichonesurvives #oddlysatisfying #simulation #fyp
-- P122: Dad took a loan in my name... and the bank letter says more. Ep. 3 | Part 122 #storytime #family #drama #fyp
-- P123: Report my own dad, or pay his debt myself? What would you do? Ep. 4 | Part 123 #storytime #family #drama #fyp
+- P124: Steel, egg or can: pick one before the weight drops. Part 124 #whichonesurvives #oddlysatisfying #simulation #fyp
+- P125: Dad took $19,000 in my name... then Grandma knocked at midnight. Ep. 5 | Part 125 #storytime #family #drama #fyp
+- P126: Sign to protect Dad, or let the truth come out? Ep. 6 | Part 126 #storytime #family #drama #fyp
 First comments (not pinned):
-- P121: Part 121! Did you pick 1, 2 or 3 in time? Name the next thing for the press 👇
-- P122: Dad said nine thousand, the letter said nineteen. Why do you think he lied to Maya? 👇
-- P123: Report Dad or pay the debt herself? What would YOU do, and who do you think knocked? 👇
-Hypothesis: P121 TikTok full >= 45%, YT stayed >= 65. Ep.3 (38s, shorter than Ep.2) TikTok full >= 20%, YT stayed >= 60. Ep.4 same, plus a real comment answering the question.
-Next Part number = 124. Next story episode = Ep. 5.
-YouTube uploads today (3 AM ET reset): 3 of 3 used by this run's publish (counted for 12/21-22 quota).
-Held, not published: P66, P67-69, P79 TikTok/IG drafts, old YouTube drafts. YouTube Ep.6 and Ep.7 of the old object story are private.
+- P124: Part 124! Did you pick 1, 2 or 3 in time? Name the next thing for the weight 👇
+- P125: Grandpa's note says there were always TWO accounts. What do you think is in the second one? 👇
+- P126: Would you sign to protect Dad, or let the truth come out? Tell me why 👇
+Hypothesis: P124 TikTok views >= 250, YT >= 1,000. Ep.5 (recap + $ figure in line 1) TikTok likes/1K >= 30, YT >= 240. Ep.6 same, plus a real comment answering the question.
+Next Part number = 127. Next story episode = Ep. 7.
+YouTube uploads today (counted from 12/22 evening publish; vidIQ resets midnight Pacific): 3 of 3 used by this run's publish.
+Held, not published: P66, P67-69, P79 TikTok/IG drafts, old YouTube drafts.

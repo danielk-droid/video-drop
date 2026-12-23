@@ -19,7 +19,9 @@ CHECKS (advice only): `python3 engine/extras/hook_check.py --episode engine/dram
 - Ep. 2 (Part 120, posts 2026-12-21 5:30): Grandma opened it for college; $12,000 two years ago, $40 tonight; $900 went to the phone store yesterday. Maya says she is going to the bank; Mom demands her card. Chloe: the phone is not the big problem, Dad borrowed money in Maya's name, first bill Friday. "Borrowed how much?"
 - Ep. 3 (Part 122, 2026-12-22 12:30): Dad lost his job in March, took a $9,000 loan in Maya's name, tells Maya Mom thinks the phone came from his bonus. Mom walks in; the bank letter says $19,000. (37.7s)
 - Ep. 4 (Part 123, 2026-12-22 5:30): Mom learns, apologises to Maya (she thought Maya was wasting money); Chloe offers back the phone. The bank says Maya can report the unsigned loan by Friday (Dad in trouble) or pay it herself: 'What would you do?' Someone knocks at midnight. (37.2s)
-- Next (Ep. 5): who knocked (e.g. Grandma, who opened the college account); Maya's choice and a new twist before Friday.
+- Ep. 5 (Part 125, 2026-12-23 12:30): Grandma (Dad's mother, new cast `grandma`, voice bf_emma) knocks: the bank told her the college account is empty. Dad: lost it in a business with 'Rick'. Grandma gives Maya Grandpa's key and note, Box 214. Note: there were always TWO accounts. (43.6s)
+- Ep. 6 (Part 126, 2026-12-23 5:30): Box 214 holds a letter and $20,000 (new cast `banker` Mr. Reyes). Loan is canceled if whoever signed Maya's name comes forward: Dad confesses; the bank must report it unless Maya signs. She holds the pen. (46.7s)
+- Next (Ep. 7): Maya's choice; Mom and Dad fallout; Rick is still out there; Friday deadline.
 - (old plan, done) Ep. 3: answer how much and what it was for (believable, e.g. a loan Dad took to cover lost work), keep Chloe's side open, new cliffhanger before Friday.
 
 ## Setup (free, local, no account or credits)

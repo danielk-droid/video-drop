@@ -1,0 +1,155 @@
+{
+ "ep": 7,
+ "part": 128,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 7",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Dad forged my signature. I signed to save him. Then the banker went pale!",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "title": "I signed. Big mistake?",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "banker",
+   "say": "Wait. This file has a second loan. Six thousand dollars, signed last week.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "people": [
+    [
+     "maya",
+     230,
+     0.74,
+     "shock"
+    ],
+    [
+     "banker",
+     800,
+     0.8,
+     "nervous"
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "A second loan? I only took one. I swear.",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "tense"
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Daniel. No more lies.",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.35,
+   "music": "off"
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "Same fake signature as Maya's. And a co-signer: Rick Dunn.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "Rick had my folder. Maya's ID was in it.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.35,
+   "music": "off"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Dad lied to me. But Rick lied to Dad.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "Rick? Orange jacket? He drove me home Friday. He asked if Maya was around.",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "gasp",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "He's coming in tomorrow at nine to collect the money.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Tomorrow at nine, Rick walks in. What will I say to him?",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.8,
+   "music": "off",
+   "title": "FOLLOW FOR EP. 8",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ],
+    [
+     "sting",
+     -0.3
+    ]
+   ]
+  }
+ ]
+}

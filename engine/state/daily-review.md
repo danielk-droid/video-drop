@@ -1,5 +1,15 @@
 # Daily reviews (newest first)
 
+## 2026-12-23 (read ~9:45 PM ET). Posted: P124 7:30 AM (14h), Ep.5 P125 12:30 PM (9h), Ep.6 P126 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, no real viewer comments seen (counts 1-2 are our first comments).
+TikTok (views | likes): P124 2 (!) | Ep5 272 | 16 (59/1K) || Ep6 245 | 9 (4h) || Ep4 238 | 6, Ep3 283 | 14, P121 296 | 1.
+YouTube (views): P124 1,331 | Ep5 34 | Ep6 36 (4h). Rechecks: Ep4 209, Ep3 462, P121 1,184, Ep2 233, Ep1 1,001, P118 1,558.
+Measured: TikTok story views are flat at ~230-280 per episode, likes/1K up (Ep.5 59/1K, best yet). YouTube story views are falling (Ep1 1,001 -> Ep2 233 -> Ep3 462 -> Ep4 209; Ep5 34 at 9h is the lowest ever), while the regular video holds 1.2-1.6K. Later episodes do NOT keep Ep.1's viewers. P124 TikTok 2 views is a one-off distribution failure (YT fine); cause unclear.
+Guess (not measured): YouTube's feed does not push continuing stories to strangers; Ep.1-style standalone openers do better.
+ONE CHANGE each: regular P127 = roller trap (back from weight), glass/ball/can, survivor 2nd. Pass: TikTok views >= 250, YT >= 1,000.
+Ep.7 (Part 128) = result-first hook ('I signed... then the banker went pale') at 36s (change: hook style, shorter 36s vs 44-47s). Ep.8 (Part 129) = Rick confrontation, ends on a question about the letter's second page, 36s. Pass: TikTok likes/1K >= 40, YT >= 150, any real comment.
+Story: no viewer comments, direction follows stats: shorter, concrete money stakes. Ep.7 Maya signs; second forged loan ($6,000) with co-signer Rick Dunn; Ep.8 Rick shows a deed Dad signed in March, house at risk, $30,000 by New Year's.
+Verdict run: 12/27.
+
 ## 2026-12-22 (read ~9:20 PM ET). Posted: P121 7:30 AM (14h), Ep.3 P122 12:30 PM (9h), Ep.4 P123 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, comments: none real (only our first comments).
 TikTok (views | likes): P121 293 | 1 || Ep3 276 | 14 (51/1K) || Ep4 126 | 0 (4h). Ep1 253 | 6, Ep2 224 | 17 (24h).
 YouTube (views): P121 1,166 | Ep3 241 | Ep4 56 (4h). Rechecks: P118 1,276, Ep1 910, Ep2 204, Ep23 834, P115 2.8K, P112 5.4K.

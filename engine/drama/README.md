@@ -21,7 +21,9 @@ CHECKS (advice only): `python3 engine/extras/hook_check.py --episode engine/dram
 - Ep. 4 (Part 123, 2026-12-22 5:30): Mom learns, apologises to Maya (she thought Maya was wasting money); Chloe offers back the phone. The bank says Maya can report the unsigned loan by Friday (Dad in trouble) or pay it herself: 'What would you do?' Someone knocks at midnight. (37.2s)
 - Ep. 5 (Part 125, 2026-12-23 12:30): Grandma (Dad's mother, new cast `grandma`, voice bf_emma) knocks: the bank told her the college account is empty. Dad: lost it in a business with 'Rick'. Grandma gives Maya Grandpa's key and note, Box 214. Note: there were always TWO accounts. (43.6s)
 - Ep. 6 (Part 126, 2026-12-23 5:30): Box 214 holds a letter and $20,000 (new cast `banker` Mr. Reyes). Loan is canceled if whoever signed Maya's name comes forward: Dad confesses; the bank must report it unless Maya signs. She holds the pen. (46.7s)
-- Next (Ep. 7): Maya's choice; Mom and Dad fallout; Rick is still out there; Friday deadline.
+- Ep. 7 (Part 128, 2026-12-24 12:30 ET slot 5:30 PM per schedule): Maya signs; banker finds a second forged loan ($6,000) with co-signer Rick Dunn (new cast `rick`, voice am_eric). Chloe saw Rick (orange jacket). He comes to the bank at nine. (36s)
+- Ep. 8 (Part 129, 5:30 PM slot): Rick walks in, claims Dad promised the house as backup; deed signed March 3. $30,000 by New Year's or the house is his. Maya remembers Grandpa's letter has a second page. (36s)
+- Next (Ep. 9): the second page of Grandpa's letter (a way out); Rick's weak spot; New Year's deadline. Arc ends about Ep. 10, then a new storyline.
 - (old plan, done) Ep. 3: answer how much and what it was for (believable, e.g. a loan Dad took to cover lost work), keep Chloe's side open, new cliffhanger before Friday.
 
 ## Setup (free, local, no account or credits)

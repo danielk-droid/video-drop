@@ -1,0 +1,212 @@
+{
+ "ep": 8,
+ "part": 129,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 8",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Rick stole $6,000 in my name. Now he walks in!",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "title": "Rick walks in",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "rick",
+   "say": "Daniel's kid! Great to see you. Just signing some papers. Nothing to worry about.",
+   "set": "kitchen",
+   "mood": "smug",
+   "pause": 0.35,
+   "music": "tense",
+   "people": [
+    [
+     "maya",
+     230,
+     0.74,
+     "nervous"
+    ],
+    [
+     "rick",
+     800,
+     0.8,
+     "smug"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "Mr. Dunn, we know about the second loan.",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.35,
+   "music": "tense"
+  },
+  {
+   "cam": "close",
+   "who": "rick",
+   "say": "That money was Daniel's idea. He promised me the house as backup.",
+   "set": "kitchen",
+   "mood": "smug",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "dad",
+   "say": "I never promised that! Rick, what are you doing?",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "off",
+   "people": [
+    [
+     "maya",
+     200,
+     0.7,
+     "shock"
+    ],
+    [
+     "dad",
+     540,
+     0.76,
+     "shock"
+    ],
+    [
+     "mom",
+     880,
+     0.7,
+     "shock"
+    ]
+   ]
+  },
+  {
+   "cam": "photo",
+   "who": "rick",
+   "say": "Then explain this. Your signature. March third.",
+   "set": "kitchen",
+   "mood": "smug",
+   "item": "statement",
+   "rows": [
+    [
+     "DEED",
+     "PARKER HOUSE"
+    ],
+    [
+     "SIGNED",
+     "DANIEL PARKER"
+    ],
+    [
+     "DATE",
+     "MARCH 3"
+    ]
+   ],
+   "label": "the paper",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "paper",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "I signed it in March. I was desperate. I never read it.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.35,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Our HOUSE?",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "off",
+   "sfx": [
+    [
+     "thud",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "rick",
+   "say": "Thirty thousand dollars by New Year's, or the house is mine.",
+   "set": "kitchen",
+   "mood": "smug",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "Does the house include my room?",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "off",
+   "sfx": [
+    [
+     "rimshot",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Then I remembered Grandpa's letter had a second page. What did it say?",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.8,
+   "music": "off",
+   "title": "FOLLOW FOR EP. 9",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ],
+    [
+     "sting",
+     -0.3
+    ]
+   ]
+  }
+ ]
+}

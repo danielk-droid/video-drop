@@ -30,6 +30,8 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     # added 2026-12-22 (Ep. 5+)
     "grandma": ("person", {"style": "bob", "hair": (178, 178, 190), "shirt": (150, 90, 170), "glasses": 1}, "GRANDMA", (120, 70, 140), "bf_emma", 0.94),
     "banker": ("person", {"style": "short", "hair": (120, 120, 130), "shirt": (40, 60, 110), "glasses": 1}, "MR. REYES", (40, 60, 110), "am_adam", 0.98),
+    # added 2026-12-23 (Ep. 7+)
+    "rick": ("person", {"style": "short", "hair": (200, 150, 60), "shirt": (230, 120, 30)}, "RICK", (200, 100, 20), "am_eric", 1.0),
 }
 
 def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0, hold=None):

@@ -1,0 +1,218 @@
+{
+ "ep": 9,
+ "part": 131,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 9",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "photo",
+   "who": "maya",
+   "say": "Rick wants our house! Page two: it's half Grandma's!",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "tense",
+   "item": "statement",
+   "rows": [
+    [
+     "OWNER 1",
+     "DANIEL"
+    ],
+    [
+     "OWNER 2",
+     "GRANDMA"
+    ],
+    [
+     "SALE",
+     "BOTH SIGN"
+    ]
+   ],
+   "label": "Grandpa's letter",
+   "sfx": [
+    [
+     "paper",
+     0.2
+    ]
+   ],
+   "title": "Page two"
+  },
+  {
+   "cam": "scene",
+   "who": "maya",
+   "say": "Rick! Dad's deed needs Grandma's signature too. Does it have one?",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "people": [
+    [
+     "maya",
+     230,
+     0.74,
+     "nervous"
+    ],
+    [
+     "rick",
+     800,
+     0.8,
+     "smug"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "rick",
+   "say": "Of course it does. Signed, sealed, done.",
+   "set": "kitchen",
+   "mood": "smug",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "Then it will be easy to check. The notary stamp has a number.",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.35,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "rick",
+   "say": "Why check? Just pay me thirty thousand dollars!",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "thud",
+     0
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "dad",
+   "say": "Rick, you told me Mom signed it. At church.",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "off",
+   "people": [
+    [
+     "maya",
+     200,
+     0.7,
+     "shock"
+    ],
+    [
+     "dad",
+     540,
+     0.76,
+     "shock"
+    ],
+    [
+     "mom",
+     880,
+     0.7,
+     "shock"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "I was at church. Grandma never signed anything. She was baking.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "rimshot",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "rick",
+   "say": "Fine! Maybe someone helped her. I would not know.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "The notary on this deed died in February. The deed is dated March.",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.35,
+   "music": "off",
+   "sfx": [
+    [
+     "gasp",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "rick",
+   "say": "Then I will tell everyone that MAYA signed the loan.",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Then Grandma walked in with a paper. 'I signed something in March. Did I lose our house?'",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.8,
+   "music": "off",
+   "title": "FOLLOW FOR EP. 10",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ],
+    [
+     "knock",
+     -0.4
+    ]
+   ]
+  }
+ ]
+}

@@ -23,7 +23,9 @@ CHECKS (advice only): `python3 engine/extras/hook_check.py --episode engine/dram
 - Ep. 6 (Part 126, 2026-12-23 5:30): Box 214 holds a letter and $20,000 (new cast `banker` Mr. Reyes). Loan is canceled if whoever signed Maya's name comes forward: Dad confesses; the bank must report it unless Maya signs. She holds the pen. (46.7s)
 - Ep. 7 (Part 128, 2026-12-24 12:30 PM ET): Maya signs; banker finds a second forged loan ($6,000) with co-signer Rick Dunn (new cast `rick`, voice am_eric). Chloe saw Rick (orange jacket). He comes to the bank at nine. (36s)
 - Ep. 8 (Part 129, 5:30 PM slot): Rick walks in, claims Dad promised the house as backup; deed signed March 3. $30,000 by New Year's or the house is his. Maya remembers Grandpa's letter has a second page. (36s)
-- Next (Ep. 9): the second page of Grandpa's letter (a way out); Rick's weak spot; New Year's deadline. Arc ends about Ep. 10, then a new storyline.
+- Ep. 9 (Part 131, 2026-12-25 12:30): page two: the house is half Grandma's, the sale needs both signatures; notary on Rick's deed died in February; Rick threatens to blame Maya; Grandma walks in: 'I signed something in March.' (39.5s)
+- Ep. 10 (Part 132, 5:30 PM): Grandma's paper was a food-drive donation form; Rick forged her name; banker calls police; Dad and Mom apologise, Chloe gives her savings; a college letter paid in full by an unknown person. (43s) ARC ENDS.
+- Next (Ep. 11): NEW standalone storyline (answer who paid for college only briefly if at all); an Ep.1-style opener that needs no earlier episodes.
 - (old plan, done) Ep. 3: answer how much and what it was for (believable, e.g. a loan Dad took to cover lost work), keep Chloe's side open, new cliffhanger before Friday.
 
 ## Setup (free, local, no account or credits)

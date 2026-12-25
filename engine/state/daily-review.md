@@ -1,5 +1,14 @@
 # Daily reviews (newest first)
 
+## 2026-12-24 (read ~9:20 PM ET). Posted: P127 7:30 AM (14h), Ep.7 P128 12:30 PM (9h), Ep.8 P129 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, no real viewer comments seen.
+TikTok (views | likes): P127 810 | 5 (best regular in 3 days) || Ep7 92 | 2 (9h) || Ep8 43 | 0 (4h). Earlier: Ep6 247 | 9, Ep5 272 | 16.
+YouTube (views): P127 1,175 | Ep7 73 | Ep8 20 (4h). Rechecks: P124 1,398, Ep6 81, Ep5 41, Ep4 238, Ep3 497, P121 1,229, Ep1 1,003.
+Measured: story views keep falling on both platforms (TikTok 272 -> 247 -> 92; YouTube Ep3 497 -> Ep4 238 -> Ep5 41 -> Ep6 81 -> Ep7 73). Regular video holds ~800 TikTok / 1.2-1.4K YouTube. The shorter 36s Ep.7 with a result-first hook did NOT help (TikTok likes/1K 22, below the 40 bar). Likes per 1K fell with views.
+Guess (not measured): later episodes are invisible to new viewers because they continue a plot; the feed rewards Ep.1-style standalone openers.
+ONE CHANGE each: regular P130 = weight trap, ice/wood/ball, survivor 3rd (last regular was roller, survivor 2nd). Pass: TikTok views >= 400, YT >= 1,000.
+Ep.9 (Part 131) = opens on Grandpa's letter page on screen (document opener) and a stranger-friendly recap line; Ep.10 (Part 132) closes the arc with an emotional payoff then a new hook (change: ending = payoff + mystery). Both ~36-40s. Pass: TikTok >= 120 views, YT >= 80, any real comment.
+Story: no viewer comments; arc resolves at Ep.10 (Grandma's deed paper turns out to be a donation form, Rick's forgery exposed, family apologises). A NEW standalone storyline starts at Ep.11 so a new viewer has an Ep.1-like entry point. Verdict run: 12/27.
+
 ## 2026-12-23 (read ~9:45 PM ET). Posted: P124 7:30 AM (14h), Ep.5 P125 12:30 PM (9h), Ep.6 P126 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, no real viewer comments seen (counts 1-2 are our first comments).
 TikTok (views | likes): P124 2 (!) | Ep5 272 | 16 (59/1K) || Ep6 245 | 9 (4h) || Ep4 238 | 6, Ep3 283 | 14, P121 296 | 1.
 YouTube (views): P124 1,331 | Ep5 34 | Ep6 36 (4h). Rechecks: Ep4 209, Ep3 462, P121 1,184, Ep2 233, Ep1 1,001, P118 1,558.

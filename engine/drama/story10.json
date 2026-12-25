@@ -1,0 +1,179 @@
+{
+ "ep": 10,
+ "part": 132,
+ "series": "The Other Daughter",
+ "banner": "THE OTHER DAUGHTER \u00b7 EP. 10",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Rick forged our deed! Grandma, did you sign?",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "title": "Grandma's paper",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "grandma",
+   "say": "Rick brought me a form at church. He said it was for the food drive.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.35,
+   "music": "tense",
+   "people": [
+    [
+     "maya",
+     230,
+     0.74,
+     "nervous"
+    ],
+    [
+     "grandma",
+     800,
+     0.8,
+     "sad"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "May I see it? ... This is only a donation form. Not a deed.",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.35,
+   "music": "soft",
+   "sfx": [
+    [
+     "paper",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "rick",
+   "say": "That is the same signature!",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.35,
+   "music": "tense"
+  },
+  {
+   "cam": "close",
+   "who": "banker",
+   "say": "He copied her name onto the deed. That is forgery. I have already called the police.",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "rick",
+   "say": "Daniel, tell them! You owe me!",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "off",
+   "people": [
+    [
+     "dad",
+     300,
+     0.76,
+     "sad"
+    ],
+    [
+     "rick",
+     780,
+     0.8,
+     "nervous"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "I owe Maya. I owe my family. I will pay every dollar I took.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.35,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Maya, we judged you for a phone and a ten dollar card. I am so sorry.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.35,
+   "music": "soft",
+   "tear": 1
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "Maya, I saved my birthday money. It is not much. It is yours.",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.35,
+   "music": "soft",
+   "sfx": [
+    [
+     "sparkle",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "I smiled. For the first time in years I felt like part of this family.",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.35,
+   "music": "soft"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Then my phone buzzed. A college letter, paid in full by someone. Who?",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.8,
+   "music": "off",
+   "title": "FOLLOW FOR EP. 11",
+   "sfx": [
+    [
+     "vibrate",
+     0.1
+    ],
+    [
+     "sting",
+     -0.3
+    ]
+   ]
+  }
+ ]
+}

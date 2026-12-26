@@ -1,0 +1,187 @@
+{
+ "ep": 12,
+ "part": 135,
+ "series": "The New Girl",
+ "banner": "THE NEW GIRL \u00b7 EP. 12",
+ "auto": false,
+ "shots": [
+  {
+   "cam": "close",
+   "who": "zoe",
+   "say": "Everyone calls me a thief! But the janitor saw who really did it.",
+   "set": "school",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "bell",
+     0.05
+    ]
+   ],
+   "title": "ACCUSED ON DAY ONE"
+  },
+  {
+   "cam": "scene",
+   "who": "lee",
+   "say": "It was Lily. The girl who sat with you at lunch.",
+   "set": "school",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "people": [
+    [
+     "zoe",
+     230,
+     0.74,
+     "shock"
+    ],
+    [
+     "lee",
+     800,
+     0.8,
+     "nervous"
+    ]
+   ],
+   "sfx": [
+    [
+     "gasp",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "zoe",
+   "say": "Lily? She was the only one who was nice to me!",
+   "set": "school",
+   "mood": "sad",
+   "pause": 0.35,
+   "music": "soft",
+   "sfx": [
+    [
+     "womp",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "lee",
+   "say": "Brianna made her do it. I saw it from my cart. Nobody ever notices the janitor.",
+   "set": "school",
+   "mood": "happy",
+   "pause": 0.35,
+   "music": "soft",
+   "sfx": [
+    [
+     "clink",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "lily",
+   "say": "I'm so sorry, Zoe. She said she'd tell everyone my secret.",
+   "set": "school",
+   "mood": "sad",
+   "pause": 0.35,
+   "music": "tense",
+   "people": [
+    [
+     "zoe",
+     230,
+     0.74,
+     "sad"
+    ],
+    [
+     "lily",
+     800,
+     0.78,
+     "sad"
+    ]
+   ],
+   "sfx": [
+    [
+     "locker",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "brianna",
+   "say": "There she is, Ms. Hale. Ask her about my bracelet!",
+   "set": "office",
+   "mood": "smug",
+   "pause": 0.35,
+   "music": "tense",
+   "people": [
+    [
+     "zoe",
+     200,
+     0.7,
+     "nervous"
+    ],
+    [
+     "lily",
+     520,
+     0.7,
+     "nervous"
+    ],
+    [
+     "brianna",
+     860,
+     0.8,
+     "smug"
+    ]
+   ],
+   "sfx": [
+    [
+     "knock",
+     0.1
+    ],
+    [
+     "sting",
+     0.6
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "zoe",
+   "say": "Lily, tell the truth. I'll stand right next to you.",
+   "set": "school",
+   "mood": "happy",
+   "pause": 0.35,
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "lily",
+   "say": "Lily pressed play. A voice said, \"Put it in her locker.\" Whose voice was it?",
+   "set": "school",
+   "mood": "shock",
+   "pause": 0.7,
+   "music": "off",
+   "sfx": [
+    [
+     "vibrate",
+     0.1
+    ],
+    [
+     "sting",
+     -0.6
+    ]
+   ],
+   "title": "FOLLOW FOR EP. 13"
+  }
+ ]
+}

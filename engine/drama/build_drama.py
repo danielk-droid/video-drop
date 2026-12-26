@@ -32,6 +32,12 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "banker": ("person", {"style": "short", "hair": (120, 120, 130), "shirt": (40, 60, 110), "glasses": 1}, "MR. REYES", (40, 60, 110), "am_adam", 0.98),
     # added 2026-12-23 (Ep. 7+)
     "rick": ("person", {"style": "short", "hair": (200, 150, 60), "shirt": (230, 120, 30)}, "RICK", (200, 100, 20), "am_eric", 1.0),
+    # added 2026-12-25 (second storyline "The New Girl", Ep. 11+)
+    "zoe": ("person", {"style": "ponytail", "hair": (92, 52, 30), "shirt": (70, 150, 120)}, "ZOE", (50, 130, 100), "af_heart", 0.98),
+    "brianna": ("person", {"style": "bob", "hair": (230, 190, 90), "shirt": (235, 90, 150)}, "BRIANNA", (200, 60, 130), "af_jessica", 1.02),
+    "hale": ("person", {"style": "bob", "hair": (90, 90, 100), "shirt": (110, 70, 150), "glasses": 1}, "MS. HALE", (100, 60, 140), "bf_emma", 0.96),
+    "lee": ("person", {"style": "short", "hair": (130, 130, 135), "shirt": (60, 110, 170), "glasses": 1}, "MR. LEE", (50, 100, 160), "am_michael", 0.93),
+    "lily": ("person", {"style": "pigtails", "hair": (60, 40, 30), "shirt": (240, 170, 50)}, "LILY", (200, 130, 20), "af_nova", 1.04),
 }
 
 def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0, hold=None):
@@ -218,7 +224,8 @@ def prop(name):
 def home(kind):
     """living room, kitchen, hallway at night, bedroom at night (story series)"""
     wall, floor = {"living": ((236, 196, 150), (150, 100, 70)), "kitchen": ((180, 216, 210), (168, 128, 92)),
-                   "hallway": ((50, 46, 82), (40, 30, 40)), "bedroom": ((70, 72, 128), (72, 52, 62))}[kind]
+                   "hallway": ((50, 46, 82), (40, 30, 40)), "bedroom": ((70, 72, 128), (72, 52, 62)),
+                   "school": ((196, 214, 232), (178, 168, 150)), "office": ((226, 210, 178), (120, 90, 70))}[kind]
     im = Image.new("RGBA", (W, H), wall + (255,))
     d = ImageDraw.Draw(im)
     d.rectangle((0, 1400, W, H), fill=floor)
@@ -236,6 +243,15 @@ def home(kind):
             d.rounded_rectangle((x + 15, 620, x + 255, 900), 14, fill=(244, 228, 196), outline=C.INK, width=8)
             d.ellipse((x + 205, 840, x + 230, 865), fill=C.INK)
         d.rectangle((0, 1180, W, 1400), fill=(232, 214, 180), outline=C.INK, width=8)
+    elif kind == "school":                      # lockers along the wall
+        for x in range(0, W, 180):
+            d.rectangle((x + 8, 560, x + 172, 1380), fill=(70, 120, 190) if (x // 180) % 2 else (86, 140, 205), outline=C.INK, width=8)
+            for y in (640, 700): d.line((x + 40, y, x + 140, y), fill=C.INK, width=6)
+            d.rounded_rectangle((x + 118, 960, x + 142, 1010), 6, fill=(230, 230, 235), outline=C.INK, width=4)
+    elif kind == "office":                      # principal's office: window, diploma, desk
+        d.rectangle((90, 560, 420, 900), fill=(170, 220, 250), outline=C.INK, width=10); d.line((255, 560, 255, 900), fill=C.INK, width=8)
+        d.rectangle((640, 640, 960, 820), fill=(250, 244, 226), outline=C.INK, width=9)
+        d.rounded_rectangle((60, 1250, 1020, 1400), 20, fill=(140, 96, 64), outline=C.INK, width=10)
     else:
         d.rectangle((700, 640, 980, 1400), fill=(255, 214, 140) if kind == "hallway" else (20, 24, 62), outline=C.INK, width=14)
         if kind == "hallway":                  # door left half open, light inside
@@ -245,7 +261,7 @@ def home(kind):
             d.rounded_rectangle((60, 1200, 520, 1400), 40, fill=(120, 90, 160), outline=C.INK, width=10)
     return im
 
-SETS = {"living": home("living"), "kitchen": home("kitchen"), "hallway": home("hallway"), "bedroom": home("bedroom"), "room": BG, "park": park(), "door": door(), "sunrise": sunrise(), "barn": barn()}
+SETS = {"living": home("living"), "kitchen": home("kitchen"), "hallway": home("hallway"), "bedroom": home("bedroom"), "school": home("school"), "office": home("office"), "room": BG, "park": park(), "door": door(), "sunrise": sunrise(), "barn": barn()}
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIG = np.clip(1.1 - .5 * (((_xx - W / 2) / (W * .72)) ** 2 + ((_yy - 1000) / (H * .6)) ** 2), .4, 1.04)[..., None]
 
@@ -365,6 +381,11 @@ def sfx(name):
     elif name == "creak":                      # a door or floorboard
         t = x(.7); ph = math.tau * np.cumsum(230 + 190 * t + 30 * np.sin(math.tau * 9 * t)) / SR
         mix(z, 0, np.sign(np.sin(ph)) * (.5 + .5 * np.sin(math.tau * 23 * t)) * np.sin(math.pi * t / .7), .07)
+    elif name == "bell":                       # school bell
+        for at in (0, .09, .18, .27, .36, .45): mix(z, at, np.sign(np.sin(math.tau * 2200 * x(.08))) * .25 + tone(3300, .08, 30, 0), .2)
+    elif name == "locker":                     # metal locker door clang
+        for f in (310, 523, 1170): mix(z, 0, tone(f, .5, 9, 0), .3)
+        mix(z, 0, noise(.04, 600, 5000) * np.exp(-x(.04) * 90), .6)
     elif name == "crack":
         for at in sorted(rs.rand(14) * .45): mix(z, at, noise(.025, 1800, 9000) * np.exp(-x(.025) * 150), .55)
     else:

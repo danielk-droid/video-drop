@@ -1,5 +1,14 @@
 # Daily reviews (newest first)
 
+## 2026-12-25 (read ~9:15 PM ET). Posted: P130 7:30 AM, Ep.9 P131 12:30 PM, Ep.10 P132 5:30 PM. Light review: TikTok Studio list + YouTube Studio Shorts list (no retention fetch, IG not read, no real viewer comments seen).
+TikTok (views | likes): P130 0 | 0 (!) || Ep9 87 | 0 || Ep10 44 | 1 (3h). Ep8 115 | 6, Ep7 104 | 4.
+YouTube (views): P130 1,002 | Ep9 20 | Ep10 16 (hours old). Rechecks: P127 1,366, Ep8 78, Ep7 140, P124 1,441, Ep6 87, Ep5 45, P121 1,235, Ep1 1,003.
+Measured: the old-plot story kept losing views (YouTube Ep1 1,003 -> Ep7 140 -> Ep9 20; TikTok ~250 -> ~100 -> 44-87). Both WEIGHT-trap regulars got ~0 on TikTok (P124 2, P130 0) while press/roller got 293-849 (2 of 2, cause unclear), so the weight trap is dropped. YouTube regular still ~1.0-1.5K.
+Guess (not measured): continuing plots are invisible to new viewers; a fresh standalone storyline whose Ep.1 explains everything in line 1, and shorter (31s), is the fix.
+ONE CHANGE each: regular P133 = press trap (back from weight), wood/jelly/can, survivor 2nd. Pass: TikTok views >= 250, YT >= 1,000.
+New storyline 'The New Girl' (new kid Zoe accused of stealing popular Brianna's bracelet; janitor Mr. Lee saw who did it). Ep.11 (Part 134, 31.8s) change: new storyline + accusation hook; Ep.12 (Part 135, 31s) change: one-line recap opener. Pass: TikTok >= 150 views, YT >= 400 (old Ep.1 had 1,003), any real comment.
+Verdict run: 12/27 (followers/1K, story vs regular).
+
 ## 2026-12-24 (read ~9:20 PM ET). Posted: P127 7:30 AM (14h), Ep.7 P128 12:30 PM (9h), Ep.8 P129 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, no real viewer comments seen.
 TikTok (views | likes): P127 810 | 5 (best regular in 3 days) || Ep7 92 | 2 (9h) || Ep8 43 | 0 (4h). Earlier: Ep6 247 | 9, Ep5 272 | 16.
 YouTube (views): P127 1,175 | Ep7 73 | Ep8 20 (4h). Rechecks: P124 1,398, Ep6 81, Ep5 41, Ep4 238, Ep3 497, P121 1,229, Ep1 1,003.

@@ -1,19 +1,17 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-25 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
-vidIQ post IDs: P130 50294297-3c47-4917-96a3-55647e2f7681 | P131 (story Ep.9) 1e6dc34b-fd3b-48b1-865e-6c1ac69f9767 | P132 (story Ep.10) e47e686d-de3f-4385-801f-12ccb44de656
-YouTube IDs: P130 yvsjOkP-k68 | P131 _qRnx0Axmes | P132 LCGlg4pyIjU (Studio showed P130 Scheduled)
-Slots: P130 7:30 AM weight ice/wood/ball (ball survives, pos 3) | P131 12:30 PM STORY The Other Daughter Ep. 9 | P132 5:30 PM STORY Ep. 10 (arc ends)
-NOTE: scheduled 12:30 UTC / 17:30 UTC / 22:30 UTC on 12/25 (= 7:30 AM, 12:30 PM, 5:30 PM ET).
+## 2026-12-26 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
+vidIQ post IDs: P133 11d67435-7f29-4c91-8901-be12dd63426a | P134 (story Ep.11) a7262b6c-a45a-4905-b65c-c44082d5e6bf | P135 (story Ep.12) fb6e94fa-c9da-43a5-a626-1ed237f21aed
+Slots: P133 7:30 AM press wood/jelly/can (jelly survives, pos 2) | P134 12:30 PM STORY The New Girl Ep. 11 | P135 5:30 PM STORY Ep. 12
+NOTE: scheduled 12:30 UTC / 17:30 UTC / 22:30 UTC on 12/26 (= 7:30 AM, 12:30 PM, 5:30 PM ET).
 Captions:
-- P130: Ice, wood or ball: pick one before the weight drops. Part 130 #whichonesurvives #oddlysatisfying #simulation #fyp
-- P131: Rick wants our house, but Grandpa's letter says it's half Grandma's. Ep. 9 | Part 131 #storytime #family #drama #fyp
-- P132: He forged our deed. Then my family finally said sorry. Ep. 10 | Part 132 #storytime #family #drama #fyp
+- P133: Wood, jelly or can: pick one before the press comes down. Part 133 #whichonesurvives #oddlysatisfying #simulation #fyp
+- P134: New girl, day one. Brianna says I stole her bracelet! Ep. 11 | Part 134 #storytime #school #drama #fyp
+- P135: Everyone calls me a thief! But the janitor saw who really did it. Ep. 12 | Part 135 #storytime #school #drama #fyp
 First comments (not pinned):
-- P130: Part 130! Did you pick 1, 2 or 3 in time? Name the next thing for the weight 👇
-- P131: Grandma says she signed something in March. Did she lose the house, or was she tricked? What do you think? 👇
-- P132: Who do you think paid for Maya's college? Chloe, Grandma, or someone else? 👇
-Hypothesis: P130 TikTok views >= 400, YT >= 1,000. Ep.9 (document opener) and Ep.10 (payoff ending): TikTok >= 120 views, YT >= 80, any real comment.
-Next Part number = 133. Next story episode = Ep. 11 = NEW standalone storyline (Ep.1-style opener, no earlier episodes needed).
+- P133: Part 133! Did you pick 1, 2 or 3 in time? Name the next thing for the press
+- P134: Would you tell the principal who did it, or find proof first? What would you do?
+- P135: Lily pressed play. Whose voice do you think is on the recording?
+Hypothesis: P133 TikTok >= 250, YT >= 1,000. Ep.11/12: TikTok >= 150, YT >= 400, any real comment.
+Next Part number = 136. Next story episode = Ep. 13 (The New Girl).
 YouTube uploads: 3 of 3 used by this run (vidIQ resets midnight Pacific).
-Held, not published: P66, P67-69, P79 TikTok/IG drafts, old YouTube drafts.

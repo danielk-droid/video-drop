@@ -409,7 +409,8 @@ def score(shots, dur, n):
         i += 1; at += .3
     return music * .075
 
-def build(spec, out):
+def voices(spec):
+    """speak every line; returns the shots with timing and audio"""
     k = Kokoro(os.environ.get("KOKORO_MODEL", "kokoro-v1.0.onnx"), os.environ.get("KOKORO_VOICES", "voices-v1.0.bin"))
     t, shots = 0.0, []
     for s in spec["shots"]:
@@ -425,7 +426,11 @@ def build(spec, out):
         t += s["lead"] + s["speech"] + s.get("pause", .2)
         s["end"] = t
         shots.append(s)
-    dur = t
+    return shots
+
+def build(spec, out):
+    shots = voices(spec)
+    dur = shots[-1]["end"]
     cards = {}
     r = random.Random(11)
     dots = [(r.uniform(0, W), r.uniform(0, H), r.uniform(3, 9), r.uniform(20, 70)) for _ in range(26)]
@@ -592,5 +597,16 @@ def build(spec, out):
     sheet.save(out + ".preview.png")
     print(f"{out}: {dur:.1f}s, preview {out}.preview.png")
 
+LOOK = "classic"      # look for people stories without a "look" of their own: "classic" (flat cartoon) or "3d" (look3d.py)
+
+def main(spec, out):
+    who = {w for s in spec["shots"] for w in [s.get("who"), s.get("with")] + [p[0] for p in s.get("people", []) if isinstance(p, list)] if w}
+    look = os.environ.get("LOOK") or spec.get("look", LOOK)
+    if look == "3d" and all(CAST[w][0] == "person" for w in who):      # the object episodes always keep their own look
+        import look3d
+        look3d.build(spec, out, sys.modules[__name__])
+    else:
+        build(spec, out)
+
 if __name__ == "__main__":
-    build(json.load(open(sys.argv[1])), sys.argv[2])
+    main(json.load(open(sys.argv[1])), sys.argv[2])

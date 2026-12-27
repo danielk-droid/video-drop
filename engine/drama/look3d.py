@@ -1,0 +1,596 @@
+"""The "3d" look for the people stories: sculpted characters, rendered sets, camera cuts, mixed sound.
+Called by build_drama.py; reads the same story JSON. All pictures and sounds come ready-made from assets/ (see "Art" in README.md)."""
+import colorsys, math, os, random, subprocess, tempfile, wave
+from collections import OrderedDict
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy.ndimage import gaussian_filter1d
+from scipy.signal import fftconvolve, resample_poly
+import characters as C
+from characters import W, H, FPS
+
+A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+PPU = 450                                           # asset pixels per unit
+SR = 48000
+FOOT = 1545                                         # where feet stand in a wide shot
+STYLES = ("ponytail", "pigtails", "bob", "short", "long", "bun", "spiky")
+BUILDS = {"kid": .86, "teen": .97, "woman": 1.03, "man": 1.10, "suit": 1.10}
+
+# Optional extras per character on top of CAST in build_drama.py. A character that is not listed still works:
+# the body follows the hair style (pigtails = kid, ponytail/long = teen, bob/bun = woman, short/spiky = man).
+# build: kid teen woman man suit | style: see STYLES | pants, eyes: colours | age 0-2 | extra: freckles stubble mustache
+LOOK = {
+    "maya":    dict(build="teen", eyes=(96, 62, 40), pants=(66, 82, 126)),
+    "chloe":   dict(build="kid", eyes=(70, 130, 170), pants=(96, 110, 160), extra="freckles"),
+    "mom":     dict(build="woman", eyes=(92, 66, 46), pants=(70, 66, 84), age=1),
+    "dad":     dict(build="man", eyes=(84, 74, 62), pants=(84, 78, 74), extra="stubble", age=1),
+    "grandma": dict(build="woman", style="bun", eyes=(94, 124, 150), pants=(96, 82, 110), age=2),
+    "banker":  dict(build="suit", eyes=(70, 56, 48), skin=(224, 172, 132), pants=(36, 48, 84), age=1),
+    "rick":    dict(build="man", style="spiky", eyes=(96, 118, 84), pants=(70, 66, 70), extra="stubble"),
+    "zoe":     dict(build="teen", eyes=(82, 128, 84), pants=(64, 84, 130), extra="freckles"),
+    "brianna": dict(build="woman", style="long", eyes=(76, 128, 178), pants=(238, 232, 226), height=.95),
+    "hale":    dict(build="woman", eyes=(116, 74, 46), pants=(58, 54, 72), age=1),
+    "lee":     dict(build="man", eyes=(122, 74, 40), pants=(62, 66, 84), extra="mustache", age=2),
+    "lily":    dict(build="teen", eyes=(74, 50, 38), skin=(236, 186, 146), pants=(80, 104, 150)),
+}
+# per set: light colour on the characters, room tone, blur anchor (how far the close-up background may slide, px)
+SETS = {"living": ((1.04, 1.0, .95), "home"), "kitchen": ((1.02, 1.01, .98), "home"), "hallway": ((.94, .88, .95), "night"),
+        "bedroom": ((.92, .86, .95), "night"), "school": ((1.02, 1.02, 1.0), "school"), "classroom": ((1.02, 1.01, .97), "school"),
+        "office": ((1.0, .97, .92), "office"), "bank": ((1.03, 1.02, 1.0), "bank"), "door": ((.88, .82, .92), "night")}
+POSES = {   # mood: (poses while speaking, poses while listening)
+    "happy": (("gesture", "open", "idle"), ("idle", "clasp")), "sad": (("clasp", "idle", "gesture"), ("clasp", "idle")),
+    "nervous": (("clasp", "gesture", "open"), ("clasp",)), "angry": (("point", "hips", "crossed"), ("crossed", "hips")),
+    "shock": (("shock", "open"), ("shock",)), "smug": (("crossed", "hips", "gesture"), ("crossed", "hips"))}
+# upper lid, lower lid, eye tilt, brow height, brow tilt, second-brow lift, iris size, mouth corners
+FACE = {"happy": (.96, .74, 0, .012, .0, 0, 1.0, .052), "sad": (.80, .95, -.022, .010, -.052, 0, 1.0, -.040), "nervous": (1.02, 1.0, -.010, .034, -.044, 0, .92, -.012),
+        "angry": (.72, .84, .034, -.048, .062, 0, .96, -.044), "shock": (1.22, 1.14, 0, .078, -.010, 0, .78, -.010), "smug": (.60, .84, .006, -.012, .016, .058, 1.0, .040)}
+
+def rnd(*key):
+    return random.Random("|".join(map(str, key)))
+
+def ease(x):
+    x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
+
+class LRU(OrderedDict):
+    def __init__(s, n): super().__init__(); s.n = n
+    def memo(s, key, make):
+        if key in s: s.move_to_end(key); return s[key]
+        v = s[key] = make()
+        while len(s) > s.n: s.popitem(last=False)
+        return v
+
+# ---------- pictures ----------
+def load(name):
+    return np.asarray(Image.open(os.path.join(A, name + ".webp"))).astype(np.float32) / 255
+
+def tint(name, skin, shirt, third):
+    """neutral clay + colour codes -> coloured, premultiplied uint8 RGBA, cropped: (picture, x offset, y offset)"""
+    s, ids = load(name), load(name + ".id")[..., :3]
+    ys, xs = np.nonzero(s[..., 3] > .01); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    s, ids = s[y0:y1, x0:x1], ids[y0:y1, x0:x1]
+    rgb, a = s[..., :3], s[..., 3:]
+    known = np.clip(ids.sum(-1, keepdims=True), 0, 1)
+    lum = rgb / .80
+    out = rgb * (1 - known)
+    for k, (col, warm, lift) in enumerate(((skin, (.60, .90, 1.02), .20), (shirt, (.95, 1.03, 1.03), .04), (third, (.95, 1.03, 1.03), .04))):
+        c = np.array(col, np.float32) / 255                       # shadows keep their colour instead of going grey
+        out = out + ids[..., k:k + 1] * (c * np.minimum(lum * (1 - lift) + lift, 1) ** np.array(warm, np.float32) + np.clip(lum - 1, 0, 1) * .55)
+    out = np.clip(np.concatenate([out * a, a], -1), 0, 1)
+    return (out * 255 + .5).astype(np.uint8), int(x0), int(y0)
+
+def comp(frame, layer, M, gain=None):
+    """draw a premultiplied layer through the 2x3 matrix M (layer pixels to screen pixels)"""
+    h, w = layer.shape[:2]
+    if math.hypot(M[0][0], M[1][0]) < .62:                       # shrink cleanly first
+        layer = MIPS.memo(id(layer), lambda: (layer, cv2.resize(layer, (w // 2, h // 2), interpolation=cv2.INTER_AREA)))[1]
+        M = M @ np.array([[w / (w // 2), 0, 0], [0, h / (h // 2), 0], [0, 0, 1]]); h, w = layer.shape[:2]
+    p = M[:2, :2] @ np.array([[0, w, 0, w], [0, 0, h, h]], float) + M[:2, 2:3]
+    x0, y0 = max(0, int(p[0].min())), max(0, int(p[1].min())); x1, y1 = min(W, int(p[0].max()) + 2), min(H, int(p[1].max()) + 2)
+    if x1 <= x0 or y1 <= y0: return
+    m = M[:2].copy(); m[0, 2] -= x0; m[1, 2] -= y0
+    q = cv2.warpAffine(layer, m, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(np.float32)
+    rgb = q[..., :3] * gain if gain is not None else q[..., :3]
+    roi = frame[y0:y1, x0:x1]
+    roi *= 1 - q[..., 3:] / 255; roi += rgb
+MIPS = LRU(60)
+
+def mat(sx, sy, rot, ax, ay, tx, ty):
+    """scale and turn round the layer point (ax, ay), then put that point at (tx, ty)"""
+    c, s = math.cos(rot), math.sin(rot)
+    a = np.array([[c * sx, -s * sy, 0], [s * sx, c * sy, 0], [0, 0, 1.0]])
+    a[0, 2] = tx - (a[0, 0] * ax + a[0, 1] * ay); a[1, 2] = ty - (a[1, 0] * ax + a[1, 1] * ay)
+    return a
+
+# ---------- faces, drawn in head units (x right, z up, head centre at 0, 0) ----------
+S2 = 2                                                            # supersampling
+FX, FZ, FW, FH = -.68, .50, 1.36, 1.20                            # face patch
+def shade(c, k): return tuple(int(max(0, min(255, v * k))) for v in c)
+def blendc(a, b, f): return tuple(int(x + (y - x) * f) for x, y in zip(a, b))
+
+class Pen:
+    """draws polygons that wrap round the head when it is turned"""
+    def __init__(s, yaw):
+        s.yaw = math.radians(yaw); s.k = PPU * S2
+        s.im = Image.new("RGBA", (int(FW * s.k), int(FH * s.k)), (0, 0, 0, 0)); s.d = ImageDraw.Draw(s.im)
+    def pt(s, x, z):
+        r = .60 * math.sqrt(max(.2, 1 - (z / .66) ** 2)) if z > 0 else .62
+        t = math.asin(max(-1, min(1, x / r))) - s.yaw
+        return ((r * math.sin(t) - FX) * s.k, (FZ - z) * s.k)
+    def poly(s, pts, fill): s.d.polygon([s.pt(*p) for p in pts], fill=fill)
+    def oval(s, x, z, rx, rz, fill, n=40): s.poly([(x + rx * math.cos(a), z + rz * math.sin(a)) for a in (math.tau * i / n for i in range(n))], fill)
+    def stroke(s, pts, w0, w1, fill, w2=None):
+        """tapered line: width w0 at the start, w1 in the middle, w2 at the end"""
+        w2 = w0 if w2 is None else w2; n = len(pts); up, dn = [], []
+        for i, (x, z) in enumerate(pts):
+            f = i / (n - 1); w = w0 + (w1 - w0) * math.sin(math.pi * f / 1) if f < .5 else w2 + (w1 - w2) * math.sin(math.pi * f)
+            a, b = pts[max(0, i - 1)], pts[min(n - 1, i + 1)]; L = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+            nx, nz = -(b[1] - a[1]) / L * w / 2, (b[0] - a[0]) / L * w / 2
+            up.append((x + nx, z + nz)); dn.append((x - nx, z - nz))
+        s.poly(up + dn[::-1], fill)
+        for (x, z), w in ((pts[0], w0), (pts[-1], w2)): s.oval(x, z, w / 2, w / 2, fill, 14)
+    def layer(s): return Pen(math.degrees(s.yaw))
+    def clip(s, other, mask):
+        a = np.asarray(other.im).copy(); a[..., 3] = (a[..., 3].astype(np.uint16) * np.asarray(mask.im)[..., 3] // 255).astype(np.uint8)
+        s.im.alpha_composite(Image.fromarray(a)); s.d = ImageDraw.Draw(s.im)
+    def soft(s, x, z, rx, rz, col, blur):
+        o = s.layer(); o.oval(x, z, rx, rz, col); s.haze(o, col, blur)
+    def haze(s, o, col, blur):
+        """blur only the coverage, so the colour stays clean at the edges"""
+        a = o.im.getchannel("A").filter(ImageFilter.GaussianBlur(blur * s.k)); q = Image.new("RGBA", s.im.size, (*col[:3], 255)); q.putalpha(a)
+        s.im.alpha_composite(q); s.d = ImageDraw.Draw(s.im)
+    def done(s):
+        im = np.asarray(s.im.resize((s.im.width // S2, s.im.height // S2), Image.BOX).convert("RGBa"))
+        return im
+
+class Person:
+    def __init__(s, name, cast):
+        extra, look = dict(cast[1]), LOOK.get(name, {})
+        look = {**extra, **look, **{k: extra[k] for k in ("build", "age", "extra", "pants", "eyes", "height") if k in extra}}
+        s.name = name
+        s.style = look.get("style", "ponytail")
+        if s.style not in STYLES: s.style = "short"
+        s.build = look.get("build") or {"pigtails": "kid", "ponytail": "teen", "long": "teen", "bob": "woman", "bun": "woman"}.get(s.style, "man")
+        s.fem = s.style not in ("short", "spiky")
+        s.hair, s.skin, s.shirt = (tuple(look.get(k, d)) for k, d in (("hair", (92, 52, 30)), ("skin", (246, 200, 164)), ("shirt", (70, 110, 190))))
+        s.pants, s.iris = tuple(look.get("pants", (62, 74, 110))), tuple(look.get("eyes", (92, 66, 46)))
+        s.age, s.extra, s.glasses, s.k = look.get("age", 0), look.get("extra", ""), look.get("glasses", 0), look.get("height", 1.0)
+        s.hf = BUILDS[s.build]
+        s.neck = 1.755 * s.hf                                     # head centre sits .56 above the neck
+        s.line = blendc(shade(s.skin, .30), (50, 22, 28), .5)
+        lum = sum(s.hair) / 3
+        s.brow = shade(s.hair, .62 if lum > 90 else .85)
+        s.bodies, s.heads, s.eyes, s.mouths = LRU(3), LRU(3), LRU(260), LRU(260)
+
+    def body(s, pose):
+        def make():
+            im, x, y = tint(f"body_{s.build}_{pose}", s.skin, s.shirt, s.pants)
+            cy, cx = (2.28 - s.neck + .02) * PPU - y, 1.5 * PPU - x                   # soft shadow of the chin on neck and chest
+            yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(np.float32); v = np.clip(1 - np.hypot((xx - cx - 14) / (.62 * PPU), (yy - cy) / (.36 * PPU)), 0, 1)
+            return np.concatenate([(im[..., :3] * (1 - .58 * (v * v * (3 - 2 * v)))[..., None]).astype(np.uint8), im[..., 3:]], -1), x, y
+        return s.bodies.memo(pose, make)
+    def head(s, yaw):
+        def make():
+            back = tint(f"back_{s.style}_{yaw}", s.skin, s.shirt, s.hair) if s.style in ("bob", "long") else None
+            im, x, y = tint(f"head_{s.style}_{yaw}", s.skin, s.shirt, s.hair)
+            im = im.copy(); s.paint(im, s.base(yaw), x, y); return (im, x, y), back
+        return s.heads.memo(yaw, make)
+    @staticmethod
+    def paint(im, patch, x, y):
+        """lay a face patch over the head picture (both premultiplied)"""
+        px, py = int((FX + 1.3) * PPU) - x, int((1.15 - FZ) * PPU) - y
+        h, w = patch.shape[:2]; x0, y0, x1, y1 = max(0, px), max(0, py), min(im.shape[1], px + w), min(im.shape[0], py + h)
+        q = patch[y0 - py:y1 - py, x0 - px:x1 - px]; r = im[y0:y1, x0:x1]
+        a = r[..., 3:].astype(np.uint16)                          # never paint outside the head
+        q = q.astype(np.uint16) * a // 255
+        im[y0:y1, x0:x1] = (q + r.astype(np.uint16) * (255 - q[..., 3:]) // 255).astype(np.uint8)
+
+    def base(s, yaw):
+        """parts of the face that never move"""
+        p = Pen(yaw); warm = blendc(s.skin, (232, 84, 84), .55)
+        for x in (-.33, .33): p.soft(x, -.17, .10, .065, (*warm, 105 if s.fem else 60), .030)
+        p.soft(0, -.145, .055, .018, (*shade(s.skin, .62), 90), .012)
+        if "stubble" in s.extra:
+            o = [(math.cos(a) * .47, -.12 + math.sin(a) * .47) for a in (math.radians(v) for v in range(190, 351, 8))]
+            q = p.layer(); q.poly(o + [(.30, -.20), (.13, -.19), (0, -.175), (-.13, -.19), (-.30, -.20)], (*shade(s.hair, .7), 46))
+            p.haze(q, shade(s.hair, .7), .022)
+        if "freckles" in s.extra:
+            for x, z in ((.25, -.125), (.31, -.105), (.29, -.155), (.36, -.14), (.22, -.16)):
+                for q in (-1, 1): p.oval(q * x, z, .0085, .0085, (*blendc(s.skin, (150, 74, 40), .6), 190), 12)
+        if s.age:
+            col = (*shade(s.skin, .66), 120 if s.age == 1 else 190)
+            for q in (-1, 1):
+                p.stroke([(q * (.15 + .13 * i / 8), -.128 - .020 * math.sin(math.pi * i / 8)) for i in range(9)], .002, .008, col)
+                if s.age > 1:
+                    p.stroke([(q * (.165 + .05 * math.sin(math.pi * i / 16)), -.17 - .10 * i / 8) for i in range(9)], .002, .009, col)
+                    for dz in (-.02, .02): p.stroke([(q * (.375 + .05 * i / 5), .02 + dz * (1 + i / 3)) for i in range(6)], .006, .006, col, .002)
+        return p.done()
+
+    def eye_patch(s, yaw, mood, lid, look, lookz):
+        up, low, tilt, bh, bt, second, isz, _ = FACE[mood]
+        p = Pen(yaw); ink = (*s.line, 255)
+        for q in (-1, 1):
+            cx, cz, rx = q * .218, .015, .124
+            hu, hl = .172 * up * (1 - lid), .138 * low * (1 - .55 * lid)
+            xs = [math.cos(math.pi * i / 26) for i in range(27)]                      # outer(+) to inner(-) for the right eye
+            tl = lambda u: tilt * u                                           # u: +1 = outer corner
+            upper = [(cx + q * u * rx, cz + tl(u) + hu * (1 - abs(u) ** 2.4) ** .62) for u in xs]
+            lower = [(cx + q * u * rx, cz + tl(u) - hl * (1 - abs(u) ** 2.4) ** .62) for u in xs]
+            if hu > .020:
+                m = p.layer(); m.poly(upper + lower[::-1], (255, 255, 255, 255))
+                e = p.layer(); e.oval(cx, cz, rx * 1.3, .24, (253, 251, 250, 255))
+                ix, iz, ir = cx + look * .040, cz + .002 + lookz * .03, .094 * isz
+                e.oval(ix, iz, ir * 1.06, ir * 1.16, (*shade(s.iris, .42), 255)); e.oval(ix, iz, ir * .95, ir * 1.05, (*s.iris, 255))
+                e.oval(ix, iz - ir * .42, ir * .68, ir * .52, (*blendc(s.iris, (255, 240, 210), .42), 255)); e.oval(ix, iz, ir * .52, ir * .60, (22, 14, 20, 255))
+                e.oval(ix - ir * .34, iz + ir * .46, ir * .30, ir * .33, (255, 255, 255, 255)); e.oval(ix + ir * .36, iz - ir * .40, ir * .14, ir * .15, (255, 255, 255, 220))
+                sh = p.layer(); sh.poly([(x, z + .02) for x, z in upper] + [(x, z - .042) for x, z in upper][::-1], (60, 40, 70, 105))   # lid shadow
+                e.haze(sh, (60, 40, 70), .010)
+                p.clip(e, m)
+                p.stroke(lower[3:-3], .002, .006, (*shade(s.skin, .55), 200))
+                if up < .9:                                                          # heavy lids get a crease
+                    p.stroke([(x, z + .030) for x, z in upper[3:-3]], .002, .009, (*shade(s.skin, .60), 220))
+            else:
+                upper = [(cx + q * u * rx, cz - .035 - .030 * (1 - u * u)) for u in xs]
+            p.stroke(upper, .012, .026 if s.fem else .020, ink, .008)
+            if s.fem:
+                ox, oz = upper[0]
+                for k_, (dx, dz) in enumerate(((.040, .030), (.026, .050))):
+                    bx, bz = upper[k_ * 3]; p.stroke([(bx, bz), (bx + q * dx * .6, bz + dz * .4), (bx + q * dx, bz + dz)], .016, .012, ink, .003)
+            lift = bh + (second if q > 0 else 0) - lid * .012
+            hw = .118
+            pts = [(q * (.225 + hw * u), .285 + lift + bt * u + .024 * (1 - u * u)) for u in (i / 8 - 1 for i in range(17))]    # inner to outer
+            p.stroke(pts, .026 if s.fem else .034, .034 if s.fem else .050, (*s.brow, 255), .010)
+        if s.glasses:
+            fr = (*blendc(shade(s.shirt, .45), (40, 34, 44), .6), 255)
+            for q in (-1, 1):
+                ring = lambda r: [(q * .215 + r * 1.08 * math.copysign(abs(math.cos(a)) ** .8, math.cos(a)), .0 + r * math.copysign(abs(math.sin(a)) ** .8, math.sin(a))) for a in (math.tau * i / 60 for i in range(61))]
+                g = p.layer(); g.poly(ring(.182), (214, 236, 255, 34)); g.poly([(q * .215 - .10, .13), (q * .215 - .045, .15), (q * .215 - .11, -.10), (q * .215 - .15, -.04)], (255, 255, 255, 60)); p.im.alpha_composite(g.im); p.d = ImageDraw.Draw(p.im)
+                r = ring(.184)
+                for a, b in zip(r, r[1:]): p.d.line([p.pt(*a), p.pt(*b)], fill=fr, width=int(.021 * p.k)); p.oval(*a, .0105, .0105, fr, 10)
+                p.stroke([(q * .41, .03), (q * .47, .04), (q * .54, .04)], .020, .020, fr)
+            p.stroke([(-.040, .025), (0, .042), (.040, .025)], .018, .022, fr)
+        return p.done()
+
+    def mouth_patch(s, yaw, mood, op, wide, t_wave):
+        corner = FACE[mood][7]; p = Pen(yaw); ink = (*s.line, 255)
+        cz = -.305
+        corner *= 1 + .6 * min(0, wide); w = .134 * (1 + .30 * wide) * (1.10 if mood == "happy" else .92 if mood in ("sad", "nervous", "angry") else 1)
+        us = [i / 12 - 1 for i in range(25)]
+        side = lambda u: corner * u * u * ((.25 if u < 0 else 1.5) if mood == "smug" else 1)
+        if op < .06:
+            if mood == "shock": op = .55; w = .058; wide = -1
+            elif mood == "nervous":
+                p.stroke([(u * w, cz + .012 * math.sin(u * 7.5 + t_wave)) for u in us], .012, .020, ink)
+            else: p.stroke([(u * w, cz - corner * .45 + side(u)) for u in us], .012, .022, ink)
+            if op < .06:
+                p.soft(0, cz - .055 - max(0, corner) * .5, .05, .008, (*shade(s.skin, .62), 110), .008)
+                return s.whisker(p)
+        h = .200 * op
+        base = [(u * w, cz + .012 + side(u) * .85) for u in us]
+        upper = [(x, z + h * .22 * (1 - u * u) - max(0, corner) * .25 * (1 - u * u)) for (x, z), u in zip(base, us)]
+        lower = [(x, z - h * .95 * (1 - abs(u) ** 2.6) ** .75) for (x, z), u in zip(base, us)]
+        m = p.layer(); m.poly(upper + lower[::-1], (255, 255, 255, 255))
+        e = p.layer(); e.oval(0, cz, .4, .4, (92, 24, 38, 255)); e.oval(0, cz - h * .92, w * .72, h * .46, (226, 96, 108, 255))
+        if wide > -.45: e.poly([(x, z + .02) for x, z in upper] + [(x * .96, z - .010 - .17 * h) for x, z in upper][::-1], (252, 248, 244, 255))
+        p.clip(e, m)
+        lip = (*blendc(s.skin, (196, 62, 82), .62), 255) if s.fem else ink
+        p.stroke(upper, .008, .017, lip); p.stroke(lower, .008, .019, lip)
+        p.soft(0, cz - h * .95 - .045, .055, .008, (*shade(s.skin, .62), 100), .009)
+        return s.whisker(p)
+
+    def whisker(s, p):
+        if "mustache" in s.extra:
+            for q in (-1, 1):
+                p.poly([(0, -.158), (q * .07, -.146), (q * .16, -.180), (q * .235, -.262), (q * .16, -.262), (q * .07, -.250), (0, -.236)], (*s.hair, 255))
+                p.stroke([(q * .03, -.172), (q * .10, -.186), (q * .18, -.232)], .003, .011, (*blendc(s.hair, (255, 255, 255), .45), 200))
+        return p.done()
+
+    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0):
+        """foot: screen y of the soles; bob/nod in units, tilt in radians"""
+        k = ppu / PPU * s.k; g = np.array(gain, np.float32)
+        (hd, hx, hy), back = s.head(yaw)
+        neck_y = foot - s.neck * ppu * s.k * (1 + squash)
+        hc = (cx + tilt * -.35 * ppu + bob * ppu, neck_y - .545 * ppu * s.k - nod * ppu)          # head centre on screen
+        hm = lambda x, y: mat(k, k, tilt, 1.3 * PPU - x, (1.15 + .5) * PPU - y, cx + bob * ppu * .8, neck_y - .045 * ppu * s.k - nod * ppu)
+        if back: comp(frame, back[0], hm(back[1], back[2]), g * .86)
+        b, bx, by = s.body(pose); sx = -k if flip else k
+        comp(frame, b, mat(sx, k * (1 + squash), 0, 1.5 * PPU - bx, 2.28 * PPU - by, cx, foot) + np.array([[0, bob * .9 * ppu / max(1, 2.0 * PPU) * -1, bob * .9 * ppu * (2.28 * PPU - by) / (2.0 * PPU)], [0, 0, 0], [0, 0, 0]]), g)
+        im = hd.copy()
+        lid, look, lookz, op, wide = round(lid * 5) / 5, round(look * 4) / 4, round(lookz * 2) / 2, round(op * 8) / 8, round(wide * 2) / 2
+        s.paint(im, s.mouths.memo((yaw, mood, op, wide), lambda: s.mouth_patch(yaw, mood, op, wide, 0)), hx, hy)
+        s.paint(im, s.eyes.memo((yaw, mood, lid, look, lookz), lambda: s.eye_patch(yaw, mood, lid, look, lookz)), hx, hy)
+        if tear:
+            p = Pen(yaw); f = tear % 1
+            for q, o in ((-1, 0), (1, .45)):
+                z = -.12 - .30 * ((f + o) % 1); p.oval(q * .25, z, .020, .028, (150, 210, 250, 230)); p.poly([(q * .25 - .016, z + .012), (q * .25 + .016, z + .012), (q * .25, z + .058)], (150, 210, 250, 230)); p.oval(q * .25 - .007, z - .004, .006, .009, (255, 255, 255, 240))
+            s.paint(im, p.done(), hx, hy)
+        comp(frame, im, hm(hx, hy), g)
+        return hc
+
+def blob(w, h, a):
+    y, x = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]; v = np.clip(1 - np.sqrt(x * x + y * y), 0, 1); v = v * v * (3 - 2 * v)
+    out = np.zeros((h, w, 4), np.uint8); out[..., 3] = v * a * 255; return out
+SHADOW = blob(900, 260, .85)
+
+# ---------- cards ----------
+def card(shot, E):
+    """bank letter and birthday card in the new look; every other item keeps its old drawing"""
+    item = shot.get("item"); f, INK, navy, gold = C.font, (44, 40, 56), (32, 58, 104), (214, 168, 78)
+    if item == "statement":
+        im = Image.new("RGBA", (900, 1000), (252, 250, 245, 255)); d = ImageDraw.Draw(im)
+        d.rectangle((0, 0, 900, 172), fill=navy); d.rectangle((0, 172, 900, 180), fill=gold)
+        d.polygon((62, 78, 116, 40, 170, 78), fill=gold); d.rectangle((66, 128, 166, 140), fill=gold)
+        for x in (76, 108, 140): d.rectangle((x, 84, x + 16, 122), fill=gold)
+        d.text((200, 88), "FIRST TOWN BANK", font=f(56), fill="white", anchor="lm")
+        d.text((62, 256), "Account: MAYA", font=f(58), fill=INK, anchor="lm")
+        rows = shot.get("rows", []); step = min(140, 540 / max(1, len(rows)))
+        for k, (left, right) in enumerate(rows):
+            y = 392 + k * step; col = (196, 44, 56) if right.startswith("-") else (28, 128, 84)
+            if k % 2 == 0: d.rounded_rectangle((36, y - step * .46, 864, y + step * .46), 16, fill=(240, 243, 249))
+            size = 50
+            while f(size).getlength(left) + f(60).getlength(right) > 760 and size > 28: size -= 2
+            d.text((62, y), left, font=f(size), fill=INK, anchor="lm"); d.text((838, y), right, font=f(60), fill=col, anchor="rm")
+        size = 50
+        while f(size).getlength(shot.get("label", "")) > 800 and size > 26: size -= 2
+        d.line((62, 880, 838, 880), fill=(214, 216, 226), width=4); d.text((450, 935), shot.get("label", ""), font=f(size), fill=(96, 92, 112), anchor="mm")
+        return im
+    if item == "tendollar":
+        im = Image.new("RGBA", (900, 1000), (255, 246, 232, 255)); d = ImageDraw.Draw(im); r = rnd("confetti")
+        d.rectangle((0, 0, 900, 1000), fill=(255, 246, 232))
+        for _ in range(70):
+            x, y = r.randint(0, 900), r.choice((r.randint(0, 120), r.randint(860, 1000))); d.ellipse((x, y, x + 20, y + 20), fill=r.choice(((236, 130, 120), (246, 196, 92), (120, 180, 200), (150, 190, 130))))
+        d.text((450, 205), "Happy Birthday", font=f(78), fill=(208, 66, 112), anchor="mm"); d.text((450, 305), "Maya", font=f(78), fill=INK, anchor="mm")
+        d.rounded_rectangle((180, 420, 720, 680), 20, fill=(176, 214, 170)); d.rounded_rectangle((200, 440, 700, 660), 14, outline=(72, 140, 92), width=6); d.ellipse((370, 470, 530, 630), fill=(206, 232, 200))
+        d.text((450, 550), "$10", font=f(104), fill=(30, 106, 62), anchor="mm"); d.text((450, 765), "- Mom & Dad", font=f(52), fill=INK, anchor="mm")
+        if shot.get("label"):
+            w = d.textlength(shot["label"], font=f(44)) / 2 + 26; d.rectangle((450 - w, 890, 450 + w, 960), fill=(255, 246, 232))      # keep the confetti off the words
+            d.text((450, 925), shot["label"], font=f(44), fill=(120, 110, 126), anchor="mm")
+        return im
+    return E.card(shot)
+
+def card_layer(im):
+    """rounded corners and a soft drop shadow, premultiplied"""
+    m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 34, fill=255); im.putalpha(m)
+    out = Image.new("RGBA", (im.width + 200, im.height + 200), (0, 0, 0, 0)); sh = Image.new("L", out.size, 0)
+    ImageDraw.Draw(sh).rounded_rectangle((100, 140, 100 + im.width, 140 + im.height), 34, fill=150)
+    out.putalpha(sh.filter(ImageFilter.GaussianBlur(34))); out.alpha_composite(im, (100, 100))
+    return np.asarray(out.convert("RGBa"))
+
+# ---------- editing: which picture, when ----------
+def lines_bottom(shot):
+    """lowest point of the speech bubble (tail included)"""
+    if not shot.get("say"): return 330
+    n = len(C.wrap(shot.get("show", shot["say"]), C.font(72), 820)); return 340 + 130 + n * 92 + 80
+
+def quiet(shot, t, reach=.35):
+    """the calmest moment of the voice near t, so a cut never lands in the middle of a word"""
+    env = shot["env"]; a, b = max(0, int((t - reach) * FPS)), min(len(env), int((t + reach) * FPS) + 1)
+    if b - a < 2: return t
+    seg = env[a:b] + .0015 * np.abs(np.arange(a, b) - t * FPS); return (a + int(np.argmin(seg))) / FPS
+
+def plan(shots):
+    """cut list: [start, end, shot number, framing, variant]. Every line gets its own angles, from the normal story JSON."""
+    cuts, last = [], (None, None); flip = 0
+    for i, s in enumerate(shots):
+        D, cam, here = s["end"] - s["start"], s["cam"], (s.get("set", "room"), s.get("who"))
+        if cam == "photo": seq = [("photo", D)]
+        elif cam == "scene":
+            if D < 2.4: seq = [("wide", D)]
+            elif D < 5.2: a = quiet(s, max(1.25, D * .48)); seq = [("wide", a), ("close", D)]
+            else: a, b = quiet(s, D * .36), quiet(s, D * .70); seq = [("wide", a), ("medium", b), ("close", D)]
+        elif i == 0 or D < 2.0: seq = [("close" if i == 0 or flip % 2 else "medium", D)]; flip += 1
+        elif here != last or i == len(shots) - 1:
+            first = "full" if here[0] != last[0] else "medium"
+            if D < 4.6: a = quiet(s, max(1.0, D * .40)); seq = [(first, a), ("close", D)]
+            else: a, b = quiet(s, 1.35), quiet(s, D * .62); seq = [(first, a), ("medium" if first == "full" else "close", b), ("close" if first == "full" else "tight", D)]
+        else: a = quiet(s, D * .5); seq = [("medium", a), ("close", D)]
+        if i == 0 and D > 3.2 and cam != "photo": seq = [(seq[0][0], quiet(s, D * .52)), ("medium" if seq[0][0] == "close" else "close", D)]
+        t0 = 0.0
+        for n, (kind, t1) in enumerate(seq):
+            if t1 - t0 > .2: cuts.append([s["start"] + t0, s["start"] + t1, i, kind, n]); t0 = t1
+        cuts[-1][1] = s["end"]; last = here
+    return cuts
+
+# ---------- sound ----------
+def clip(name, E):
+    """assets/sfx/NAME.wav (48 kHz stereo); a sound without a file falls back to the old synthesised one"""
+    p = os.path.join(A, "sfx", name + ".wav")
+    if os.path.exists(p):
+        with wave.open(p) as w: return np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
+    x = resample_poly(E.sfx(name), 2, 1).astype(np.float32) * .8; return np.stack([x, x], 1)
+
+def smooth(x, up, down):
+    """one-pole follower at 200 Hz: quick to rise, slow to fall"""
+    y = np.empty_like(x); v = 0.0
+    for i, q in enumerate(x): v += (q - v) * (up if q > v else down); y[i] = v
+    return y
+
+def soundtrack(spec, shots, dur, E):
+    n = int(dur * SR) + 1
+    voice, fx, bed = np.zeros(n, np.float32), np.zeros((n, 2), np.float32), np.zeros((n, 2), np.float32)
+    def lay(buf, at, x, g=1.0):
+        i = int(at * SR)
+        if i < 0: x, i = x[-i:], 0
+        m = min(len(x), n - i)
+        if m > 0: buf[i:i + m] += x[:m] * g
+    for s in shots:
+        if s["audio"] is not None: lay(voice, s["start"] + s["lead"], resample_poly(s["audio"], 2, 1).astype(np.float32))
+        for name, at in s.get("sfx", []): lay(fx, (s["start"] if at >= 0 else s["end"]) + at, clip(name, E))
+    fade = int(.35 * SR); i = 0                                        # room tone, cross-faded when the place changes
+    while i < len(shots):
+        tone = SETS.get(shots[i].get("set"), (0, "home"))[1]; j = i
+        while j + 1 < len(shots) and SETS.get(shots[j + 1].get("set"), (0, "home"))[1] == tone: j += 1
+        x = clip("room_" + tone, E); a, b = max(0, int(shots[i]["start"] * SR) - fade // 2), min(n, int(shots[j]["end"] * SR) + fade // 2)
+        off = (a // 7) % (len(x) // 3); y = np.take(x, np.arange(off, off + b - a), axis=0, mode="wrap").copy()
+        e = np.minimum(1, np.minimum(np.arange(b - a), np.arange(b - a)[::-1]) / fade).astype(np.float32); bed[a:b] += y * e[:, None]; i = j + 1
+    m0 = resample_poly(E.score(shots, dur, int(dur * E.SR) + 1), 2, 1)[:n]; m0 = np.pad(m0, (0, n - len(m0)))
+    ir = clip("hall_ir", E); music = np.stack([m0 * .8 + .5 * fftconvolve(m0, ir[:, c])[:n] for c in (0, 1)], 1).astype(np.float32)
+    # duck: the voice pushes the music well down, effects a little
+    hop = SR // 200; e = np.abs(voice[: n // hop * hop]).reshape(-1, hop).max(1); e = smooth(np.clip(e / .12, 0, 1), .30, .022)
+    e = np.interp(np.arange(n), np.arange(len(e)) * hop, e).astype(np.float32)[:, None]
+    mix = voice[:, None] + music * (1 - .72 * e) + fx * (1 - .38 * e) + bed * (1 - .35 * e)
+    peak = np.abs(voice).max() or 1.0                                   # same loudness curve on the voice as the classic mix
+    return np.tanh(mix / peak * 1.4) * .9
+
+# ---------- the film ----------
+VIG = None
+def vignette():
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    return np.clip(1.06 - .34 * (((x - W / 2) / (W * .78)) ** 2 + ((y - 1060) / (H * .66)) ** 2), .62, 1.0)[..., None]
+
+def build(spec, out, E):
+    shots = E.voices(spec)
+    dur = shots[-1]["end"]
+    for i, s in enumerate(shots):                                       # voice -> mouth, 30 times a second
+        n = int((s["end"] - s["start"]) * FPS) + 2; op, wd, env = np.zeros(n), np.zeros(n), np.zeros(n)
+        if s["audio"] is not None:
+            a = s["audio"] / s.get("vol", 1.0); L = E.SR // FPS; j0 = int(s["lead"] * FPS); win = np.hanning(1024); fr = np.fft.rfftfreq(1024, 1 / E.SR)
+            for j in range(min(n - j0, len(a) // L + 1)):
+                c = j * L + L // 2; seg = a[max(0, c - 512): c + 512]; seg = np.pad(seg, (0, 1024 - len(seg)))
+                P = np.abs(np.fft.rfft(seg * win)) ** 2; lo, mid, hi = (P[(fr >= x) & (fr < y)].sum() + 1e-9 for x, y in ((150, 900), (900, 3200), (3200, 9000)))
+                r = math.sqrt(np.mean(seg ** 2)); env[j0 + j] = r
+                sib = hi / (lo + mid + hi)                              # s, sh, f: teeth together
+                op[j0 + j] = min(1, max(0, (r - .022) / .20)) ** .7 * (1 - .75 * min(1, sib * 1.8))
+                wd[j0 + j] = max(-1, min(1, math.log10(mid / lo) * 1.1 + .75))
+            op, wd = np.convolve(op, (.2, .6, .2), "same"), gaussian_filter1d(wd, 1.2)
+        s.update(op=op, wd=wd, env=env, slow=gaussian_filter1d(env, 3.0))
+        if s["cam"] == "two": s.update(cam="scene", people=[[s["who"], 300, .85, s.get("mood", "happy")], [s["with"], 790, .8, s.get("with_mood", "nervous")]])
+        if s["cam"] == "silhouette": s["cam"] = "close"
+        for k in ("pile", "smoke", "crack", "walk"):
+            if s.get(k): print(f"note: shot {i + 1} uses '{k}', which the 3d look does not draw (use \"look\": \"classic\")")
+    cuts = plan(shots); folk = {}
+    person = lambda w: folk[w] if w in folk else folk.setdefault(w, Person(w, E.CAST[w]))
+    plates, layers, cards, voids = LRU(8), LRU(6), {}, vignette()
+
+    def plate(name, blur):
+        def make():
+            if os.path.exists(os.path.join(A, f"set_{name}.webp")): im = np.asarray(Image.open(os.path.join(A, f"set_{name}.webp")).convert("RGB"))
+            else: im = cv2.resize(np.asarray(E.SETS[name].convert("RGB")), (1620, 2880), interpolation=cv2.INTER_CUBIC)
+            if blur > 3:                                                # lens blur: bright spots bloom a little
+                q = cv2.resize(im, (810, 1440), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; k = int(blur) | 1
+                y, x = np.mgrid[-1:1:k * 1j, -1:1:k * 1j]; disc = (x * x + y * y <= 1).astype(np.float32); disc /= disc.sum()
+                q = np.maximum(cv2.GaussianBlur(cv2.filter2D(q ** 2.2, -1, disc), (0, 0), blur * .12), 0) ** (1 / 2.2); return (np.clip(q, 0, 1) * 255).astype(np.uint8)
+            return im
+        return plates.memo((name, blur), make)
+
+    def background(name, blur, zoom, px, py, sx, sy):
+        """show the set so that its point (px, py), in video pixels, lands on the screen point (sx, sy)"""
+        im = plate(name, blur); k = zoom * W / im.shape[1]
+        sx = min(px * zoom, max(W - (W - px) * zoom, sx)); sy = min(py * zoom, max(H - (H - py) * zoom, sy))
+        M = np.array([[k, 0, sx - px * zoom], [0, k, sy - py * zoom]])
+        return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_LINEAR if k > .8 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+
+    def acting(who, i, t, s, me, mood, kind_n, toward):
+        """everything about one character at time t (a pure function of t)"""
+        kk = t - s["start"]; r = rnd(who, "phase").random() * 9
+        cell = int(t / 3.1); at = cell * 3.1 + .3 + 2.3 * rnd(who, "blink", cell).random(); q = (t - at) / .17
+        lid = math.sin(math.pi * q) if 0 <= q <= 1 else 0.0
+        if 0 <= kk < .10 and kind_n == 0: lid = max(lid, .4)
+        j = min(len(s["op"]) - 1, int(kk * FPS)); op = float(s["op"][j]) if me else 0.0; wide = float(s["wd"][j]) if me else 0.0
+        push = float(s["slow"][j]) if me else 0.0
+        c2 = int((t + r) / 1.35); g = rnd(who, "gaze", c2).random()
+        look = (toward * .8 if not me else 0) + ((.0 if g < .62 else .55 if g < .8 else -.55) if me or not toward else 0)
+        if mood == "nervous": look += .5 * (1 if rnd(who, "dart", int((t + r) / .8)).random() < .5 else -1) * (g > .4)
+        if mood == "smug" and me: look += .35
+        lookz = -.6 if mood == "sad" and g > .5 else 0
+        hop = max(0, 1 - kk / .42); jump = abs(math.sin(math.pi * min(1, kk / .28))) * .075 * hop if mood == "shock" and kind_n == 0 else 0
+        tremble = .004 * math.sin(t * 46) if mood in ("angry", "shock") and me and push > .06 else 0
+        lean = {"sad": .030, "smug": -.045, "nervous": .012}.get(mood, 0)
+        return dict(lid=lid, look=max(-1, min(1, look)), lookz=lookz, op=op, wide=wide, bob=.014 * math.sin(t * 1.15 + r) + tremble,
+                    tilt=lean + .022 * math.sin(t * .9 + r * 2) + .09 * push * math.sin(t * 3.3 + r), nod=jump + .10 * push * (.6 + .4 * math.sin(t * 5.1 + r)) - (.03 if mood == "sad" else 0),
+                    squash=.0045 * math.sin(t * 2.1 + r) + .012 * push)
+
+    def pose_of(who, i, n, mood, me, hold):
+        if hold in ("phone", "card"): return hold
+        opts = POSES.get(mood, POSES["happy"])[0 if me else 1]
+        return opts[(rnd(who, i).randrange(len(opts)) + n) % len(opts)]
+
+    def frame(t):
+        t = min(t, dur - 1e-4)
+        a, b, i, kind, n = next((c for c in cuts if c[0] <= t < c[1]), cuts[-1]); s = shots[i]
+        who, mood, kk, u = s.get("who"), s.get("mood", "happy"), t - s["start"], t - a
+        if mood not in FACE: mood = "happy"
+        set_ = s.get("set", "room"); gain = SETS.get(set_, ((1, 1, 1), 0))[0]
+        push = 1 + min(.12, .034 * u) if kind != "wide" else 1 + min(.08, .022 * u)
+        if mood == "shock" and n == 0 and kind != "photo": push *= 1 + .10 * (1 - ease(u / .22))
+        low, tail = lines_bottom(s), 540
+        if kind == "photo":
+            f = background(set_, 21, 1.3 * push, 540, 1050, 540, 1050) * .42
+            if i not in cards: cards[i] = card_layer(card(s, E))
+            c = cards[i]; e = 1 - (1 - min(1, u / .30)) ** 3
+            fit = min(.92, (1810 - low) / 1040) if s.get("say") else .98
+            cy = low + 30 + 500 * fit if s.get("say") else 1060
+            z = fit * (.80 + .20 * e) * (1 + .018 * u); comp(f, c, mat(z, z, math.radians(-5 + 3.2 * e + .5 * u), c.shape[1] / 2, c.shape[0] / 2, 540, cy + 260 * (1 - e)), None)
+        elif kind in ("wide", "full"):
+            z = push
+            if kind == "wide": people = s["people"]
+            else: people = [[who, 540, 1.0, mood, s.get("hold")]]
+            foot = FOOT + max(0, min(150, (low - 830) * .75)); tags = []
+            X = lambda x, y: (540 + (x - 540) * z, 1230 + (y - 1230) * z)
+            f = background(set_, 0 if kind == "wide" else 5, z * (1.0 if kind == "wide" else 1.12), 540, 1230, 540, 1230)
+            sp = next((p[1] for p in people if p[0] == who), 540)
+            for p in sorted(people, key=lambda p: p[0] == who):        # the speaker stands in front
+                name, x, scale = p[:3]; me = name == who; md = mood if me else (p[3] if len(p) > 3 and p[3] in FACE else "happy"); P = person(name)
+                ppu = 236 * (.8 + (scale - .8) * .5) / .8 if kind == "wide" else 285
+                room = (foot - low - 6) / (P.neck * P.k + (1.42 if P.style == "bun" else 1.26)); ppu = min(ppu, max(130, room))
+                toward = 0 if me else (1 if sp > x else -1)
+                others = [q[1] for q in people if q[0] != name]; face = toward if not me else (0 if not others or n % 2 else (1 if np.mean(others) > x else -1))
+                act = acting(name, i, t, s, me, md, n, toward)
+                px, py = X(x, foot); tags.append((name, px, py + .10 * ppu))
+                comp(f, SHADOW, mat(ppu * z * 1.45 / 900, ppu * z * .34 / 260, 0, 450, 130, px + .10 * ppu, py - 2), None)
+                P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, **act)
+            if s.get("prop"):
+                pr = layers.memo(("prop", s["prop"]), lambda: np.asarray(E.prop(s["prop"]).convert("RGBa"))); px, py = X(s.get("prop_x", 880), foot + 30); comp(f, pr, mat(z * .8, z * .8, 0, 150, 270, px, py), None)
+            tail = max(200, min(880, sp))
+        else:
+            P = person(who); ppu = {"medium": 385, "close": 500, "tight": 560}[kind]
+            tall = .92 if P.style in ("bun", "spiky") else .76
+            ppu = min(ppu, (1640 - low - 16) / (tall + .62)); z = push
+            hy = max(1130 if kind != "medium" else 1060, low + 16 + tall * ppu * push)
+            side = (rnd(who, "side").choice((-1, 1)) if n % 2 == 0 else 0) * (0 if kind == "tight" else 1)
+            px = {"-1": 300, "0": 540, "1": 780}[str(rnd(who, set_, "bg").choice((-1, 1)) if n % 2 == 0 else 0)]
+            zz = {"medium": 1.42, "close": 1.75, "tight": 1.95}[kind] * (1 + (push - 1) * .55)
+            f = background(set_, {"medium": 13, "close": 21, "tight": 25}[kind], zz, px, 1090, 540, hy + 40)
+            foot = hy + (P.neck + .545) * P.k * ppu * z
+            act = acting(who, i, t, s, True, mood, n, 0)
+            P.draw(f, 540 - side * 12, foot, ppu * z, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, **act)
+        f *= voids
+        if mood == "sad" and kind != "photo": f *= np.array([.93, .97, 1.05], np.float32)
+        f = np.clip(f, 0, 255).astype(np.uint8)
+        # captions: the classic bubble and banner, drawn by the same code on top of the camera move
+        sk = kk - s["lead"]
+        if s.get("say") and sk >= 0:
+            words = s.get("show", s["say"]).split(); total, acc, shown = sum(len(w) + 2 for w in words), 0, 0
+            for w in words:
+                if sk >= acc / total * s["speech"] * .9: shown += 1
+                acc += len(w) + 2
+            pop, live = round(min(1, sk / .12), 2), sk < s["speech"]
+            def bub():
+                im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); C.bubble(im, E.CAST[who][2], E.CAST[who][3], " ".join(words), shown, tail, pop, live); return np.asarray(im.convert("RGBa"))[:low + 20]
+            q = layers.memo((i, shown, pop, live, tail), bub).astype(np.uint16); r = f[:low + 20]
+            f[:low + 20] = q[..., :3] + r.astype(np.uint16) * (255 - q[..., 3:]) // 255
+        im = Image.fromarray(f)
+        if kind == "wide":
+            d = ImageDraw.Draw(im)
+            for name, px, py in tags: C.tag(d, E.CAST[name][2], max(130, min(950, px)), py, E.CAST[name][3])
+        top = im.crop((0, 0, W, 330))
+        C.banner(ImageDraw.Draw(top), s.get("title") or spec.get("banner") or f"EP. {spec['ep']}", 160 if spec.get("banner") else 190,
+                 s.get("title_size", 60) if s.get("title") else (48 if spec.get("banner") else 60), fill=(255, 222, 70))
+        im.paste(top, (0, 0)); return im
+    if os.environ.get("STILLS"):                                        # STILLS=1.0,4.2: only save these moments (for a quick look)
+        for t in os.environ["STILLS"].split(","): frame(float(t)).save(f"{out}.{float(t):05.2f}.png")
+        return
+    tmp = tempfile.mkdtemp(); wav, vid = os.path.join(tmp, "a.wav"), out + ".part.mp4"
+    a = soundtrack(spec, shots, dur, E)
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes())
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
+        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-movflags", "+faststart", vid], stdin=subprocess.PIPE)
+    for i in range(int(dur * FPS)): p.stdin.write(frame(i / FPS).tobytes())
+    p.stdin.close(); assert p.wait() == 0
+    os.replace(vid, out)
+    cols = 5; sheet = Image.new("RGB", (270 * cols, 480 * ((len(shots) + cols - 1) // cols)))
+    for i, s in enumerate(shots):
+        sheet.paste(frame(s["start"] + (s["end"] - s["start"]) * .8).resize((270, 480), Image.LANCZOS), (270 * (i % cols), 480 * (i // cols)))
+    sheet.save(out + ".preview.png")
+    print(f"{out}: {dur:.1f}s, {len(cuts)} camera shots, preview {out}.preview.png")

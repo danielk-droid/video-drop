@@ -5,6 +5,21 @@ Files: engine/drama/storyNN.json (NN = Ep. number of the new series). Characters
 Shots: "close", "scene" (cam "scene", "people": [[who, x, scale, mood, hold?]], "who" = speaker), "photo" (item "tendollar" or "statement" with "rows": [[left, right]] and "label").
 Sets: living, kitchen, hallway, bedroom. Extra sfx: paper, tv, vibrate, clink, creak. Shot "vol": 0.7 for a whisper. Spec "banner" = top title; first shot "title" = whole situation in one line.
 
+## 3D LOOK (built 2026-12-27; NIGHTLY: nothing extra to do, keep writing the same story JSON)
+Same command, same JSON: `python3 build_drama.py storyNN.json out.mp4`. look3d.py turns it into sculpted characters, rendered sets, camera cuts and mixed sound. STATUS: see `LOOK = ...` near the end of build_drama.py ("3d" = on for people stories, "classic" = the flat cartoon). One episode: `"look": "3d"` or `"look": "classic"` in the JSON, or `LOOK=classic python3 build_drama.py ...`. Object episodes (epNN.json) always stay classic.
+- It does by itself: blinking, mouths that follow the voice, expressions and poses from "mood", listeners who look at the speaker, slow push-ins, wide/medium/close cuts on every line (cuts land between words), room tone per set, music ducked under the voice. Do NOT describe cameras or poses in the JSON.
+- Bubble, title banner and Kokoro voices are the same code as before. Never change them.
+- "set": living, kitchen, hallway (home, night), bedroom (night), school (school hallway), classroom, office (principal), bank, door (front door, night). Use `bank` for bank scenes and `classroom` for lessons; keep one place for a whole scene, because a new set gets its own wide shot.
+- "mood": happy, sad, nervous, angry, shock, smug. Give every person in a "scene" their own mood; it drives their face and pose. "hold": "phone" or "card" puts it in the hand.
+- "scene" people: 2 or 3, about 300 px apart (x 200 / 540 / 880). Lines under about 90 letters leave the most room for faces.
+- "sfx" (new or re-recorded for this look): knock, door_open, door_close, creak, footsteps, vibrate (phone on a table), buzz, gasp, crowd (a whole room gasps), paper, clink, tick, thud, clunk, locker, bell, whoosh, shutter, scratch, heart, boom, sting, riser, sparkle, ding, womp, rimshot, tv, birds. Place them on the moment they happen (door_open when somebody enters, vibrate before a phone line). The other names still work. "auto" is ignored here: only the sounds you write are played.
+- New character: add one line to CAST as always (style, hair, skin, shirt, glasses); that is enough. Styles: ponytail, pigtails, bob, short, and new long, bun, spiky (these three look like "short" in the classic look). Optional extras go in LOOK in look3d.py: build (kid, teen, woman, man, suit), pants, eyes, age 0-2, extra (freckles, stubble, mustache).
+- Not drawn in this look: crack, smoke, pile, walk, silhouette (a note is printed). Use classic for those.
+- Quick look without a full render: `STILLS=1.0,8.5 python3 build_drama.py storyNN.json /tmp/x` saves those moments. Self-check without voices: `python3 check_look3d.py /tmp/check storyNN.json`.
+- Needs only the usual packages (kokoro-onnx, opencv-python-headless, scipy, pillow, numpy) and ffmpeg. No Blender, no GPU.
+### Art (only when Dan wants new sets, poses or hair; never in the nightly run)
+Everything in assets/ was made once on Dan's PC (Blender 5.3, free) by the scripts in art/: `blender -b --python-exit-code 1 -P art/bl_sets.py -- RENDERS [set]`, `... -P art/bl_people.py -- RENDERS [body:teen:idle]`, then `python art/pack.py RENDERS`. DRAFT=1 gives a fast rough version. People are neutral clay plus a colour-code picture, so one render serves every character. Sounds: `python art/make_sfx.py [name]`; all are made by that script (nothing downloaded). A recorded CC0 clip may replace a file in assets/sfx/ (48 kHz stereo 16-bit WAV, same name).
+
 ## Rules
 - The first on-screen text and first spoken line (within 3 s) state the whole situation for a brand-new viewer. Ep. 2+: one quick recap line, no "Story so far".
 - One clear everyday conflict per episode: setup, escalation, twist, cliffhanger. A new turn about every 8 s. 45-60 s. Hard cut at the end.

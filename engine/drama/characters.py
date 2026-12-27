@@ -1,9 +1,10 @@
-import math, random, subprocess, sys, wave
+import math, os, random, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS, DUR = 1080, 1920, 30, 19.8
 FONT = "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf"
+if not os.path.exists(FONT): FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Poppins-Bold.ttf")
 S = 3  # supersample for sprites
 INK = (35, 22, 30)
 random.seed(4)

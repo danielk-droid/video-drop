@@ -1,5 +1,15 @@
 # Daily reviews (newest first)
 
+## 2026-12-26 (read ~9:20 PM ET). Posted: P133 7:30 AM, Ep.11 P134 12:30 PM, Ep.12 P135 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, no real viewer comments seen. (No story verdict tonight: it is the 12/27 run.)
+TikTok (views | likes): P133 457 | 1 || Ep11 704 | 56 (80 likes/1K, best story episode ever) || Ep12 12 | 0 (4h, not final). Earlier: Ep10 87, Ep9 87, Ep8 115, P130 1.
+YouTube (views): P133 1,273 | Ep11 80 | Ep12 50 (4h). Rechecks: P130 1,005, P127 1,427, Ep10 28, Ep9 34, Ep8 88, Ep7 141.
+Measured: the new storyline opener (Ep.11 'new girl accused on day one') got 8x the TikTok views of Ep.9/10 and 56 likes; YouTube Ep.11 80 is still far below the regulars (1.0-1.4K) and near the old episodes. Press-trap regular recovered on TikTok (457) vs weight (1).
+Guess (not measured): the standalone accusation hook is what TikTok rewards; YouTube may not be pushing stories at all.
+ONE CHANGE each: regular P136 = press again, survivor LAST (steel 3rd; P133 survivor 2nd), melon/glass/steel. Pass: TikTok >= 250, YT >= 1,000.
+Ep.13 (Part 137, 33s): payoff of the recording + 'caught on tape' hook, ends on a new-power question (Brianna: my dad runs the school board). Ep.14 (Part 138, 41s): the janitor Mr. Lee is the school's owner and Brianna's grandfather (ending = identity-reveal question; length 41s vs 33s). Pass: TikTok >= 250 views / 40 likes per 1K, YT >= 80, any real comment.
+Story: no viewer comments; direction follows stats: keep the accusation/underdog-wins openers; arc should resolve ~Ep.18 then a new storyline.
+Verdict run: 12/27 (followers/1K story vs regular, same window).
+
 ## 2026-12-25 (read ~9:15 PM ET). Posted: P130 7:30 AM, Ep.9 P131 12:30 PM, Ep.10 P132 5:30 PM. Light review: TikTok Studio list + YouTube Studio Shorts list (no retention fetch, IG not read, no real viewer comments seen).
 TikTok (views | likes): P130 0 | 0 (!) || Ep9 87 | 0 || Ep10 44 | 1 (3h). Ep8 115 | 6, Ep7 104 | 4.
 YouTube (views): P130 1,002 | Ep9 20 | Ep10 16 (hours old). Rechecks: P127 1,366, Ep8 78, Ep7 140, P124 1,441, Ep6 87, Ep5 45, P121 1,235, Ep1 1,003.
@@ -57,79 +67,3 @@ Won: regular videos (IG 1.9K, YT 1.6K, TikTok 3s 68). Lost: object drama (YT sta
 ONE CHANGE each: regular = press again (vs P115 roller) with a new line-up, survivor 3rd. Pass: TikTok 3s >= 68 and full >= 45%, YT stayed >= 65.
 Story: new series The Other Daughter. Ep.1 = new baseline (approved script, 40s). Ep.2 tests longer (47s vs 40s). Pass: Ep.1 TikTok 3s >= 55 and YT stayed >= 55; Ep.2 5s retention >= Ep.1's; any real comment about the family. Verdict run: 12/27.
 
-## 2026-12-19 (read ~9:20 PM ET). Posted: P112 7:30 AM (14h), Ep.20 P113 12:30 PM (9h), Ep.21 P114 5:30 PM (3-4h, not final). Light review: TikTok Studio list + comment inbox, YouTube Studio Shorts list. No retention fetch tonight, dashboard/IG not read.
-TikTok views (likes/comments): P112 575 (2/1) | Ep20 218 (10/1) | Ep21 94 (1/1). Followers not re-read.
-YouTube views (comments): P112 1.55K (0) | Ep20 888 (0) | Ep21 489 at 3h (0). Rechecks: P109 2.0K, P106 1.8K, Ep17 1.0K, Ep16 1.2K, Ep19 759, Ep18 759.
-Comments (real): Ep.21 vote = 0 A / 0 B on TikTok and YouTube (IG not read). Ep.19's single B is still the only fresh vote in 3 days.
-Won: P112 TikTok 575 views (best regular TikTok since P103; press with new line-up passed the 150 bar); Ep.20 TikTok 10 likes on 218 views (46/1K, close to Ep.19) and YT 888 at 9h (passed the 700 bar).
-Lost: Ep.21 vote 0 answers (bar was 2 real answers: fail). Ep.21 TikTok 94 views is low but only 4h old, unclear.
-Not measured: retention (not fetched).
-ONE CHANGE each: regular = new lineup + roller trap after 2 presses/weight. Drama = Ep.22 pays off the hatch (no vote winner, so no claim): what hatches is the funny/warm surprise, both mamas together, then ONE new question; Ep.23 starts the next chapter and ends on a vote with two picture-able choices.
- Pass: regular TikTok views >= 150 and YT stayed >= 65; drama YT views >= 700 at 9h, TikTok likes/1K >= 20.
-Drama: votes stay near zero after 8 vote episodes (1-2 total real answers); keep the vote as cheap to answer (single letter) and rely on the story, not the vote, for engagement.
-
-## 2026-12-18 (read ~9:20 PM ET). Posted: P109 7:30 AM (14h), Ep.18 P110 12:30 PM (9h), Ep.19 P111 5:30 PM (4h, not final). Light review: TikTok Studio list + comment inbox, YouTube Studio Shorts list. No retention fetch tonight (kept light), dashboard not read, IG not read.
-TikTok views (likes/comments): P109 4 (0/1) | Ep18 118 (0/1) | Ep19 182 (9/2). Followers not re-read.
-YouTube views (comments): P109 1,416 (1) | Ep18 436 (0) | Ep19 258 (0) at 4-9h. Rechecks: P106 1.7K, Ep17 994, Ep16 934, Ep15 1.0K, Ep14 1.3K, P103 1.4K, Ep13 1.1K, P100 1.8K.
-Comments (real): Ep.19 vote = 1 x B (TikTok, 'B': the voice calls the Toaster), 0 A. Ep.17/18: one TikTok comment 'a' under Ep.18 (maybe a late A for Ep.17; ambiguous, not counted). YouTube/IG: none seen. First time the vote drew a clear answer on its own post, still only 1.
-Won: Ep.19 TikTok 9 likes on 182 views (best like rate of any drama, 49/1K) with the Hen-vs-Toaster dilemma a child can answer; P109 YouTube 1.4K on par with other regular videos.
-Lost: P109 TikTok 4 views = not distributed (the 5th near-zero TikTok regular in 2 weeks); drama YouTube views trending down (Ep.18 436, Ep.19 258 at 4-9h, vs ~1K at the same age for Ep.14-17). Unclear whether it is the story or the 'Part N' title pattern; one night.
-Not measured (no retention): the 12/17 action-first opener (Ep.18) and the weight trap.
-ONE CHANGE each: regular = back to the press with a new line-up (can, ice, rubber; rubber survives at 3), same longer look. Drama = Ep.20 follows the one real vote (B: the voice calls the Toaster; it said 'toast', which is funnier than a plain win) and flips the cliffhanger to the Hen leaving; Ep.21 ends on a silly-but-simple vote (baby chick or tiny toaster).
- Pass: regular TikTok views >= 150 and YT stayed >= 65 (retention to be read next run); drama YT views >= 700 at 9h, TikTok likes/1K >= 20, vote >= 2 real answers.
-Drama: Ep.20 says 'one viewer voted B' only in the notes, not on screen (1 vote is not 'viewers chose'). Payoff (what hatches) is set up in Ep.21; paid off in Ep.22 following the vote.
-
-## 2026-12-17 (read ~9:20 PM ET). Posted: P106 7:30 AM (14h), Ep.16 P107 12:30 PM (9h), Ep.17 P108 5:30 PM (4h, not final). Light review: TikTok Studio list, YouTube Studio Shorts list + comment inbox; no retention fetch tonight, dashboard not read.
-TikTok views (likes/comments): P106 204 (2/1) | Ep16 44 (1/2) | Ep17 102 (0/1). Followers not re-read.
-YouTube views (comments): P106 1.5K (2) | Ep16 930 (1) | Ep17 960 (1). Rechecks: Ep15 933, Ep14 1.2K, P103 1.4K, Ep13 1.1K, P100 1.8K, P97 5.3K.
-Comments (real): Ep.17 vote 0 A / 0 B on all platforms. YouTube P106 'Two' (a pick). Ep.13 still only 1 x A. Votes remain near zero after 6 vote episodes.
-Won: drama YouTube views steady 0.9-1.2K per episode; regular videos still the top YouTube reach (P106 1.5K).
-Lost: TikTok drama views tiny (44-102); P106 TikTok 204 vs P103 847 (longer look did not help reach, unclear, one sample).
-Not measured tonight (no retention numbers): the 12/16 'action first' opener and the 1.3s longer look. Judge them next run.
-ONE CHANGE each: regular = new trap, weight drop (glass, steel, melon), keep the longer look. Drama = Ep.18 opens on Brick waving from far away (visible action) and answers the cliffhanger with warmth, ends on a new question ('Which one of us is MAMA?'); Ep.19 vote is one a child can answer (Hen or Toaster).
- Pass: regular TikTok 3s >= 68, YT stayed >= 65; drama YT stayed >= 60, TikTok 3s >= 55; vote: at least 2 real answers.
-Drama: Ep.17 vote had no winner, so Ep.18 does not claim one. Payoff to the hatching is still held back; only a tiny voice is heard.
-
-## 2026-12-16 (read ~9:15 PM ET). Posted: P103 7:30 AM (14h), Ep.14 P104 12:30 PM (9h), Ep.15 P105 5:30 PM (4h, not final). 12/15 rechecked.
-Sources: TikTok Studio (retention fetch, avg/full, comments), YouTube Studio (per video), IG reels grid. Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5s %): P103 847 | 6.0 (5.4s) | 45% | 86/74/64/43, +1 follow || Ep14 101 | 9.8 (31s) | 14% | 83/67/60/46 || Ep15 100 | 13.1 (33s) | 22% | 82/66/65/60.
-YouTube (views | stayed | likes | subs): P103 1.3K | 57.8% | 3 | 0 || Ep14 1.0K | 55.3% | 14 | +2 || Ep15 526 (4h) | 61.0% | 5 | 0. Recheck Ep13 1.1K | 66.9% | 20 | +2 ; P100 1.7K. Subs 88 (86).
-IG views: P103 1,445 | Ep14 484 | Ep15 455. Followers 17 (flat).
-Comments (real): TikTok Ep.13 one 'B' and 'stop cracking her then'; TikTok P103 'didn't give me enough time to even see the options'. Ep.13 final vote A 1 / B 1 (tie). Ep.15 vote so far 0/0 on all three.
-Won: drama openers of a few words: TikTok 3s 60 and 65 (bar 55 pass); Ep15 best drama TikTok retention so far (60% at 5s). First real back-and-forth comments on the drama.
-Lost: drama YT stayed 55 / 61 (bar 62 fail). P103: YT stayed 57.8 (bar 65 fail), TikTok 3s 64 (bar 70 fail). Proposal vote 2+ answers: fail so far.
-ONE CHANGE each: regular = about 1.3s longer look at the objects before the roller/press arrives, trap moving, no freeze (viewer complaint). Drama = line 1 is an action the viewer can see happening (not an accusation held on a face).
- Pass: regular TikTok 3s >= 68 and full >= 40%; drama YT stayed >= 60 and TikTok 3s >= 55.
-Drama: Ep.15 has no vote winner, so Ep.16 takes the stronger story and does not claim a vote. Sample sizes are small (TikTok dramas ~100 views): unclear beyond direction.
-
-## 2026-12-15 (read ~9:20 PM ET). Posted: P100 7:30 AM (14h), Ep.12 P101 12:30 PM (9h), Ep.13 P102 5:30 PM (4h, not final). 12/12-14 rechecked.
-Sources: TikTok Studio (retention fetch, comments), YouTube Studio (per video, inbox), IG reels grid. Dashboard not read. One vidiq_video_comments call used (5 credits).
-TikTok (views | avg s | full | ret 1/2/3/5s %): P100 216 | 6.1 (6s) | 49% | 84/70/66/53 || Ep12 166 | 7.3 (30s) | 8% | 66/51/40/32 || Ep13 105 | 10.2 (30s) | 12% | 81/69/56/47. 0-1 likes on dramas, followers 38 (flat).
-YouTube (views | stayed | likes | subs): P100 1.4K | 60.1% | 9 | +1 || Ep12 1.0K | 62.1% | 22 | +1 || Ep13 1.1K | 67.0% | 20 | +2 (at 4h). Subs 86 (82 yesterday).
-IG views: P100 527 | Ep12 397 | Ep13 157 (4h). Followers 17 (flat).
-Recheck: P97 YT 5.2K / 68.2%, IG 1,543 ; Ep11 996 / 54.6% / +1 ; Ep10 1.0K / 51.6% ; P94 1.3K / 49.3% ; P91 (3d) 7.7K.
-Comments: FIRST REAL VOTE: 1 viewer on YouTube picked A (forgive Brick) on Ep.13. 0 B. TikTok/IG no new viewer picks seen.
-Won: dramas on YouTube (best stayed % and likes of any drama so far; Ep13 face accusing in line 1 also TikTok 3s 56, pass). Plain relationship conflict helps (only 2 episodes, small sample).
-Lost: Ep12 TikTok 3s 40 (opens on a parent shouting, not the couple; bar 55 fail). P100 'PICK 1, 2 OR 3' YT 60.1 (bar 65 fail) and TikTok 3s 66 (bar 70 fail); named-object hook on P97 did better (68 / 64).
-ONE CHANGE each: drama = line 1 is 5 words or fewer, about the couple. Regular = hook names the three objects again (roller trap for variety).
- Pass: drama TikTok 3s >= 55 and YT stayed >= 62; regular YT stayed >= 65 and TikTok 3s >= 70.
-Drama: Ep.14 follows vote A (forgive Brick, one vote); Ep.15 ends on a new A/B vote.
-
-## 2026-12-14 (read ~9:20 PM ET). Posted: P97 7:30 AM (14h), Ep.10 P98 12:30 PM (9h), Ep.11 P99 5:30 PM (4h, not final). 12/9-13 rechecked.
-Sources: TikTok Studio (retention fetch, comments), YouTube Studio (per video + subscriber table to 12/13), IG web insights per reel. Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5s %; follows): P97 834 | 6.2 (6s) | 49% | 83/69/64/51 ; +2 || Ep10 120 | 7.8 (32s) | 8% | 81/61/49/31 ; 0 || Ep11 95 | 4.3 (30s) | 0% | 80/56/36/22 ; 0.
-YouTube (views | stayed | likes | subs): P97 5.1K | 68.1% | 9 | +1 || Ep10 1.0K | 51.4% | 13 | 0 || Ep11 971 | 54.7% | 14 | +1. Subs 82.
-IG (views; follows): P97 840 ; Ep10 128 ; Ep11 150 ; Ep9 1,456 ; all 0 follows. Followers TikTok 38 | IG 17.
-Comments: TikTok 1 real pick on P97 ('brick, @johnny, and melon'). YouTube 1 real reply on Ep.11 (not a vote). Ep.11 vote: 0 A / 0 B on all three.
-DRAMA VERDICT (measured; posts 12/9-12/13, same window, read 12/14). Views / followers per 1K:
- All platforms: drama 15,591 views, 16 follows = 1.03 per 1K; other videos 21,272, 2 = 0.09.
- YouTube: drama 7,407 / 16 = 2.16; other 14,870 / 2 = 0.13. TikTok: drama 1,160 / 0; other 2,123 / 0. IG: drama 7,024 / 0; other 4,279 / 0.
- With the young 12/14 posts added: drama 0.94, other 0.18. Verdict vs the 1 per 1K bar: UNCLEAR (one follower moves it above/below). Drama > other videos is clear, but only on YouTube. (Ep.6/7 private on YT; old 12/8 Ep.1 upload not counted.)
-Won: P97 (3 objects, press): YT 5.1K / stayed 68 (bar 60 pass), TikTok +2 follows. TikTok 3s 64 (bar 70 fail).
-Lost: Ep.10/11 TikTok 3s 49/36 (bar 55 fail), YT stayed 51/55 (bar 55 fail); real vote fail.
-Guess (small sample): YT subscribers were highest on the earliest, simplest relationship episodes (Ep.2 +5, Ep.3 +4); clue/whodunit episodes held fewer.
-ONE CHANGE each: drama = one plain relationship conflict, shouted in line 1 by a face in close-up (no object, no recap), with the betrayal/choice readable by a stranger. Regular = keep press + 3 objects, change the hook to 'PICK ONE: 1, 2 OR 3?'.
- Pass: drama TikTok 3s >= 55 and YT stayed >= 55; regular YT stayed >= 65 and TikTok 3s >= 70.
-Note: IG and TikTok bios still say 'Guess the song' (stale; only the user should change them).
-
-Older days rolled up: object drama ran 12/9-12/20 (verdict 12/14: follows per 1K unclear); votes stayed near zero; regular videos led reach.

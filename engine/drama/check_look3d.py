@@ -14,6 +14,8 @@ def fake_voices(spec):
     return out
 
 E.voices = fake_voices
+np.seterr(invalid="raise")
+missing = [n for n in look3d.SETS if not os.path.exists(os.path.join(look3d.A, f"set_{n}.webp"))]; assert not missing, f"no picture for sets {missing}"
 os.makedirs(sys.argv[1], exist_ok=True)
 for path in sys.argv[2:]:
     spec = json.load(open(path)); name = os.path.basename(path)[:-5]; shots = fake_voices(spec)

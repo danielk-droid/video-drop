@@ -192,7 +192,7 @@ class Person:
         p.soft(0, -.145, .055, .018, (*shade(s.skin, .62), 90), .012)
         if "stubble" in s.extra:
             o = [(math.cos(a) * .47, -.12 + math.sin(a) * .47) for a in (math.radians(v) for v in range(190, 351, 8))]
-            q = p.layer(); q.poly(o + [(.30, -.20), (.13, -.19), (0, -.175), (-.13, -.19), (-.30, -.20)], (*shade(s.hair, .7), 46))
+            q = p.layer(); q.poly(o + [(.30, -.20), (.13, -.19), (0, -.175), (-.13, -.19), (-.30, -.20)], (*shade(s.hair, .7), 22))
             p.haze(q, shade(s.hair, .7), .022)
         if "freckles" in s.extra:
             for x, z in ((.25, -.125), (.31, -.105), (.29, -.155), (.36, -.14), (.22, -.16)):

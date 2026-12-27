@@ -16,6 +16,9 @@ Each run: read results, learn, build ONE new video, post to TikTok + Instagram +
 - Judge on viewers still there at 1-3s, watch-through, comments, shares, follows; the first days of this genre have no baseline of their own.
 - COUNTDOWN (user idea, repeated 2026-12-07: give people more time to guess; 'do whatever the data says'): the frozen 3-2-1 (P71) lost on YouTube (31% stayed vs 58% P70, 44% P72) and was about even on TikTok (full 37% vs 35% P72); one sample. Never use the frozen version on YouTube. Next try: a 3-2-1 over a MOVING opening (trap already approaching, no freeze; needs coding in build_survive.py), TikTok+Instagram only, one video, compare with that day's control (TikTok 3s still-watching, full, pick comments).
 
+## WEEKLY FOLLOWERS (user request 2026-12-27; applies to every SUNDAY nightly run, overrides nothing else)
+In that night's daily-review.md entry add one line starting 'WEEKLY FOLLOWERS:' with followers gained and total views over the last 7 days per platform (TikTok, Instagram, YouTube), story episodes ('Ep.' in the caption) vs regular videos, read from TikTok Studio, Instagram and YouTube Studio in the built-in browser. Write 'n/a' for anything that could not be read; never estimate. Commit and push it BEFORE building the videos.
+
 ## Goal (set by the user 11/27)
 Phase 1 (now): do whatever honest, within-the-rules thing grows views and, above all, followers/subscribers toward the monetization thresholds (TikTok 10K followers + 100K views/30 days; YouTube 1K subs + 10M Shorts views/90 days, 20M for new applicants from 2027-02-01). Judge every test by views AND follows per 1,000 views.
 Phase 2 (after he qualifies): longer-form (1 min+) versions of whatever style the audience likes best. Until then, no format change except an optional weekly longer test if the user asks.

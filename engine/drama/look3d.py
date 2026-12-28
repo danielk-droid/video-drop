@@ -381,25 +381,39 @@ class Rig:
         def make():
             n = f"{mood}_{yaw}"; im = s.pic("head_" + n).copy()
             low = min(np.nonzero(im[:, round((x - s.HEAD[0]) * s.RES), 3] > 250)[0].max() for x in ((-.02, 0, .02) if s.base == "rain" else (0,))) - 3; im[low:low + 50] = im[low]                 # longer neck: no gap in the collar when the head lifts
-            for kind, q, box in (("mouth", mouth, s.MOUTH), ("eyes", eyes, s.EYES)):
+            soft = mouth if isinstance(mouth, tuple) else (mouth, None)           # (old, new): the one film frame between two mouth shapes
+            for kind, q, box, share in (("mouth", soft[0], s.MOUTH, 1), ("mouth2", soft[1], s.MOUTH, .5), ("eyes", eyes, s.EYES, 1)):
+                kind = kind.rstrip("2")
+                if share < 1 and isinstance(mouth, tuple) and not q:             # towards the closed mouth of the head picture
+                    h, w = s.pic(f"mouth_{n}_{soft[0]}").shape[:2]; x, y = round((box[0] - s.HEAD[0]) * s.RES), round((s.HEAD[3] - box[3]) * s.RES)
+                    z = im[y:y + h, x:x + w]; z[:] = ((z.astype(np.uint16) + s.pic("head_" + n)[y:y + h, x:x + w]) // 2).astype(np.uint8) if y + h < low else z; continue
                 if not q or not is_real(f"rig_{s.name}_{kind}_{n}_{q}"): continue
                 p = s.pic(f"{kind}_{n}_{q}"); h, w = p.shape[:2]; x, y = round((box[0] - s.HEAD[0]) * s.RES), round((s.HEAD[3] - box[3]) * s.RES)
                 e = lambda n_: np.clip(np.minimum(np.arange(n_), np.arange(n_)[::-1]) / 26, 0, 1).astype(np.float32); m = (e(h)[:, None] * e(w)[None])[..., None]       # soft edge, so no seam shows
-                r = im[y:y + h, x:x + w]; r[:] = (p * m + r * (1 - m) + .5).astype(np.uint8)
+                m = m * share; r = im[y:y + h, x:x + w]; r[:] = (p * m + r * (1 - m) + .5).astype(np.uint8)
             return im
         return s.faces.memo((mood, yaw, mouth, eyes), make)
-    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0, key=None, reach=1.0):
+    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0, key=None, reach=1.0, other=None, share=0.0, mouth=0):
         # never mirrored: the light in the pictures comes from the left, like the window
         k, g = ppu / s.U / s.RES, np.array(gain, np.float32); up = s.PIVOT * ppu / s.U * (1 + squash)
         side = lambda im, swing: hang(im, (s.HEAD[3] - 1.06) * s.RES, s.RES, swing, -s.HEAD[0] * s.RES) if s.base == "ellie" and abs(swing) > 1e-4 else im
-        hd = side(s.face(mood, yaw, *s.shapes(lid, look, op, wide)), swing)
-        comp(frame, hd, mat(k, k, tilt, -s.HEAD[0] * s.RES, (s.HEAD[3] - s.PIVOT) * s.RES, cx + bob * ppu, foot - up + max(-.02, min(.02, -nod * .5)) * ppu), g)
+        m, e = s.shapes(lid, look, op, wide); m = m if mouth == 0 else mouth
+        hd = side(s.face(mood, yaw, m, e), swing); hm = mat(k, k, tilt, -s.HEAD[0] * s.RES, (s.HEAD[3] - s.PIVOT) * s.RES, cx + bob * ppu, foot - up + max(-.02, min(.02, -nod * .5)) * ppu); comp(frame, hd, hm, g)
         b, bx, by, res = s.body(pose, reach); k2 = ppu / s.U / res; sole = s.BODY[3] * res - by
         m = mat(k2, k2 * (1 + squash), 0, -s.BODY[0] * res - bx, sole, cx, foot); lean = bob * ppu / (s.PIVOT * res)     # feet stay, shoulders move with the head
-        m[0, 1] -= lean; m[0, 2] += lean * sole; comp(frame, b, m, g)
-        if tear:
-            f = (tear % 1); q = np.zeros((60, 44, 4), np.uint8); cv2.ellipse(q, (22, 34), (11, 17), 0, 0, 360, (190, 222, 240, 235), -1, cv2.LINE_AA)
-            for d, o in ((-.055 * s.U / .42 * .8, 0), (.055 * s.U / .42 * .8, .45)) if s.base != "ellie" else ((-.055, 0), (.055, .45)): comp(frame, q, mat(k, k, 0, 22, 30, cx + bob * ppu + (d - yaw / 26 * .035) * ppu / s.U, foot - up - (s.MID - s.PIVOT - .02 - .11 * ((f + o) % 1)) * ppu / s.U), g)
+        m[0, 1] -= lean; m[0, 2] += lean * sole
+        if share > 0 and other:                                         # the film frame where one gesture becomes the next
+            o, ox, oy, ores = s.body(other, .5); k3 = ppu / s.U / ores; so = s.BODY[3] * ores - oy; q = mat(k3, k3 * (1 + squash), 0, -s.BODY[0] * ores - ox, so, cx, foot)
+            ln = bob * ppu / (s.PIVOT * ores); q[0, 1] -= ln; q[0, 2] += ln * so; f2 = frame.copy(); comp(frame, b, m, g); comp(f2, o, q, g); frame *= 1 - share; frame += f2 * share
+        else: comp(frame, b, m, g)
+        if tear:                                                          # a small drop wells up under the eye and runs down the cheek, always on the face
+            q = np.zeros((60, 44, 4), np.uint8); cv2.ellipse(q, (22, 34), (8, 13), 0, 0, 360, (165, 196, 214, 215), -1, cv2.LINE_AA); cv2.circle(q, (19, 29), 3, (235, 244, 250, 235), -1, cv2.LINE_AA)
+            deep, wide_ = (.036, .046) if s.base != "ellie" else (.034, .052)
+            for d, o in ((1, 0), (-1, .5)):
+                x = (tear + o) % 1.0; fall = max(0, x - .25) / .75; a = min(1, x / .12, (1 - x) / .18)
+                if tear + (0 if o == 0 else -.5) < 0 or a <= 0: continue
+                mx, mz = d * wide_ * (.86 if d * yaw > 0 else 1.0) + yaw / 26 * -.030, (s.EYES[2] + s.EYES[3]) / 2 - deep - .042 * fall ** 1.6
+                X, Y, _ = hm @ np.array([(mx - s.HEAD[0]) * s.RES, (s.HEAD[3] - mz) * s.RES, 1.0]); z = k * (.55 + .45 * min(1, x / .25)); comp(frame, (q * a).astype(np.uint8), mat(z, z, tilt, 22, 34, X, Y), g)
 
 def hang(im, y0, res, swing, mid):
     """the loose hair beside and below the face (from row y0 down) trails behind the head; face, neck and headphones stay"""
@@ -408,11 +422,63 @@ def hang(im, y0, res, swing, mid):
     y = np.repeat(np.arange(h, dtype=np.float32)[:, None], w, 1); return cv2.remap(im, np.arange(w, dtype=np.float32)[None] - dx, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
 
 ARMS = ("gesture", "open", "clasp", "shock")
-def reach_of(P, t, u, s, me):
-    """arms swing in just after a cut, overshoot a little, then beat along with the voice"""
-    if not isinstance(P, Rig): return {}
-    j = max(0, int((t - .06 - s["start"]) * FPS)); talk = float(s["slow"][min(len(s["slow"]) - 1, j)]) if me else 0
-    return dict(reach=1 - .5 * math.exp(-u / .11) * math.cos(9 * u) - .05 + .02 * math.sin(t * 2.3) + .11 * min(1, talk * 5))
+SAYS = (("open", {"why", "how", "what", "who", "where", "when", "everyone", "everybody", "everything", "nobody", "nothing", "all", "anyone", "whole", "really"}),
+        ("clasp", {"i", "i'm", "i'll", "i've", "i'd", "me", "my", "mine", "sorry", "please", "family", "love", "heart", "promise", "miss", "trust"}))
+def phrases(s):
+    """[(start, words)] of a line, on the same clock as the captions"""
+    words = s.get("show", s.get("say") or "").split(); total, acc, out = sum(len(w) + 2 for w in words) or 1, 0, []
+    for k, w in enumerate(words):
+        if k == 0 or words[k - 1][-1] in ".,!?:;" and words[k - 1][-2:] not in ("s.", "r."): out.append([s["start"] + s["lead"] + acc / total * s["speech"] * .9, []])
+        out[-1][1].append(w); acc += len(w) + 2
+    return out
+
+def gestures(s, mood, cuts, who, i):
+    """[(time, pose)] for the speaker: every phrase gets the gesture its words ask for. Poses that can swing change in the open;
+    folded arms, hands on hips and pointing only change behind a camera cut. A cut alone never changes the pose."""
+    if s.get("hold") in ("phone", "card"): return [(s["start"], s["hold"])]
+    out, mine = [], [c[0] for c in cuts if c[2] == i and c[0] > s["start"] + .01]; k0 = rnd(who, i).randrange(2)
+    for k, (at, words) in enumerate(phrases(s) or [[s["start"], []]]):
+        w = {x.strip(".,!?\"'").lower() for x in words}; asks = words and words[-1][-1:] == "?"
+        said = next((q for q, keys in SAYS if w & keys), None)
+        if mood == "angry": want = "point" if w & {"you", "your", "you're", "she", "he", "they", "that", "this"} else ("hips", "crossed")[(k0 + k) % 2]
+        elif mood == "smug": want = "gesture" if asks else ("crossed", "hips")[(k0 + k) % 2]
+        elif mood == "shock": want = "shock" if k == 0 else "open"
+        elif mood in ("sad", "nervous"): want = "open" if asks else said or "clasp"
+        else: want = "open" if asks else said or "gesture"
+        if k == 0: out = [(s["start"], want)]; continue
+        now = out[-1][1]
+        if at - out[-1][0] < 1.2 or s["start"] + s["lead"] + s["speech"] - at < .5: continue
+        if want in ARMS and now in ARMS: out.append((at - .12, want))                     # the hands lead the words a little; the same pose again = a fresh beat
+        elif want != now:
+            c = min(mine, key=lambda q: abs(q - at), default=None)
+            if c is not None and c - out[-1][0] > .8: out.append((c, want))
+    return sorted(out)
+
+DOWN, UP = .15, .20
+def arms_of(plan_, t, s, talk):
+    """(pose, reach, other pose, its reach, share of the other): from one pose to the next the arms drop half way and come up again"""
+    k = max(0, max((q for q, (at, _) in enumerate(plan_) if at <= t), default=0)); at, pose = plan_[k]; u = t - at
+    alive = .95 + .018 * math.sin(t * 2.3) + .11 * min(1, talk * 5); rise = lambda x: 1 - .5 * math.exp(-x / .11) * math.cos(9 * x)
+    free = pose in ARMS; before = plan_[k - 1][1] if k else None
+    if before in ARMS and free:
+        if u < DOWN: q = 1 - .5 * ease(u / DOWN); return before, alive * q if before != pose else alive * (1 - .22 * ease(u / DOWN)), None, 0
+        x = u - DOWN; mix = max(0, 1 - x / .067) * .5
+        return (pose, alive * rise(x), before, mix) if before != pose else (pose, alive * (1 - .22 * math.exp(-x / .11) * math.cos(9 * x)), None, 0)
+    rest = 1 - .12 * ease((t - s["start"] - s["lead"] - s["speech"]) / .5)                # the line is over: hands ease down
+    return pose, alive * (rise(u) if k == 0 else 1) * rest, None, 0
+
+def listens(t, u): return .95 + .012 * math.sin(t * 1.7)
+
+def mouths(op, wd):
+    """one mouth picture per film frame: small wobbles of the sound do not change it, and none shows for less than two frames"""
+    steps = (.07, .30, .62); lvl, sh, out = 0, 0, []; held = 9; now = None
+    for o, w in zip(op, wd):
+        up = sum(o > q + .035 for q in steps); dn = sum(o > q - .035 for q in steps); lvl = max(up, min(lvl, dn))
+        sh = -1 if w < (-.22 if sh == -1 else -.38) else 1 if w > (.22 if sh == 1 else .38) else 0
+        want = None if lvl == 0 else ("o1", "o1", "o2")[lvl - 1] if sh < 0 else ("e1", "e2", "a3")[lvl - 1] if sh > 0 else ("a1", "a2", "a3")[lvl - 1]
+        if want != now and held >= 2: now, held = want, 0
+        held += 1; out.append(now)
+    return out
 
 def finished(name):
     """does this character have every picture it cannot do without?"""
@@ -670,6 +736,24 @@ def painter(spec, shots, dur, cuts, E):
     """returns frame(t), the finished picture at time t: a pure function of t, so pictures can be made in any order"""
     folk, cast = {}, stand_ins(people_of(shots), E) if REAL else {}
     person = lambda w: folk[w] if w in folk else folk.setdefault(w, human(w, E, cast))
+    sides, cast_order = {}, list(dict.fromkeys(q["who"] for q in shots if q.get("who")))
+    for q in shots:                                                     # who stands left and who right: close-ups face the way the wide shots do
+        for w in (p[0] for p in q.get("people", []) if isinstance(p, list)):
+            x = {p[0]: p[1] for p in q["people"]}; rest = [v for n_, v in x.items() if n_ != w]
+            if rest: sides.setdefault(w, []).append((q["start"], 1 if x[w] < np.mean(rest) else -1))
+    def turned(who, t):
+        """1 = looks to the right of the picture, -1 = to the left"""
+        seen = sides.get(who)
+        if not seen: return 1 if cast_order.index(who) % 2 == 0 else -1
+        return max((q for q in seen if q[0] <= t), default=seen[0])[1]
+    moves, talks = {}, {}
+    def limbs(P, who, i, t, s, me, mood, hold):
+        """pose, arms and mouth of a rigged character; one flowing movement per line, whatever the camera does"""
+        if not me: return pose_of(who, i, 0, mood, False, hold), dict(reach=listens(t, 0))
+        if i not in moves: moves[i] = gestures(s, mood, cuts, who, i); talks[i] = mouths(s["op"], s["wd"])
+        j = max(0, int((t - s["start"]) * FPS + 1e-6)); tk = float(s["slow"][min(len(s["slow"]) - 1, max(0, j - 2))]); m = talks[i]; j = min(j, len(m) - 1)
+        pose, reach, other, share = arms_of(moves[i], t, s, tk); before = m[j - 1] if j else None
+        return pose, dict(reach=reach, other=other, share=share, mouth=m[j] if before == m[j] or not (before or m[j]) else (before, m[j]) if before else (m[j], None))
     plates, layers, cards, films, voids = LRU(8), LRU(6), LRU(6), LRU(2), vignette(); clues = place_clues(spec, shots, cuts, E)
 
     def plate(name, blur):
@@ -684,6 +768,7 @@ def painter(spec, shots, dur, cuts, E):
                 q = cv2.resize(im, (810, 1440), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; k = int(blur) | 1
                 y, x = np.mgrid[-1:1:k * 1j, -1:1:k * 1j]; disc = (x * x + y * y <= 1).astype(np.float32); disc /= disc.sum()
                 q = np.maximum(cv2.GaussianBlur(cv2.filter2D(q ** 2.2, -1, disc), (0, 0), blur * .12), 0) ** (1 / 2.2); return (np.clip(q, 0, 1) * 255).astype(np.uint8)
+            if is_real("set_" + name) and im.shape[1] > 1350: im = cv2.resize(im, (1350, im.shape[0] * 1350 // im.shape[1]), interpolation=cv2.INTER_AREA)      # near its size on screen: no shimmer in slow pushes
             return im
         return plates.memo((name, blur), make)
 
@@ -702,9 +787,12 @@ def painter(spec, shots, dur, cuts, E):
         if 0 <= kk < .10 and kind_n == 0: lid = max(lid, .4)
         j = min(len(s["op"]) - 1, int(kk * FPS)); op = float(s["op"][j]) if me else 0.0; wide = float(s["wd"][j]) if me else 0.0
         push = float(s["slow"][j]) if me else 0.0
-        c2 = int((t + r) / 1.35); g = rnd(who, "gaze", c2).random()
-        look = (toward * .8 if not me else 0) + ((.0 if g < .62 else .55 if g < .8 else -.55) if me or not toward else 0)
-        if mood == "nervous": look += .5 * (1 if rnd(who, "dart", int((t + r) / .8)).random() < .5 else -1) * (g > .4)
+        def gaze(t):
+            g = rnd(who, "gaze", int((t + r) / 1.35)).random(); look = (toward * .8 if not me else 0) + ((.0 if g < .62 else .55 if g < .8 else -.55) if me or not toward else 0)
+            if mood == "nervous": look += .5 * (1 if rnd(who, "dart", int((t + r) / .8)).random() < .5 else -1) * (g > .4)
+            return g, look
+        g, look = gaze(t)
+        if person(who).real is True and isinstance(person(who), Rig): look = sum(gaze(max(s["start"], t - q / FPS))[1] for q in range(3)) / 3      # the eyes travel, they do not jump
         if mood == "smug" and me: look += .35
         lookz = -.6 if mood == "sad" and g > .5 else 0
         hop = max(0, 1 - kk / .42); jump = abs(math.sin(math.pi * min(1, kk / .28))) * .075 * hop if mood == "shock" and kind_n == 0 else 0
@@ -777,7 +865,8 @@ def painter(spec, shots, dur, cuts, E):
                 if real and set_ in SUNNY:                                # low sun from the window: a long soft shadow to the front right
                     comp(f, LONG, mat(ppu * z * 1.9 / 900, ppu * z * .36 / 260, .27, 450, 130, px + .46 * ppu * z, py + .10 * ppu * z), None)
                 if P.real: act["swing"] = swing_of(name, i, t, u, s, me, md, n, toward)
-                P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, key=window if P.real else None, **act, **reach_of(P, t, u, s, me))
+                pose, more = limbs(P, name, i, t, s, me, md, p[4] if len(p) > 4 else None) if isinstance(P, Rig) else (pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), {})
+                P.draw(f, px, py + .03 * ppu, ppu * z, pose, face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, key=window if P.real else None, **act, **more)
             if s.get("prop"):
                 pr = layers.memo(("prop", s["prop"]), lambda: np.asarray(E.prop(s["prop"]).convert("RGBa"))); px, py = X(s.get("prop_x", 880), foot + 30); comp(f, pr, mat(z * .8, z * .8, 0, 150, 270, px, py), None)
             tail = max(200, min(880, sp))
@@ -786,14 +875,15 @@ def painter(spec, shots, dur, cuts, E):
             tall = .92 if P.style in ("bun", "spiky") or "bow" in P.sig else .76
             ppu = min(ppu, (1640 - low - 16) / (tall + .62)); z = push
             hy = max(1130 if kind != "medium" else 1060, low + 16 + tall * ppu * push)
-            side = (rnd(who, "side").choice((-1, 1)) if n % 2 == 0 else 0) * (0 if kind == "tight" else 1)
+            side = ((-turned(who, s["start"]) if isinstance(P, Rig) else rnd(who, "side").choice((-1, 1))) if n % 2 == 0 else 0) * (0 if kind == "tight" else 1)
             px = {"-1": 300, "0": 540, "1": 780}[str(rnd(who, set_, "bg").choice((-1, 1)) if n % 2 == 0 else 0)]
             zz = {"medium": 1.42, "close": 1.75, "tight": 1.95}[kind] * (1 + (push - 1) * .55)
             f = background(set_, {"medium": 13, "close": 21, "tight": 25}[kind], zz, px, 1090, 540, hy + 40)
             foot = hy + (P.neck + .590) * P.k * ppu * z * P.near
             act = acting(who, i, t, s, True, mood, n, 0)
             if P.real: act["swing"] = swing_of(who, i, t, u, s, True, mood, n, 0)
-            P.draw(f, 540 - side * 12, foot, ppu * z * P.near, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, key=window if P.real else None, **act, **reach_of(P, t, u, s, True))
+            pose, more = limbs(P, who, i, t, s, True, mood, s.get("hold")) if isinstance(P, Rig) else (pose_of(who, i, n, mood, True, s.get("hold")), {})
+            P.draw(f, 540 - side * 12, foot, ppu * z * P.near, pose, side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, key=window if P.real else None, **act, **more)
         if real and kind not in ("photo", "clip"): air(f, set_, t)
         f *= voids
         if mood == "sad" and kind not in ("photo", "clip"): f *= np.array([.93, .97, 1.05], np.float32)

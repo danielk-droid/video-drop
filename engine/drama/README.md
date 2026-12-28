@@ -157,3 +157,11 @@ environment variable `REAL` names a folder with its art; anything missing there 
   The classic look and a missing clip simply play the shot as usual. At most one or two per episode, on a story turn.
 
 The film is made in pieces on up to 4 processor cores, each core drawing and saving its own stretch, then joined (`WORKERS=1` turns that off; the pictures drawn are the same, the compression differs a little). More than 4 was not faster on the PC.
+
+### New Zoe, built on a Blender Studio rig (off, test only)
+Better than our own sculpted people. `ellie.blend` (from studio.blender.org, CC BY) is dressed as Zoe and rendered once into parts:
+bodies per pose, heads per mood and turn, eye and mouth pieces. `look3d.py` uses them (class `Rig`) when `REAL` holds `rig_zoe_body_idle.webp`; otherwise nothing changes.
+- Render: `blender -b --disable-autoexec ellie.blend -P art/bl_rig.py -- OUT body:open head:happy:-26 ...` (one Blender at a time: two do not fit in 16 GB with other apps open)
+- Quick look: `SCALE=.45 SPP=24`, jobs `try:MOOD:YAW:MOUTH:EYES` (`-` = at rest) and `full:POSE`. Pack: `python art/pack_rig.py OUT REAL_FOLDER`
+- So far only what the 10-second test needs: idle, open and shock bodies; happy 0/-26, nervous -26, shock 0. A story that asks for anything else will stop with a missing-file error.
+- The credit line on the last half second is required by the licence. Do not remove it.

@@ -7,10 +7,11 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter1d
 from scipy.signal import fftconvolve, resample_poly
-import characters as C
+import characters as C, real_faces
 from characters import W, H, FPS
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
+REAL = os.environ.get("REAL", "")                     # folder with photo-real art (art/bl_real*.py); empty = off. Anything missing there falls back to assets/
 PPU = 450                                           # asset pixels per unit
 SR = 48000
 FOOT = 1545                                         # where feet stand in a wide shot
@@ -45,6 +46,7 @@ BEAT = .3                                           # the music plucks every .3 
 SETS = {"living": ((1.04, 1.0, .95), "home"), "kitchen": ((1.02, 1.01, .98), "home"), "hallway": ((.94, .88, .95), "night"),
         "bedroom": ((.92, .86, .95), "night"), "school": ((1.02, 1.02, 1.0), "school"), "classroom": ((1.02, 1.01, .97), "school"),
         "office": ((1.0, .97, .92), "office"), "bank": ((1.03, 1.02, 1.0), "bank"), "door": ((.88, .82, .92), "night")}
+REAL_LIGHT = {"office": (.98, .945, .90)}            # light on the characters in the photo-real sets
 POSES = {   # mood: (poses while speaking, poses while listening)
     "happy": (("gesture", "open", "idle"), ("idle", "clasp")), "sad": (("clasp", "idle", "gesture"), ("clasp", "idle")),
     "nervous": (("clasp", "gesture", "open"), ("clasp",)), "angry": (("point", "hips", "crossed"), ("crossed", "hips")),
@@ -68,8 +70,11 @@ class LRU(OrderedDict):
         return v
 
 # ---------- pictures ----------
+def find(name):
+    p = os.path.join(REAL, name + ".webp"); return p if REAL and os.path.exists(p) else os.path.join(A, name + ".webp")
+def is_real(name): return bool(REAL) and os.path.exists(os.path.join(REAL, name + ".webp"))
 def load(name):
-    return np.asarray(Image.open(os.path.join(A, name + ".webp"))).astype(np.float32) / 255
+    return np.asarray(Image.open(find(name))).astype(np.float32) / 255
 
 def tint(name, skin, shirt, third):
     """neutral clay + colour codes -> coloured, premultiplied uint8 RGBA, cropped: (picture, x offset, y offset)"""
@@ -168,6 +173,7 @@ class Person:
         s.line = blendc(shade(s.skin, .30), (50, 22, 28), .5)
         lum = sum(s.hair) / 3
         s.brow = shade(s.hair, .62 if lum > 90 else .85)
+        s.real = all(is_real(f"{q}_{s.style}_{y}") for q in ("face", "hairf") for y in (-26, 0, 26))
         s.bodies, s.heads, s.eyes, s.mouths = LRU(5), LRU(3), LRU(260), LRU(260)
 
     def body(s, pose):
@@ -180,8 +186,9 @@ class Person:
     def head(s, yaw):
         def make():
             back = tint(f"back_{s.style}_{yaw}", s.skin, s.shirt, s.hair) if s.style in ("bob", "long", "curls") else None
-            im, x, y = tint(f"head_{s.style}_{yaw}", s.skin, s.shirt, s.hair)
+            im, x, y = tint(f"{'face' if s.real else 'head'}_{s.style}_{yaw}", s.skin, s.shirt, s.hair)
             worn = [tint(f"acc_{q}_{s.style}_{yaw}", s.skin, s.accent, s.hair) for q in s.sig if q in ON_HEAD]
+            if s.real: worn.insert(0, tint(f"hairf_{s.style}_{yaw}", s.skin, s.shirt, s.hair))
             im = im.copy(); s.paint(im, s.base(yaw), x, y); return (im, x, y), back, worn
         return s.heads.memo(yaw, make)
     @staticmethod
@@ -216,6 +223,8 @@ class Person:
         return p.done()
 
     def eye_patch(s, yaw, mood, lid, look, lookz):
+        if s.real and not s.glasses:
+            p = Pen(yaw); real_faces.eyes(s, p, mood, lid, look, lookz, FACE, shade, blendc); return p.done()
         up, low, tilt, bh, bt, second, isz, _ = FACE[mood]
         p = Pen(yaw); ink = (*s.line, 255)
         for q in (-1, 1):
@@ -262,6 +271,8 @@ class Person:
         return p.done()
 
     def mouth_patch(s, yaw, mood, op, wide, t_wave):
+        if s.real:
+            p = Pen(yaw); real_faces.mouth(s, p, mood, op, wide, FACE, shade, blendc); return s.whisker(p)
         corner = FACE[mood][7]; p = Pen(yaw); ink = (*s.line, 255)
         cz = -.330
         corner *= 1 + .6 * min(0, wide); w = .124 * (1 + .30 * wide) * (1.10 if mood == "happy" else .92 if mood in ("sad", "nervous", "angry") else 1)
@@ -301,14 +312,14 @@ class Person:
                 p.stroke([(q * .03, -.196), (q * .10, -.210), (q * .17, -.252)], .003, .011, (*blendc(s.hair, (255, 255, 255), .45), 200))
         return p.done()
 
-    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0):
+    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0):
         """foot: screen y of the soles; bob/nod in units, tilt in radians"""
         k = ppu / PPU * s.k; g = np.array(gain, np.float32)
         (hd, hx, hy), back, worn = s.head(yaw)
         neck_y = foot - s.neck * ppu * s.k * (1 + squash)
         hc = (cx + tilt * -.35 * ppu + bob * ppu, neck_y - .590 * ppu * s.k - nod * ppu)          # head centre on screen
         hm = lambda x, y: mat(k, k, tilt, 1.3 * PPU - x, (1.15 + .5) * PPU - y, cx + bob * ppu * .8, neck_y - .090 * ppu * s.k - nod * ppu)
-        if back: comp(frame, back[0], hm(back[1], back[2]), g * .86)
+        if back: comp(frame, sway(back[0], back[2], swing) if s.real else back[0], hm(back[1], back[2]), g * .86)
         b, bx, by = s.body(pose); sx = -k if flip else k
         comp(frame, b, mat(sx, k * (1 + squash), 0, 1.5 * PPU - bx, 2.28 * PPU - by, cx, foot) + np.array([[0, bob * .9 * ppu / max(1, 2.0 * PPU) * -1, bob * .9 * ppu * (2.28 * PPU - by) / (2.0 * PPU)], [0, 0, 0], [0, 0, 0]]), g)
         for q in s.sig:
@@ -325,8 +336,15 @@ class Person:
                 z = -.12 - .30 * ((f + o) % 1); p.oval(q * .25, z, .020, .028, (150, 210, 250, 230)); p.poly([(q * .25 - .016, z + .012), (q * .25 + .016, z + .012), (q * .25, z + .058)], (150, 210, 250, 230)); p.oval(q * .25 - .007, z - .004, .006, .009, (255, 255, 255, 240))
             s.paint(im, p.done(), hx, hy)
         comp(frame, im, hm(hx, hy), g)
-        for c, qx, qy in worn: comp(frame, c, hm(qx, qy), g)
+        for n, (c, qx, qy) in enumerate(worn): comp(frame, sway(c, qy, swing) if s.real and n == 0 else c, hm(qx, qy), g)
         return hc
+
+def sway(layer, y0, swing):
+    """loose hair swings: rows further below the crown slide further sideways"""
+    if abs(swing) < 1e-4: return layer
+    h, w = layer.shape[:2]; d = np.clip((np.arange(h, dtype=np.float32) + y0 - .95 * PPU) / PPU, 0, None); dx = swing * 1.1 * PPU * d ** 1.5
+    mx = np.arange(w, dtype=np.float32)[None] - dx[:, None]; my = np.repeat(np.arange(h, dtype=np.float32)[:, None], w, 1)
+    return cv2.remap(layer, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
 
 def blob(w, h, a):
     y, x = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]; v = np.clip(1 - np.sqrt(x * x + y * y), 0, 1); v = v * v * (3 - 2 * v)
@@ -555,7 +573,7 @@ def build(spec, out, E):
 
     def plate(name, blur):
         def make():
-            if os.path.exists(os.path.join(A, f"set_{name}.webp")): im = np.asarray(Image.open(os.path.join(A, f"set_{name}.webp")).convert("RGB"))
+            if os.path.exists(find(f"set_{name}")): im = np.asarray(Image.open(find(f"set_{name}")).convert("RGB"))
             else: im = cv2.resize(np.asarray(E.SETS[name].convert("RGB")), (1620, 2880), interpolation=cv2.INTER_CUBIC)
             for pic, x, y, z in clues.get(name, []):                     # part of the room: same light, same blur as the rest
                 f = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32); e = f.copy(); w = pic.shape[1] * z
@@ -595,6 +613,23 @@ def build(spec, out, E):
                     tilt=lean + .022 * math.sin(t * .9 + r * 2) + .09 * push * math.sin(t * 3.3 + r), nod=jump + .10 * push * (.6 + .4 * math.sin(t * 5.1 + r)) - (.03 if mood == "sad" else 0),
                     squash=.0045 * math.sin(t * 2.1 + r) + .012 * push)
 
+    def swing_of(who, i, t, u, s, me, mood, kind_n, toward):
+        """how far loose hair trails behind the head: a damped spring fed with the last second of head movement, plus a settle after each cut"""
+        tl = lambda q: (lambda a: a["tilt"] + .5 * a["bob"])(acting(who, i, max(s["start"], q), s, me, mood, kind_n, toward)); now, rel, dt = tl(t), 0.0, 1 / 24
+        for n in range(1, 30): x = n * dt; rel += 8 * math.exp(-1.9 * x) * math.sin(7.8 * x) * dt * (tl(t - x) - now)
+        return max(-.16, min(.16, 1.5 * rel + .050 * math.exp(-2.6 * u) * math.cos(8.5 * u)))
+
+    def air(f, name, t):
+        """sunlit dust in front of a real set and a soft glow round bright things"""
+        ray = plates.memo(("ray", name), lambda: cv2.GaussianBlur(cv2.fillPoly(np.zeros((H // 4, W // 4), np.float32), [np.array(((0, 165), (72, 205), (270, 420), (270, 480), (120, 480), (0, 330)), np.int32)], 1.0), (0, 0), 22))
+        f += cv2.resize(ray, (W, H))[..., None] * np.array((30, 23, 13), np.float32) * (.85 + .15 * math.sin(t * .7))
+        for k in range(46):
+            r = rnd("mote", k); d = r.uniform(.5, 1.5); x = (r.uniform(0, W) + t * r.uniform(-16, 22) * d + 14 * math.sin(t * r.uniform(.4, 1.1) + k)) % W; y = (r.uniform(330, H) - t * r.uniform(-6, 16) * d + 10 * math.sin(t * .8 + k * 2)) % H
+            lit = ray[min(H // 4 - 1, int(y / 4)), min(W // 4 - 1, int(x / 4))] * .8 + .10; a = lit * (.55 + .45 * math.sin(t * r.uniform(1, 2.4) + k)); R_ = int(3 + 5 * d); xi, yi = int(x), int(y)
+            y0, y1, x0, x1 = max(0, yi - R_), min(H, yi + R_ + 1), max(0, xi - R_), min(W, xi + R_ + 1); yy, xx = np.mgrid[y0:y1, x0:x1]
+            f[y0:y1, x0:x1] += (np.clip(1 - np.hypot(xx - x, yy - y) / R_, 0, 1) ** 1.6 * a * 170)[..., None] * np.array((1, .90, .70), np.float32)
+        q = cv2.resize(np.minimum(f, 255), (W // 4, H // 4), interpolation=cv2.INTER_AREA); q = cv2.GaussianBlur(np.clip(q - 165, 0, None), (0, 0), 11); f += cv2.resize(q, (W, H)) * .42
+
     def pose_of(who, i, n, mood, me, hold):
         if hold in ("phone", "card"): return hold
         opts = POSES.get(mood, POSES["happy"])[0 if me else 1]
@@ -605,7 +640,8 @@ def build(spec, out, E):
         a, b, i, kind, n = next((c for c in cuts if c[0] <= t < c[1]), cuts[-1]); s = shots[i]
         who, mood, kk, u = s.get("who"), s.get("mood", "happy"), t - s["start"], t - a
         if mood not in FACE: mood = "happy"
-        set_ = s.get("set", "room"); gain = SETS.get(set_, ((1, 1, 1), 0))[0]
+        set_ = s.get("set", "room"); gain = SETS.get(set_, ((1, 1, 1), 0))[0]; real = is_real("set_" + set_)
+        if real: gain = REAL_LIGHT.get(set_, gain)
         glide = lambda land, drift: 1 + land * (1 - math.exp(-u / .22)) + drift * u                # quick soft landing, then a slow even push
         push = min(1.13, glide(.022, .026)) if kind != "wide" else min(1.09, glide(.014, .018))
         if mood == "shock" and n == 0 and kind != "photo": push *= 1 + .10 * (1 - ease(u / .22))
@@ -634,6 +670,9 @@ def build(spec, out, E):
                 act = acting(name, i, t, s, me, md, n, toward)
                 px, py = X(x, foot); tags.append((name, px, py + .10 * ppu))
                 comp(f, SHADOW, mat(ppu * z * 1.45 / 900, ppu * z * .34 / 260, 0, 450, 130, px + .10 * ppu, py - 2), None)
+                if real:                                                 # low sun from the window: a long soft shadow to the front right
+                    comp(f, SHADOW, mat(ppu * z * 1.9 / 900, ppu * z * .42 / 260, .30, 450, 130, px + .62 * ppu * z, py + .14 * ppu * z), None)
+                if P.real: act["swing"] = swing_of(name, i, t, u, s, me, md, n, toward)
                 P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, **act)
             if s.get("prop"):
                 pr = layers.memo(("prop", s["prop"]), lambda: np.asarray(E.prop(s["prop"]).convert("RGBa"))); px, py = X(s.get("prop_x", 880), foot + 30); comp(f, pr, mat(z * .8, z * .8, 0, 150, 270, px, py), None)
@@ -649,7 +688,9 @@ def build(spec, out, E):
             f = background(set_, {"medium": 13, "close": 21, "tight": 25}[kind], zz, px, 1090, 540, hy + 40)
             foot = hy + (P.neck + .590) * P.k * ppu * z
             act = acting(who, i, t, s, True, mood, n, 0)
+            if P.real: act["swing"] = swing_of(who, i, t, u, s, True, mood, n, 0)
             P.draw(f, 540 - side * 12, foot, ppu * z, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, **act)
+        if real and kind != "photo": air(f, set_, t)
         f *= voids
         if mood == "sad" and kind != "photo": f *= np.array([.93, .97, 1.05], np.float32)
         f = np.clip(f, 0, 255).astype(np.uint8)

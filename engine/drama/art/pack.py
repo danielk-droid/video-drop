@@ -1,8 +1,8 @@
-"""Pack the Blender PNGs into small WebP files the nightly build loads.  python pack.py RENDER_DIR"""
+"""Pack the Blender PNGs into small WebP files the nightly build loads.  python pack.py RENDER_DIR [OUT_DIR]"""
 import glob, os, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets") if len(sys.argv) < 3 else sys.argv[2]
 
 def pack(p):
     n = os.path.basename(p)[:-4]; dst = os.path.join(OUT, n + ".webp")

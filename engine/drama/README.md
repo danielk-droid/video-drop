@@ -142,3 +142,12 @@ Caption: `<hook line> Ep. N | Part P #drama #animation #story #fyp`
 - Ep. 22 (Part 116, posts 2026-12-20 12:30; Ep.21 vote got 0 real answers, no winner claimed): Egg hatches a BABY CHICK (new character `chick`, eggshell hat, pink bow, voice af_nova). She says TOAST because it is the only word she knows; she wants CORN. Mama, grandma (Hen), "warm lady" (Toaster), "a very good rock" (Brick). She walks out the door to see the world.
 - Ep. 23 (Part 117, posts 2026-12-20 5:30, VOTE): Brick finds her at the sunrise. She has no name; the sun will decide. Vote: A: Peep. B: Crumb.
 - Next (Ep. 24): follow the winning name (real comments only; if none, pick the stronger story and do not claim a vote). Then a new chapter question.
+
+## Photo-real test (off)
+
+An experiment on top of the 3d look: scanned CC0 rooms (polyhaven.com), strand hair, cloth and skin. It is off unless the
+environment variable `REAL` names a folder with its art; anything missing there falls back to `assets/`. Done so far: the office and Zoe.
+
+- Rooms: `PH=folder with the downloaded models  blender -b -P art/bl_real.py -- OUT office`
+- People: `blender -b -P art/bl_real_people.py -- OUT face:curls:0 hairf:curls:0 back:curls:0 acc:headphones:curls:0 body:teen:idle ...` (yaws -26, 0, 26; all poses)
+- Pack: `python art/pack.py OUT REAL_FOLDER`, then `REAL=REAL_FOLDER LOOK=3d python3 build_drama.py story.json out.mp4`

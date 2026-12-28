@@ -8,7 +8,7 @@ Sets: living, kitchen, hallway, bedroom. Extra sfx: paper, tv, vibrate, clink, c
 ## 3D LOOK (built 2026-12-27; NIGHTLY: nothing extra to do, keep writing the same story JSON)
 Same command, same JSON: `python3 build_drama.py storyNN.json out.mp4`. look3d.py turns it into sculpted characters, rendered sets, camera cuts and mixed sound. STATUS: see `LOOK = ...` near the end of build_drama.py ("3d" = on for people stories, "classic" = the flat cartoon). One episode: `"look": "3d"` or `"look": "classic"` in the JSON, or `LOOK=classic python3 build_drama.py ...`. Object episodes (epNN.json) always stay classic.
 - It does by itself: blinking, mouths that follow the voice, expressions and poses from "mood", listeners who look at the speaker, slow push-ins, wide/medium/close cuts on every line (cuts land between words), room tone per set, music ducked under the voice. Do NOT describe cameras or poses in the JSON.
-- Bubble, title banner and Kokoro voices are the same code as before. Never change them.
+- Bubble and title banner (3d and classic looks only; the NEW LOOK has film subtitles) and Kokoro voices are the same code as before. Never change the voices.
 - "set": living, kitchen, hallway (home, night), bedroom (night), school (school hallway), classroom, office (principal), bank, door (front door, night). Use `bank` for bank scenes and `classroom` for lessons; keep one place for a whole scene, because a new set gets its own wide shot.
 - "mood": happy, sad, nervous, angry, shock, smug. Give every person in a "scene" their own mood; it drives their face and pose. "hold": "phone" or "card" puts it in the hand.
 - "scene" people: 2 or 3, about 300 px apart (x 200 / 540 / 880). Lines under about 90 letters leave the most room for faces.
@@ -144,6 +144,7 @@ Caption: `<hook line> Ep. N | Part P #drama #animation #story #fyp`
 - Next (Ep. 24): follow the winning name (real comments only; if none, pick the stronger story and do not claim a vote). Then a new chapter question.
 
 ## NEW LOOK: photo-real rooms, professional characters (Dan's visual standard for ALL video types)
+- SUBTITLES (Dan, 2026-12-28: "captions like it's a real drama"): no speech bubbles, name tags or yellow banner in this look. Plain white film subtitles, one short phrase at a time, always in the same place above the app buttons; the engine splits and times them from "say" (or "show"). Write lines as short spoken sentences with normal punctuation: every . ! ? starts a new subtitle, and a long sentence is split near its middle or at a comma. Viewers no longer see a name on screen, so let people call each other by name when someone new appears. The first shot's "title" is shown as a small clean title.
 
 NIGHTLY: nothing extra to do. Same JSON, same commands. This replaces every older note that says the people are "simple 2D cartoon".
 STATUS: `LOOK = "new"` near the end of build_drama.py (stories) and at the top of engine/build_survive.py (survival videos) = on; `"classic"` = off.

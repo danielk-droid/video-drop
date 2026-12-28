@@ -42,6 +42,7 @@ ON_HEAD, ON_CHEST = ("bow", "star", "hoops", "flower", "headphones", "shades"), 
 # hidden clues: where a small thing can stand in each set (x, y of its foot in video pixels); the engine takes the spot viewers see longest
 SPOTS = {"kitchen": ((478, 1146), (960, 1146), (270, 1146)), "office": ((600, 1162), (345, 1162), (262, 1162)), "living": ((560, 1238), (120, 990), (690, 1238)), "bedroom": ((636, 1232), (890, 990), (960, 990)),
          "hallway": ((165, 1186), (545, 1450)), "school": ((540, 1452), (250, 1452), (830, 1452)), "classroom": ((800, 1136), (1000, 1136), (290, 1266)), "bank": ((540, 1124), (200, 1124), (880, 1124)), "door": ((842, 1190), (235, 1190), (540, 1450))}
+if REAL: SPOTS["school"] = ((150, 1292), (930, 1292), (300, 1292))        # by the lockers: the middle of the floor is where the subtitles are
 CLUES = ("key", "letter", "cap", "bracelet", "lockbox", "phone", "trophy", "money", "photo", "note")
 BEAT = .3                                           # the music plucks every .3 s; cuts and line starts sit on it
 # per set: light colour on the characters, room tone, blur anchor (how far the close-up background may slide, px)
@@ -599,7 +600,7 @@ def place_clues(spec, shots, cuts, E):
             total = 0.0
             for a, b, i, kind, n in cuts:
                 s = shots[i]
-                if s.get("set") != set_ or kind == "photo" or p[1] - 60 < lines_bottom(s): continue
+                if s.get("set") != set_ or kind == "photo" or p[1] - 60 < lines_bottom(s) or REAL and s.get("say") and p[1] > 1330: continue
                 if kind == "wide": total += (b - a) * all(abs(p[0] - q[1]) > 165 for q in s["people"])
                 elif kind == "full": total += (b - a) * (abs(p[0] - 540) > 185)
             return total
@@ -627,9 +628,50 @@ class Film:
         return cv2.cvtColor(s.im, cv2.COLOR_BGR2RGB)
 
 # ---------- editing: which picture, when ----------
+SUB_Y, SUB_W, SMALL = 1440, 800, {"a", "an", "the", "to", "of", "in", "on", "at", "my", "your", "our", "his", "her", "and", "but", "or", "for", "is", "was", "i", "with", "from", "that", "their", "this", "its", "we", "you", "he", "she", "they", "will", "are", "not", "very", "so", "if"}
+OPENS = {"and", "but", "or", "because", "when", "if", "who", "that", "to", "for", "with", "from", "in", "on", "at", "so", "then", "before", "after", "until", "about"}        # a new phrase likes to start with these
+def subtitles(s):
+    """film subtitles for one line (new look): [(from, to, words)] in seconds of the shot. One short phrase at a time, changed in the gaps of the voice."""
+    words = s.get("show", s.get("say") or "").split(); total, acc, at = sum(len(w) + 2 for w in words) or 1, 0, []
+    for w in words: at.append(s["lead"] + acc / total * s["speech"] * .9); acc += len(w) + 2
+    size = lambda a, b: len(" ".join(words[a:b])); bare = lambda w: w.rstrip("\"'\u201d\u2019")
+    ends = [k + 1 for k, w in enumerate(words) if k == len(words) - 1 or bare(w)[-1:] in (".", "!", "?") and bare(w).lower() not in ("mr.", "ms.", "mrs.", "dr.")]
+    def split(a, b):
+        if size(a, b) <= 44 or b - a < 4: return [(a, b)]
+        k = min(range(a + 1, b), key=lambda k: abs(size(a, k) - size(k, b)) - 18 * (words[k - 1][-1] in ",;:") + 16 * (words[k - 1].lower() in SMALL) - 12 * (words[k].lower() in OPENS and words[k + 1:k + 2] not in (["me"], ["I"], ["you"]))); return split(a, k) + split(k, b)
+    out = []
+    for a, b in zip([0] + ends, ends):
+        for a, b in split(a, b):
+            if out and (size(a, b) < 12 or size(*out[-1]) < 12) and size(out[-1][0], b) <= (50 if min(size(a, b), size(*out[-1])) < 8 else 40): out[-1] = (out[-1][0], b)       # a very short sentence shares the screen with its neighbour
+            else: out.append((a, b))
+    def snap(t):
+        a, b = max(0, int((t - .16) * FPS)), min(len(s["env"]), int((t + .16) * FPS) + 1)
+        return t if b - a < 2 else (a + int(np.argmin(s["env"][a:b] + .002 * np.abs(np.arange(a, b) - t * FPS)))) / FPS
+    t = [max(0, s["lead"] - .05)] + [snap(at[a]) for a, b in out[1:]] + [s["end"] - s["start"]]
+    return [(t[k], t[k + 1], [w for w in words[a:b] if any(c.isalnum() for c in w)]) for k, (a, b) in enumerate(out)] if words else []
+
+def lettering(text, size, y, wide=SUB_W, track=0):
+    """white film lettering with a soft shadow, at most two even lines around height y -> (picture ready to lay on top, its first row)"""
+    while True:
+        f = C.font(size); run = lambda x: f.getlength(x) + track * len(x); w = text.split()
+        lines = [text] if run(text) <= wide * .84 or len(w) < 2 else min(([" ".join(w[:k]), " ".join(w[k:])] for k in range(1, len(w))), key=lambda q: max(map(run, q)) + 40 * (q[0].split()[-1].lower() in SMALL))
+        if max(map(run, lines)) <= wide or size < 30: break
+        size -= 2
+    step = size * 1.24; h = int(step * len(lines) + 80); m = Image.new("L", (W, h)); d = ImageDraw.Draw(m)
+    for n, l in enumerate(lines):
+        cy, x = 40 + step * (n + .5), W / 2 - run(l) / 2 + track / 2
+        if not track: d.text((W / 2, cy), l, font=f, fill=255, anchor="mm")
+        else:
+            for c in l: d.text((x, cy), c, font=f, fill=255, anchor="lm"); x += f.getlength(c) + track
+    a = np.asarray(m, np.float32) / 255; dark = np.clip(cv2.GaussianBlur(a, (0, 0), 3) * .75 + cv2.GaussianBlur(a, (0, 0), 11) * .95, 0, .82); al = a + dark * (1 - a)
+    return np.dstack([a * 255, a * 250, a * 242, al * 255]).astype(np.uint8), int(y - h / 2)
+
+def lay(f, picture, k=1.0):
+    q, y = picture; r = f[y:y + len(q)]; r[:] = np.clip(q[..., :3] * k + r * (1 - q[..., 3:] / 255.0 * k), 0, 255).astype(np.uint8)
+
 def lines_bottom(shot):
-    """lowest point of the speech bubble (tail included)"""
-    if not shot.get("say"): return 330
+    """lowest point of the speech bubble (tail included); the new look has subtitles instead, so the picture is free"""
+    if REAL or not shot.get("say"): return 330
     n = len(C.wrap(shot.get("show", shot["say"]), C.font(72), 820)); return 340 + 130 + n * 92 + 80
 
 def quiet(shot, t, reach=.35):
@@ -756,6 +798,8 @@ def painter(spec, shots, dur, cuts, E):
         return pose, dict(reach=reach, other=other, share=share, mouth=m[j] if before == m[j] or not (before or m[j]) else (before, m[j]) if before else (m[j], None))
     plates, layers, cards, films, voids = LRU(8), LRU(6), LRU(6), LRU(2), vignette(); clues = place_clues(spec, shots, cuts, E)
 
+    subs = [subtitles(q) for q in shots] if REAL else []; scrim = 1 - .30 * np.exp(-((np.arange(H) - SUB_Y - 40) / 190.0) ** 2)[:, None, None].astype(np.float32)      # the picture gets a little darker behind the subtitles
+
     def plate(name, blur):
         def make():
             if os.path.exists(find(f"set_{name}")): im = np.asarray(Image.open(find(f"set_{name}")).convert("RGB"))
@@ -844,9 +888,10 @@ def painter(spec, shots, dur, cuts, E):
             e = 1 - math.exp(-11 * u) * math.cos(9 * u)                  # slides up, a hair too far, and settles
             fit = min(.92, (1810 - low) / 1040) if s.get("say") else .98
             cy = low + 30 + 500 * fit if s.get("say") else 1060
+            if REAL and s.get("say"): fit, cy = .90, 820                 # the whole card above the subtitles
             z = fit * (.80 + .20 * e) * (1 + .018 * u) * (1 + (.014 * math.exp(-(u - into[-1]) / .07) if into else 0)); comp(f, c, mat(z, z, math.radians(-5 + 3.2 * e + .5 * u), c.shape[1] / 2, c.shape[0] / 2, 540, cy + 620 * (1 - e)), None)
         elif kind in ("wide", "full"):
-            z = push
+            z = push * ((1.15 if len(s.get("people", [])) < 4 else 1.05) if REAL else 1)          # no bubble to leave room for: closer
             if kind == "wide": people = s["people"]
             else: people = [[who, 540, 1.0, mood, s.get("hold")]]
             foot = FOOT + max(0, min(150, (low - 830) * .75)); tags = []
@@ -875,6 +920,7 @@ def painter(spec, shots, dur, cuts, E):
             tall = .92 if P.style in ("bun", "spiky") or "bow" in P.sig else .76
             ppu = min(ppu, (1640 - low - 16) / (tall + .62)); z = push
             hy = max(1130 if kind != "medium" else 1060, low + 16 + tall * ppu * push)
+            if REAL: ppu, hy = {"medium": (430, 800), "close": (590, 850), "tight": (680, 890)}[kind]
             side = ((-turned(who, s["start"]) if isinstance(P, Rig) else rnd(who, "side").choice((-1, 1))) if n % 2 == 0 else 0) * (0 if kind == "tight" else 1)
             px = {"-1": 300, "0": 540, "1": 780}[str(rnd(who, set_, "bg").choice((-1, 1)) if n % 2 == 0 else 0)]
             zz = {"medium": 1.42, "close": 1.75, "tight": 1.95}[kind] * (1 + (push - 1) * .55)
@@ -886,12 +932,17 @@ def painter(spec, shots, dur, cuts, E):
             P.draw(f, 540 - side * 12, foot, ppu * z * P.near, pose, side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, key=window if P.real else None, **act, **more)
         if real and kind not in ("photo", "clip"): air(f, set_, t)
         f *= voids
+        if REAL: f *= scrim
         if mood == "sad" and kind not in ("photo", "clip"): f *= np.array([.93, .97, 1.05], np.float32)
         f = np.clip(f, 0, 255).astype(np.uint8)
         if real or kind == "clip": f = cv2.LUT(f, GRADE)                 # one colour grade over room, characters and clips
         # captions: the classic bubble and banner, drawn by the same code on top of the camera move
         sk = kk - s["lead"]
-        if s.get("say") and sk >= 0:
+        if REAL:
+            for q0, q1, words in subs[i]:
+                if q0 <= kk < q1: lay(f, layers.memo((i, q0), lambda: lettering(" ".join(words), 60, SUB_Y)), min(1, (kk - q0) / .10 + .35))
+            top = s.get("title"); lay(f, layers.memo(("top", top), lambda: lettering(top, 56, 235) if top else lettering(spec.get("banner") or f"EP. {spec['ep']}", 32, 200, 900, 3)), 1 if top else .85)
+        elif s.get("say") and sk >= 0:
             words = s.get("show", s["say"]).split(); total, acc, shown = sum(len(w) + 2 for w in words), 0, 0
             for w in words:
                 if sk >= acc / total * s["speech"] * .9: shown += 1
@@ -902,13 +953,14 @@ def painter(spec, shots, dur, cuts, E):
             q = layers.memo((i, shown, pop, live, tail), bub).astype(np.uint16); r = f[:low + 20]
             f[:low + 20] = q[..., :3] + r.astype(np.uint16) * (255 - q[..., 3:]) // 255
         im = Image.fromarray(f)
-        if kind == "wide":
+        if kind == "wide" and not REAL:
             d = ImageDraw.Draw(im)
             for name, px, py in tags: C.tag(d, E.CAST[name][2], max(130, min(950, px)), py, E.CAST[name][3])
-        top = im.crop((0, 0, W, 330))
-        C.banner(ImageDraw.Draw(top), s.get("title") or spec.get("banner") or f"EP. {spec['ep']}", 160 if spec.get("banner") else 190,
-                 s.get("title_size", 60) if s.get("title") else (48 if spec.get("banner") else 60), fill=(255, 222, 70))
-        im.paste(top, (0, 0))
+        if not REAL:
+            top = im.crop((0, 0, W, 330))
+            C.banner(ImageDraw.Draw(top), s.get("title") or spec.get("banner") or f"EP. {spec['ep']}", 160 if spec.get("banner") else 190,
+                     s.get("title_size", 60) if s.get("title") else (48 if spec.get("banner") else 60), fill=(255, 222, 70))
+            im.paste(top, (0, 0))
         bases = sorted({q.base.title() for q in map(person, people_of(shots) & set(E.CAST)) if isinstance(q, Rig)}) if t > dur - .5 else ()
         if bases:                                                        # the rigs are CC-BY: this line must stay
             m = Image.new("L", (W, 40)); ImageDraw.Draw(m).text((540, 18), f"Characters adapted from {', '.join(bases)}, CC BY Blender Foundation, studio.blender.org", font=C.font(17), fill=80, anchor="mm"); im.paste((255, 255, 255), (0, H - 40), m)      # faint: a mask, because text drawn in RGBA mode comes out solid

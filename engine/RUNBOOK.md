@@ -6,7 +6,7 @@ Each run: read results, learn, build ONE new video, post to TikTok + Instagram +
 - Every video, stories and "Which one survives?", uses the photo-real 3D look. It is switched on inside the scripts: same commands, same JSON, no extra step, no Blender, no extra usage. Older lines here and elsewhere that say "2D", "simple cartoon" or "render in 2D only" describe the old look.
 - Do not add new objects or traps to build_survive.py during a nightly run: they have no pictures, and the whole video would drop back to the old look. Vary line-ups, order, hooks, traps, pace and backgrounds from what exists. If a review calls for a new object, note it in the log for the user.
 - A line starting with `note: classic look` in the output means something had no picture. Fix it once if it is a simple slip (a misspelled name or room), otherwise publish as it is and log the line.
-- Stories: characters, rooms, new characters and rules are in engine/drama/README.md, section NEW LOOK.
+- Stories: characters, rooms, new characters and rules are in engine/drama/README.md, section NEW LOOK. Dialogue is shown as film subtitles, never as speech bubbles; the engine does it by itself.
 - Stories must make sense to the eye: one conversation stays in ONE `set` (change rooms only when the story moves, and say or show it), keep each person on the same side in every `people` line of a scene, and do not write lines about actions the picture cannot show (the engine shows talking, moods, gestures, tears, `"hold": "phone"` or `"card"`, photos and the clips).
 - To go back to the old look: `LOOK = "classic"` in engine/drama/build_drama.py and engine/build_survive.py. Only if the user asks, or if a render fails twice because of the new look (then log it).
 

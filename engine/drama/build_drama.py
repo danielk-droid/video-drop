@@ -597,7 +597,7 @@ def build(spec, out):
     sheet.save(out + ".preview.png")
     print(f"{out}: {dur:.1f}s, preview {out}.preview.png")
 
-LOOK = "classic"      # look for people stories without a "look" of their own: "classic" (flat cartoon), "3d" (look3d.py) or "new" (look3d.py with the characters and rooms in assets/real)
+LOOK = "new"      # look for people stories without a "look" of their own: "classic" (flat cartoon), "3d" (look3d.py) or "new" (look3d.py with the characters and rooms in assets/real)
 
 def main(spec, out):
     who = {w for s in spec["shots"] for w in [s.get("who"), s.get("with")] + [p[0] for p in s.get("people", []) if isinstance(p, list)] if w}

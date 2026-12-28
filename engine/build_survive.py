@@ -28,7 +28,7 @@ BGS = [((52, 44, 40), (26, 22, 20)), ((38, 46, 58), (16, 20, 28)), ((60, 40, 46)
 
 
 # ------------------------------------------------------------ photo look: pictures rendered once by drama/art/bl_survive.py
-LOOK = 'classic'               # 'classic' (drawn here) or 'new' (pictures in survive_art); SURVIVE_LOOK=... overrides for a test
+LOOK = 'new'               # 'classic' (drawn here) or 'new' (pictures in survive_art); SURVIVE_LOOK=... overrides for a test
 ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'survive_art')
 photo = False                  # set in main: the new look, and every picture this video needs is there
 

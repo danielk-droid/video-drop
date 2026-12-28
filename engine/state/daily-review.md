@@ -1,5 +1,16 @@
 # Daily reviews (newest first)
 
+## 2026-12-27 (read ~9:30 PM ET). Posted: P136 7:30 AM, Ep.13 P137 12:30 PM, Ep.14 P138 5:30 PM. Light review: TikTok Studio list + 7-day overview, YouTube Studio Shorts list. Dashboard link is dead ("No Lovable..."), so numbers come from the Studios. IG not read, no retention fetch, no real viewer comments seen.
+TikTok (views | likes): P136 482 | 2 || Ep13 125 | 3 || Ep14 218 | 14 (hours old) || Ep11 716 | 57, Ep12 12 | 0.
+YouTube (views): P136 1,131 | Ep13 513 | Ep14 19 (hours old) || Ep12 638 (up from 50 at 4h), Ep11 168. Rechecks: P133 1,330, P130 1,005, P127 1,429, Ep1 1,005, Ep3 499, Ep9 35, Ep10 31.
+Measured: the New Girl storyline is the first that lifts YouTube story views above 400 since Ep.3 (Ep12 638, Ep13 513 vs 31-141 for Ep.5-10). TikTok stays 12-716, very uneven.
+STORY VERDICT (week 12/21-12/27): FOLLOWERS per 1K views, stories vs regular = UNCLEAR, leaning FAIL. TikTok gives no per-video follower numbers; the account gained net +1 follower (total 41) on 6.8K views in 7 days = 0.15 per 1K, below the 1 per 1K bar, and that covers stories and regulars together. Measured YouTube 7-day views: stories (14 eps) 3,749 vs regulars (7) 9,147; mean per video 268 vs 1,307. Later episodes vs Ep.1: YouTube Ep.1 1,005 vs Ep.14 19 (Ep.12-13 638/513); TikTok Ep.1 ~250 vs Ep.11 716. Instagram n/a. Subscriber and Instagram follower splits n/a (not readable per video).
+WEEKLY FOLLOWERS: TikTok +1 follower (net, 7 days), 6.8K views, story/regular split n/a. Instagram n/a. YouTube subscribers n/a (per-video not shown), YouTube Shorts views last 7 days stories 3,749 / regular 9,147 (list totals). Nothing estimated.
+Guess (not measured): story hooks that open on an accusation/underdog scene carry YouTube; plot-continuation openers did not.
+ONE CHANGE each: regular P139 = press, survivor FIRST (jelly), glass/brick (last: survivor 3rd). Pass: TikTok >= 250, YT >= 1,000.
+Ep.15 (Part 140): Greg and Mr. Lee's reaction, change: end on a warm-then-twist cliffhanger; Ep.16 (Part 141): consequence for Brianna + kindness to Lily/Zoe, change: first line is a question. Pass: TikTok >= 150 views, YT >= 300, any real comment.
+Story: no viewer comments; direction follows stats (underdog wins keep YT views). Arc ends about Ep.18.
+
 ## 2026-12-26 (read ~9:20 PM ET). Posted: P133 7:30 AM, Ep.11 P134 12:30 PM, Ep.12 P135 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, no real viewer comments seen. (No story verdict tonight: it is the 12/27 run.)
 TikTok (views | likes): P133 457 | 1 || Ep11 704 | 56 (80 likes/1K, best story episode ever) || Ep12 12 | 0 (4h, not final). Earlier: Ep10 87, Ep9 87, Ep8 115, P130 1.
 YouTube (views): P133 1,273 | Ep11 80 | Ep12 50 (4h). Rechecks: P130 1,005, P127 1,427, Ep10 28, Ep9 34, Ep8 88, Ep7 141.

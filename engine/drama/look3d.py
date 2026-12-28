@@ -357,16 +357,23 @@ class Rig:
     HEAD, BODY, EYES, MOUTH, PIVOT = (-.36, .36, .86, 1.40), (-.62, .62, -.03, 1.17), (-.16, .16, 1.075, 1.245), (-.15, .15, .915, 1.095), .955
     real, near, style, sig, k = True, 1.3, "curls", (), 1.0        # near: how much bigger in close shots (the head is smaller than on the sculpted people)
     def __init__(s, name):
-        s.name, s.neck, s.pics, s.faces = name, 1.105 / s.U - .59, LRU(60), LRU(24)
+        s.name, s.neck, s.pics, s.faces, s.bodies = name, 1.105 / s.U - .59, LRU(40), LRU(24), LRU(24)
+        s.reach = {p: [q for q in range(40, 120) if is_real(f"rig_{name}_body_{p}_{q:03d}")] for p in ARMS}
     def pic(s, part):
         def make():
             q = load(f"rig_{s.name}_{part}"); return (np.concatenate([q[..., :3] * q[..., 3:], q[..., 3:]], -1) * 255 + .5).astype(np.uint8)
         return s.pics.memo(part, make)
+    def body(s, pose, reach):
+        """(picture without its empty margins, x and y of its corner, pixels per metre)"""
+        q = min(s.reach.get(pose, ()), key=lambda v: abs(v / 100 - reach), default=None)
+        def make():
+            im = s.pic(f"body_{pose}" + (f"_{q:03d}" if q else "")); x, y, w, h = cv2.boundingRect(im[..., 3]); return im[y:y + h, x:x + w].copy(), x, y, im.shape[1] / (s.BODY[1] - s.BODY[0])
+        return s.bodies.memo((pose, q), make)
     @staticmethod
     def shapes(lid, look, op, wide):
         """which mouth and which eyes (None = as in the head picture)"""
         m = None if op < .07 else ("o1" if op < .4 else "o2") if wide < -.3 else ("e1" if op < .35 else "e2") if wide > .3 and op < .6 else "a1" if op < .3 else "a2" if op < .62 else "a3"
-        e = "shut" if lid > .72 else "half" if lid > .25 else None if abs(look) < .2 else ("l" if look < 0 else "r") + ("1" if abs(look) < .6 else "2")
+        e = "shut" if lid > .72 else "half" if lid > .45 else None if abs(look) < .2 else ("l" if look < 0 else "r") + ("1" if abs(look) < .6 else "2")
         return m, e
     def face(s, mood, yaw, mouth, eyes):
         def make():
@@ -379,14 +386,15 @@ class Rig:
                 r = im[y:y + h, x:x + w]; r[:] = (p * m + r * (1 - m) + .5).astype(np.uint8)
             return im
         return s.faces.memo((mood, yaw, mouth, eyes), make)
-    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0, key=None):
+    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0, key=None, reach=1.0):
         # never mirrored: the light in the pictures comes from the left, like the window
         k, g = ppu / s.U / s.RES, np.array(gain, np.float32); up = s.PIVOT * ppu / s.U * (1 + squash)
         side = lambda im, swing: hang(im, (s.HEAD[3] - 1.06) * s.RES, s.RES, swing) if abs(swing) > 1e-4 else im
         hd = side(s.face(mood, yaw, *s.shapes(lid, look, op, wide)), swing)
         comp(frame, hd, mat(k, k, tilt, -s.HEAD[0] * s.RES, (s.HEAD[3] - s.PIVOT) * s.RES, cx + bob * ppu, foot - up + max(-.02, min(.02, -nod * .5)) * ppu), g)
-        b = s.pic("body_" + pose); m = mat(k, k * (1 + squash), 0, -s.BODY[0] * s.RES, s.BODY[3] * s.RES, cx, foot); lean = bob * ppu / (s.PIVOT * s.RES)     # feet stay, shoulders move with the head
-        m[0, 1] -= lean; m[0, 2] += lean * s.BODY[3] * s.RES; comp(frame, b, m, g)
+        b, bx, by, res = s.body(pose, reach); k2 = ppu / s.U / res; sole = s.BODY[3] * res - by
+        m = mat(k2, k2 * (1 + squash), 0, -s.BODY[0] * res - bx, sole, cx, foot); lean = bob * ppu / (s.PIVOT * res)     # feet stay, shoulders move with the head
+        m[0, 1] -= lean; m[0, 2] += lean * sole; comp(frame, b, m, g)
         if tear:
             f = (tear % 1); q = np.zeros((60, 44, 4), np.uint8); cv2.ellipse(q, (22, 34), (11, 17), 0, 0, 360, (190, 222, 240, 235), -1, cv2.LINE_AA)
             for d, o in ((-.055, 0), (.055, .45)): comp(frame, q, mat(k, k, 0, 22, 30, cx + bob * ppu + (d - yaw / 26 * .035) * ppu / s.U, foot - up - (.13 - .11 * ((f + o) % 1)) * ppu / s.U), g)
@@ -396,6 +404,13 @@ def hang(im, y0, res, swing):
     h, w = im.shape[:2]; d = np.clip((np.arange(h, dtype=np.float32) - y0) / res, 0, None); x = np.abs(np.arange(w, dtype=np.float32) - w / 2) / res
     dx = (swing * res * 1.6 * d)[:, None] * np.clip((x - .055) / .05, 0, 1)[None]
     y = np.repeat(np.arange(h, dtype=np.float32)[:, None], w, 1); return cv2.remap(im, np.arange(w, dtype=np.float32)[None] - dx, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+
+ARMS = ("gesture", "open", "clasp", "shock")
+def reach_of(P, t, u, s, me):
+    """arms swing in just after a cut, overshoot a little, then beat along with the voice"""
+    if not isinstance(P, Rig): return {}
+    j = max(0, int((t - .06 - s["start"]) * FPS)); talk = float(s["slow"][min(len(s["slow"]) - 1, j)]) if me else 0
+    return dict(reach=1 - .5 * math.exp(-u / .11) * math.cos(9 * u) - .05 + .02 * math.sin(t * 2.3) + .11 * min(1, talk * 5))
 
 def human(name, E):
     return Rig(name) if is_real(f"rig_{name}_body_idle") else Person(name, E.CAST[name])
@@ -742,7 +757,7 @@ def painter(spec, shots, dur, cuts, E):
                 if real:                                                 # low sun from the window: a long soft shadow to the front right
                     comp(f, SHADOW, mat(ppu * z * 1.9 / 900, ppu * z * .42 / 260, .30, 450, 130, px + .62 * ppu * z, py + .14 * ppu * z), None)
                 if P.real: act["swing"] = swing_of(name, i, t, u, s, me, md, n, toward)
-                P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, key=window if P.real else None, **act)
+                P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, key=window if P.real else None, **act, **reach_of(P, t, u, s, me))
             if s.get("prop"):
                 pr = layers.memo(("prop", s["prop"]), lambda: np.asarray(E.prop(s["prop"]).convert("RGBa"))); px, py = X(s.get("prop_x", 880), foot + 30); comp(f, pr, mat(z * .8, z * .8, 0, 150, 270, px, py), None)
             tail = max(200, min(880, sp))
@@ -758,7 +773,7 @@ def painter(spec, shots, dur, cuts, E):
             foot = hy + (P.neck + .590) * P.k * ppu * z * P.near
             act = acting(who, i, t, s, True, mood, n, 0)
             if P.real: act["swing"] = swing_of(who, i, t, u, s, True, mood, n, 0)
-            P.draw(f, 540 - side * 12, foot, ppu * z * P.near, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, key=window if P.real else None, **act)
+            P.draw(f, 540 - side * 12, foot, ppu * z * P.near, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, key=window if P.real else None, **act, **reach_of(P, t, u, s, True))
         if real and kind not in ("photo", "clip"): air(f, set_, t)
         f *= voids
         if mood == "sad" and kind not in ("photo", "clip"): f *= np.array([.93, .97, 1.05], np.float32)

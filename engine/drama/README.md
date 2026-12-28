@@ -165,3 +165,4 @@ bodies per pose, heads per mood and turn, eye and mouth pieces. `look3d.py` uses
 - Quick look: `SCALE=.45 SPP=24`, jobs `try:MOOD:YAW:MOUTH:EYES` (`-` = at rest) and `full:POSE`. Pack: `python art/pack_rig.py OUT REAL_FOLDER`
 - So far only what the 10-second test needs: idle, open and shock bodies; happy 0/-26, nervous -26, shock 0. A story that asks for anything else will stop with a missing-file error.
 - The credit line on the last half second is required by the licence. Do not remove it.
+- Arm movement: `swing:open` renders the arm raise as a series (`rig_zoe_body_open_050` ... `_108`); the engine swings the arms in after each cut and beats with the voice. A pose without a series just stays still.

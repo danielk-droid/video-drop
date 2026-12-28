@@ -74,8 +74,10 @@ ARMS = {"idle": ((.34, .02, -1), (.12, -.22, -1), (.05, -.25, -1), 0, "hand_rela
         "open": ((.55, .05, -1), (.72, -.70, .30), (.80, -.45, .62), float(os.environ.get("ROLL", -100)), "hands_relax2"),
         "clasp": ((.40, .02, -1), (-.62, -.80, .28), (-.8, -.35, .35), 0, "hand_relax"),
         "shock": ((.50, -.05, -1), (.22, -.55, 1), (.12, -.15, 1), 0, "hand_spread")}
-def pose(name):
+REACH = (50, 60, 70, 78, 85, *range(90, 109, 2))                  # how far the arms are raised, in percent: coarse for the quick swing, fine for the slow beat
+def pose(name, reach=1.0):
     U_, F_, H_, roll, hand = ARMS[name]
+    if reach != 1: U_, F_, H_ = (tuple(Vector(i).normalized().lerp(Vector(v).normalized(), reach)) for i, v in zip(ARMS["idle"][:3], ARMS[name][:3]))
     for s, q, side in ((1, "L", "left"), (-1, "R", "right")):
         PB[f"PRP-UpperArm.{q}"][f"ik_{side}_arm"] = 0.0
     act(hand); a = D.actions[hand]
@@ -154,9 +156,9 @@ def studio():
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.cycles.seed = 1
     p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices(); [setattr(d, "use", d.type == "OPTIX") for d in p.devices]; sc.cycles.device = "GPU"
     r.use_compositing = r.use_sequencer = False; i = r.image_settings; i.media_type = "IMAGE"; i.file_format, i.color_mode = "PNG", "RGBA"
-def shot(name, box):
+def shot(name, box, res=RES, hair=3):
     x0, x1, z0, z1 = box; cam = sc.camera; cam.location = ((x0 + x1) / 2, -4, (z0 + z1) / 2); cam.data.ortho_scale = max(x1 - x0, z1 - z0)
-    sc.render.resolution_x, sc.render.resolution_y = (round((b - a) * RES * SCALE) for a, b in ((x0, x1), (z0, z1))); quality(3); t = time.time()
+    sc.render.resolution_x, sc.render.resolution_y = (round((b - a) * res * SCALE) for a, b in ((x0, x1), (z0, z1))); quality(hair); t = time.time()
     sc.render.filepath = os.path.join(OUT, f"rig_zoe_{name}.png"); bpy.ops.render.render(write_still=True); quality(0); print("DONE", name, round(time.time() - t, 1), "s", flush=True)
 HELPERS = {o.name for o in D.objects if not o.visible_camera}             # guides of the hair, never seen
 def is_head(o): return o in HEADS or any(k in o.name for k in ("ellie_head", "ellie_hair", "ellie_eye", "ellie_teeth", "ellie_tongue"))
@@ -190,4 +192,7 @@ for job in JOBS:
         if kind == "head": look_of(mood, yaw); pose("idle"); shot(f"head_{n}", HEAD)
         for q in SAY: look_of(mood, yaw, say=q); pose("idle"); shot(f"mouth_{n}_{q}", MOUTH)
         for q in SEE if kind == "head" else (): look_of(mood, yaw, see=q); pose("idle"); shot(f"eyes_{n}_{q}", EYES)
+    if kind == "swing":                                           # smaller, and without strands: only their shadow would show; swing:POSE[:percent,percent]
+        show("body")
+        for q in (int(v) for v in a[1].split(",")) if a[1:] else REACH: rest(); pose(a[0], q / 100); shot(f"body_{a[0]}_{q:03d}", BODY, 1600, 0)
     if kind == "full": pose(a[0]); show("all"); shot("full_" + a[0], (-.62, .62, -.03, 1.40))

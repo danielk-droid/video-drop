@@ -37,7 +37,7 @@ LOOK = {
     "lee":     dict(build="man", eyes=(122, 74, 40), pants=(62, 66, 84), extra="mustache", age=2, sig="bowtie", accent=(206, 44, 52)),
     "lily":    dict(build="coat", eyes=(84, 54, 36), skin=(204, 146, 104), hair=(44, 30, 28), shirt=(255, 204, 32), pants=(80, 104, 150)),
 }
-CREDIT = "Characters adapted from Ellie, CC BY Blender Foundation, studio.blender.org"
+RIGS = json.load(open(os.path.join(A, "rigs.json")))    # sizes of the characters rendered by art/bl_rig.py, and which base each one is built on
 ON_HEAD, ON_CHEST = ("bow", "star", "hoops", "flower", "headphones", "shades"), ("pins", "bowtie")
 # hidden clues: where a small thing can stand in each set (x, y of its foot in video pixels); the engine takes the spot viewers see longest
 SPOTS = {"kitchen": ((478, 1146), (960, 1146), (270, 1146)), "office": ((600, 1162), (345, 1162), (262, 1162)), "living": ((560, 1238), (120, 990), (690, 1238)), "bedroom": ((636, 1232), (890, 990), (960, 990)),
@@ -48,7 +48,8 @@ BEAT = .3                                           # the music plucks every .3 
 SETS = {"living": ((1.04, 1.0, .95), "home"), "kitchen": ((1.02, 1.01, .98), "home"), "hallway": ((.94, .88, .95), "night"),
         "bedroom": ((.92, .86, .95), "night"), "school": ((1.02, 1.02, 1.0), "school"), "classroom": ((1.02, 1.01, .97), "school"),
         "office": ((1.0, .97, .92), "office"), "bank": ((1.03, 1.02, 1.0), "bank"), "door": ((.88, .82, .92), "night")}
-REAL_LIGHT = {"office": (.98, .945, .90)}            # light on the characters in the photo-real sets
+SUNNY = ("office", "kitchen", "living", "classroom")   # photo-real sets with low sun from a window on the left
+REAL_LIGHT = {"office": (.98, .945, .90), "kitchen": (.98, .95, .91), "living": (.97, .93, .87), "classroom": (.98, .95, .91), "school": (.95, .94, .92), "bank": (.97, .955, .93), "hallway": (.80, .74, .74), "bedroom": (.74, .72, .84), "door": (.84, .77, .74)}            # light on the characters in the photo-real sets
 REAL_KEY = {"office": ("L", .52, (1.16, .98, .78))}   # window side, how much of the soft front light stays, colour of the window light (needs the .L/.R pictures)
 POSES = {   # mood: (poses while speaking, poses while listening)
     "happy": (("gesture", "open", "idle"), ("idle", "clasp")), "sad": (("clasp", "idle", "gesture"), ("clasp", "idle")),
@@ -352,19 +353,20 @@ class Person:
 
 class Rig:
     """a character rendered in Blender in finished parts (art/bl_rig.py): body per pose, head per mood and turn, eye and mouth pieces.
-    Same outside as Person. The numbers below are the picture boxes in metres (x0, x1, z0, z1) and must match bl_rig.py"""
-    RES, U = 2000, .42                                            # picture pixels per metre; metres per engine unit
-    HEAD, BODY, EYES, MOUTH, PIVOT = (-.36, .36, .86, 1.40), (-.62, .62, -.03, 1.17), (-.16, .16, 1.075, 1.245), (-.15, .15, .915, 1.095), .955
-    real, near, style, sig, k = True, 1.3, "curls", (), 1.0        # near: how much bigger in close shots (the head is smaller than on the sculpted people)
+    Same outside as Person. Sizes come from assets/rigs.json (metres)"""
+    real, style, sig, k = True, "curls", (), 1.0
     def __init__(s, name):
-        s.name, s.neck, s.pics, s.faces, s.bodies = name, 1.105 / s.U - .59, LRU(40), LRU(24), LRU(24)
+        q = RIGS[RIGS["who"][name]]; s.HEAD, s.BODY, s.EYES, s.MOUTH, s.PIVOT, s.MID, s.U, s.near = (q[k] for k in ("HEAD", "BODY", "EYES", "MOUTH", "pivot", "mid", "unit", "near"))      # near: how much bigger in close shots
+        s.name, s.base, s.neck, s.pics, s.faces, s.bodies = name, RIGS["who"][name].split("_")[0], s.MID / s.U - .59, LRU(40), LRU(24), LRU(24)
         s.reach = {p: [q for q in range(40, 120) if is_real(f"rig_{name}_body_{p}_{q:03d}")] for p in ARMS}
+        s.RES = Image.open(find(f"rig_{name}_head_happy_0")).width / (s.HEAD[1] - s.HEAD[0])                      # picture pixels per metre
     def pic(s, part):
         def make():
             q = load(f"rig_{s.name}_{part}"); return (np.concatenate([q[..., :3] * q[..., 3:], q[..., 3:]], -1) * 255 + .5).astype(np.uint8)
         return s.pics.memo(part, make)
     def body(s, pose, reach):
         """(picture without its empty margins, x and y of its corner, pixels per metre)"""
+        if not s.reach.get(pose) and not is_real(f"rig_{s.name}_body_{pose}"): pose = "idle"
         q = min(s.reach.get(pose, ()), key=lambda v: abs(v / 100 - reach), default=None)
         def make():
             im = s.pic(f"body_{pose}" + (f"_{q:03d}" if q else "")); x, y, w, h = cv2.boundingRect(im[..., 3]); return im[y:y + h, x:x + w].copy(), x, y, im.shape[1] / (s.BODY[1] - s.BODY[0])
@@ -378,9 +380,9 @@ class Rig:
     def face(s, mood, yaw, mouth, eyes):
         def make():
             n = f"{mood}_{yaw}"; im = s.pic("head_" + n).copy()
-            low = np.nonzero(im[:, im.shape[1] // 2, 3] > 250)[0].max() - 3; im[low:low + 50] = im[low]                 # longer neck: no gap in the collar when the head lifts
+            low = np.nonzero(im[:, round(-s.HEAD[0] * s.RES), 3] > 250)[0].max() - 3; im[low:low + 50] = im[low]                 # longer neck: no gap in the collar when the head lifts
             for kind, q, box in (("mouth", mouth, s.MOUTH), ("eyes", eyes, s.EYES)):
-                if not q: continue
+                if not q or not is_real(f"rig_{s.name}_{kind}_{n}_{q}"): continue
                 p = s.pic(f"{kind}_{n}_{q}"); h, w = p.shape[:2]; x, y = round((box[0] - s.HEAD[0]) * s.RES), round((s.HEAD[3] - box[3]) * s.RES)
                 e = lambda n_: np.clip(np.minimum(np.arange(n_), np.arange(n_)[::-1]) / 26, 0, 1).astype(np.float32); m = (e(h)[:, None] * e(w)[None])[..., None]       # soft edge, so no seam shows
                 r = im[y:y + h, x:x + w]; r[:] = (p * m + r * (1 - m) + .5).astype(np.uint8)
@@ -389,7 +391,7 @@ class Rig:
     def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0, key=None, reach=1.0):
         # never mirrored: the light in the pictures comes from the left, like the window
         k, g = ppu / s.U / s.RES, np.array(gain, np.float32); up = s.PIVOT * ppu / s.U * (1 + squash)
-        side = lambda im, swing: hang(im, (s.HEAD[3] - 1.06) * s.RES, s.RES, swing) if abs(swing) > 1e-4 else im
+        side = lambda im, swing: hang(im, (s.HEAD[3] - 1.06) * s.RES, s.RES, swing, -s.HEAD[0] * s.RES) if s.base == "ellie" and abs(swing) > 1e-4 else im
         hd = side(s.face(mood, yaw, *s.shapes(lid, look, op, wide)), swing)
         comp(frame, hd, mat(k, k, tilt, -s.HEAD[0] * s.RES, (s.HEAD[3] - s.PIVOT) * s.RES, cx + bob * ppu, foot - up + max(-.02, min(.02, -nod * .5)) * ppu), g)
         b, bx, by, res = s.body(pose, reach); k2 = ppu / s.U / res; sole = s.BODY[3] * res - by
@@ -397,11 +399,11 @@ class Rig:
         m[0, 1] -= lean; m[0, 2] += lean * sole; comp(frame, b, m, g)
         if tear:
             f = (tear % 1); q = np.zeros((60, 44, 4), np.uint8); cv2.ellipse(q, (22, 34), (11, 17), 0, 0, 360, (190, 222, 240, 235), -1, cv2.LINE_AA)
-            for d, o in ((-.055, 0), (.055, .45)): comp(frame, q, mat(k, k, 0, 22, 30, cx + bob * ppu + (d - yaw / 26 * .035) * ppu / s.U, foot - up - (.13 - .11 * ((f + o) % 1)) * ppu / s.U), g)
+            for d, o in ((-.055 * s.U / .42 * .8, 0), (.055 * s.U / .42 * .8, .45)) if s.base != "ellie" else ((-.055, 0), (.055, .45)): comp(frame, q, mat(k, k, 0, 22, 30, cx + bob * ppu + (d - yaw / 26 * .035) * ppu / s.U, foot - up - (s.MID - s.PIVOT - .02 - .11 * ((f + o) % 1)) * ppu / s.U), g)
 
-def hang(im, y0, res, swing):
+def hang(im, y0, res, swing, mid):
     """the loose hair beside and below the face (from row y0 down) trails behind the head; face, neck and headphones stay"""
-    h, w = im.shape[:2]; d = np.clip((np.arange(h, dtype=np.float32) - y0) / res, 0, None); x = np.abs(np.arange(w, dtype=np.float32) - w / 2) / res
+    h, w = im.shape[:2]; d = np.clip((np.arange(h, dtype=np.float32) - y0) / res, 0, None); x = np.abs(np.arange(w, dtype=np.float32) - mid) / res
     dx = (swing * res * 1.6 * d)[:, None] * np.clip((x - .055) / .05, 0, 1)[None]
     y = np.repeat(np.arange(h, dtype=np.float32)[:, None], w, 1); return cv2.remap(im, np.arange(w, dtype=np.float32)[None] - dx, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
 
@@ -412,8 +414,25 @@ def reach_of(P, t, u, s, me):
     j = max(0, int((t - .06 - s["start"]) * FPS)); talk = float(s["slow"][min(len(s["slow"]) - 1, j)]) if me else 0
     return dict(reach=1 - .5 * math.exp(-u / .11) * math.cos(9 * u) - .05 + .02 * math.sin(t * 2.3) + .11 * min(1, talk * 5))
 
-def human(name, E):
-    return Rig(name) if is_real(f"rig_{name}_body_idle") else Person(name, E.CAST[name])
+def finished(name):
+    """does this character have every picture it cannot do without?"""
+    return name in RIGS["who"] and is_real(f"rig_{name}_body_idle") and all(is_real(f"rig_{name}_head_{m}_{y}") for m in POSES for y in (-26, 0, 26))
+def stand_ins(names, E):
+    """who plays whom: a character without pictures of their own is played by someone who is not in the episode. CAST can name one: {"rig": "mom"}"""
+    out = {n: n for n in names if finished(n)}; free = [n for n in RIGS["who"] if finished(n) and n not in out]
+    for n in sorted(set(names) - set(out)):
+        x, voice = E.CAST[n][1], E.CAST[n][4]; kid = x.get("kid", x.get("style") in ("pigtails", "ponytail")); base = "ellie" if kid else "snow" if voice[1] == "m" else "rain"
+        fit = [q for q in free if q == x.get("rig")] or [q for q in free if RIGS["who"][q].startswith(base)]
+        if fit: out[n] = min(fit, key=lambda q: rnd(n, q).random()); free.remove(out[n])
+    return out
+def people_of(shots): return {q for s in shots for q in [s.get("who"), *(p[0] for p in s.get("people", []) if isinstance(p, list))] if q}
+def missing(spec, E):
+    """what keeps an episode from the new look (nothing = ready); one look per episode, never a mix"""
+    names = people_of(spec["shots"]); sets = {s.get("set", "room") for s in spec["shots"]}
+    return sorted(names - set(stand_ins(names, E))) + sorted("set " + q for q in sets if not is_real("set_" + q))
+
+def human(name, E, cast=None):
+    n = (cast or {}).get(name, name); return Rig(n) if finished(n) else Person(name, E.CAST[name])
 
 def sway(layer, y0, swing):
     """loose hair swings: rows further below the crown slide further sideways"""
@@ -648,8 +667,8 @@ def on_beat(shots):
 
 def painter(spec, shots, dur, cuts, E):
     """returns frame(t), the finished picture at time t: a pure function of t, so pictures can be made in any order"""
-    folk = {}
-    person = lambda w: folk[w] if w in folk else folk.setdefault(w, human(w, E))
+    folk, cast = {}, stand_ins(people_of(shots), E) if REAL else {}
+    person = lambda w: folk[w] if w in folk else folk.setdefault(w, human(w, E, cast))
     plates, layers, cards, films, voids = LRU(8), LRU(6), LRU(6), LRU(2), vignette(); clues = place_clues(spec, shots, cuts, E)
 
     def plate(name, blur):
@@ -703,8 +722,8 @@ def painter(spec, shots, dur, cuts, E):
     def air(f, name, t):
         """sunlit dust in front of a real set and a soft glow round bright things"""
         ray = plates.memo(("ray", name), lambda: cv2.GaussianBlur(cv2.fillPoly(np.zeros((H // 4, W // 4), np.float32), [np.array(((0, 165), (72, 205), (270, 420), (270, 480), (120, 480), (0, 330)), np.int32)], 1.0), (0, 0), 22))
-        f += plates.memo(("shaft", name), lambda: cv2.resize(ray, (W, H))[..., None] * np.array((13, 10, 6), np.float32))              # the shaft itself is in the set picture; this bit falls in front of the character
-        for k in range(46):
+        if name in SUNNY: f += plates.memo(("shaft", name), lambda: cv2.resize(ray, (W, H))[..., None] * np.array((13, 10, 6), np.float32))              # the shaft itself is in the set picture; this bit falls in front of the character
+        for k in range(46 if name in SUNNY else 0):
             r = rnd("mote", k); d = r.uniform(.5, 1.5); x = (r.uniform(0, W) + t * r.uniform(-16, 22) * d + 14 * math.sin(t * r.uniform(.4, 1.1) + k)) % W; y = (r.uniform(330, H) - t * r.uniform(-6, 16) * d + 10 * math.sin(t * .8 + k * 2)) % H
             lit = ray[min(H // 4 - 1, int(y / 4)), min(W // 4 - 1, int(x / 4))] * .8 + .10; a = lit * (.55 + .45 * math.sin(t * r.uniform(1, 2.4) + k)); R_ = int(3 + 5 * d); xi, yi = int(x), int(y)
             y0, y1, x0, x1 = max(0, yi - R_), min(H, yi + R_ + 1), max(0, xi - R_), min(W, xi + R_ + 1); yy, xx = np.mgrid[y0:y1, x0:x1]
@@ -799,8 +818,9 @@ def painter(spec, shots, dur, cuts, E):
         C.banner(ImageDraw.Draw(top), s.get("title") or spec.get("banner") or f"EP. {spec['ep']}", 160 if spec.get("banner") else 190,
                  s.get("title_size", 60) if s.get("title") else (48 if spec.get("banner") else 60), fill=(255, 222, 70))
         im.paste(top, (0, 0))
-        if t > dur - .5 and any(isinstance(q, Rig) for q in map(person, {q for s in shots for q in [s.get("who"), *(p[0] for p in s.get("people", []))] if q in E.CAST})):
-            d = ImageDraw.Draw(im, "RGBA"); d.text((540, 1898), CREDIT, font=C.font(17), fill=(255, 255, 255, 75), anchor="mm")      # the rigs are CC-BY: this line must stay
+        bases = sorted({q.base.title() for q in map(person, people_of(shots) & set(E.CAST)) if isinstance(q, Rig)}) if t > dur - .5 else ()
+        if bases:                                                        # the rigs are CC-BY: this line must stay
+            d = ImageDraw.Draw(im, "RGBA"); d.text((540, 1898), f"Characters adapted from {', '.join(bases)}, CC BY Blender Foundation, studio.blender.org", font=C.font(17), fill=(255, 255, 255, 75), anchor="mm")
         return im
     return frame
 

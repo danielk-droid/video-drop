@@ -597,11 +597,16 @@ def build(spec, out):
     sheet.save(out + ".preview.png")
     print(f"{out}: {dur:.1f}s, preview {out}.preview.png")
 
-LOOK = "classic"      # look for people stories without a "look" of their own: "classic" (flat cartoon) or "3d" (look3d.py)
+LOOK = "classic"      # look for people stories without a "look" of their own: "classic" (flat cartoon), "3d" (look3d.py) or "new" (look3d.py with the characters and rooms in assets/real)
 
 def main(spec, out):
     who = {w for s in spec["shots"] for w in [s.get("who"), s.get("with")] + [p[0] for p in s.get("people", []) if isinstance(p, list)] if w}
     look = os.environ.get("LOOK") or spec.get("look", LOOK)
+    if look == "new":                                              # everything it needs must be there, or the whole episode keeps the classic look
+        os.environ.setdefault("REAL", os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "real")); import look3d
+        gone = look3d.missing(spec, sys.modules[__name__]) if all(CAST[w][0] == "person" for w in who) else ["a story with people"]
+        look = "classic" if gone else "3d"
+        if gone: print("note: classic look, because the new one has no", ", ".join(gone))
     if look == "3d" and all(CAST[w][0] == "person" for w in who):      # the object episodes always keep their own look
         import look3d
         look3d.build(spec, out, sys.modules[__name__])

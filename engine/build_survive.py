@@ -27,6 +27,37 @@ NEON = [(255, 140, 60), (40, 190, 255), (255, 60, 150), (50, 240, 170)]
 BGS = [((52, 44, 40), (26, 22, 20)), ((38, 46, 58), (16, 20, 28)), ((60, 40, 46), (28, 18, 22)), ((40, 54, 44), (18, 26, 20))]
 
 
+# ------------------------------------------------------------ photo look: pictures rendered once by drama/art/bl_survive.py
+LOOK = 'classic'               # 'classic' (drawn here) or 'new' (pictures in survive_art); SURVIVE_LOOK=... overrides for a test
+ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'survive_art')
+photo = False                  # set in main: the new look, and every picture this video needs is there
+
+
+def art(name):
+    return os.path.join(ART, name + '.webp')
+
+
+def pic(name, size=None):
+    if name not in pic.cache:
+        im = Image.open(art(name))
+        pic.cache[name] = np.asarray(im if size is None or im.size == size else im.resize(size, Image.LANCZOS))
+    return pic.cache[name]
+
+
+pic.cache = {}
+
+
+def use_photo(args):
+    if os.environ.get('SURVIVE_LOOK', LOOK) != 'new':
+        return False
+    need = ['obj_' + n for n in args.objects.split(',')] + [f'bg_{args.bg % 4}', 'rail'] + \
+        (['fork'] + [f'drum_{k:02d}' for k in range(24)] if args.trap == 'roller' else ['head', 'rod'])
+    gone = [n for n in need if not os.path.exists(art(n))]
+    if gone:
+        print('note: classic look, because the new one has no', ', '.join(gone))
+    return not gone
+
+
 # ------------------------------------------------------------ textures (RGBA, shaded)
 def noise(rng, h, w, scale):
     n = rng.rand(max(2, h // scale), max(2, w // scale)).astype(np.float32)
@@ -140,6 +171,8 @@ def sprite(name, rng):
         inner = (60, 130, 235)
     else:
         raise SystemExit('unknown object ' + name)
+    if photo:
+        return pic('obj_' + name, (OW, OW)).copy(), inner
     return np.dstack([np.clip(rgb, 0, 255), mask]).astype(np.uint8), inner
 
 
@@ -150,6 +183,11 @@ def relight(spr, tint):
     xx = np.linspace(-1, 1, OW)[None, :]
     yy = np.linspace(0, 1, OW)[:, None]
     rgb = spr[..., :3].astype(np.float32)
+    if photo:                  # already lit: only a touch of the room's colour on the right edge
+        rgb += (rim * np.clip(0.35 + xx, 0, 1))[..., None] * np.array(tint, np.float32) * 0.45
+        out = spr.copy()
+        out[..., :3] = np.clip(rgb, 0, 255)
+        return out
     rgb = (rgb - 128) * 1.12 + 128
     rgb *= (1.06 - 0.42 * yy ** 3)[..., None]
     rgb += (rim * np.clip(0.35 + xx, 0, 1))[..., None] * np.array(tint, np.float32) * 0.95
@@ -365,6 +403,12 @@ def simulate_roller(args):
 def draw_roller(img, F, rng_seed=5):
     """steel drum on a yellow fork hanging from the rail; face details rotate, lighting stays put"""
     x, cy, roll = F['hx'], F['hy'], F['roll']
+    if photo:                  # five-fold symmetric: 24 pictures cover a fifth of a turn
+        d, k = pic('drum_%02d' % (int(round(math.degrees(roll) / 3)) % 24)), 2 * RR / 330
+        paste(img, d, np.array([[k, 0, x - d.shape[1] * k / 2], [0, k, cy - d.shape[0] * k / 2]], np.float32))
+        fk = pic('fork')
+        paste(img, fk, np.array([[1, 0, x - fk.shape[1] / 2], [0, 1, cy + 26 - fk.shape[0]]], np.float32))
+        return
     S2 = RR * 2 + 8
     if draw_roller.base is None:
         yy, xx = np.mgrid[0:S2, 0:S2].astype(np.float32)
@@ -586,6 +630,8 @@ text.cache = {}
 
 
 def background(i, rng):
+    if photo:
+        return pic(f'bg_{i % 4}', (W, H))[..., :3].copy()
     col = np.array(NEON[i % 4], np.float32)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     bg = np.zeros((H, W, 3), np.float32) + col * 0.045 + 7
@@ -616,7 +662,12 @@ def finish(img, S, args, t):
     ref = cv2.GaussianBlur(img[FLOOR - depth:FLOOR][::-1], (0, 0), 3).astype(np.float32)
     k = (0.42 * (1 - np.linspace(0, 1, depth)) ** 1.3)[:, None, None]
     roi = img[FLOOR + 4:FLOOR + 4 + depth]
-    roi[:] = np.clip(roi * (1 - k) + ref * k, 0, 255).astype(np.uint8)
+    if photo:                  # the bench picture already mirrors the room: add only what stands on it
+        if finish.empty is None:
+            finish.empty = cv2.GaussianBlur(pic(f'bg_{args.bg % 4}')[FLOOR - depth:FLOOR, :, :3][::-1], (0, 0), 3).astype(np.float32)
+        roi[:] = np.clip(roi + (ref - finish.empty) * k * 0.8, 0, 255).astype(np.uint8)
+    else:
+        roi[:] = np.clip(roi * (1 - k) + ref * k, 0, 255).astype(np.uint8)
     punch, shake, flash = 0.0, 0.0, 0.0
     fx = np.zeros((H // 4, W // 4, 3), np.float32)
     for kind, te, *rest in S['events']:
@@ -660,11 +711,14 @@ def finish(img, S, args, t):
     return cv2.addWeighted(out, 1.7, soft, -0.7, 0)
 
 
+finish.empty = None
 _y, _x = np.mgrid[0:H, 0:W].astype(np.float32)
 finish.vig = np.clip(1.08 - 0.42 * (((_x - W / 2) / (W * 0.75)) ** 2 + ((_y - 1100) / (H * 0.62)) ** 2), 0.45, 1.05)[..., None]
 
 
 def metal_block(w, h, rng):
+    if photo:                  # the two metal parts: the wide one is the press plate, the tall one its rod
+        return cv2.resize(pic('head' if w > h else 'rod'), (w, h), interpolation=cv2.INTER_AREA)
     u = np.linspace(-1, 1, w)[None, :]
     v = np.linspace(0, 1, h)[:, None]
     base = 118 + 70 * np.exp(-((u + 0.35) / 0.25) ** 2) + 35 * np.exp(-((u - 0.55) / 0.12) ** 2) - 45 * v
@@ -755,9 +809,12 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
         paste(img, head_img, np.array([[1, 0, hx - hw / 2], [0, 1, hy - hh]], np.float32))
     else:
         draw_roller(img, F)
-    cv2.rectangle(img, (0, 408), (W, 450), (44, 47, 58), -1)
-    cv2.line(img, (0, 449), (W, 449), tuple(int(c) for c in NEON[args.bg % 4]), 4)
-    for k in range(7 if args.trap != 'roller' else 0):
+    if photo:
+        paste(img, pic('rail'), np.array([[1, 0, 0], [0, 1, 452 - pic('rail').shape[0]]], np.float32))
+    else:
+        cv2.rectangle(img, (0, 408), (W, 450), (44, 47, 58), -1)
+        cv2.line(img, (0, 449), (W, 449), tuple(int(c) for c in NEON[args.bg % 4]), 4)
+    for k in range(7 if args.trap != 'roller' and not photo else 0):
         x = hx - hw / 2 + 12 + k * (hw - 24) / 7
         cv2.fillConvexPoly(img, np.array([[x, hy - 8], [x + 18, hy - 8], [x + 36, hy - 32], [x + 18, hy - 32]], np.int32), (240, 188, 40), cv2.LINE_AA)
     if F['head_crack'] > 0.35:
@@ -1024,6 +1081,8 @@ def main():
     args = ap.parse_args()
     if args.moving and (args.trap != 'weight' or args.countdown):
         raise SystemExit('--moving needs --trap weight and no --countdown')
+    global photo
+    photo = use_photo(args)
     S = simulate_roller(args) if args.trap == 'roller' else simulate(args)
     rng = np.random.RandomState(args.seed + 9)
     bg = background(args.bg, rng)

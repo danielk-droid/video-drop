@@ -164,14 +164,30 @@ ARMS = {"idle": ((.34, .02, -1), (.12, -.22, -1), (.05, -.25, -1), 0, "hand_rela
         "gesture": ((.42, .05, -1), (.55, -.75, .35), (.55, -.55, .75), 60, "hands_relax2"),
         "open": ((.55, .05, -1), (.72, -.70, .30), (.80, -.45, .62), float(os.environ.get("ROLL", -100)), "hands_relax2"),
         "clasp": ((.40, .02, -1), (-.62, -.80, .28), (-.8, -.35, .35), 0, "hand_relax"),
-        "shock": ((.50, -.05, -1), (.22, -.55, 1), (.12, -.15, 1), 0, "hand_spread")}
+        "shock": ((.50, -.05, -1), (.22, -.55, 1), (.12, -.15, 1), 0, "hand_spread"),
+        "hips": ((.80, .22, -.62), (-.62, -.30, -.52), (-.62, -.42, -.42), 0, "hand_fist"),
+        "crossed": ((.30, -.22, -1), (-.90, -.52, .16), (-1, -.02, .16), 0, "hand_relax"),
+        "point": ((.34, .02, -1), (.12, -.22, -1), (.05, -.25, -1), 0, "hand_point"), "phone": ((.34, .02, -1), (.12, -.22, -1), (.05, -.25, -1), 0, "hand_relax"), "card": ((.34, .02, -1), (.12, -.22, -1), (.05, -.25, -1), 0, "hand_relax")}
+# the right arm, where it does something else than the left (same way of writing: x away from the body)
+RIGHT = {"crossed": ((.30, -.30, -1), (-.84, -.66, -.06), (-1, -.10, -.02), 0), "point": ((.62, -.42, -.66), (.52, -.84, .22), (.50, -.86, .20), 0),
+         "phone": ((.36, -.10, -1), (.06, -.82, .62), (-.02, -.50, .90), 60), "card": ((.36, -.10, -1), (.06, -.82, .62), (-.02, -.50, .90), 60)}
 REACH = (50, 60, 70, 78, 85, *range(90, 109, 2))                  # how far the arms are raised, in percent: coarse for the quick swing, fine for the slow beat
-CURL = {"hand_relax": (14, 22), "hands_relax2": (8, 16), "hand_spread": (-4, 3), "hand_fist": (62, 80)}
+CURL = {"hand_relax": (14, 22), "hands_relax2": (8, 16), "hand_spread": (-4, 3), "hand_fist": (62, 80), "hand_point": (62, 80)}
+def keyed(name):
+    """the bones a ready-made pose moves"""
+    return {f.data_path.split('"')[1] for l in D.actions[name].layers for t in l.strips for c in t.channelbags for f in c.fcurves if '"' in f.data_path}
+SNOW_HANDS = {"hand_relax": "Hand Relaxed", "hands_relax2": "Hand Relaxed", "hand_spread": "Hand Spread", "hand_fist": "Hand Fist", "hand_point": "Hand Point"}
 def fingers(hand):
-    if BASEOF == "ellie": return act(hand)
-    if BASEOF == "snow": return act({"hand_relax": "Hand Relaxed", "hands_relax2": "Hand Relaxed", "hand_spread": "Hand Spread", "hand_fist": "Hand Fist"}[hand])
+    if BASEOF == "ellie":
+        act("hand_fist" if hand == "hand_point" else hand)
+        if hand == "hand_point":
+            for b in PB:
+                if b.name.startswith("FK-Finger_Index") and b.name.endswith(".L") and b.name in BASE: b.matrix_basis = BASE[b.name]
+        return
+    if BASEOF == "snow": return act(SNOW_HANDS[hand])
     a, b = CURL[hand]
     for i, f in enumerate(("Index", "Middle", "Ring", "Pinky")):
+        if hand == "hand_point" and f == "Index": continue
         for k in (1, 2, 3): PB[f"FK-{f}{k}.L"].rotation_mode = "XYZ"; PB[f"FK-{f}{k}.L"].rotation_euler = (math.radians((a if k == 1 else b) * (1 + .15 * i)), 0, 0)
 LIMB = ("UpperArm", "Forearm", "Wrist") if BASEOF != "rain" else ("Upperarm", "Forearm", "Hand")
 def pose(name, reach=1.0):
@@ -182,13 +198,31 @@ def pose(name, reach=1.0):
         elif BASEOF == "snow": PB["Properties"][f"ik_{side}_arm"] = 0.0
         else: PB["Properties_IKFK"][f"ik_arm_{side}"] = PB["Properties_IKFK"][f"ik_fingers_{side}"] = 0.0
     rig.update_tag(); view(); fingers(hand)
+    if BASEOF == "rain" and CURL[hand][0] > 50:
+        for k, v in ((1, 14), (2, 34), (3, 38)): PB[f"FK-Thumb{k}.L"].rotation_mode = "XYZ"; PB[f"FK-Thumb{k}.L"].rotation_euler = (math.radians(v), 0, 0)
+    hands = keyed(SNOW_HANDS[hand]) if BASEOF == "snow" else ()
+    if name == "point": print("DONE bones", sorted(hands)[:60])
     for b in PB:                                                  # the ready-made hands only pose the left one: mirror it
-        if b.name.endswith(".L") and (any(k in b.name for k in ("Finger", "Thumb", "Index", "Middle", "Ring", "Pinky")) and "FK-" in b.name or b.name == "ACT-Hand_Splay.L") and b.name[:-2] + ".R" in PB:
+        if b.name.endswith(".L") and (any(k in b.name for k in ("Finger", "Thumb", "Index", "Middle", "Ring", "Pinky")) and "FK-" in b.name or b.name == "ACT-Hand_Splay.L" or b.name in hands) and b.name[:-2] + ".R" in PB:
             r = PB[b.name[:-2] + ".R"]; m = b.matrix_basis.copy(); l, ro, sc_ = m.decompose(); ro.y, ro.z = -ro.y, -ro.z; l.x = -l.x; r.matrix_basis = Matrix.LocRotScale(l, ro, sc_)
+    if hand == "hand_point":                                      # only the right hand points
+        for b in PB:
+            if b.name.endswith(".L") and b.name in BASE and (any(k in b.name for k in ("Finger", "Thumb", "Index", "Middle", "Ring", "Pinky", "Splay")) or b.name in hands): b.matrix_basis = BASE[b.name]
+        fingers("hand_relax")
     view()
     for s, q in ((1, "L"), (-1, "R")):
         f = lambda v: (v[0] * s, v[1], v[2])
+        if q == "R" and name in RIGHT and reach == 1: U_, F_, H_, roll = RIGHT[name]
         aim(f"FK-{LIMB[0]}.{q}", f(U_)); aim(f"FK-{LIMB[1]}.{q}", f(F_)); aim(f"FK-{LIMB[2]}.{q}", f(H_), roll * s)
+HELD = []
+def held(name):
+    """a phone or a birthday card in the right hand"""
+    for o in HELD: D.objects.remove(o)
+    HELD.clear()
+    if name not in ("phone", "card"): return
+    b = PB[f"FK-{LIMB[2]}.R"]; y = b.matrix.to_3x3().col[1].normalized(); p = b.matrix.to_translation() + y * .085 + Vector((0, -.042, .02)); w, h = ((.036, .072) if name == "phone" else (.055, .075))
+    o = mesh_ob("held", plain("held", lin(28, 30, 40) if name == "phone" else lin(255, 246, 232), .25 if name == "phone" else .8)); m = bmesh.new(); bmesh.ops.create_cube(m, size=2); m.to_mesh(o.data); m.free(); q = o.modifiers.new("b", "BEVEL"); q.width = .12; q.segments = 4
+    o.matrix_world = Matrix.Translation(p) @ Matrix.Rotation(math.radians(-14), 4, "X") @ Matrix.Diagonal((w, .005, h, 1)); HELD.append(o)
 BASE = {}
 def rest():
     for b in PB:
@@ -319,9 +353,11 @@ def studio():
     p = bpy.context.preferences.addons["cycles"].preferences; p.compute_device_type = "OPTIX"; p.get_devices(); [setattr(d, "use", d.type == "OPTIX") for d in p.devices]; sc.cycles.device = "GPU"
     r.use_compositing = r.use_sequencer = False; i = r.image_settings; i.media_type = "IMAGE"; i.file_format, i.color_mode = "PNG", "RGBA"
 def shot(name, box, res=RES, hair=3):
+    path = os.path.join(OUT, f"rig_{WHO}_{name}.png")
+    if os.path.exists(path) and os.environ.get("SKIP"): return
     x0, x1, z0, z1 = box; cam = sc.camera; cam.location = ((x0 + x1) / 2, -4, (z0 + z1) / 2); cam.data.ortho_scale = max(x1 - x0, z1 - z0)
     sc.render.resolution_x, sc.render.resolution_y = (round((b - a) * res * SCALE) for a, b in ((x0, x1), (z0, z1))); quality(hair); t = time.time()
-    sc.render.filepath = os.path.join(OUT, f"rig_{WHO}_{name}.png"); bpy.ops.render.render(write_still=True); quality(0); print("DONE", name, round(time.time() - t, 1), "s", flush=True)
+    sc.render.filepath = path; bpy.ops.render.render(write_still=True); quality(0); print("DONE", name, round(time.time() - t, 1), "s", flush=True)
 HELPERS = {o.name for o in D.objects if not o.visible_camera}             # guides of the hair, never seen
 def is_head(o):
     if BASEOF != "ellie": return o in HEADS or o.name.startswith("GEO") and any(k in o.name for k in ("head", "hair", "eye", "teeth", "gums", "tongue"))
@@ -340,7 +376,7 @@ MOODS = {"happy": (("eyemask_content",), ("mouth_smileclosed2",), True), "nervou
 SAY = {"a1": ("mouth_Eh*.45",), "a2": ("Mouth_Aa*.55",), "a3": ("Mouth_Aa",), "e1": ("mouth_Ee*.5",), "e2": ("mouth_Ee",), "o1": ("mouth_Uu",), "o2": ("mouth_Oo",)}
 SMILE = {"a1": ("mouth_smileclosed2", "mouth_smileopen*.35"), "a2": ("mouth_smileclosed2", "mouth_smileopen*.7"), "a3": ("Mouth_Aa", "mouth_smileopen*.85"),
          "e1": ("mouth_smileclosed2", "mouth_Ee*.45"), "e2": ("mouth_Ee", "mouth_smileopen*.35"), "o1": ("mouth_Uu",), "o2": ("mouth_Oo", "Mouth_Aa*.3")}
-SEE = {"l2": (-.16, 0), "l1": (-.08, 0), "r1": (.08, 0), "r2": (.16, 0), "half": (0, .55), "shut": (0, 1)}      # gaze, how far closed
+SEE = {"l2": (-.16, 0), "l1": (-.08, 0), "r1": (.08, 0), "r2": (.16, 0), "half": (0, .4 if BASEOF == "rain" else .55), "shut": (0, 1)}      # gaze, how far closed
 if BASEOF == "snow":
     MOODS = {"happy": (("Eyemask Relaxed*.25",), ("Mouth Compressed*.5", "smile"), True), "nervous": (("Eyemask Scared*.45",), ("Mouth Compressed*.6",), False), "shock": (("Eyemask Scared",), ("Mouth Oo*.7",), False),
              "sad": (("Eyemask Sad*.6",), ("Mouth Compressed*.4",), False), "angry": (("Eyemask Angry",), ("Mouth Compressed*.7",), False), "smug": (("Eyemask Cocky",), ("Mouth Compressed*.5", "smile*.8"), True)}
@@ -373,7 +409,7 @@ os.makedirs(OUT, exist_ok=True)
 for job in JOBS:
     kind, *a = job.split(":"); rest()
     if kind == "face": pose("idle"); face(a[0].split("+"), *(float(v) for v in a[1:])); show("all"); shot("face_" + a[0].replace("*", "x"), (-.27, .27, HEAD[2] - .08, HEAD[3]))
-    if kind == "body": pose(a[0]); show("body"); shot("body_" + a[0], BODY)
+    if kind == "body": pose(a[0]); held(a[0]); show("body"); shot("body_" + a[0], BODY)
     if kind == "try": look_of(a[0], float(a[1]), a[2], a[3]); pose("idle"); show("all"); shot("try_" + "_".join(a), (-.27, .27, HEAD[2] - .08, HEAD[3]))
     if kind in ("head", "mouths"):                                            # yaw as the engine counts it: minus = facing the right of the picture
         mood, yaw = a[0], -int(a[1]); n = f"{mood}_{a[1]}"; show("head")
@@ -383,4 +419,4 @@ for job in JOBS:
     if kind == "swing":                                           # smaller, and without strands: only their shadow would show; swing:POSE[:percent,percent]
         show("body")
         for q in (int(v) for v in a[1].split(",")) if a[1:] else REACH: rest(); pose(a[0], q / 100); shot(f"body_{a[0]}_{q:03d}", BODY, 1600, 0)
-    if kind == "full": pose(a[0]); show("all"); shot("full_" + a[0], (*BODY[:3], HEAD[3]))
+    if kind == "full": pose(a[0]); held(a[0]); show("all"); shot("full_" + a[0], (*BODY[:3], HEAD[3]))

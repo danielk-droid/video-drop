@@ -151,6 +151,7 @@ STATUS: `LOOK = "new"` near the end of build_drama.py (stories) and at the top o
 - Characters with their own pictures: zoe, brianna, lily, lee, hale, maya, chloe, mom, dad, grandma, banker, rick.
 - NEW CHARACTER: add the usual CAST line. The engine then lends one of the twelve that is not in the episode: kids and teens (`"kid": true` in the extras) get a girl's look, adults go by voice (af/bf = woman, am/bm = man). Choose who plays them with `"rig": "mom"` in the CAST extras, and do so for a whole storyline so they always look the same. Never put a character and the one lending the look in the same episode. There is no boy yet: do not write one in without asking Dan.
 - Rooms: living, kitchen, hallway, bedroom, school, classroom, office, bank, door.
+- Time: a 41 second episode took 4 to 7 minutes on Dan's PC (7 = held to two cores). A slower computer can need more than 10, so start the render in the background and wait for it to finish.
 - The tiny credit on the last half second is required by the licence of the characters. Do not remove it.
 - Survival videos: all objects and all three traps have pictures. A new object or trap has none, so that video uses the old look until Dan adds one.
 

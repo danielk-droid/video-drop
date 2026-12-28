@@ -445,6 +445,7 @@ def blob(w, h, a):
     y, x = np.mgrid[-1:1:h * 1j, -1:1:w * 1j]; v = np.clip(1 - np.sqrt(x * x + y * y), 0, 1); v = v * v * (3 - 2 * v)
     out = np.zeros((h, w, 4), np.uint8); out[..., 3] = v * a * 255; return out
 SHADOW = blob(900, 260, .85)
+LONG = (SHADOW * .72).astype(SHADOW.dtype)
 
 # ---------- cards ----------
 def row_times(shot):
@@ -773,8 +774,8 @@ def painter(spec, shots, dur, cuts, E):
                 act = acting(name, i, t, s, me, md, n, toward)
                 px, py = X(x, foot); tags.append((name, px, py + .10 * ppu))
                 comp(f, SHADOW, mat(ppu * z * 1.45 / 900, ppu * z * .34 / 260, 0, 450, 130, px + .10 * ppu, py - 2), None)
-                if real:                                                 # low sun from the window: a long soft shadow to the front right
-                    comp(f, SHADOW, mat(ppu * z * 1.9 / 900, ppu * z * .42 / 260, .30, 450, 130, px + .62 * ppu * z, py + .14 * ppu * z), None)
+                if real and set_ in SUNNY:                                # low sun from the window: a long soft shadow to the front right
+                    comp(f, LONG, mat(ppu * z * 1.9 / 900, ppu * z * .36 / 260, .27, 450, 130, px + .46 * ppu * z, py + .10 * ppu * z), None)
                 if P.real: act["swing"] = swing_of(name, i, t, u, s, me, md, n, toward)
                 P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, key=window if P.real else None, **act, **reach_of(P, t, u, s, me))
             if s.get("prop"):
@@ -820,7 +821,7 @@ def painter(spec, shots, dur, cuts, E):
         im.paste(top, (0, 0))
         bases = sorted({q.base.title() for q in map(person, people_of(shots) & set(E.CAST)) if isinstance(q, Rig)}) if t > dur - .5 else ()
         if bases:                                                        # the rigs are CC-BY: this line must stay
-            d = ImageDraw.Draw(im, "RGBA"); d.text((540, 1898), f"Characters adapted from {', '.join(bases)}, CC BY Blender Foundation, studio.blender.org", font=C.font(17), fill=(255, 255, 255, 75), anchor="mm")
+            m = Image.new("L", (W, 40)); ImageDraw.Draw(m).text((540, 18), f"Characters adapted from {', '.join(bases)}, CC BY Blender Foundation, studio.blender.org", font=C.font(17), fill=80, anchor="mm"); im.paste((255, 255, 255), (0, H - 40), m)      # faint: a mask, because text drawn in RGBA mode comes out solid
         return im
     return frame
 

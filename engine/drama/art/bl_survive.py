@@ -189,6 +189,6 @@ def bench(i):
 if __name__ == "__main__":
     OUT_, *want = args(); os.makedirs(OUT_, exist_ok=True)
     jobs = {n: (lambda n=n, f=f: shot("obj_" + n, 360, 360, 195, f)) for n, f in THINGS.items()}
-    jobs.update({f"bg{i}": (lambda i=i: bench(i)) for i in range(4)}, head=lambda: shot("head", 400, 150, CZ * 150 - 58, head), rod=lambda: shot("rod", 110, 400, CZ * 150 - 200, rod), fork=lambda: shot("fork", 90, 600, CZ * 150 - 70, fork), rail=lambda: shot("rail", 1080, 60, CZ * 150 - 22, rail),
+    jobs.update({f"bg{i}": (lambda i=i: bench(i)) for i in range(4)}, head=lambda: shot("head", 400, 150, CZ * 150 - 58, head), rod=lambda: shot("rod", 110, 400, CZ * 150 - 200, rod), fork=lambda: shot("fork", 90, 600, CZ * 150 - 10, fork), rail=lambda: shot("rail", 1080, 60, CZ * 150 - 22, rail),
                 drum=lambda: [shot(f"drum_{k:02d}", 350, 350, CZ * 150 - 165, lambda: drum(k * 3)) for k in range(24)], drum0=lambda: shot("drum_00", 350, 350, CZ * 150 - 165, lambda: drum(0)))
     for n in want or [k for k in jobs if k != "drum0"]: jobs[n]()

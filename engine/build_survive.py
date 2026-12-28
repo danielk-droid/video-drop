@@ -407,7 +407,7 @@ def draw_roller(img, F, rng_seed=5):
         d, k = pic('drum_%02d' % (int(round(math.degrees(roll) / 3)) % 24)), 2 * RR / 330
         paste(img, d, np.array([[k, 0, x - d.shape[1] * k / 2], [0, k, cy - d.shape[0] * k / 2]], np.float32))
         fk = pic('fork')
-        top = cy + 26 - fk.shape[0]
+        top = cy + 40 - fk.shape[0]
         if top > 430:          # low position: lengthen the plain part of the arm up to the rail
             paste(img, fk[20:120], np.array([[1, 0, x - fk.shape[1] / 2], [0, (top - 404) / 100, 430]], np.float32))
             fk, top = fk[20:], top + 20

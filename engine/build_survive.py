@@ -250,7 +250,7 @@ def paste(canvas, rgba, M):
     pts = np.array([[0, 0, 1], [w, 0, 1], [0, h, 1], [w, h, 1]], np.float32) @ M.T
     x0, y0 = np.floor(pts.min(0)).astype(int) - 1
     x1, y1 = np.ceil(pts.max(0)).astype(int) + 1
-    x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, W), min(y1, H)
+    x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, canvas.shape[1]), min(y1, canvas.shape[0])
     if x1 <= x0 or y1 <= y0:
         return
     M2 = M.copy()
@@ -288,6 +288,42 @@ def spawn_burst(space, rng, pieces, x, hy, sy, scale, size, kind, f, shards, jui
                       math.sin(a) * v * 0.8, rng.uniform(2, 8), col, False])
 
 
+def splash(rng, x, hy, size, juice, push=0.0):
+    """a crushed can: nothing shatters, the drink sprays out low to both sides"""
+    for _ in range(150):
+        side = rng.choice((-1, 1))
+        juice.append([x + side * rng.uniform(0, size * 0.45), rng.uniform(hy, FLOOR), side * rng.gamma(2.4, 230) + push,
+                      -rng.gamma(2.0, 190), rng.uniform(2, 7), (150, 70, 30), False])
+
+
+def crumple(spr, amount):
+    """folds a metal can like an accordion: its sides bulge and pinch, the label creases"""
+    h, w = spr.shape[:2]
+    amount = np.float32(amount)
+    y = np.arange(h, dtype=np.float32) / h
+    wave_ = np.sin(y * math.pi * 7 + 0.6 * np.sin(y * 9))
+    k = 1 - amount * 0.16 * wave_
+    shift = amount * 10 * np.sin(y * math.pi * 5 + 1)
+    mx = (np.arange(w, dtype=np.float32)[None] - w / 2 + shift[:, None]) * k[:, None] + w / 2
+    out = cv2.remap(spr, mx.astype(np.float32), np.repeat(np.arange(h, dtype=np.float32)[:, None], w, 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    out[..., :3] = np.clip(out[..., :3] * (1 + amount * 0.30 * np.cos(y * math.pi * 7 + 0.6 * np.sin(y * 9)))[:, None, None], 0, 255).astype(np.uint8)
+    return out
+
+
+CRUSHED = {'can': 0.27}        # crushed flat (to this share of its height) instead of broken to pieces
+
+
+def step_space(space, shards, n=8):
+    """one picture of physics; a piece squeezed into the table by the press is put back on top of it"""
+    for _ in range(n):
+        space.step(1 / FPS / n)
+        for body, *_ in shards:
+            if body.position.y > FLOOR - 3 and -900 < body.position.x < W + 900:
+                body.position = (body.position.x, FLOOR - 3)
+                body.velocity = (body.velocity.x * 0.8, min(0.0, body.velocity.y))
+                body.angular_velocity *= 0.8
+
+
 def step_juice(juice):
     for d_ in juice:
         if not d_[6]:
@@ -317,7 +353,8 @@ def simulate_roller(args):
     heights = [size - np.argmax(s[0][..., 3].max(1) > 127) * scale for s in spr]
     space = pymunk.Space()
     space.gravity = (0, 3200)
-    fl = pymunk.Segment(space.static_body, (-200, FLOOR + 20), (W + 400, FLOOR + 20), 20)
+    space.iterations = 24
+    fl = pymunk.Segment(space.static_body, (-900, FLOOR + 400), (W + 900, FLOOR + 400), 400)   # thick: nothing gets squeezed through
     fl.friction, fl.elasticity = 0.9, 0.25
     space.add(fl)
     # drum path: eases in, then steady
@@ -326,7 +363,7 @@ def simulate_roller(args):
         path.append(x)
         x += (130 + 105 * min(1, t / 1.0) / args.pace) / FPS
         t += 1 / FPS
-    path += [1290.0] * int(1.0 * FPS)
+    path += [1290.0] * int(1.3 * FPS)
     nfr = len(path)
 
     def when(cond):
@@ -339,11 +376,16 @@ def simulate_roller(args):
         if MAT[n][0] is not None:
             burst = when(lambda v: v + RR >= left + 42)
         else:
-            burst = when(lambda v: v - xs[i] >= (RR * 0.80 if n not in HARD else RR * 1.05))
+            burst = when(lambda v: v - xs[i] >= (1.95 * math.sqrt(RR * size / 2) if n not in HARD else RR * 1.05))   # soft: let go once the drum is clear of it
         plan.append(dict(i=i, n=n, kind=MAT[n][1], x=xs[i], move=touch, down=touch, touch=touch, burst=burst, end=burst, up=burst))
     frames, events, shards, juice = [], [('rumble', 0.0, when(lambda v: v >= 1280))], [], []
     state = [dict(broken=False, sq=1.0, crack=0.0) for _ in names]
     roll, prev_cy, air = 0.0, RR, False
+    drum = pymunk.Body(body_type=pymunk.Body.KINEMATIC)    # presses the rubble down as it passes; small bits stay under it
+    drum.position = (path[0], FLOOR - RR)
+    ds = pymunk.Circle(drum, RR - 34)
+    ds.friction, ds.elasticity = 0.1, 0.0
+    space.add(drum, ds)
     for f in range(nfr):
         t = f / FPS
         x = path[f]
@@ -361,21 +403,29 @@ def simulate_roller(args):
                     u = (t - p['touch']) / max(1e-3, p['burst'] - p['touch'])
                     st['crack'] = u ** 0.7
                     st['sq'] = 1 - min(0.22, strain + 0.08) * u
+                elif st['broken'] and n in CRUSHED:        # flattened further while the drum rolls over it
+                    u = np.clip((x + RR * 0.5 - xs[i]) / (RR * 0.8), 0, 1)
+                    st['sq'] = min(st['sq'], float(0.78 + (CRUSHED[n] - 0.78) * u * u * (3 - 2 * u)))
                 if t >= p['burst'] and not st['broken']:
                     st['broken'] = True
                     events.append(('burst', t, p['kind']))
-                    spawn_burst(space, rng, frac[i][0], xs[i], FLOOR - heights[i] * st['sq'], max(0.5, st['sq']), scale, size,
-                                p['kind'], f, shards, juice, push=110.0)
+                    if n in CRUSHED:
+                        splash(rng, xs[i], FLOOR - heights[i] * 0.6, size, juice, 110.0)
+                    else:
+                        spawn_burst(space, rng, frac[i][0], xs[i], FLOOR - heights[i] * st['sq'], max(0.5, st['sq']), scale, size,
+                                    p['kind'], f, shards, juice, push=110.0)
             else:
                 if n not in HARD:
                     if t < p['burst']:
                         u = np.clip((x + RR + size * 0.10 - xs[i]) / (RR * 0.95), 0, 1)
                         st['sq'] = float(1 - 0.74 * u * u * (3 - 2 * u))
+                        gone = np.clip((x - xs[i] - RR * 0.5) / (1.95 * math.sqrt(RR * size / 2) - RR * 0.5), 0, 1)
+                        st['sq'] += float(0.24 * gone ** 2)            # swells into the space the drum leaves behind
                     else:
                         q = t - p['burst']
-                        st['sq'] = float(1 - 0.74 * math.exp(-q * 4.0) * math.cos(q * 17))
+                        st['sq'] = float(1 - 0.50 * math.exp(-q * 4.0) * math.cos(q * 17))
                 d = max(0.0, abs(x - xs[i]) - size * 0.22)
-                if d < RR and (n in HARD or t < p['burst']):
+                if d < RR and (n in HARD or x < xs[i] + RR * 0.5):
                     cy = max(cy, heights[i] * min(1.0, st['sq']) + math.sqrt(RR * RR - d * d))
                 if t >= p['burst'] and 'br' not in st:
                     st['br'] = True
@@ -390,8 +440,8 @@ def simulate_roller(args):
         prev_cy = cy
         if f:
             roll += (x - path[f - 1]) / RR
-        for _ in range(8):
-            space.step(1 / FPS / 8)
+        drum.velocity = (float((x - drum.position.x) * FPS), float((FLOOR - cy - drum.position.y) * FPS))
+        step_space(space, shards)
         step_juice(juice)
         frames.append(dict(t=t, hx=x, hy=FLOOR - cy, roll=roll, state=[dict(s) for s in state], head_crack=0.0,
                            shards=[(s[0].position.x, s[0].position.y, s[0].angle) for s in shards],
@@ -487,7 +537,8 @@ def simulate(args):
     spr, frac = prepare(names, rng, args)
     space = pymunk.Space()
     space.gravity = (0, 3200)
-    fl = pymunk.Segment(space.static_body, (-200, FLOOR + 20), (W + 200, FLOOR + 20), 20)
+    space.iterations = 24
+    fl = pymunk.Segment(space.static_body, (-900, FLOOR + 400), (W + 900, FLOOR + 400), 400)   # thick: nothing gets squeezed through
     fl.friction, fl.elasticity = 0.9, 0.25
     space.add(fl)
     head = pymunk.Body(body_type=pymunk.Body.KINEMATIC)
@@ -583,19 +634,25 @@ def simulate(args):
                 events.append(('burst', t, p['kind']))
                 st['broken'] = True
                 sy = max(0.35, (FLOOR - hy) / heights[i])
-                spawn_burst(space, rng, frac[i][0], x, hy, sy, scale, size, p['kind'], f, shards, juice)
+                if n in CRUSHED:
+                    splash(rng, x, hy, size, juice)
+                else:
+                    spawn_burst(space, rng, frac[i][0], x, hy, sy, scale, size, p['kind'], f, shards, juice)
+        if n in CRUSHED and st['broken']:
+            st['sq'] = min(st['sq'], max(CRUSHED[n], (FLOOR - hy) / heights[i]))
         if strain_b is None:
             if p['touch'] <= t < p['end'] + 0.05 and n not in HARD:
                 st['sq'] = min(1.0, (FLOOR - hy) / heights[i])
-            for j, s2 in enumerate(state):
-                if MAT[names[j]][0] is None and names[j] not in HARD and t > plan[j]['end'] + 0.05:
-                    q = t - plan[j]['end'] - 0.05
-                    s2['sq'] = 1 - 0.55 * math.exp(-q * 4.2) * math.cos(q * 19)
+        for j, s2 in enumerate(state):
+            if MAT[names[j]][0] is None and names[j] not in HARD and t > plan[j]['end'] + 0.05:
+                q = t - plan[j]['end'] - 0.05
+                s2['sq'] = 1 - 0.71 * math.exp(-q * 4.2) * math.cos(q * 17)
+                if j == i:                             # never through the plate that is still lifting off
+                    s2['sq'] = min(s2['sq'], (FLOOR - hy) / heights[j])
         vx = (x - head.position.x) * FPS
         vy = ((hy - 55) - head.position.y) * FPS
         head.velocity = (float(vx), float(vy))
-        for _ in range(SUB):
-            space.step(1 / FPS / SUB)
+        step_space(space, shards, SUB)
         for d_ in juice:
             if not d_[6]:
                 d_[2] *= 0.99
@@ -627,6 +684,7 @@ def text(img, s, y, size, fill, x=W // 2, k=1.0):
     a = text.cache[key]
     h, w = a.shape[:2]
     k = min(k, (W - 60) / w)
+    x = min(max(x, w * k / 2 + 8), W - w * k / 2 - 8)
     paste(img, a, np.array([[k, 0, x - w * k / 2], [0, k, y - h * k / 2]], np.float32))
 
 
@@ -683,7 +741,7 @@ def finish(img, S, args, t):
         punch = max(punch, 0.085 * math.exp(-q * 9))
         shake = max(shake, 20 * math.exp(-q * 13))
         flash = max(flash, math.exp(-q * 22))
-        fade = (1 - q / 0.45) ** 2
+        fade = (1 - q / 0.45) ** 2 * (0.55 if photo else 1)
         c = tuple(float(v) for v in (col * 0.5 + 128) * fade)
         r = 60 + q * 1500
         cv2.ellipse(fx, (int(x / 4), FLOOR // 4), (int(r / 4), int(r / 4 * 0.2)), 0, 0, 360, c, 3, cv2.LINE_AA)
@@ -697,7 +755,10 @@ def finish(img, S, args, t):
             p0 = (int(px / 4), int(py / 4))
             p1 = (int((px - math.cos(a) * sp * tail) / 4), int((py - (math.sin(a) * sp + 3000 * q) * tail) / 4))
             cv2.line(fx, p0, p1, tuple(float(v) for v in np.array([255, 215, 140]) * fade), 1, cv2.LINE_AA)
-        cv2.circle(fx, (int(x / 4), (FLOOR - 160) // 4), 30, tuple(float(v) for v in col * 0.35 * math.exp(-q * 14)), -1)
+        if photo:              # a soft burst of light, no hard-edged disc
+            fx += np.exp(-(((_x[::4, ::4] - x) / 190) ** 2 + ((_y[::4, ::4] - FLOOR + 110) / 150) ** 2))[..., None] * (col * 0.3 + 60) * 0.42 * math.exp(-q * 14)
+        else:
+            cv2.circle(fx, (int(x / 4), (FLOOR - 160) // 4), 30, tuple(float(v) for v in col * 0.35 * math.exp(-q * 14)), -1)
         fx = cv2.GaussianBlur(fx, (0, 0), 0.7)
     small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.float32)
     bloom = cv2.GaussianBlur(np.clip(small - 214, 0, None), (0, 0), 6) * 0.7
@@ -743,20 +804,25 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
     for i, n in enumerate(S['names']):
         if not F['state'][i]['broken']:
             cv2.ellipse(sh, (int(S['xs'][i] / 4), FLOOR // 4 + 2), (int(size * 0.5 / 4), 6), 0, 0, 360, 0.55, -1)
+    for (body, *_), (x, y, a) in zip(S['shards'], F['shards']):          # pieces near the table darken it
+        if y > FLOOR - 90:
+            cv2.ellipse(sh, (int(x / 4), FLOOR // 4 + 2), (9, 3), 0, 0, 360, 0.45 * (1 - (FLOOR - y) / 90) + 0.1, -1)
     sh = cv2.resize(cv2.GaussianBlur(sh, (0, 0), 3), (W, H))
     img = (img * (1 - sh[..., None])).astype(np.uint8)
-    # intact objects
+    # whole objects: drawn after the pieces, so rubble flies past behind them
     front = []
     for i, n in enumerate(S['names']):
         st = F['state'][i]
-        if st['broken']:
+        if st['broken'] and n not in CRUSHED:
             continue
         spr = S['spr'][i][0]
         p = S['plan'][i]
         sy = st['sq']
-        if MAT[n][0] is not None and st['crack'] > 0 and args.trap != 'roller':
+        if MAT[n][0] is not None and st['crack'] > 0 and args.trap != 'roller' and not st['broken']:
             sy = max(0.2, min(1.0, (FLOOR - F['hy']) / S['heights'][i]))
-        if st['crack'] > 0.12:
+        if n in CRUSHED:
+            spr = crumple(spr, min(1.0, (1 - sy) * 1.4)) if sy < 0.995 else spr
+        elif st['crack'] > 0.12:
             edges = S['frac'][i][1]
             # cracks spread downward from the contact face
             reach = int(OW * min(1, st['crack'] * 1.15))
@@ -767,13 +833,10 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
             spr[m, :3] = (40, 16, 12) if light else (250, 255, 255)
         sx = 1 + (1 - sy) * (0.75 if MAT[n][0] is None else 0.35)
         shake = 0
-        if p['touch'] <= t < p['burst'] and MAT[n][0] is not None:
+        if p['touch'] <= t < p['burst'] and MAT[n][0] is not None and n not in CRUSHED:
             shake = math.sin(t * 140) * 4 * st['crack']
         M = np.array([[sc * sx, 0, S['xs'][i] - OW * sc * sx / 2 + shake], [0, sc * sy, FLOOR - OW * sc * sy]], np.float32)
-        if args.trap == 'roller' and MAT[n][0] is None and t > p['burst']:
-            front.append((spr, M))          # the survivor stands clear of the debris
-        else:
-            paste(img, spr, M)
+        front.append((spr, M))
     # shards
     drawn = []
     for (body, pimg, off, s_, sy, born), pos in zip(S['shards'], F['shards']):
@@ -788,8 +851,9 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
             j = len(drawn)
             if j < len(prev) and math.hypot(x - prev[j][0], y - prev[j][1]) > 14:
                 ghost = pimg.copy()
-                ghost[..., 3] = ghost[..., 3] // 3
-                for u_ in (0.8, 0.4):
+                m_ = min(6, 1 + int(math.hypot(x - prev[j][0], y - prev[j][1]) / 12))        # a smooth streak, not separate copies
+                ghost[..., 3] = (ghost[..., 3] * (1 - 0.5 ** (1.4 / m_))).astype(np.uint8)
+                for u_ in np.linspace(0.85, 0.85 / m_, m_):
                     paste(img, ghost, np.array([[A[0, 0], A[0, 1], tr[0] - (x - prev[j][0]) * u_],
                                                 [A[1, 0], A[1, 1], tr[1] - (y - prev[j][1]) * u_]], np.float32))
         drawn.append(1)
@@ -805,14 +869,32 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
     # press / weight
     hx, hy = F['hx'], F['hy']
     hw, hh = head_img.shape[1], head_img.shape[0]
-    if args.trap == 'press':
-        paste(img, rod_img, np.array([[1, 0, hx - rod_img.shape[1] / 2], [0, (hy - hh - 430) / rod_img.shape[0], 430]], np.float32))
-    elif args.trap == 'weight':
-        cv2.line(img, (int(hx), 430), (int(hx), int(max(430, hy - hh))), (150, 150, 155), 8, cv2.LINE_AA)
-    if args.trap != 'roller':
-        paste(img, head_img, np.array([[1, 0, hx - hw / 2], [0, 1, hy - hh]], np.float32))
-    else:
+    under = img.copy()
+
+    def machine(canvas, hy, y0=0):
+        if args.trap == 'press':
+            paste(canvas, rod_img, np.array([[1, 0, hx - rod_img.shape[1] / 2], [0, (hy - hh - 430) / rod_img.shape[0], 430 - y0]], np.float32))
+        elif args.trap == 'weight':
+            cv2.line(canvas, (int(hx), 430 - y0), (int(hx), int(max(430, hy - hh)) - y0), (150, 150, 155), 8, cv2.LINE_AA)
+        paste(canvas, head_img, np.array([[1, 0, hx - hw / 2], [0, 1, hy - hh - y0]], np.float32))
+
+    dy = hy - S['frames'][f - 1]['hy'] if photo and f and not pre else 0
+    if args.trap == 'roller':
         draw_roller(img, F)
+    elif abs(dy) > 14:                                     # fast: real motion blur, the average of many positions
+        x0, x1 = int(max(0, hx - hw / 2 - 2)), int(min(W, hx + hw / 2 + 2))
+        y0, y1 = int(max(0, min(hy, hy - dy) - hh - 4)), int(min(H, max(hy, hy - dy) + 4))
+        machine(img, hy - dy * 0.5 if dy > 0 else hy)      # rod above the blurred part
+        img[y0:y1, x0:x1] = under[y0:y1, x0:x1]
+        n_ = int(np.clip(abs(dy) * 0.5 / 3, 6, 28))
+        acc = np.zeros((y1 - y0, x1 - x0, 3), np.float32)
+        for u_ in np.linspace(0, 0.5, n_):
+            q_ = under[y0:y1].copy()
+            machine(q_, hy - dy * u_, y0)
+            acc += q_[:, x0:x1]
+        img[y0:y1, x0:x1] = acc / n_
+    else:
+        machine(img, hy)
     if photo:
         paste(img, pic('rail'), np.array([[1, 0, 0], [0, 1, 452 - pic('rail').shape[0]]], np.float32))
     else:
@@ -844,9 +926,11 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
     for i, x in enumerate(S['xs']):
         text(img, str(i + 1), 1465, 104, (255, 214, 60), x=int(x), k=1.45 if pre and pre['over'] == i else 1.0)
         p = S['plan'][i]
-        if t > p['burst'] + (0.15 if MAT[S['names'][i]][0] is not None else 0.75):
+        q_ = t - p['burst'] - (0.15 if MAT[S['names'][i]][0] is not None else 0.75 if args.trap != 'roller' else 0.30)
+        if q_ > 0:
             dead = MAT[S['names'][i]][0] is not None
-            text(img, 'GONE' if dead else 'SURVIVED', 1565, 54 if n <= 3 else 46, (255, 92, 92) if dead else (110, 240, 130), x=int(x))
+            text(img, 'GONE' if dead else 'SURVIVED', 1565, (54 if n <= 3 else 46) if args.trap != 'roller' or not photo else 44 if n <= 3 else 36, (255, 92, 92) if dead else (110, 240, 130), x=int(x),
+                 k=1 - 0.8 * math.exp(-q_ * 13) * math.cos(q_ * 20) if photo else 1.0)
     if not args.countdown and not args.moving and t < S['plan'][0]['burst'] + 0.1:
         text(img, 'PICK NOW', 1580, 70, (255, 255, 255), k=1 + 0.06 * math.sin(t * 14))
     if pre:
@@ -854,7 +938,8 @@ def render_frame(S, args, bg, head_img, rod_img, f, plain=False, pre=None):
     elif args.moving and t < S['plan'][0]['burst'] + 0.1:
         text(img, 'LOCKED IN', 1585, 70, (110, 240, 130))
     if t > S['plan'][-1]['burst'] + 0.9:
-        text(img, 'DID YOU PICK IT?', 1690, 70, (255, 255, 255))
+        q_ = t - S['plan'][-1]['burst'] - 0.9
+        text(img, 'DID YOU PICK IT?', 1690, 70, (255, 255, 255), k=1 - 0.8 * math.exp(-q_ * 13) * math.cos(q_ * 20) if photo else 1.0)
     return img
 
 

@@ -504,10 +504,10 @@ def soundtrack(spec, shots, dur, E):
         e = np.minimum(1, np.minimum(np.arange(b - a), np.arange(b - a)[::-1]) / fade).astype(np.float32); bed[a:b] += y * e[:, None]; i = j + 1
     m0 = resample_poly(E.score(shots, dur, int(dur * E.SR) + 1), 2, 1)[:n]; m0 = np.pad(m0, (0, n - len(m0)))
     ir = clip("hall_ir", E); music = np.stack([m0 * .8 + .5 * fftconvolve(m0, ir[:, c])[:n] for c in (0, 1)], 1).astype(np.float32)
-    # duck: the voice pushes the music well down, effects a little
+    # duck: the voice pushes the music well down, and effects under it
     hop = SR // 200; e = np.abs(voice[: n // hop * hop]).reshape(-1, hop).max(1); e = smooth(np.clip(e / .12, 0, 1), .30, .022)
     e = np.interp(np.arange(n), np.arange(len(e)) * hop, e).astype(np.float32)[:, None]
-    mix = voice[:, None] + music * (1 - .72 * e) + fx * (1 - .38 * e) + bed * (1 - .35 * e)
+    mix = voice[:, None] + music * (1 - .72 * e) + fx * (1 - .62 * e) + bed * (1 - .35 * e)
     peak = np.abs(voice).max() or 1.0                                   # same loudness curve on the voice as the classic mix
     mix[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR), dtype=np.float32)[:, None]        # hard, clean end without a click
     return np.tanh(mix / peak * 1.4) * .9

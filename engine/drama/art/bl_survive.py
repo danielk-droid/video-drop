@@ -127,7 +127,7 @@ def rubber():
 
 # ---------- the traps ----------
 def head():                                                              # 366 x 110: the press plate
-    s = rough_up(steel(.30, .52), 9, .08, .22, .42, stretch=(1, 1, 30)); box((0, 0, .367), (2.44, 1.2, .734), s, .05, seg=5); box((0, -.02, .70), (1.5, 1.0, .10), steel(.35, .30), .03)
+    s = rough_up(steel(.34, .26), 9, .10, .26, .46, stretch=(1, 1, 30)); box((0, 0, .367), (2.44, 1.2, .734), s, .05, seg=5); box((0, -.02, .70), (1.5, 1.0, .10), steel(.35, .30), .03)
     for x in (-1.02, -.34, .34, 1.02): cyl((x, -.61, .52), .060, .05, steel(.35, .28), rot=(math.pi / 2, 0, 0), bevel=.012); cyl((x, -.64, .52), .030, .02, mat("hex", (.01, .01, .012), .6), rot=(math.pi / 2, 0, 0), bevel=0)
 def rod(): cyl((0, 0, 1.33), .31, 2.70, rough_up(steel(.10, .72), 30, .01, .06, .14, stretch=(1, 1, 12)), bevel=0)
 def drum(turn):                                                          # the roller, seen from its face
@@ -157,7 +157,7 @@ def shot(name, w, h, row, build, back=False):
     """w x h video pixels, drawn at double size; row = how far its middle lies below the horizon"""
     R.C.clear(); sc = reset(160, w * 2, h * 2, True); build(); studio(); camera(sc, w, h, row)
     for o in sc.objects:
-        if o.type == "LIGHT": o.visible_camera = False
+        if o.type == "LIGHT": o.visible_camera = False; o.visible_glossy = o.location.y > -5.5      # the front fill is not seen in shiny things
         if o.type == "MESH" and o.active_material and o.active_material.name.startswith("back"): o.visible_camera = False
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .55; sc.cycles.max_bounces = 16; sc.cycles.transmission_bounces = 14; sc.cycles.sample_clamp_indirect = 8
     render(os.path.join(OUT_, name + ".png")); print("DONE", name, flush=True)

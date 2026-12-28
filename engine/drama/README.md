@@ -143,26 +143,23 @@ Caption: `<hook line> Ep. N | Part P #drama #animation #story #fyp`
 - Ep. 23 (Part 117, posts 2026-12-20 5:30, VOTE): Brick finds her at the sunrise. She has no name; the sun will decide. Vote: A: Peep. B: Crumb.
 - Next (Ep. 24): follow the winning name (real comments only; if none, pick the stronger story and do not claim a vote). Then a new chapter question.
 
-## Photo-real test (off)
+## NEW LOOK: photo-real rooms, professional characters (Dan's visual standard for ALL video types)
 
-An experiment on top of the 3d look: scanned CC0 rooms (polyhaven.com), strand hair, cloth and skin. It is off unless the
-environment variable `REAL` names a folder with its art; anything missing there falls back to `assets/`. Done so far: the office and Zoe.
+NIGHTLY: nothing extra to do. Same JSON, same commands. This replaces every older note that says the people are "simple 2D cartoon".
+STATUS: `LOOK = "new"` near the end of build_drama.py (stories) and at the top of engine/build_survive.py (survival videos) = on; `"classic"` = off.
+- A video needs ALL its pictures or it is made in the old look from start to end (a line starting with `note: classic look` says what was missing). It never mixes looks and never stops.
+- Characters with their own pictures: zoe, brianna, lily, lee, hale, maya, chloe, mom, dad, grandma, banker, rick.
+- NEW CHARACTER: add the usual CAST line. The engine then lends one of the twelve that is not in the episode: kids and teens (`"kid": true` in the extras) get a girl's look, adults go by voice (af/bf = woman, am/bm = man). Choose who plays them with `"rig": "mom"` in the CAST extras, and do so for a whole storyline so they always look the same. Never put a character and the one lending the look in the same episode. There is no boy yet: do not write one in without asking Dan.
+- Rooms: living, kitchen, hallway, bedroom, school, classroom, office, bank, door.
+- The tiny credit on the last half second is required by the licence of the characters. Do not remove it.
+- Survival videos: all objects and all three traps have pictures. A new object or trap has none, so that video uses the old look until Dan adds one.
 
-- Rooms: `PH=folder with the downloaded models  blender -b -P art/bl_real.py -- OUT office`
-- People: `blender -b -P art/bl_real_people.py -- OUT face:curls:0 hairf:curls:0 back:curls:0 acc:headphones:curls:0 body:teen:idle ...` (yaws -26, 0, 26; all poses). Every part also gets a picture lit by the window alone (`.L`, bodies also `.R` because they are mirrored); `REAL_KEY` in look3d.py mixes them per room
-- Pack: `python art/pack.py OUT REAL_FOLDER`, then `REAL=REAL_FOLDER LOOK=3d python3 build_drama.py story.json out.mp4`
-- Satisfying clips: `PH=... blender -b -P art/bl_clips.py -- OUT vase` (or `key`), every picture is a full 3D render, finished ones are skipped after a restart. Then
-  `ffmpeg -framerate 30 -i OUT/vase/%03d.png -c:v libx264 -crf 15 -g 6 -bf 0 -pix_fmt yuv420p REAL_FOLDER/clips/vase.mp4` and copy `clip.json` to `REAL_FOLDER/clips/vase.json`.
-- Use one in a story with `"clip": "vase"` (2.5 s) or `"clip": "key"` (2.8 s) on any shot, best on a shot without a line and with `"pause"` as long as the clip. Sounds land on the picture of contact by themselves.
-  The classic look and a missing clip simply play the shot as usual. At most one or two per episode, on a story turn.
+### Making the art (on Dan's PC only, never in the nightly run)
+Blender 5.3. Finished pictures live in `assets/real` and `../survive_art`.
+- Characters: `WHO=lee SKIP=1 SCALE=.8 SPP=48 blender -b --disable-autoexec RIG.blend -P art/bl_rig.py -- OUT body:idle swing:open head:happy:0 ...`, then `python art/pack_rig.py OUT assets/real`. RIG = ellie, snow or rain from studio.blender.org (CC BY, not in this repo); assets/rigs.json says who uses which and the sizes. One Blender at a time.
+- Rooms: `PH=folder with polyhaven.com models blender -b -P art/bl_rooms.py -- OUT school` (the office: bl_real.py). Layouts come from bl_sets.py.
+- Survival art: `PH=... blender -b -P art/bl_survive.py -- OUT [melon ...]`, then `python art/pack_survive.py OUT ../survive_art`.
+- Try art from another folder: `REAL=FOLDER LOOK=new python3 build_drama.py story.json out.mp4`.
+- Satisfying clips (`"clip": "vase"` or `"key"`): art/bl_clips.py. They show the office. Best on a shot without a line, with "pause" as long as the clip, at most one or two per episode.
 
 The film is made in pieces on up to 4 processor cores, each core drawing and saving its own stretch, then joined (`WORKERS=1` turns that off; the pictures drawn are the same, the compression differs a little). More than 4 was not faster on the PC.
-
-### New Zoe, built on a Blender Studio rig (off, test only)
-Better than our own sculpted people. `ellie.blend` (from studio.blender.org, CC BY) is dressed as Zoe and rendered once into parts:
-bodies per pose, heads per mood and turn, eye and mouth pieces. `look3d.py` uses them (class `Rig`) when `REAL` holds `rig_zoe_body_idle.webp`; otherwise nothing changes.
-- Render: `blender -b --disable-autoexec ellie.blend -P art/bl_rig.py -- OUT body:open head:happy:-26 ...` (one Blender at a time: two do not fit in 16 GB with other apps open)
-- Quick look: `SCALE=.45 SPP=24`, jobs `try:MOOD:YAW:MOUTH:EYES` (`-` = at rest) and `full:POSE`. Pack: `python art/pack_rig.py OUT REAL_FOLDER`
-- So far only what the 10-second test needs: idle, open and shock bodies; happy 0/-26, nervous -26, shock 0. A story that asks for anything else will stop with a missing-file error.
-- The credit line on the last half second is required by the licence. Do not remove it.
-- Arm movement: `swing:open` renders the arm raise as a series (`rig_zoe_body_open_050` ... `_108`); the engine swings the arms in after each cut and beats with the voice. A pose without a series just stays still.

@@ -1,7 +1,7 @@
 """The "3d" look for the people stories: sculpted characters, rendered sets, camera cuts, mixed sound.
 Called by build_drama.py; reads the same story JSON. All pictures and sounds come ready-made from assets/ (see "Art" in README.md)."""
 import colorsys, json, math, multiprocessing, os, random, subprocess, tempfile, wave
-from collections import OrderedDict, deque
+from collections import OrderedDict
 from concurrent.futures import ProcessPoolExecutor
 import cv2
 import numpy as np
@@ -636,7 +636,7 @@ def painter(spec, shots, dur, cuts, E):
     def air(f, name, t):
         """sunlit dust in front of a real set and a soft glow round bright things"""
         ray = plates.memo(("ray", name), lambda: cv2.GaussianBlur(cv2.fillPoly(np.zeros((H // 4, W // 4), np.float32), [np.array(((0, 165), (72, 205), (270, 420), (270, 480), (120, 480), (0, 330)), np.int32)], 1.0), (0, 0), 22))
-        f += cv2.resize(ray, (W, H))[..., None] * np.array((13, 10, 6), np.float32)              # the shaft itself is in the set picture; this bit falls in front of the character
+        f += plates.memo(("shaft", name), lambda: cv2.resize(ray, (W, H))[..., None] * np.array((13, 10, 6), np.float32))              # the shaft itself is in the set picture; this bit falls in front of the character
         for k in range(46):
             r = rnd("mote", k); d = r.uniform(.5, 1.5); x = (r.uniform(0, W) + t * r.uniform(-16, 22) * d + 14 * math.sin(t * r.uniform(.4, 1.1) + k)) % W; y = (r.uniform(330, H) - t * r.uniform(-6, 16) * d + 10 * math.sin(t * .8 + k * 2)) % H
             lit = ray[min(H // 4 - 1, int(y / 4)), min(W // 4 - 1, int(x / 4))] * .8 + .10; a = lit * (.55 + .45 * math.sin(t * r.uniform(1, 2.4) + k)); R_ = int(3 + 5 * d); xi, yi = int(x), int(y)
@@ -738,23 +738,37 @@ def _start(spec, shots, dur, cuts):
     global _frame
     import sys, build_drama
     sys.stdout = open(os.devnull, "w"); cv2.setNumThreads(1); _frame = painter(spec, shots, dur, cuts, build_drama)
-def _draw(i): return _frame(i / FPS).tobytes()
+def encoder(path, extra=(), tail=()):
+    return subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *extra,
+        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", *tail, path], stdin=subprocess.PIPE)
+def _film(job):
+    """draw and save pictures a..b-1 as one piece of film"""
+    a, b, path = job; p = encoder(path, tail=("-threads", "2"))
+    for i in range(a, b): p.stdin.write(_frame(i / FPS).tobytes())
+    p.stdin.close(); assert p.wait() == 0; return path
 
-def pictures(spec, shots, dur, cuts, frame):
-    """all pictures in order, made on several processor cores; WORKERS=1 turns that off"""
-    n, k = int(dur * FPS), 0; w = int(os.environ.get("WORKERS") or min(4, os.cpu_count() or 1))
+def pieces(n, cuts, w):
+    """picture ranges for the cores: they end at camera cuts, and long shots are split so that no core is left waiting"""
+    edge = sorted({0, n, *(min(n, math.ceil(c[0] * FPS - 1e-6)) for c in cuts)}); most = max(45, n // (w * 2)); out = []
+    for a, b in zip(edge, edge[1:]):
+        k = max(1, math.ceil((b - a) / most)); out += [(a + (b - a) * q // k, a + (b - a) * (q + 1) // k) for q in range(k)]
+    return out
+
+def film(spec, shots, dur, cuts, frame, tmp):
+    """the silent film, made on several processor cores; WORKERS=1 turns that off"""
+    n, vid = int(dur * FPS), os.path.join(tmp, "v.mp4"); w = int(os.environ.get("WORKERS") or min(4, os.cpu_count() or 1))
     if w > 1:
         try:
             slim = [{q: v for q, v in s.items() if q != "audio"} for s in shots]         # the voice itself is not needed for drawing
-            with ProcessPoolExecutor(w, mp_context=multiprocessing.get_context("spawn"), initializer=_start, initargs=(spec, slim, dur, cuts)) as ex:
-                todo = deque(ex.submit(_draw, i) for i in range(min(n, w * 3)))
-                while todo:
-                    b = todo.popleft().result()
-                    if k + w * 3 < n: todo.append(ex.submit(_draw, k + w * 3))
-                    k += 1; yield b
-            return
-        except Exception as e: print(f"note: several cores did not work ({e!r}); going on with one from picture {k}")
-    for i in range(k, n): yield frame(i / FPS).tobytes()
+            jobs = [(a, b, os.path.join(tmp, f"{a:06d}.mp4")) for a, b in pieces(n, cuts, w)]
+            with ProcessPoolExecutor(min(w, len(jobs)), mp_context=multiprocessing.get_context("spawn"), initializer=_start, initargs=(spec, slim, dur, cuts)) as ex: done = list(ex.map(_film, jobs))
+            with open(os.path.join(tmp, "list.txt"), "w") as f: f.writelines(f"file '{os.path.basename(p)}'\n" for p in done)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", os.path.join(tmp, "list.txt"), "-c", "copy", vid], check=True)
+            return vid
+        except Exception as e: print(f"note: several cores did not work ({e!r}); starting again with one")
+    p = encoder(vid)
+    for i in range(n): p.stdin.write(frame(i / FPS).tobytes())
+    p.stdin.close(); assert p.wait() == 0; return vid
 
 def build(spec, out, E):
     shots = on_beat(E.voices(spec))
@@ -785,10 +799,8 @@ def build(spec, out, E):
     a = soundtrack(spec, shots, dur, E)
     with wave.open(wav, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes())
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
-        "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-movflags", "+faststart", vid], stdin=subprocess.PIPE)
-    for b in pictures(spec, shots, dur, cuts, frame): p.stdin.write(b)
-    p.stdin.close(); assert p.wait() == 0
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", film(spec, shots, dur, cuts, frame, tmp), "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+        "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-movflags", "+faststart", vid], check=True)
     os.replace(vid, out)
     cols = 5; sheet = Image.new("RGB", (270 * cols, 480 * ((len(shots) + cols - 1) // cols)))
     for i, s in enumerate(shots):

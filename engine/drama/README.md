@@ -156,4 +156,4 @@ environment variable `REAL` names a folder with its art; anything missing there 
 - Use one in a story with `"clip": "vase"` (2.5 s) or `"clip": "key"` (2.8 s) on any shot, best on a shot without a line and with `"pause"` as long as the clip. Sounds land on the picture of contact by themselves.
   The classic look and a missing clip simply play the shot as usual. At most one or two per episode, on a story turn.
 
-Pictures are drawn on up to 4 processor cores (`WORKERS=1` turns that off; the result is the same to the last pixel).
+The film is made in pieces on up to 4 processor cores, each core drawing and saving its own stretch, then joined (`WORKERS=1` turns that off; the pictures drawn are the same, the compression differs a little). More than 4 was not faster on the PC.

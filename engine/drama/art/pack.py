@@ -13,6 +13,6 @@ def pack(p):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     every = glob.glob(os.path.join(sys.argv[1], "*.png")); names = {os.path.basename(p) for p in every}
-    done = [p for p in every if os.path.basename(p).startswith("set_") or os.path.basename(p).replace(".id.png", ".png")[:-4] + ".id.png" in names]     # both halves rendered
+    done = [p for p in every if os.path.basename(p).startswith(("set_", "prop_")) or os.path.basename(p).replace(".id.png", ".png")[:-4] + ".id.png" in names]     # both halves rendered
     with ThreadPoolExecutor(4) as ex: list(ex.map(pack, done))
     f = [os.path.join(OUT, x) for x in os.listdir(OUT) if x.endswith(".webp")]; print(len(f), "pictures", round(sum(map(os.path.getsize, f)) / 1e6, 1), "MB")

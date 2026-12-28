@@ -14,26 +14,33 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 PPU = 450                                           # asset pixels per unit
 SR = 48000
 FOOT = 1545                                         # where feet stand in a wide shot
-STYLES = ("ponytail", "pigtails", "bob", "short", "long", "bun", "spiky")
-BUILDS = {"kid": .86, "teen": .97, "woman": 1.03, "man": 1.10, "suit": 1.10}
+STYLES = ("ponytail", "pigtails", "bob", "short", "long", "bun", "spiky", "curls")
+BUILDS = {"kid": .86, "teen": .97, "coat": .97, "woman": 1.03, "man": 1.10, "suit": 1.10}
 
 # Optional extras per character on top of CAST in build_drama.py. A character that is not listed still works:
-# the body follows the hair style (pigtails = kid, ponytail/long = teen, bob/bun = woman, short/spiky = man).
-# build: kid teen woman man suit | style: see STYLES | pants, eyes: colours | age 0-2 | extra: freckles stubble mustache
+# the body follows the hair style (pigtails = kid, ponytail/long/curls = teen, bob/bun = woman, short/spiky = man).
+# build: kid teen woman man suit coat (raincoat) | style: see STYLES | pants, eyes: colours | age 0-2 | extra: freckles stubble mustache
+# sig: the one thing viewers remember: bow star hoops flower headphones shades (on the head), pins bowtie (on the chest) | accent: its colour
 LOOK = {
-    "maya":    dict(build="teen", eyes=(96, 62, 40), pants=(66, 82, 126)),
-    "chloe":   dict(build="kid", eyes=(70, 130, 170), pants=(96, 110, 160), extra="freckles"),
-    "mom":     dict(build="woman", eyes=(92, 66, 46), pants=(70, 66, 84), age=1),
-    "dad":     dict(build="man", eyes=(84, 74, 62), pants=(84, 78, 74), extra="stubble", age=1),
-    "grandma": dict(build="woman", style="bun", eyes=(94, 124, 150), pants=(96, 82, 110), age=2),
-    "banker":  dict(build="suit", eyes=(70, 56, 48), skin=(224, 172, 132), pants=(36, 48, 84), age=1),
-    "rick":    dict(build="man", style="spiky", eyes=(96, 118, 84), pants=(70, 66, 70), extra="stubble"),
-    "zoe":     dict(build="teen", eyes=(82, 128, 84), pants=(64, 84, 130), extra="freckles"),
-    "brianna": dict(build="woman", style="long", eyes=(76, 128, 178), pants=(238, 232, 226), height=.95),
-    "hale":    dict(build="woman", eyes=(116, 74, 46), pants=(58, 54, 72), age=1),
-    "lee":     dict(build="man", eyes=(122, 74, 40), pants=(62, 66, 84), extra="mustache", age=2),
-    "lily":    dict(build="teen", eyes=(74, 50, 38), skin=(236, 186, 146), pants=(80, 104, 150)),
+    "maya":    dict(build="teen", eyes=(110, 68, 40), pants=(66, 82, 126), sig="star", accent=(255, 204, 60)),
+    "chloe":   dict(build="kid", eyes=(70, 130, 170), pants=(96, 110, 160), extra="freckles", sig="bow", accent=(120, 86, 214)),
+    "mom":     dict(build="woman", eyes=(106, 72, 46), pants=(70, 66, 84), age=1, sig="hoops"),
+    "dad":     dict(build="man", eyes=(96, 74, 54), pants=(84, 78, 74), age=1, sig="bowtie", accent=(226, 150, 40)),
+    "grandma": dict(build="woman", style="bun", eyes=(84, 128, 168), pants=(96, 82, 110), age=2, sig="flower", accent=(244, 96, 120)),
+    "banker":  dict(build="suit", eyes=(84, 58, 42), skin=(214, 160, 118), hair=(74, 70, 76), pants=(36, 48, 84), age=1),
+    "rick":    dict(build="man", style="spiky", eyes=(86, 124, 76), pants=(70, 66, 70), extra="stubble", sig="shades", accent=(40, 40, 48)),
+    "zoe":     dict(build="teen", style="curls", hair=(206, 74, 36), eyes=(70, 138, 84), pants=(64, 84, 130), extra="freckles", sig="headphones", accent=(255, 214, 92)),
+    "brianna": dict(build="woman", style="long", eyes=(66, 128, 188), pants=(238, 232, 226), height=.95, sig="pins", accent=(120, 214, 255)),
+    "hale":    dict(build="woman", eyes=(98, 62, 38), skin=(150, 98, 68), hair=(52, 40, 42), pants=(58, 54, 72), age=1, sig="hoops"),
+    "lee":     dict(build="man", eyes=(122, 74, 40), pants=(62, 66, 84), extra="mustache", age=2, sig="bowtie", accent=(206, 44, 52)),
+    "lily":    dict(build="coat", eyes=(84, 54, 36), skin=(204, 146, 104), hair=(44, 30, 28), shirt=(255, 204, 32), pants=(80, 104, 150)),
 }
+ON_HEAD, ON_CHEST = ("bow", "star", "hoops", "flower", "headphones", "shades"), ("pins", "bowtie")
+# hidden clues: where a small thing can stand in each set (x, y of its foot in video pixels); the engine takes the spot viewers see longest
+SPOTS = {"kitchen": ((478, 1146), (960, 1146), (270, 1146)), "office": ((600, 1162), (345, 1162), (262, 1162)), "living": ((560, 1238), (120, 990), (690, 1238)), "bedroom": ((636, 1232), (890, 990), (960, 990)),
+         "hallway": ((165, 1186), (545, 1450)), "school": ((540, 1452), (250, 1452), (830, 1452)), "classroom": ((800, 1136), (1000, 1136), (290, 1266)), "bank": ((540, 1124), (200, 1124), (880, 1124)), "door": ((842, 1190), (235, 1190), (540, 1450))}
+CLUES = ("key", "letter", "cap", "bracelet", "lockbox", "phone", "trophy", "money", "photo", "note")
+BEAT = .3                                           # the music plucks every .3 s; cuts and line starts sit on it
 # per set: light colour on the characters, room tone, blur anchor (how far the close-up background may slide, px)
 SETS = {"living": ((1.04, 1.0, .95), "home"), "kitchen": ((1.02, 1.01, .98), "home"), "hallway": ((.94, .88, .95), "night"),
         "bedroom": ((.92, .86, .95), "night"), "school": ((1.02, 1.02, 1.0), "school"), "classroom": ((1.02, 1.01, .97), "school"),
@@ -114,7 +121,7 @@ class Pen:
         s.yaw = math.radians(yaw); s.k = PPU * S2
         s.im = Image.new("RGBA", (int(FW * s.k), int(FH * s.k)), (0, 0, 0, 0)); s.d = ImageDraw.Draw(s.im)
     def pt(s, x, z):
-        r = .60 * math.sqrt(max(.2, 1 - (z / .66) ** 2)) if z > 0 else .62
+        r = .515 * math.sqrt(max(.2, 1 - (z / .62) ** 2)) if z > 0 else .53 * (1 - .2 * min(1, -z / .66) ** 2)
         t = math.asin(max(-1, min(1, x / r))) - s.yaw
         return ((r * math.sin(t) - FX) * s.k, (FZ - z) * s.k)
     def poly(s, pts, fill): s.d.polygon([s.pt(*p) for p in pts], fill=fill)
@@ -146,21 +153,22 @@ class Pen:
 class Person:
     def __init__(s, name, cast):
         extra, look = dict(cast[1]), LOOK.get(name, {})
-        look = {**extra, **look, **{k: extra[k] for k in ("build", "age", "extra", "pants", "eyes", "height") if k in extra}}
+        look = {**extra, **look, **{k: extra[k] for k in ("build", "age", "extra", "pants", "eyes", "height", "sig", "accent") if k in extra}}
         s.name = name
         s.style = look.get("style", "ponytail")
         if s.style not in STYLES: s.style = "short"
-        s.build = look.get("build") or {"pigtails": "kid", "ponytail": "teen", "long": "teen", "bob": "woman", "bun": "woman"}.get(s.style, "man")
+        s.build = look.get("build") or {"pigtails": "kid", "ponytail": "teen", "long": "teen", "curls": "teen", "bob": "woman", "bun": "woman"}.get(s.style, "man")
         s.fem = s.style not in ("short", "spiky")
         s.hair, s.skin, s.shirt = (tuple(look.get(k, d)) for k, d in (("hair", (92, 52, 30)), ("skin", (246, 200, 164)), ("shirt", (70, 110, 190))))
         s.pants, s.iris = tuple(look.get("pants", (62, 74, 110))), tuple(look.get("eyes", (92, 66, 46)))
+        s.sig = [q for q in str(look.get("sig", "")).replace(",", " ").split() if q in ON_HEAD + ON_CHEST]; s.accent = tuple(look.get("accent", (236, 78, 96)))
         s.age, s.extra, s.glasses, s.k = look.get("age", 0), look.get("extra", ""), look.get("glasses", 0), look.get("height", 1.0)
         s.hf = BUILDS[s.build]
         s.neck = 1.755 * s.hf                                     # head centre sits .56 above the neck
         s.line = blendc(shade(s.skin, .30), (50, 22, 28), .5)
         lum = sum(s.hair) / 3
         s.brow = shade(s.hair, .62 if lum > 90 else .85)
-        s.bodies, s.heads, s.eyes, s.mouths = LRU(3), LRU(3), LRU(260), LRU(260)
+        s.bodies, s.heads, s.eyes, s.mouths = LRU(5), LRU(3), LRU(260), LRU(260)
 
     def body(s, pose):
         def make():
@@ -171,9 +179,10 @@ class Person:
         return s.bodies.memo(pose, make)
     def head(s, yaw):
         def make():
-            back = tint(f"back_{s.style}_{yaw}", s.skin, s.shirt, s.hair) if s.style in ("bob", "long") else None
+            back = tint(f"back_{s.style}_{yaw}", s.skin, s.shirt, s.hair) if s.style in ("bob", "long", "curls") else None
             im, x, y = tint(f"head_{s.style}_{yaw}", s.skin, s.shirt, s.hair)
-            im = im.copy(); s.paint(im, s.base(yaw), x, y); return (im, x, y), back
+            worn = [tint(f"acc_{q}_{s.style}_{yaw}", s.skin, s.accent, s.hair) for q in s.sig if q in ON_HEAD]
+            im = im.copy(); s.paint(im, s.base(yaw), x, y); return (im, x, y), back, worn
         return s.heads.memo(yaw, make)
     @staticmethod
     def paint(im, patch, x, y):
@@ -188,17 +197,17 @@ class Person:
     def base(s, yaw):
         """parts of the face that never move"""
         p = Pen(yaw); warm = blendc(s.skin, (232, 84, 84), .55)
-        for x in (-.33, .33): p.soft(x, -.17, .10, .065, (*warm, 105 if s.fem else 60), .030)
-        p.soft(0, -.145, .055, .018, (*shade(s.skin, .62), 90), .012)
+        for x in (-.29, .29): p.soft(x, -.185, .085, .055, (*warm, 100 if s.fem else 50), .032)
+        p.soft(0, -.152, .040, .013, (*shade(s.skin, .62), 90), .010)
         if "stubble" in s.extra:
-            o = [(math.cos(a) * .47, -.12 + math.sin(a) * .47) for a in (math.radians(v) for v in range(190, 351, 8))]
+            o = [(math.cos(a) * .42, -.14 + math.sin(a) * .47) for a in (math.radians(v) for v in range(190, 351, 8))]
             q = p.layer(); q.poly(o + [(.30, -.20), (.13, -.19), (0, -.175), (-.13, -.19), (-.30, -.20)], (*shade(s.hair, .7), 22))
             p.haze(q, shade(s.hair, .7), .022)
         if "freckles" in s.extra:
             for x, z in ((.25, -.125), (.31, -.105), (.29, -.155), (.36, -.14), (.22, -.16)):
                 for q in (-1, 1): p.oval(q * x, z, .0085, .0085, (*blendc(s.skin, (150, 74, 40), .6), 190), 12)
-        if s.age:
-            col = (*shade(s.skin, .66), 120 if s.age == 1 else 190)
+        if s.age > 1:
+            col = (*shade(s.skin, .70), 130)
             for q in (-1, 1):
                 p.stroke([(q * (.15 + .13 * i / 8), -.128 - .020 * math.sin(math.pi * i / 8)) for i in range(9)], .002, .008, col)
                 if s.age > 1:
@@ -210,58 +219,65 @@ class Person:
         up, low, tilt, bh, bt, second, isz, _ = FACE[mood]
         p = Pen(yaw); ink = (*s.line, 255)
         for q in (-1, 1):
-            cx, cz, rx = q * .218, .015, .124
-            hu, hl = .172 * up * (1 - lid), .138 * low * (1 - .55 * lid)
+            cx, cz, rx = q * .204, .0, .126
+            hu, hl = .176 * up * (1 - lid), .122 * low * (1 - .55 * lid)
             xs = [math.cos(math.pi * i / 26) for i in range(27)]                      # outer(+) to inner(-) for the right eye
-            tl = lambda u: tilt * u                                           # u: +1 = outer corner
+            tl = lambda u: (tilt + .012) * u                                           # u: +1 = outer corner
             upper = [(cx + q * u * rx, cz + tl(u) + hu * (1 - abs(u) ** 2.4) ** .62) for u in xs]
             lower = [(cx + q * u * rx, cz + tl(u) - hl * (1 - abs(u) ** 2.4) ** .62) for u in xs]
             if hu > .020:
                 m = p.layer(); m.poly(upper + lower[::-1], (255, 255, 255, 255))
                 e = p.layer(); e.oval(cx, cz, rx * 1.3, .24, (253, 251, 250, 255))
-                ix, iz, ir = cx + look * .040, cz + .002 + lookz * .03, .094 * isz
+                ix, iz, ir = cx + look * .034, cz + .014 + lookz * .03, .104 * isz
                 e.oval(ix, iz, ir * 1.06, ir * 1.16, (*shade(s.iris, .42), 255)); e.oval(ix, iz, ir * .95, ir * 1.05, (*s.iris, 255))
-                e.oval(ix, iz - ir * .42, ir * .68, ir * .52, (*blendc(s.iris, (255, 240, 210), .42), 255)); e.oval(ix, iz, ir * .52, ir * .60, (22, 14, 20, 255))
-                e.oval(ix - ir * .34, iz + ir * .46, ir * .30, ir * .33, (255, 255, 255, 255)); e.oval(ix + ir * .36, iz - ir * .40, ir * .14, ir * .15, (255, 255, 255, 220))
-                sh = p.layer(); sh.poly([(x, z + .02) for x, z in upper] + [(x, z - .042) for x, z in upper][::-1], (60, 40, 70, 105))   # lid shadow
+                up_ = e.layer(); up_.oval(ix, iz + ir * .62, ir * .95, ir * .62, (*shade(s.iris, .45), 170)); e.haze(up_, shade(s.iris, .45), .016)       # darker at the top, glowing at the bottom
+                gl = e.layer(); gl.oval(ix, iz - ir * .56, ir * .60, ir * .36, (*blendc(s.iris, (255, 236, 200), .55), 235)); e.haze(gl, blendc(s.iris, (255, 236, 200), .55), .012)
+                e.oval(ix, iz, ir * .48, ir * .56, (22, 14, 20, 255))
+                e.oval(ix - ir * .36, iz + ir * .46, ir * .29, ir * .33, (255, 255, 255, 255)); e.oval(ix + ir * .38, iz - ir * .40, ir * .13, ir * .14, (255, 255, 255, 230))
+                sh = p.layer(); sh.poly([(x, z + .02) for x, z in upper] + [(x, z - .042) for x, z in upper][::-1], (60, 40, 70, 80))   # lid shadow
                 e.haze(sh, (60, 40, 70), .010)
                 p.clip(e, m)
-                p.stroke(lower[3:-3], .002, .006, (*shade(s.skin, .55), 200))
-                if up < .9:                                                          # heavy lids get a crease
-                    p.stroke([(x, z + .030) for x, z in upper[3:-3]], .002, .009, (*shade(s.skin, .60), 220))
+                p.stroke(lower[2:-6], .003, .006, (*shade(s.skin, .50), 170))
+                p.stroke([(x, z + .034) for x, z in upper[2:-5]], .002, .007, (*shade(s.skin, .62), 170))
             else:
                 upper = [(cx + q * u * rx, cz - .035 - .030 * (1 - u * u)) for u in xs]
-            p.stroke(upper, .012, .026 if s.fem else .020, ink, .008)
+            p.stroke(upper, .016 if s.fem else .012, .032 if s.fem else .024, ink, .006)
             if s.fem:
                 ox, oz = upper[0]
-                for k_, (dx, dz) in enumerate(((.040, .030), (.026, .050))):
-                    bx, bz = upper[k_ * 3]; p.stroke([(bx, bz), (bx + q * dx * .6, bz + dz * .4), (bx + q * dx, bz + dz)], .016, .012, ink, .003)
+                for k_, (dx, dz) in enumerate(((.050, .026), (.040, .042), (.024, .046))):
+                    bx, bz = upper[k_ * 3]; p.stroke([(bx, bz), (bx + q * dx * .65, bz + dz * .35), (bx + q * dx, bz + dz)], .017, .013, ink, .002)
             lift = bh + (second if q > 0 else 0) - lid * .012
-            hw = .118
-            pts = [(q * (.225 + hw * u), .285 + lift + bt * u + .024 * (1 - u * u)) for u in (i / 8 - 1 for i in range(17))]    # inner to outer
-            p.stroke(pts, .026 if s.fem else .034, .034 if s.fem else .050, (*s.brow, 255), .010)
+            hw = .122
+            pts = [(q * (.215 + hw * u), .285 + lift + bt * u + .024 * (1 - u * u)) for u in (i / 8 - 1 for i in range(17))]    # inner to outer
+            p.stroke(pts, .024 if s.fem else .032, .032 if s.fem else .046, (*s.brow, 255), .006)
         if s.glasses:
             fr = (*blendc(shade(s.shirt, .45), (40, 34, 44), .6), 255)
             for q in (-1, 1):
                 ring = lambda r: [(q * .215 + r * 1.08 * math.copysign(abs(math.cos(a)) ** .8, math.cos(a)), .0 + r * math.copysign(abs(math.sin(a)) ** .8, math.sin(a))) for a in (math.tau * i / 60 for i in range(61))]
-                g = p.layer(); g.poly(ring(.182), (214, 236, 255, 34)); g.poly([(q * .215 - .10, .13), (q * .215 - .045, .15), (q * .215 - .11, -.10), (q * .215 - .15, -.04)], (255, 255, 255, 60)); p.im.alpha_composite(g.im); p.d = ImageDraw.Draw(p.im)
-                r = ring(.184)
-                for a, b in zip(r, r[1:]): p.d.line([p.pt(*a), p.pt(*b)], fill=fr, width=int(.021 * p.k)); p.oval(*a, .0105, .0105, fr, 10)
-                p.stroke([(q * .41, .03), (q * .47, .04), (q * .54, .04)], .020, .020, fr)
+                g = p.layer(); g.poly(ring(.168), (214, 236, 255, 34)); g.poly([(q * .215 - .10, .13), (q * .215 - .045, .15), (q * .215 - .11, -.10), (q * .215 - .15, -.04)], (255, 255, 255, 60)); p.im.alpha_composite(g.im); p.d = ImageDraw.Draw(p.im)
+                r = ring(.170)
+                for a, b in zip(r, r[1:]): p.d.line([p.pt(*a), p.pt(*b)], fill=fr, width=int(.016 * p.k)); p.oval(*a, .008, .008, fr, 10)
+                p.stroke([(q * .39, .03), (q * .43, .035), (q * .47, .035)], .020, .020, fr)
             p.stroke([(-.040, .025), (0, .042), (.040, .025)], .018, .022, fr)
         return p.done()
 
     def mouth_patch(s, yaw, mood, op, wide, t_wave):
         corner = FACE[mood][7]; p = Pen(yaw); ink = (*s.line, 255)
-        cz = -.305
-        corner *= 1 + .6 * min(0, wide); w = .134 * (1 + .30 * wide) * (1.10 if mood == "happy" else .92 if mood in ("sad", "nervous", "angry") else 1)
+        cz = -.330
+        corner *= 1 + .6 * min(0, wide); w = .124 * (1 + .30 * wide) * (1.10 if mood == "happy" else .92 if mood in ("sad", "nervous", "angry") else 1)
         us = [i / 12 - 1 for i in range(25)]
         side = lambda u: corner * u * u * ((.25 if u < 0 else 1.5) if mood == "smug" else 1)
         if op < .06:
             if mood == "shock": op = .55; w = .058; wide = -1
             elif mood == "nervous":
                 p.stroke([(u * w, cz + .012 * math.sin(u * 7.5 + t_wave)) for u in us], .012, .020, ink)
-            else: p.stroke([(u * w, cz - corner * .45 + side(u)) for u in us], .012, .022, ink)
+            else:
+                mid = [(u * w, cz - corner * .45 + side(u)) for u in us]
+                if s.fem and s.age:
+                    tone = blendc(s.skin, (188, 62, 80), .60)
+                    p.poly([(x, z + .024 * (1 - u * u) * (1 - .30 * math.exp(-(u / .16) ** 2))) for (x, z), u in zip(mid, us)] + [(x, z - .036 * (1 - u * u) ** .8) for (x, z), u in zip(mid, us)][::-1], (*tone, 255))
+                    p.soft(0, cz - corner * .45 - .018, .034, .006, (*blendc(tone, (255, 255, 255), .5), 150), .006)
+                p.stroke(mid, .009, .016 if s.fem else .021, ink)
             if op < .06:
                 p.soft(0, cz - .055 - max(0, corner) * .5, .05, .008, (*shade(s.skin, .62), 110), .008)
                 return s.whisker(p)
@@ -281,20 +297,24 @@ class Person:
     def whisker(s, p):
         if "mustache" in s.extra:
             for q in (-1, 1):
-                p.poly([(0, -.158), (q * .07, -.146), (q * .16, -.180), (q * .235, -.262), (q * .16, -.262), (q * .07, -.250), (0, -.236)], (*s.hair, 255))
-                p.stroke([(q * .03, -.172), (q * .10, -.186), (q * .18, -.232)], .003, .011, (*blendc(s.hair, (255, 255, 255), .45), 200))
+                p.poly([(q * x, z) for x, z in ((0, -.196), (.03, -.186), (.07, -.182), (.11, -.192), (.15, -.216), (.18, -.248), (.205, -.292), (.17, -.290), (.13, -.284), (.09, -.278), (.05, -.270), (0, -.256))], (*s.hair, 255))
+                p.stroke([(q * .03, -.196), (q * .10, -.210), (q * .17, -.252)], .003, .011, (*blendc(s.hair, (255, 255, 255), .45), 200))
         return p.done()
 
     def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0):
         """foot: screen y of the soles; bob/nod in units, tilt in radians"""
         k = ppu / PPU * s.k; g = np.array(gain, np.float32)
-        (hd, hx, hy), back = s.head(yaw)
+        (hd, hx, hy), back, worn = s.head(yaw)
         neck_y = foot - s.neck * ppu * s.k * (1 + squash)
-        hc = (cx + tilt * -.35 * ppu + bob * ppu, neck_y - .545 * ppu * s.k - nod * ppu)          # head centre on screen
-        hm = lambda x, y: mat(k, k, tilt, 1.3 * PPU - x, (1.15 + .5) * PPU - y, cx + bob * ppu * .8, neck_y - .045 * ppu * s.k - nod * ppu)
+        hc = (cx + tilt * -.35 * ppu + bob * ppu, neck_y - .590 * ppu * s.k - nod * ppu)          # head centre on screen
+        hm = lambda x, y: mat(k, k, tilt, 1.3 * PPU - x, (1.15 + .5) * PPU - y, cx + bob * ppu * .8, neck_y - .090 * ppu * s.k - nod * ppu)
         if back: comp(frame, back[0], hm(back[1], back[2]), g * .86)
         b, bx, by = s.body(pose); sx = -k if flip else k
         comp(frame, b, mat(sx, k * (1 + squash), 0, 1.5 * PPU - bx, 2.28 * PPU - by, cx, foot) + np.array([[0, bob * .9 * ppu / max(1, 2.0 * PPU) * -1, bob * .9 * ppu * (2.28 * PPU - by) / (2.0 * PPU)], [0, 0, 0], [0, 0, 0]]), g)
+        for q in s.sig:
+            if q in ON_CHEST:
+                c, qx, qy = s.bodies.memo(q, lambda: tint(f"neck_{q}_{s.build}", s.skin, s.accent, s.pants))
+                comp(frame, c, mat(sx, k * (1 + squash), 0, 1.5 * PPU - qx, 2.28 * PPU - qy, cx + bob * .9 * ppu * .8, foot), g)
         im = hd.copy()
         lid, look, lookz, op, wide = round(lid * 5) / 5, round(look * 4) / 4, round(lookz * 2) / 2, round(op * 8) / 8, round(wide * 2) / 2
         s.paint(im, s.mouths.memo((yaw, mood, op, wide), lambda: s.mouth_patch(yaw, mood, op, wide, 0)), hx, hy)
@@ -305,6 +325,7 @@ class Person:
                 z = -.12 - .30 * ((f + o) % 1); p.oval(q * .25, z, .020, .028, (150, 210, 250, 230)); p.poly([(q * .25 - .016, z + .012), (q * .25 + .016, z + .012), (q * .25, z + .058)], (150, 210, 250, 230)); p.oval(q * .25 - .007, z - .004, .006, .009, (255, 255, 255, 240))
             s.paint(im, p.done(), hx, hy)
         comp(frame, im, hm(hx, hy), g)
+        for c, qx, qy in worn: comp(frame, c, hm(qx, qy), g)
         return hc
 
 def blob(w, h, a):
@@ -313,7 +334,12 @@ def blob(w, h, a):
 SHADOW = blob(900, 260, .85)
 
 # ---------- cards ----------
-def card(shot, E):
+def row_times(shot):
+    """seconds after the start of the shot at which each line of a bank letter clicks into place"""
+    n = len(shot.get("rows", [])) if shot.get("item") == "statement" else 0
+    return [.42 + min(.27, (shot["end"] - shot["start"]) * .45 / max(1, n)) * k for k in range(n)]
+
+def card(shot, E, rows_in=99):
     """bank letter and birthday card in the new look; every other item keeps its old drawing"""
     item = shot.get("item"); f, INK, navy, gold = C.font, (44, 40, 56), (32, 58, 104), (214, 168, 78)
     if item == "statement":
@@ -324,7 +350,7 @@ def card(shot, E):
         d.text((200, 88), "FIRST TOWN BANK", font=f(56), fill="white", anchor="lm")
         d.text((62, 256), "Account: MAYA", font=f(58), fill=INK, anchor="lm")
         rows = shot.get("rows", []); step = min(140, 540 / max(1, len(rows)))
-        for k, (left, right) in enumerate(rows):
+        for k, (left, right) in enumerate(rows[:rows_in]):
             y = 392 + k * step; col = (196, 44, 56) if right.startswith("-") else (28, 128, 84)
             if k % 2 == 0: d.rounded_rectangle((36, y - step * .46, 864, y + step * .46), 16, fill=(240, 243, 249))
             size = 50
@@ -356,6 +382,53 @@ def card_layer(im):
     out.putalpha(sh.filter(ImageFilter.GaussianBlur(34))); out.alpha_composite(im, (100, 100))
     return np.asarray(out.convert("RGBa"))
 
+# ---------- hidden clues ----------
+def clue_picture(c, E):
+    """a small thing for the background, premultiplied, its foot at the bottom centre; None if the item is unknown"""
+    item = c.get("item")
+    if item in ("photo", "note"):                                      # framed portrait of one or two characters / a short handwritten note
+        im = Image.new("RGBA", (300, 340), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        if item == "photo":
+            who = c.get("who") or []; who = [w for w in ([who] if isinstance(who, str) else who) if w in E.CAST and E.CAST[w][0] == "person"][:2]
+            if not who: return None
+            d.rounded_rectangle((4, 24, 296, 336), 14, fill=(112, 70, 40)); d.rounded_rectangle((10, 30, 290, 330), 10, fill=(168, 112, 66)); d.rectangle((28, 48, 272, 312), fill=(250, 246, 236))
+            f = np.full((H, W, 3), (150, 186, 204), np.float32)          # the portrait: the same character, smiling
+            for n, w in enumerate(who):
+                P = Person(w, E.CAST[w]); q = 560 if len(who) == 1 else 430; x = 540 if len(who) == 1 else (330, 750)[n]
+                P.draw(f, x, 860 + (P.neck + .59) * P.k * q, q, "idle", False, 0 if len(who) == 1 else (26, -26)[n], "happy", 0, 0, 0, 0, 0, 0, 0, 0, 0, (1, 1, 1))
+            side = 1080; pic = Image.fromarray(np.clip(f, 0, 255).astype(np.uint8)).crop((0, 360, side, 360 + int(side * 240 / 220))).resize((220, 240), Image.LANCZOS); im.paste(pic, (40, 60))
+        else:
+            d.polygon(((14, 30), (282, 16), (292, 326), (22, 336)), fill=(255, 236, 150)); d.polygon(((120, 8), (180, 5), (182, 34), (122, 37)), fill=(232, 226, 208, 230))
+            text = str(c.get("text", "?")); size = 74
+            while size > 26 and (len(C.wrap(text, C.font(size), 230)) * size * 1.15 > 250 or max(C.font(size).getlength(w) for w in text.split() or ["?"]) > 230): size -= 3
+            ls = C.wrap(text, C.font(size), 230)
+            for n, l in enumerate(ls): d.text((153, 186 + (n - (len(ls) - 1) / 2) * size * 1.15), l, font=C.font(size), fill=(52, 48, 66), anchor="mm")
+        return np.asarray(im.convert("RGBa")), .40
+    p = os.path.join(A, f"prop_{item}.webp")
+    if not os.path.exists(p): return None
+    im = Image.open(p).convert("RGBA"); im = im.crop((0, 0, im.width, int(.92 * PPU) + 4))       # foot of the thing at z = 0
+    return np.asarray(im.convert("RGBa")), {"cap": .34, "trophy": .40, "key": .32}.get(item, .32)
+
+def place_clues(spec, shots, cuts, E):
+    """{set: [(picture, x, foot y, scale)]}: every clue goes to the free spot that stays in view longest"""
+    out, used = {}, set(); todo = spec.get("clues") or ([spec["clue"]] if spec.get("clue") else [])
+    for c in todo:
+        set_, pic = c.get("set"), clue_picture(c, E)
+        if set_ not in SPOTS or pic is None: print(f"note: clue {c} skipped (set: {', '.join(SPOTS)}; item: {', '.join(CLUES)}; photo needs \"who\")"); continue
+        def seen(p):
+            total = 0.0
+            for a, b, i, kind, n in cuts:
+                s = shots[i]
+                if s.get("set") != set_ or kind == "photo" or p[1] - 60 < lines_bottom(s): continue
+                if kind == "wide": total += (b - a) * all(abs(p[0] - q[1]) > 165 for q in s["people"])
+                elif kind == "full": total += (b - a) * (abs(p[0] - 540) > 185)
+            return total
+        free = [p for p in SPOTS[set_] if (set_, p) not in used]
+        if not free: print(f"note: no room for another clue in {set_}"); continue
+        best = max(free, key=seen); used.add((set_, best)); out.setdefault(set_, []).append((pic[0], *best, pic[1]))
+        print(f"clue: {c['item']} in {set_}, in clear view for {seen(best):.1f} s")
+    return out
+
 # ---------- editing: which picture, when ----------
 def lines_bottom(shot):
     """lowest point of the speech bubble (tail included)"""
@@ -366,7 +439,8 @@ def quiet(shot, t, reach=.35):
     """the calmest moment of the voice near t, so a cut never lands in the middle of a word"""
     env = shot["env"]; a, b = max(0, int((t - reach) * FPS)), min(len(env), int((t + reach) * FPS) + 1)
     if b - a < 2: return t
-    seg = env[a:b] + .0015 * np.abs(np.arange(a, b) - t * FPS); return (a + int(np.argmin(seg))) / FPS
+    at = shot["start"] + np.arange(a, b) / FPS; off = np.abs(at / BEAT - np.round(at / BEAT))          # a cut on the beat feels right
+    seg = env[a:b] + .0015 * np.abs(np.arange(a, b) - t * FPS) + .030 * off; return (a + int(np.argmin(seg))) / FPS
 
 def plan(shots):
     """cut list: [start, end, shot number, framing, variant]. Every line gets its own angles, from the normal story JSON."""
@@ -416,6 +490,11 @@ def soundtrack(spec, shots, dur, E):
     for s in shots:
         if s["audio"] is not None: lay(voice, s["start"] + s["lead"], resample_poly(s["audio"], 2, 1).astype(np.float32))
         for name, at in s.get("sfx", []): lay(fx, (s["start"] if at >= 0 else s["end"]) + at, clip(name, E))
+        if s["cam"] == "photo":                                         # small tactile sounds that belong to the picture itself
+            if not s.get("sfx"): lay(fx, s["start"], clip("paper", E), .7)
+            lay(fx, s["start"] + .19, clip("clunk", E), .30); rows = row_times(s)
+            for q in rows: lay(fx, s["start"] + q, clip("tick", E), .55)
+            if rows and not any(x[0] in ("ding", "sting", "boom", "womp") for x in s.get("sfx", [])): lay(fx, s["start"] + rows[-1] + .02, clip("ding", E), .35)
     fade = int(.35 * SR); i = 0                                        # room tone, cross-faded when the place changes
     while i < len(shots):
         tone = SETS.get(shots[i].get("set"), (0, "home"))[1]; j = i
@@ -430,6 +509,7 @@ def soundtrack(spec, shots, dur, E):
     e = np.interp(np.arange(n), np.arange(len(e)) * hop, e).astype(np.float32)[:, None]
     mix = voice[:, None] + music * (1 - .72 * e) + fx * (1 - .38 * e) + bed * (1 - .35 * e)
     peak = np.abs(voice).max() or 1.0                                   # same loudness curve on the voice as the classic mix
+    mix[-int(.012 * SR):] *= np.linspace(1, 0, int(.012 * SR), dtype=np.float32)[:, None]        # hard, clean end without a click
     return np.tanh(mix / peak * 1.4) * .9
 
 # ---------- the film ----------
@@ -438,8 +518,19 @@ def vignette():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     return np.clip(1.06 - .34 * (((x - W / 2) / (W * .78)) ** 2 + ((y - 1060) / (H * .66)) ** 2), .62, 1.0)[..., None]
 
+def on_beat(shots):
+    """stretch or trim the pause after each line (never by more than .2 s) so that every new line starts on a music beat"""
+    t = 0.0
+    for s in shots:
+        talk = s["lead"] + s["speech"]; D = s["end"] - s["start"]; end = t + D
+        if s is not shots[-1]:
+            end = round(end / BEAT) * BEAT
+            if end < t + talk + .10: end += BEAT
+        s["start"], s["end"] = t, end; t = end
+    return shots
+
 def build(spec, out, E):
-    shots = E.voices(spec)
+    shots = on_beat(E.voices(spec))
     dur = shots[-1]["end"]
     for i, s in enumerate(shots):                                       # voice -> mouth, 30 times a second
         n = int((s["end"] - s["start"]) * FPS) + 2; op, wd, env = np.zeros(n), np.zeros(n), np.zeros(n)
@@ -460,12 +551,16 @@ def build(spec, out, E):
             if s.get(k): print(f"note: shot {i + 1} uses '{k}', which the 3d look does not draw (use \"look\": \"classic\")")
     cuts = plan(shots); folk = {}
     person = lambda w: folk[w] if w in folk else folk.setdefault(w, Person(w, E.CAST[w]))
-    plates, layers, cards, voids = LRU(8), LRU(6), {}, vignette()
+    plates, layers, cards, voids = LRU(8), LRU(6), LRU(6), vignette(); clues = place_clues(spec, shots, cuts, E)
 
     def plate(name, blur):
         def make():
             if os.path.exists(os.path.join(A, f"set_{name}.webp")): im = np.asarray(Image.open(os.path.join(A, f"set_{name}.webp")).convert("RGB"))
             else: im = cv2.resize(np.asarray(E.SETS[name].convert("RGB")), (1620, 2880), interpolation=cv2.INTER_CUBIC)
+            for pic, x, y, z in clues.get(name, []):                     # part of the room: same light, same blur as the rest
+                f = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32); e = f.copy(); w = pic.shape[1] * z
+                comp(e, SHADOW, mat(w * 1.15 / 900, .10, 0, 450, 130, x + 6, y - 1), None); comp(e, pic, mat(z, z, 0, pic.shape[1] / 2, pic.shape[0], x, y), np.array(SETS[name][0], np.float32) * .90)
+                im = np.clip(im + cv2.resize(e - f, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_CUBIC), 0, 255).astype(np.uint8)
             if blur > 3:                                                # lens blur: bright spots bloom a little
                 q = cv2.resize(im, (810, 1440), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; k = int(blur) | 1
                 y, x = np.mgrid[-1:1:k * 1j, -1:1:k * 1j]; disc = (x * x + y * y <= 1).astype(np.float32); disc /= disc.sum()
@@ -511,16 +606,17 @@ def build(spec, out, E):
         who, mood, kk, u = s.get("who"), s.get("mood", "happy"), t - s["start"], t - a
         if mood not in FACE: mood = "happy"
         set_ = s.get("set", "room"); gain = SETS.get(set_, ((1, 1, 1), 0))[0]
-        push = 1 + min(.12, .034 * u) if kind != "wide" else 1 + min(.08, .022 * u)
+        glide = lambda land, drift: 1 + land * (1 - math.exp(-u / .22)) + drift * u                # quick soft landing, then a slow even push
+        push = min(1.13, glide(.022, .026)) if kind != "wide" else min(1.09, glide(.014, .018))
         if mood == "shock" and n == 0 and kind != "photo": push *= 1 + .10 * (1 - ease(u / .22))
         low, tail = lines_bottom(s), 540
         if kind == "photo":
             f = background(set_, 21, 1.3 * push, 540, 1050, 540, 1050) * .42
-            if i not in cards: cards[i] = card_layer(card(s, E))
-            c = cards[i]; e = 1 - (1 - min(1, u / .30)) ** 3
+            into = [q for q in row_times(s) if q <= u]; c = cards.memo((i, len(into)), lambda: card_layer(card(s, E, len(into))))
+            e = 1 - math.exp(-11 * u) * math.cos(9 * u)                  # slides up, a hair too far, and settles
             fit = min(.92, (1810 - low) / 1040) if s.get("say") else .98
             cy = low + 30 + 500 * fit if s.get("say") else 1060
-            z = fit * (.80 + .20 * e) * (1 + .018 * u); comp(f, c, mat(z, z, math.radians(-5 + 3.2 * e + .5 * u), c.shape[1] / 2, c.shape[0] / 2, 540, cy + 260 * (1 - e)), None)
+            z = fit * (.80 + .20 * e) * (1 + .018 * u) * (1 + (.014 * math.exp(-(u - into[-1]) / .07) if into else 0)); comp(f, c, mat(z, z, math.radians(-5 + 3.2 * e + .5 * u), c.shape[1] / 2, c.shape[0] / 2, 540, cy + 620 * (1 - e)), None)
         elif kind in ("wide", "full"):
             z = push
             if kind == "wide": people = s["people"]
@@ -532,7 +628,7 @@ def build(spec, out, E):
             for p in sorted(people, key=lambda p: p[0] == who):        # the speaker stands in front
                 name, x, scale = p[:3]; me = name == who; md = mood if me else (p[3] if len(p) > 3 and p[3] in FACE else "happy"); P = person(name)
                 ppu = 236 * (.8 + (scale - .8) * .5) / .8 if kind == "wide" else 285
-                room = (foot - low - 6) / (P.neck * P.k + (1.42 if P.style == "bun" else 1.26)); ppu = min(ppu, max(130, room))
+                room = (foot - low - 6) / (P.neck * P.k + (1.42 if P.style == "bun" or "bow" in P.sig else 1.26)); ppu = min(ppu, max(130, room))
                 toward = 0 if me else (1 if sp > x else -1)
                 others = [q[1] for q in people if q[0] != name]; face = toward if not me else (0 if not others or n % 2 else (1 if np.mean(others) > x else -1))
                 act = acting(name, i, t, s, me, md, n, toward)
@@ -544,14 +640,14 @@ def build(spec, out, E):
             tail = max(200, min(880, sp))
         else:
             P = person(who); ppu = {"medium": 385, "close": 500, "tight": 560}[kind]
-            tall = .92 if P.style in ("bun", "spiky") else .76
+            tall = .92 if P.style in ("bun", "spiky") or "bow" in P.sig else .76
             ppu = min(ppu, (1640 - low - 16) / (tall + .62)); z = push
             hy = max(1130 if kind != "medium" else 1060, low + 16 + tall * ppu * push)
             side = (rnd(who, "side").choice((-1, 1)) if n % 2 == 0 else 0) * (0 if kind == "tight" else 1)
             px = {"-1": 300, "0": 540, "1": 780}[str(rnd(who, set_, "bg").choice((-1, 1)) if n % 2 == 0 else 0)]
             zz = {"medium": 1.42, "close": 1.75, "tight": 1.95}[kind] * (1 + (push - 1) * .55)
             f = background(set_, {"medium": 13, "close": 21, "tight": 25}[kind], zz, px, 1090, 540, hy + 40)
-            foot = hy + (P.neck + .545) * P.k * ppu * z
+            foot = hy + (P.neck + .590) * P.k * ppu * z
             act = acting(who, i, t, s, True, mood, n, 0)
             P.draw(f, 540 - side * 12, foot, ppu * z, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, **act)
         f *= voids

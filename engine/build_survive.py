@@ -17,7 +17,7 @@ from scipy.signal import lfilter, butter, fftconvolve
 W, H, FPS, SR = 1080, 1920, 30, 44100
 FLOOR = 1370
 OW = 300                       # object size
-FONT = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'drama', 'fonts', 'Poppins-Bold.ttf')
 # kind: strain at which it bursts (fraction of height), gravity bounce, friction
 MAT = dict(melon=(0.20, 'wet'), glass=(0.05, 'glass'), jelly=(None, 'soft'), egg=(0.07, 'egg'),
            brick=(0.06, 'stone'), steel=(None, 'steel'), can=(0.55, 'metal'), ice=(0.09, 'ice'),

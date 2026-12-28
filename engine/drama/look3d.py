@@ -1,7 +1,8 @@
 """The "3d" look for the people stories: sculpted characters, rendered sets, camera cuts, mixed sound.
 Called by build_drama.py; reads the same story JSON. All pictures and sounds come ready-made from assets/ (see "Art" in README.md)."""
-import colorsys, math, os, random, subprocess, tempfile, wave
-from collections import OrderedDict
+import colorsys, json, math, multiprocessing, os, random, subprocess, tempfile, wave
+from collections import OrderedDict, deque
+from concurrent.futures import ProcessPoolExecutor
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -47,6 +48,7 @@ SETS = {"living": ((1.04, 1.0, .95), "home"), "kitchen": ((1.02, 1.01, .98), "ho
         "bedroom": ((.92, .86, .95), "night"), "school": ((1.02, 1.02, 1.0), "school"), "classroom": ((1.02, 1.01, .97), "school"),
         "office": ((1.0, .97, .92), "office"), "bank": ((1.03, 1.02, 1.0), "bank"), "door": ((.88, .82, .92), "night")}
 REAL_LIGHT = {"office": (.98, .945, .90)}            # light on the characters in the photo-real sets
+REAL_KEY = {"office": ("L", .52, (1.16, .98, .78))}   # window side, how much of the soft front light stays, colour of the window light (needs the .L/.R pictures)
 POSES = {   # mood: (poses while speaking, poses while listening)
     "happy": (("gesture", "open", "idle"), ("idle", "clasp")), "sad": (("clasp", "idle", "gesture"), ("clasp", "idle")),
     "nervous": (("clasp", "gesture", "open"), ("clasp",)), "angry": (("point", "hips", "crossed"), ("crossed", "hips")),
@@ -76,9 +78,11 @@ def is_real(name): return bool(REAL) and os.path.exists(os.path.join(REAL, name 
 def load(name):
     return np.asarray(Image.open(find(name))).astype(np.float32) / 255
 
-def tint(name, skin, shirt, third):
+def tint(name, skin, shirt, third, key=None):
     """neutral clay + colour codes -> coloured, premultiplied uint8 RGBA, cropped: (picture, x offset, y offset)"""
     s, ids = load(name), load(name + ".id")[..., :3]
+    if key and is_real(f"{name}.{key[0]}"):                          # add the window light of this room, as light adds up: in linear values
+        s = s.copy(); q = s[..., :3] ** 2.2 * key[1] + load(f"{name}.{key[0]}")[..., :3] ** 2.2 * np.array(key[2], np.float32); s[..., :3] = np.minimum(q, 1.3) ** (1 / 2.2)
     ys, xs = np.nonzero(s[..., 3] > .01); y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
     s, ids = s[y0:y1, x0:x1], ids[y0:y1, x0:x1]
     rgb, a = s[..., :3], s[..., 3:]
@@ -176,30 +180,34 @@ class Person:
         s.real = all(is_real(f"{q}_{s.style}_{y}") for q in ("face", "hairf") for y in (-26, 0, 26))
         s.bodies, s.heads, s.eyes, s.mouths = LRU(5), LRU(3), LRU(260), LRU(260)
 
-    def body(s, pose):
+    def body(s, pose, key=None):
         def make():
-            im, x, y = tint(f"body_{s.build}_{pose}", s.skin, s.shirt, s.pants)
+            im, x, y = tint(f"body_{s.build}_{pose}", s.skin, s.shirt, s.pants, key)
             cy, cx = (2.28 - s.neck + .02) * PPU - y, 1.5 * PPU - x                   # soft shadow of the chin on neck and chest
             yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(np.float32); v = np.clip(1 - np.hypot((xx - cx - 14) / (.62 * PPU), (yy - cy) / (.36 * PPU)), 0, 1)
             return np.concatenate([(im[..., :3] * (1 - .58 * (v * v * (3 - 2 * v)))[..., None]).astype(np.uint8), im[..., 3:]], -1), x, y
-        return s.bodies.memo(pose, make)
-    def head(s, yaw):
+        return s.bodies.memo((pose, key), make)
+    def head(s, yaw, key=None):
         def make():
-            back = tint(f"back_{s.style}_{yaw}", s.skin, s.shirt, s.hair) if s.style in ("bob", "long", "curls") else None
-            im, x, y = tint(f"{'face' if s.real else 'head'}_{s.style}_{yaw}", s.skin, s.shirt, s.hair)
-            worn = [tint(f"acc_{q}_{s.style}_{yaw}", s.skin, s.accent, s.hair) for q in s.sig if q in ON_HEAD]
-            if s.real: worn.insert(0, tint(f"hairf_{s.style}_{yaw}", s.skin, s.shirt, s.hair))
-            im = im.copy(); s.paint(im, s.base(yaw), x, y); return (im, x, y), back, worn
-        return s.heads.memo(yaw, make)
+            back = tint(f"back_{s.style}_{yaw}", s.skin, s.shirt, s.hair, key) if s.style in ("bob", "long", "curls") else None
+            im, x, y = tint(f"{'face' if s.real else 'head'}_{s.style}_{yaw}", s.skin, s.shirt, s.hair, key)
+            glow = None
+            if key:                                                       # the painted eyes and mouth must darken and brighten with the face
+                flat = tint(f"{'face' if s.real else 'head'}_{s.style}_{yaw}", s.skin, s.shirt, s.hair)[0]; f, g = (cv2.GaussianBlur(q[..., :3].astype(np.float32).sum(-1), (0, 0), 14) + 8 for q in (flat, im)); glow = np.clip(g / f, .45, 1.25)[..., None]
+            worn = [tint(f"acc_{q}_{s.style}_{yaw}", s.skin, s.accent, s.hair, key) for q in s.sig if q in ON_HEAD]
+            if s.real: worn.insert(0, tint(f"hairf_{s.style}_{yaw}", s.skin, s.shirt, s.hair, key))
+            im = im.copy(); s.paint(im, s.base(yaw), x, y, glow); return (im, x, y), back, worn, glow
+        return s.heads.memo((yaw, key), make)
     @staticmethod
-    def paint(im, patch, x, y):
+    def paint(im, patch, x, y, glow=None):
         """lay a face patch over the head picture (both premultiplied)"""
         px, py = int((FX + 1.3) * PPU) - x, int((1.15 - FZ) * PPU) - y
         h, w = patch.shape[:2]; x0, y0, x1, y1 = max(0, px), max(0, py), min(im.shape[1], px + w), min(im.shape[0], py + h)
         q = patch[y0 - py:y1 - py, x0 - px:x1 - px]; r = im[y0:y1, x0:x1]
+        if glow is not None: q = np.concatenate([np.minimum(q[..., :3] * glow[y0:y1, x0:x1], 255).astype(np.uint8), q[..., 3:]], -1)
         a = r[..., 3:].astype(np.uint16)                          # never paint outside the head
         q = q.astype(np.uint16) * a // 255
-        im[y0:y1, x0:x1] = (q + r.astype(np.uint16) * (255 - q[..., 3:]) // 255).astype(np.uint8)
+        im[y0:y1, x0:x1] = np.minimum(q + r.astype(np.uint16) * (255 - q[..., 3:]) // 255, 255).astype(np.uint8)          # brightened paint may pass 255: clip, never wrap
 
     def base(s, yaw):
         """parts of the face that never move"""
@@ -272,7 +280,7 @@ class Person:
 
     def mouth_patch(s, yaw, mood, op, wide, t_wave):
         if s.real:
-            p = Pen(yaw); real_faces.mouth(s, p, mood, op, wide, FACE, shade, blendc); return s.whisker(p)
+            p = Pen(yaw * .74); real_faces.mouth(s, p, mood, op, wide, FACE, shade, blendc); return s.whisker(p)
         corner = FACE[mood][7]; p = Pen(yaw); ink = (*s.line, 255)
         cz = -.330
         corner *= 1 + .6 * min(0, wide); w = .124 * (1 + .30 * wide) * (1.10 if mood == "happy" else .92 if mood in ("sad", "nervous", "angry") else 1)
@@ -312,15 +320,16 @@ class Person:
                 p.stroke([(q * .03, -.196), (q * .10, -.210), (q * .17, -.252)], .003, .011, (*blendc(s.hair, (255, 255, 255), .45), 200))
         return p.done()
 
-    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0):
+    def draw(s, frame, cx, foot, ppu, pose, flip, yaw, mood, lid, look, lookz, op, wide, bob, tilt, nod, squash, gain, tear=0, swing=0.0, key=None):
         """foot: screen y of the soles; bob/nod in units, tilt in radians"""
         k = ppu / PPU * s.k; g = np.array(gain, np.float32)
-        (hd, hx, hy), back, worn = s.head(yaw)
+        (hd, hx, hy), back, worn, glow = s.head(yaw, key)
         neck_y = foot - s.neck * ppu * s.k * (1 + squash)
         hc = (cx + tilt * -.35 * ppu + bob * ppu, neck_y - .590 * ppu * s.k - nod * ppu)          # head centre on screen
         hm = lambda x, y: mat(k, k, tilt, 1.3 * PPU - x, (1.15 + .5) * PPU - y, cx + bob * ppu * .8, neck_y - .090 * ppu * s.k - nod * ppu)
         if back: comp(frame, sway(back[0], back[2], swing) if s.real else back[0], hm(back[1], back[2]), g * .86)
-        b, bx, by = s.body(pose); sx = -k if flip else k
+        side = (({"L": "R", "R": "L"}[key[0]], *key[1:]) if flip else key) if key else None          # a mirrored body needs the light from the other side
+        b, bx, by = s.body(pose, side); sx = -k if flip else k
         comp(frame, b, mat(sx, k * (1 + squash), 0, 1.5 * PPU - bx, 2.28 * PPU - by, cx, foot) + np.array([[0, bob * .9 * ppu / max(1, 2.0 * PPU) * -1, bob * .9 * ppu * (2.28 * PPU - by) / (2.0 * PPU)], [0, 0, 0], [0, 0, 0]]), g)
         for q in s.sig:
             if q in ON_CHEST:
@@ -328,8 +337,8 @@ class Person:
                 comp(frame, c, mat(sx, k * (1 + squash), 0, 1.5 * PPU - qx, 2.28 * PPU - qy, cx + bob * .9 * ppu * .8, foot), g)
         im = hd.copy()
         lid, look, lookz, op, wide = round(lid * 5) / 5, round(look * 4) / 4, round(lookz * 2) / 2, round(op * 8) / 8, round(wide * 2) / 2
-        s.paint(im, s.mouths.memo((yaw, mood, op, wide), lambda: s.mouth_patch(yaw, mood, op, wide, 0)), hx, hy)
-        s.paint(im, s.eyes.memo((yaw, mood, lid, look, lookz), lambda: s.eye_patch(yaw, mood, lid, look, lookz)), hx, hy)
+        s.paint(im, s.mouths.memo((yaw, mood, op, wide), lambda: s.mouth_patch(yaw, mood, op, wide, 0)), hx, hy, glow)
+        s.paint(im, s.eyes.memo((yaw, mood, lid, look, lookz), lambda: s.eye_patch(yaw, mood, lid, look, lookz)), hx, hy, glow)
         if tear:
             p = Pen(yaw); f = tear % 1
             for q, o in ((-1, 0), (1, .45)):
@@ -447,6 +456,23 @@ def place_clues(spec, shots, cuts, E):
         print(f"clue: {c['item']} in {set_}, in clear view for {seen(best):.1f} s")
     return out
 
+# ---------- satisfying moments: short films rendered by art/bl_clips.py, asked for with "clip": "NAME" on any shot ----------
+def clip_info(name):
+    """(film, {frames, marks}) or None; marks = sound name -> second of contact"""
+    for d in (REAL, A):
+        p = os.path.join(d, "clips", str(name)) if d else ""
+        if p and os.path.exists(p + ".mp4") and os.path.exists(p + ".json"): return p + ".mp4", json.load(open(p + ".json"))
+
+class Film:
+    """pictures of a clip by number; reads forward when it can"""
+    def __init__(s, path): s.v, s.at, s.im = cv2.VideoCapture(path), -1, None
+    def __getitem__(s, k):
+        if k < s.at or k > s.at + 12: s.v.set(cv2.CAP_PROP_POS_FRAMES, k); s.at = k - 1
+        while s.at < k:
+            ok, im = s.v.read(); s.at += 1
+            if ok: s.im = im
+        return cv2.cvtColor(s.im, cv2.COLOR_BGR2RGB)
+
 # ---------- editing: which picture, when ----------
 def lines_bottom(shot):
     """lowest point of the speech bubble (tail included)"""
@@ -477,6 +503,8 @@ def plan(shots):
             else: a, b = quiet(s, 1.35), quiet(s, D * .62); seq = [(first, a), ("medium" if first == "full" else "close", b), ("close" if first == "full" else "tight", D)]
         else: a = quiet(s, D * .5); seq = [("medium", a), ("close", D)]
         if i == 0 and D > 3.2 and cam != "photo": seq = [(seq[0][0], quiet(s, D * .52)), ("medium" if seq[0][0] == "close" else "close", D)]
+        if s.get("film"):                                                   # the clip plays first, the usual angles take over after it
+            L = s["film"][1]["frames"] / FPS; seq = [("clip", D)] if D < L + .6 else [("clip", L)] + ([q for q in seq if q[1] > L + .5] or [("close", D)])
         t0 = 0.0
         for n, (kind, t1) in enumerate(seq):
             if t1 - t0 > .2: cuts.append([s["start"] + t0, s["start"] + t1, i, kind, n]); t0 = t1
@@ -508,6 +536,8 @@ def soundtrack(spec, shots, dur, E):
     for s in shots:
         if s["audio"] is not None: lay(voice, s["start"] + s["lead"], resample_poly(s["audio"], 2, 1).astype(np.float32))
         for name, at in s.get("sfx", []): lay(fx, (s["start"] if at >= 0 else s["end"]) + at, clip(name, E))
+        for name, at in (s["film"][1]["marks"].items() if s.get("film") else ()):          # sounds sit on the exact picture of contact
+            if at < s["end"] - s["start"]: lay(fx, s["start"] + at, clip(name, E))
         if s["cam"] == "photo":                                         # small tactile sounds that belong to the picture itself
             if not s.get("sfx"): lay(fx, s["start"], clip("paper", E), .7)
             lay(fx, s["start"] + .19, clip("clunk", E), .30); rows = row_times(s)
@@ -531,6 +561,8 @@ def soundtrack(spec, shots, dur, E):
     return np.tanh(mix / peak * 1.4) * .9
 
 # ---------- the film ----------
+_x = np.arange(256) / 255; _c = _x + .10 * (_x - .5) * 4 * _x * (1 - _x)                 # a little more contrast, warm lights, cool shadows
+GRADE = (np.clip(np.stack([_c + .018 * _x - .008 * (1 - _x), _c, _c - .022 * _x + .012 * (1 - _x) * np.minimum(1, _x * 6)], -1), 0, 1) * 255 + .5).astype(np.uint8)[None]
 VIG = None
 def vignette():
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -547,29 +579,11 @@ def on_beat(shots):
         s["start"], s["end"] = t, end; t = end
     return shots
 
-def build(spec, out, E):
-    shots = on_beat(E.voices(spec))
-    dur = shots[-1]["end"]
-    for i, s in enumerate(shots):                                       # voice -> mouth, 30 times a second
-        n = int((s["end"] - s["start"]) * FPS) + 2; op, wd, env = np.zeros(n), np.zeros(n), np.zeros(n)
-        if s["audio"] is not None:
-            a = s["audio"] / s.get("vol", 1.0); L = E.SR // FPS; j0 = int(s["lead"] * FPS); win = np.hanning(1024); fr = np.fft.rfftfreq(1024, 1 / E.SR)
-            for j in range(min(n - j0, len(a) // L + 1)):
-                c = j * L + L // 2; seg = a[max(0, c - 512): c + 512]; seg = np.pad(seg, (0, 1024 - len(seg)))
-                P = np.abs(np.fft.rfft(seg * win)) ** 2; lo, mid, hi = (P[(fr >= x) & (fr < y)].sum() + 1e-9 for x, y in ((150, 900), (900, 3200), (3200, 9000)))
-                r = math.sqrt(np.mean(seg ** 2)); env[j0 + j] = r
-                sib = hi / (lo + mid + hi)                              # s, sh, f: teeth together
-                op[j0 + j] = min(1, max(0, (r - .022) / .20)) ** .7 * (1 - .75 * min(1, sib * 1.8))
-                wd[j0 + j] = max(-1, min(1, math.log10(mid / lo) * 1.1 + .75))
-            op, wd = np.convolve(op, (.2, .6, .2), "same"), gaussian_filter1d(wd, 1.2)
-        s.update(op=op, wd=wd, env=env, slow=gaussian_filter1d(env, 3.0))
-        if s["cam"] == "two": s.update(cam="scene", people=[[s["who"], 300, .85, s.get("mood", "happy")], [s["with"], 790, .8, s.get("with_mood", "nervous")]])
-        if s["cam"] == "silhouette": s["cam"] = "close"
-        for k in ("pile", "smoke", "crack", "walk"):
-            if s.get(k): print(f"note: shot {i + 1} uses '{k}', which the 3d look does not draw (use \"look\": \"classic\")")
-    cuts = plan(shots); folk = {}
+def painter(spec, shots, dur, cuts, E):
+    """returns frame(t), the finished picture at time t: a pure function of t, so pictures can be made in any order"""
+    folk = {}
     person = lambda w: folk[w] if w in folk else folk.setdefault(w, Person(w, E.CAST[w]))
-    plates, layers, cards, voids = LRU(8), LRU(6), LRU(6), vignette(); clues = place_clues(spec, shots, cuts, E)
+    plates, layers, cards, films, voids = LRU(8), LRU(6), LRU(6), LRU(2), vignette(); clues = place_clues(spec, shots, cuts, E)
 
     def plate(name, blur):
         def make():
@@ -622,7 +636,7 @@ def build(spec, out, E):
     def air(f, name, t):
         """sunlit dust in front of a real set and a soft glow round bright things"""
         ray = plates.memo(("ray", name), lambda: cv2.GaussianBlur(cv2.fillPoly(np.zeros((H // 4, W // 4), np.float32), [np.array(((0, 165), (72, 205), (270, 420), (270, 480), (120, 480), (0, 330)), np.int32)], 1.0), (0, 0), 22))
-        f += cv2.resize(ray, (W, H))[..., None] * np.array((30, 23, 13), np.float32) * (.85 + .15 * math.sin(t * .7))
+        f += cv2.resize(ray, (W, H))[..., None] * np.array((13, 10, 6), np.float32)              # the shaft itself is in the set picture; this bit falls in front of the character
         for k in range(46):
             r = rnd("mote", k); d = r.uniform(.5, 1.5); x = (r.uniform(0, W) + t * r.uniform(-16, 22) * d + 14 * math.sin(t * r.uniform(.4, 1.1) + k)) % W; y = (r.uniform(330, H) - t * r.uniform(-6, 16) * d + 10 * math.sin(t * .8 + k * 2)) % H
             lit = ray[min(H // 4 - 1, int(y / 4)), min(W // 4 - 1, int(x / 4))] * .8 + .10; a = lit * (.55 + .45 * math.sin(t * r.uniform(1, 2.4) + k)); R_ = int(3 + 5 * d); xi, yi = int(x), int(y)
@@ -646,7 +660,10 @@ def build(spec, out, E):
         push = min(1.13, glide(.022, .026)) if kind != "wide" else min(1.09, glide(.014, .018))
         if mood == "shock" and n == 0 and kind != "photo": push *= 1 + .10 * (1 - ease(u / .22))
         low, tail = lines_bottom(s), 540
-        if kind == "photo":
+        window = REAL_KEY.get(set_) if real else None
+        if kind == "clip":
+            path, info = s["film"]; f = films.memo(path, lambda: Film(path))[min(info["frames"] - 1, int(u * FPS + 1e-6))].astype(np.float32)
+        elif kind == "photo":
             f = background(set_, 21, 1.3 * push, 540, 1050, 540, 1050) * .42
             into = [q for q in row_times(s) if q <= u]; c = cards.memo((i, len(into)), lambda: card_layer(card(s, E, len(into))))
             e = 1 - math.exp(-11 * u) * math.cos(9 * u)                  # slides up, a hair too far, and settles
@@ -673,7 +690,7 @@ def build(spec, out, E):
                 if real:                                                 # low sun from the window: a long soft shadow to the front right
                     comp(f, SHADOW, mat(ppu * z * 1.9 / 900, ppu * z * .42 / 260, .30, 450, 130, px + .62 * ppu * z, py + .14 * ppu * z), None)
                 if P.real: act["swing"] = swing_of(name, i, t, u, s, me, md, n, toward)
-                P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, **act)
+                P.draw(f, px, py + .03 * ppu, ppu * z, pose_of(name, i, n, md, me, p[4] if len(p) > 4 else None), face < 0, -26 * face, md, gain=gain, tear=(kk * .55 + .01) if me and s.get("tear") else 0, key=window if P.real else None, **act)
             if s.get("prop"):
                 pr = layers.memo(("prop", s["prop"]), lambda: np.asarray(E.prop(s["prop"]).convert("RGBa"))); px, py = X(s.get("prop_x", 880), foot + 30); comp(f, pr, mat(z * .8, z * .8, 0, 150, 270, px, py), None)
             tail = max(200, min(880, sp))
@@ -689,11 +706,12 @@ def build(spec, out, E):
             foot = hy + (P.neck + .590) * P.k * ppu * z
             act = acting(who, i, t, s, True, mood, n, 0)
             if P.real: act["swing"] = swing_of(who, i, t, u, s, True, mood, n, 0)
-            P.draw(f, 540 - side * 12, foot, ppu * z, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, **act)
-        if real and kind != "photo": air(f, set_, t)
+            P.draw(f, 540 - side * 12, foot, ppu * z, pose_of(who, i, n, mood, True, s.get("hold")), side < 0, 26 * side, mood, gain=gain, tear=(kk * .55 + .01) if s.get("tear") else 0, key=window if P.real else None, **act)
+        if real and kind not in ("photo", "clip"): air(f, set_, t)
         f *= voids
-        if mood == "sad" and kind != "photo": f *= np.array([.93, .97, 1.05], np.float32)
+        if mood == "sad" and kind not in ("photo", "clip"): f *= np.array([.93, .97, 1.05], np.float32)
         f = np.clip(f, 0, 255).astype(np.uint8)
+        if real or kind == "clip": f = cv2.LUT(f, GRADE)                 # one colour grade over room, characters and clips
         # captions: the classic bubble and banner, drawn by the same code on top of the camera move
         sk = kk - s["lead"]
         if s.get("say") and sk >= 0:
@@ -714,6 +732,52 @@ def build(spec, out, E):
         C.banner(ImageDraw.Draw(top), s.get("title") or spec.get("banner") or f"EP. {spec['ep']}", 160 if spec.get("banner") else 190,
                  s.get("title_size", 60) if s.get("title") else (48 if spec.get("banner") else 60), fill=(255, 222, 70))
         im.paste(top, (0, 0)); return im
+    return frame
+
+def _start(spec, shots, dur, cuts):
+    global _frame
+    import sys, build_drama
+    sys.stdout = open(os.devnull, "w"); cv2.setNumThreads(1); _frame = painter(spec, shots, dur, cuts, build_drama)
+def _draw(i): return _frame(i / FPS).tobytes()
+
+def pictures(spec, shots, dur, cuts, frame):
+    """all pictures in order, made on several processor cores; WORKERS=1 turns that off"""
+    n, k = int(dur * FPS), 0; w = int(os.environ.get("WORKERS") or min(4, os.cpu_count() or 1))
+    if w > 1:
+        try:
+            slim = [{q: v for q, v in s.items() if q != "audio"} for s in shots]         # the voice itself is not needed for drawing
+            with ProcessPoolExecutor(w, mp_context=multiprocessing.get_context("spawn"), initializer=_start, initargs=(spec, slim, dur, cuts)) as ex:
+                todo = deque(ex.submit(_draw, i) for i in range(min(n, w * 3)))
+                while todo:
+                    b = todo.popleft().result()
+                    if k + w * 3 < n: todo.append(ex.submit(_draw, k + w * 3))
+                    k += 1; yield b
+            return
+        except Exception as e: print(f"note: several cores did not work ({e!r}); going on with one from picture {k}")
+    for i in range(k, n): yield frame(i / FPS).tobytes()
+
+def build(spec, out, E):
+    shots = on_beat(E.voices(spec))
+    dur = shots[-1]["end"]
+    for i, s in enumerate(shots):                                       # voice -> mouth, 30 times a second
+        n = int((s["end"] - s["start"]) * FPS) + 2; op, wd, env = np.zeros(n), np.zeros(n), np.zeros(n)
+        if s["audio"] is not None:
+            a = s["audio"] / s.get("vol", 1.0); L = E.SR // FPS; j0 = int(s["lead"] * FPS); win = np.hanning(1024); fr = np.fft.rfftfreq(1024, 1 / E.SR)
+            for j in range(min(n - j0, len(a) // L + 1)):
+                c = j * L + L // 2; seg = a[max(0, c - 512): c + 512]; seg = np.pad(seg, (0, 1024 - len(seg)))
+                P = np.abs(np.fft.rfft(seg * win)) ** 2; lo, mid, hi = (P[(fr >= x) & (fr < y)].sum() + 1e-9 for x, y in ((150, 900), (900, 3200), (3200, 9000)))
+                r = math.sqrt(np.mean(seg ** 2)); env[j0 + j] = r
+                sib = hi / (lo + mid + hi)                              # s, sh, f: teeth together
+                op[j0 + j] = min(1, max(0, (r - .022) / .20)) ** .7 * (1 - .75 * min(1, sib * 1.8))
+                wd[j0 + j] = max(-1, min(1, math.log10(mid / lo) * 1.1 + .75))
+            op, wd = np.convolve(op, (.2, .6, .2), "same"), gaussian_filter1d(wd, 1.2)
+        s.update(op=op, wd=wd, env=env, slow=gaussian_filter1d(env, 3.0), film=clip_info(s["clip"]) if s.get("clip") else None)
+        if s.get("clip") and not s["film"]: print(f"note: shot {i + 1}: there is no clip '{s['clip']}'; the shot plays without it")
+        if s["cam"] == "two": s.update(cam="scene", people=[[s["who"], 300, .85, s.get("mood", "happy")], [s["with"], 790, .8, s.get("with_mood", "nervous")]])
+        if s["cam"] == "silhouette": s["cam"] = "close"
+        for k in ("pile", "smoke", "crack", "walk"):
+            if s.get(k): print(f"note: shot {i + 1} uses '{k}', which the 3d look does not draw (use \"look\": \"classic\")")
+    cuts = plan(shots); frame = painter(spec, shots, dur, cuts, E)
     if os.environ.get("STILLS"):                                        # STILLS=1.0,4.2: only save these moments (for a quick look)
         for t in os.environ["STILLS"].split(","): frame(float(t)).save(f"{out}.{float(t):05.2f}.png")
         return
@@ -723,7 +787,7 @@ def build(spec, out, E):
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes())
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
         "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5", "-ar", "48000", "-movflags", "+faststart", vid], stdin=subprocess.PIPE)
-    for i in range(int(dur * FPS)): p.stdin.write(frame(i / FPS).tobytes())
+    for b in pictures(spec, shots, dur, cuts, frame): p.stdin.write(b)
     p.stdin.close(); assert p.wait() == 0
     os.replace(vid, out)
     cols = 5; sheet = Image.new("RGB", (270 * cols, 480 * ((len(shots) + cols - 1) // cols)))

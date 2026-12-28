@@ -187,11 +187,28 @@ def make(name):
             for c in range(2): x[:, c] += norm(fftconvolve(z, I[:, c])[:n]) * .16
         f = int(.6 * SR); w = np.linspace(0, 1, f)[:, None]; x[:f] = x[:f] * w + x[-f:] * (1 - w); x = x[:-f]    # seamless loop
         return x / np.sqrt((x ** 2).mean()) * .0062                                                       # about -44 dB: felt, not heard
+    if name == "shatter":                                                  # slowed down like the picture: one heavy crack, then pieces ringing and settling
+        z = np.zeros(int(2.5 * SR)); add(z, 0, modes(.5, [(96, .10, 1), (171, .07, .7), (420, .03, .6)]), 1.1); add(z, 0, hit(.30, 900, 13000, .045), 1.5); add(z, .012, hit(.5, 2600, 15000, .13), .55)
+        for k in range(120):
+            at = .015 + rs.exponential(.42); f = rs.uniform(1500, 6800); add(z, at, modes(.4, [(f, rs.uniform(.02, .11), 1), (f * 1.58, .04, .6), (f * 2.63, .02, .4)]), rs.uniform(.05, .34) * math.exp(-at / .9))
+        return room(z, .7, .28, 9000)
+    if name == "key_slide":
+        t = T(.6); x = bp(white(.6), 2200, 9000) * (.4 + .6 * np.abs(np.sin(math.tau * 9 * t + 2 * np.sin(t * 17)))) * np.sin(math.pi * np.minimum(1, t / .6)) ** .6; return room(norm(x) * .5, .25, .15)
+    if name == "key_in":
+        z = np.zeros(int(.35 * SR)); add(z, 0, modes(.3, [(1450, .020, 1), (2320, .030, .7), (4100, .016, .5), (240, .02, .8)]) + np.pad(hit(.02, 1500, 10000, .003), (0, int(.3 * SR) - int(.02 * SR))) * .8); return room(z, .25, .16)
+    if name == "key_turn":
+        z = np.zeros(int(.5 * SR))
+        for k in range(6): add(z, k * .070, modes(.08, [(2100 + 160 * k, .008, 1), (3600, .006, .6)]), .35 + .08 * k)
+        return room(z, .25, .15)
+    if name == "lock":                                                     # the bolt drops: deep, short, final
+        z = np.zeros(int(.5 * SR)); add(z, 0, modes(.4, [(118, .060, 1.2), (236, .035, .8), (890, .022, .6), (1720, .020, .5)]) + np.pad(hit(.03, 600, 7000, .005), (0, int(.4 * SR) - int(.03 * SR)))); add(z, .045, modes(.1, [(2400, .010, 1)]), .3); return room(z, .35, .22)
+    if name == "drawer":
+        t = T(.80); x = bp(pink(.80), 160, 1500) * np.sin(math.pi * np.minimum(1, t / .8)) ** .8 * (1 + .35 * np.sin(math.tau * 31 * t)); z = np.zeros(int(1.2 * SR)); add(z, 0, norm(x), .55); add(z, .74, wood_knock(140, .8)); return room(z, .3, .18)
     raise SystemExit("unknown sound " + name)
 
-NAMES = "hall_ir knock door_open door_close creak vibrate buzz footsteps gasp crowd paper clink tick thud clunk locker bell whoosh pop shutter scratch heart boom sting riser sparkle ding womp rimshot slide_down slide_up birds tv room_home room_night room_school room_office room_bank".split()
+NAMES = "hall_ir knock door_open door_close creak vibrate buzz footsteps gasp crowd paper clink tick thud clunk locker bell whoosh pop shutter scratch heart boom sting riser sparkle ding womp rimshot slide_down slide_up birds tv room_home room_night room_school room_office room_bank shatter key_slide key_in key_turn lock drawer".split()
 # loudness of the loudest 0.3 s (the voice sits near .20): quiet foley, normal, big hits
-LEVEL = {**dict.fromkeys("tick paper clink pop shutter clunk birds tv ding".split(), .045), **dict.fromkeys("boom sting knock door_close locker crowd".split(), .115), "heart": .13, "thud": .12, "riser": .085}
+LEVEL = {**dict.fromkeys("tick paper clink pop shutter clunk birds tv ding".split(), .045), **dict.fromkeys("boom sting knock door_close locker crowd".split(), .115), "heart": .13, "shatter": .15, "lock": .12, "key_in": .07, "key_slide": .03, "key_turn": .045, "drawer": .07, "thud": .12, "riser": .085}
 def finish(n, x):
     if n == "hall_ir" or n.startswith("room_"): return x
     c = np.cumsum(np.pad(hp(x.mean(1), 70) ** 2, (1, int(.3 * SR)))); q = (c[int(.3 * SR):] - c[:-int(.3 * SR)]) / int(.3 * SR); x = x * LEVEL.get(n, .075) / math.sqrt(q.max())

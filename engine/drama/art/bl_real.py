@@ -3,7 +3,7 @@ PH=folder with the downloaded files  blender -b --python-exit-code 1 -P bl_real.
 Same camera, size and desk height as bl_sets.py, so SPOTS, cuts and characters fit unchanged."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bpy
+import bpy, numpy as np
 from mathutils import Matrix, Vector
 from bl_common import *
 
@@ -150,19 +150,35 @@ def office():
     area((cx, Y - .12, cz), (cx + .8, 0, .6), w, 60, (.92, .96, 1), h)
     area((-2.7, -4.6, 4.3), (0, 1.6, .8), 2.4, 260, (1, .90, .76)); area((2.7, -5.0, 2.6), (0, 1.6, 1.2), 3.0, 60, (.88, .93, 1))
     point((-1.02, 1.90, 1.52), 5, rgb(255, 205, 140), .05)
-    return dict(ev=.62)
+    return dict(ev=.62, beam=9.0)
 
 SETS = dict(office=office)
 
 def shoot(name, out):
-    C.clear(); sc = reset(160, 1620, 2880, False); L = SETS[name]()
+    C.clear(); sc = reset(192, 1620, 2880, False); L = SETS[name]()
     cam = bpy.data.cameras.new("c"); co = bpy.data.objects.new("c", cam); sc.collection.objects.link(co); sc.camera = co
     cam.sensor_fit = "VERTICAL"; cam.angle = math.radians(41); co.location = (0, -6.6, 1.95); co.rotation_euler = (math.radians(90), 0, 0); cam.shift_y = -.035
     for o in sc.objects:
         if o.type == "LIGHT": o.visible_camera = False
         if o.type == "LIGHT" and o.data.type == "AREA": o.visible_glossy = o.data.size > 2
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = L["ev"]; sc.cycles.max_bounces = 10; sc.cycles.sample_clamp_indirect = 8
-    render(os.path.join(out, "set_" + name + ".png"))
+    path = os.path.join(out, "set_" + name + ".png"); render(path)
+    if L.get("beam"): beam(sc, path, L["beam"])
+
+def beam(sc, path, power):
+    """sunlight in dusty air, rendered alone in a black room and added on top: a real shaft without fogging the picture"""
+    black = mat("black", (0, 0, 0), 1); black.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0
+    for o in sc.objects:
+        if o.type in ("MESH", "CURVE"):
+            for s in o.material_slots: s.link = "OBJECT"; s.material = black
+        if o.type == "LIGHT": o.hide_render = o.data.type != "SUN"
+    sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0
+    m = bpy.data.materials.new("air"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); v, o = nt.nodes.new("ShaderNodeVolumeScatter"), nt.nodes.new("ShaderNodeOutputMaterial")
+    v.inputs["Density"].default_value = .05; v.inputs["Anisotropy"].default_value = .3; nt.links.new(v.outputs[0], o.inputs["Volume"]); _box((0, -2, 2.5), (5.98, 9.9, 4.98), m, 0)
+    sc.view_settings.view_transform, sc.view_settings.look, sc.view_settings.exposure = "Standard", "None", 0; sc.cycles.samples *= 2; sc.cycles.volume_bounces = 0; tmp = path[:-4] + ".beam.png"; render(tmp)
+    def px(p): im = bpy.data.images.load(p); im.colorspace_settings.name = "Non-Color"; a = np.empty(len(im.pixels), np.float32); im.pixels.foreach_get(a); return im, a
+    im, a = px(path); _, b = px(tmp); b = (np.minimum(b, 1) ** 2.2) * power; a[:] = 1 - (1 - a) * (1 - np.minimum(b, .6)); a[3::4] = 1; print("beam", round(float(b.reshape(-1, 4)[:, :3].max()), 3), round(float(b.reshape(-1, 4)[:, :3].mean()), 4))
+    im.pixels.foreach_set(a); im.filepath_raw = path; im.file_format = "PNG"; im.save()
 
 if __name__ == "__main__":
     a = args()

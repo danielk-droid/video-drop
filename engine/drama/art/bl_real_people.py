@@ -8,7 +8,7 @@ from mathutils import Matrix, Vector
 import bl_common as K
 import bl_people as P
 
-THICK, DENSE = .0021, 46000                         # strand radius; strands per unit of lock cross-section
+THICK, DENSE = .0014, 90000                         # strand radius; strands per unit of lock cross-section
 guides, inside = [], [False]
 
 # ---------- materials ----------
@@ -62,8 +62,8 @@ def strands():
         n = len(c); s = np.linspace(0, 1, n); t = np.gradient(c, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
         a = np.cross(t[0], (0, 0, 1) if abs(t[0][2]) < .9 else (1, 0, 0)); A = [a / np.linalg.norm(a)]
         for k in range(1, n): a = A[-1] - t[k] * (A[-1] @ t[k]); A.append(a / (np.linalg.norm(a) + 1e-9))
-        A = np.array(A); B = np.cross(t, A); hand = rng.choice((-1, 1)); wind = max(.8, np.linalg.norm(np.diff(c, axis=0), axis=1).sum() / rng.uniform(.17, .26))
-        ribbon = rng.choice(3, m, p=(.5, .3, .2)); off = rng.uniform(0, 6.28) + np.array((0, 2.2, 4.1))[ribbon] + rng.normal(0, .42, m); lift = rng.normal(0, .020, m); rr = base * (1 + rng.normal(0, .20, m)) * np.array((1, .82, .92))[ribbon]
+        A = np.array(A); B = np.cross(t, A); hand = rng.choice((-1, 1)); wind = max(.8, np.linalg.norm(np.diff(c, axis=0), axis=1).sum() / rng.uniform(.24, .40))
+        ribbon = rng.choice(3, m, p=(.5, .3, .2)); off = rng.uniform(0, 6.28) + np.array((0, 2.2, 4.1))[ribbon] + rng.normal(0, .62, m); lift = rng.normal(0, .034, m); rr = base * (1 + rng.normal(0, .30, m)) * np.array((1, .82, .92))[ribbon]
         fly = rng.random(m) < .05; rr[fly] *= rng.uniform(1.1, 1.45, fly.sum()); off[fly] += rng.uniform(-1, 1, fly.sum()); wob, end = rng.uniform(0, 6.28, m), rng.uniform(.88, 1.06, m)
         T = off[:, None] + hand * math.tau * wind * s[None] * (1 + .05 * np.sin(wob)[:, None] * s[None]); R_ = rr[:, None] * (.45 + .55 * np.minimum(1, s[None] / .15)) * (1 + .10 * np.sin(wob[:, None] + s[None] * 9)) * (1 - .45 * s[None] ** 3)
         x = c[None] + (c - c[0])[None] * (end[:, None, None] - 1) + (R_ * np.cos(T))[..., None] * A[None] + (R_ * np.sin(T))[..., None] * B[None] + lift[:, None, None] * t[None]
@@ -71,9 +71,9 @@ def strands():
     for pts, radii, coil in guides:
         if coil:                                                          # a ringlet: loose ribbons of strands winding round their own axis, plus two smaller ones beside it
             g = np.array(pts, float); turns = (len(g) - 1) / 5; pad = np.vstack([2 * g[0] - g[2:0:-1], g, 2 * g[-1] - g[-2:-4:-1]]); ax = np.stack([np.convolve(pad[:, k], np.ones(5) / 5, "valid") for k in range(3)], 1)
-            c, _ = curve(ax, int(16 * turns) + 6); s = np.linspace(0, 1, len(c))[:, None]; ringlet(c, 260, rng.uniform(.050, .070))
+            c, _ = curve(ax, int(16 * turns) + 6); s = np.linspace(0, 1, len(c))[:, None]; ringlet(c, 520, rng.uniform(.050, .080))
             for _ in range(2):                                            # neighbours drift away toward the tip
-                d = rng.normal(0, 1, 3) * (.055, .055, .02); ringlet(c + d * (.5 + .9 * s) + (c - c[0]) * rng.uniform(-.18, .10), 150, rng.uniform(.032, .050))
+                d = rng.normal(0, 1, 3) * (.055, .055, .02); ringlet(c + d * (.5 + .9 * s) + (c - c[0]) * rng.uniform(-.18, .10), 300, rng.uniform(.030, .060))
             continue
         n = max(14, 7 * len(pts)); c, u = curve(pts, n); r = np.interp(u, range(len(radii)), radii); s = np.linspace(0, 1, n)
         t = np.gradient(c, axis=0); t /= np.linalg.norm(t, axis=1)[:, None] + 1e-9
@@ -134,14 +134,29 @@ def head(style, yaw, back=False):
         if part == "hairf" and skin: o.is_holdout = True
 P.head = head
 LAYER = [None]
+
+# ---------- light: every part is also lit by the window alone, from the left (.L) and from the right (.R); look3d.py mixes them per room ----------
+LIGHT, _area, _world, _render = [""], P.area, P.world, P.render
+def lamp(loc, target, size, power, color=(1, 1, 1), size_y=None):
+    side = LIGHT[0]
+    if not side: return _area(loc, target, size, power, color, size_y)
+    if loc[0] < -3.1:                                                          # called once per picture: the first lamp stands for the whole window
+        q = -1 if side == "L" else 1; z = target[2]
+        _area((q * 3.4, 2.3, z + 1.9), target, .9, 420); _area((q * 4.0, -.7, z + .9), target, 1.8, 130)
+P.area = lamp
+P.world = lambda c, s: _world(c, 0 if LIGHT[0] else s)
+def picture(path):
+    if not LIGHT[0]: _render(path)
+    elif not path.endswith(".id.png"): _render(path[:-4] + "." + LIGHT[0] + ".png")
+P.render = picture
 _reset = P.reset
 P.reset = lambda samples, w, h, t: _reset(192, w, h, t)
 
 if __name__ == "__main__":
     a = K.args()
     for p in a[1:]:
-        q = p.split(":"); LAYER[0] = q[0]
-        P.shoot(*(["head"] + q[1:] if q[0] in ("face", "hairf") else q), a[0])
+        q = p.split(":"); LAYER[0] = q[0]; sides = ["", "L"] + (["R"] if q[0] in ("body", "neck") else [])          # only bodies are ever mirrored
+        for LIGHT[0] in sides: P.shoot(*(["head"] + q[1:] if q[0] in ("face", "hairf") else q), a[0])
         if q[0] in ("face", "hairf"):
-            for e in (".png", ".id.png"): os.replace(os.path.join(a[0], "_".join(["head"] + q[1:]) + e), os.path.join(a[0], "_".join(q) + e))
+            for e in (".png", ".id.png", ".L.png"): os.replace(os.path.join(a[0], "_".join(["head"] + q[1:]) + e), os.path.join(a[0], "_".join(q) + e))
         print("DONE", p, flush=True)

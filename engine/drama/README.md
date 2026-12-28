@@ -149,5 +149,11 @@ An experiment on top of the 3d look: scanned CC0 rooms (polyhaven.com), strand h
 environment variable `REAL` names a folder with its art; anything missing there falls back to `assets/`. Done so far: the office and Zoe.
 
 - Rooms: `PH=folder with the downloaded models  blender -b -P art/bl_real.py -- OUT office`
-- People: `blender -b -P art/bl_real_people.py -- OUT face:curls:0 hairf:curls:0 back:curls:0 acc:headphones:curls:0 body:teen:idle ...` (yaws -26, 0, 26; all poses)
+- People: `blender -b -P art/bl_real_people.py -- OUT face:curls:0 hairf:curls:0 back:curls:0 acc:headphones:curls:0 body:teen:idle ...` (yaws -26, 0, 26; all poses). Every part also gets a picture lit by the window alone (`.L`, bodies also `.R` because they are mirrored); `REAL_KEY` in look3d.py mixes them per room
 - Pack: `python art/pack.py OUT REAL_FOLDER`, then `REAL=REAL_FOLDER LOOK=3d python3 build_drama.py story.json out.mp4`
+- Satisfying clips: `PH=... blender -b -P art/bl_clips.py -- OUT vase` (or `key`), every picture is a full 3D render, finished ones are skipped after a restart. Then
+  `ffmpeg -framerate 30 -i OUT/vase/%03d.png -c:v libx264 -crf 15 -g 6 -bf 0 -pix_fmt yuv420p REAL_FOLDER/clips/vase.mp4` and copy `clip.json` to `REAL_FOLDER/clips/vase.json`.
+- Use one in a story with `"clip": "vase"` (2.5 s) or `"clip": "key"` (2.8 s) on any shot, best on a shot without a line and with `"pause"` as long as the clip. Sounds land on the picture of contact by themselves.
+  The classic look and a missing clip simply play the shot as usual. At most one or two per episode, on a story turn.
+
+Pictures are drawn on up to 4 processor cores (`WORKERS=1` turns that off; the result is the same to the last pixel).

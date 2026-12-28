@@ -380,7 +380,7 @@ class Rig:
     def face(s, mood, yaw, mouth, eyes):
         def make():
             n = f"{mood}_{yaw}"; im = s.pic("head_" + n).copy()
-            low = np.nonzero(im[:, round(-s.HEAD[0] * s.RES), 3] > 250)[0].max() - 3; im[low:low + 50] = im[low]                 # longer neck: no gap in the collar when the head lifts
+            low = min(np.nonzero(im[:, round((x - s.HEAD[0]) * s.RES), 3] > 250)[0].max() for x in ((-.02, 0, .02) if s.base == "rain" else (0,))) - 3; im[low:low + 50] = im[low]                 # longer neck: no gap in the collar when the head lifts
             for kind, q, box in (("mouth", mouth, s.MOUTH), ("eyes", eyes, s.EYES)):
                 if not q or not is_real(f"rig_{s.name}_{kind}_{n}_{q}"): continue
                 p = s.pic(f"{kind}_{n}_{q}"); h, w = p.shape[:2]; x, y = round((box[0] - s.HEAD[0]) * s.RES), round((s.HEAD[3] - box[3]) * s.RES)

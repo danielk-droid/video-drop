@@ -404,6 +404,8 @@ def look_of(mood, yaw, say=None, see=None):
 if BASEOF == "ellie": dress(); act("face_default"); view(); extras()
 else: dress_adult(); view(); shape(); extras_adult()
 studio()
+if ME.get("tail"):                                            # the rig's ponytail stands straight out: let it hang in a soft curve
+    for i, d in enumerate(((0, 1, -.25), (0, 1, -.85), (0, .55, -1), (0, .30, -1)), 1): aim(f"FK-Hair_Ponytail{i}", d)
 BASE.update({b.name: b.matrix_basis.copy() for b in PB})
 os.makedirs(OUT, exist_ok=True)
 for job in JOBS:

@@ -644,10 +644,13 @@ def subtitles(s):
         for a, b in split(a, b):
             if out and (size(a, b) < 12 or size(*out[-1]) < 12) and size(out[-1][0], b) <= (50 if min(size(a, b), size(*out[-1])) < 8 else 40): out[-1] = (out[-1][0], b)       # a very short sentence shares the screen with its neighbour
             else: out.append((a, b))
-    def snap(t):
+    low = np.concatenate([[0], s["env"] < .12 * max(s["env"], default=0), [0]]).astype(int); gaps = [(a / FPS, b / FPS) for a, b in zip(np.where(np.diff(low) > 0)[0], np.where(np.diff(low) < 0)[0]) if b - a >= 3 and s["lead"] + .1 < a / FPS and b / FPS < s["lead"] + s["speech"] - .05]
+    def snap(t, sentence):
+        near = min(gaps, key=lambda g: max(g[0] - t, t - g[1], 0), default=None) if sentence else None         # a new sentence waits for the real pause in the voice
+        if near and max(near[0] - t, t - near[1], 0) < .4: return min(max(t, near[0]), near[1])
         a, b = max(0, int((t - .16) * FPS)), min(len(s["env"]), int((t + .16) * FPS) + 1)
         return t if b - a < 2 else (a + int(np.argmin(s["env"][a:b] + .002 * np.abs(np.arange(a, b) - t * FPS)))) / FPS
-    t = [max(0, s["lead"] - .05)] + [snap(at[a]) for a, b in out[1:]] + [s["end"] - s["start"]]
+    t = [max(0, s["lead"] - .05)] + [snap(at[a], a in ends) for a, b in out[1:]] + [s["end"] - s["start"]]
     return [(t[k], t[k + 1], [w for w in words[a:b] if any(c.isalnum() for c in w)]) for k, (a, b) in enumerate(out)] if words else []
 
 def lettering(text, size, y, wide=SUB_W, track=0):

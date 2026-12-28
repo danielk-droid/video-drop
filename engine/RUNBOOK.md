@@ -2,6 +2,13 @@
 
 Each run: read results, learn, build ONE new video, post to TikTok + Instagram + YouTube Shorts, add the first comment, log it.
 
+## VISUAL STANDARD (set by the user 2026-12-28; overrides older notes about how videos LOOK, changes nothing else)
+- Every video, stories and "Which one survives?", uses the photo-real 3D look. It is switched on inside the scripts: same commands, same JSON, no extra step, no Blender, no extra usage. Older lines here and elsewhere that say "2D", "simple cartoon" or "render in 2D only" describe the old look.
+- Do not add new objects or traps to build_survive.py during a nightly run: they have no pictures, and the whole video would drop back to the old look. Vary line-ups, order, hooks, traps, pace and backgrounds from what exists. If a review calls for a new object, note it in the log for the user.
+- A line starting with `note: classic look` in the output means something had no picture. Fix it once if it is a simple slip (a misspelled name or room), otherwise publish as it is and log the line.
+- Stories: characters, rooms, new characters and rules are in engine/drama/README.md, section NEW LOOK.
+- To go back to the old look: `LOOK = "classic"` in engine/drama/build_drama.py and engine/build_survive.py. Only if the user asks, or if a render fails twice because of the new look (then log it).
+
 ## CURRENT FORMAT (set by the user 2026-12-03) - overrides anything below about ball videos, songs, palettes, titles, captions or comment text
 - Genre: "Which one survives?" (engine/build_survive.py; needs `pip install --break-system-packages pymunk`). A press or drop weight tests 3-4 objects; exactly one survives. No ball-escape videos unless the user asks.
 - `python3 engine/build_survive.py --objects melon,glass,jelly --part N --seed N01 --bg 0..3 --out partN.mp4 [--hook1 .. --hook2 .. --trap press|weight] [--preview 0.5,1.2,3.0,7.0]`. Objects: melon, glass, egg, brick, can, ice, wood (break); jelly, rubber, steel (survive). New objects/traps may be added to the script when the review calls for it.

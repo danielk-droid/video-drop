@@ -1,5 +1,13 @@
 # Daily reviews (newest first)
 
+## 2026-12-28 (read ~9:20 PM ET). Posted: P139 7:30 AM, Ep.15 P140 12:30 PM, Ep.16 P141 5:30 PM. Light review (TikTok Studio + YouTube Studio lists; no retention, IG or real comments read).
+TikTok (views | likes): P139 326 | 4 || Ep14 618 | 74 (question hook, best story) || Ep15 29 | 0 (old-look bubbles) || Ep16 57 | 1 (new look, hours old) || Ep13 156 | 6.
+YouTube (views): P139 1,208 | Ep15 938 | Ep14 116 | Ep13 955 | P136 1,257 | Ep12 859 | Ep11 574 | Ep16 4 (hand upload, hours old).
+Measured: New Girl stories on YouTube now 574-955 (Ep.11-13, 15) vs 20-140 for the old family plot; TikTok uneven (29-618). Regular steady 1.2-1.3K YT, 326 TikTok.
+Guess (not measured): question-in-the-first-line hooks (Ep.14) carry TikTok; the new look needs a few days of data.
+ONE CHANGE each: regular P142 = press, survivor 3rd (ball), glass/wood/ball. Pass: TikTok >= 250, YT >= 1,000. Ep.17 (Part 143): ending = choice question 'help or walk away?'; Ep.18 (Part 144): arc payoff + 'who runs the school' cliffhanger. Pass: TikTok >= 150, YT >= 300, any real comment.
+Story: no viewer comments; arc ends Ep.18, new storyline from Ep.19.
+
 ## 2026-12-27 (read ~9:30 PM ET). Posted: P136 7:30 AM, Ep.13 P137 12:30 PM, Ep.14 P138 5:30 PM. Light review: TikTok Studio list + 7-day overview, YouTube Studio Shorts list. Dashboard link is dead ("No Lovable..."), so numbers come from the Studios. IG not read, no retention fetch, no real viewer comments seen.
 TikTok (views | likes): P136 482 | 2 || Ep13 125 | 3 || Ep14 218 | 14 (hours old) || Ep11 716 | 57, Ep12 12 | 0.
 YouTube (views): P136 1,131 | Ep13 513 | Ep14 19 (hours old) || Ep12 638 (up from 50 at 4h), Ep11 168. Rechecks: P133 1,330, P130 1,005, P127 1,429, Ep1 1,005, Ep3 499, Ep9 35, Ep10 31.

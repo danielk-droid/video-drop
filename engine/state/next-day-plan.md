@@ -1,18 +1,16 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-28 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM (no 9:30 slot)
-vidIQ post IDs: P139 479550e5-e4e1-4a8d-bab0-080f059004e7 | P140 (story Ep.15) d2c69655-f3d0-4bc5-8592-1c43dbaa72e4 | P141 (story Ep.16) 0ce9a40c-f50c-46cd-be9e-daf1f858df31
-Slots: P139 7:30 AM press jelly/glass/brick (jelly survives, pos 1) | P140 12:30 PM STORY The New Girl Ep. 15 | P141 5:30 PM STORY Ep. 16
-YouTube for P141 is https://www.youtube.com/shorts/6DFbbH86lTE (uploaded again by hand in the new look; the older jpZYKegbATY that vidIQ still lists is private, do not use it).
-NOTE: scheduled 12:30 UTC / 17:30 UTC / 22:30 UTC on 12/28. YouTube uploaded private with publishAt = slot (post list shows it as completed with no time; check Studio shows Scheduled).
+## 2026-12-29 (ET) - AUTO-PUBLISHED by the nightly run. Slots: 7:30 AM, 12:30 PM, 5:30 PM
+vidIQ post IDs: P142 6432e6f3-9976-4303-af8c-341e4657da99 | P143 (Ep.17) 7e2899c1-cd52-4492-b7ee-1015f4b469fd | P144 (Ep.18) 663fe567-0dc1-4224-ad59-46f2b5423935
+Slots: P142 7:30 AM press glass/wood/ball (ball survives, pos 3) | P143 12:30 PM STORY The New Girl Ep. 17 | P144 5:30 PM STORY Ep. 18 (arc ends)
+TikTok+Instagram scheduled; YouTube uploaded private with publishAt = slot (3 of 3 vidIQ uploads used).
 Captions:
-- P139: Jelly, glass or brick: which one makes it through the press? Part 139 #whichonesurvives #oddlysatisfying #simulation #fyp
-- P140: The janitor owns our school, and Brianna's dad just walked in. Ep. 15 | Part 140 #storytime #school #drama #fyp
-- P141: The school's lunch money is gone, and Brianna's dad knows why. Ep. 16 | Part 141 #storytime #school #drama #fyp
+- P142: Glass, wood or ball: which one makes it through the press? Part 142 #whichonesurvives #oddlysatisfying #simulation #fyp
+- P143: Her dad stole our lunch money. Would you help her or walk away? Ep. 17 | Part 143 #storytime #school #drama #fyp
+- P144: The owner is picking who runs our school. Who did he choose? Ep. 18 | Part 144 #storytime #school #drama #fyp
 First comments (not pinned):
-- P139: Part 139! Did you pick 1, 2 or 3 in time? Name the next thing for the press
-- P140: Greg went pale. Do you think Brianna's dad took the school's money? Tell me why
-- P141: Mr. Lee gave Zoe and Lily a mystery envelope. What job would YOU give them?
-Hypothesis: P139 TikTok >= 250, YT >= 1,000 (survivor first). Ep.15/16: TikTok >= 150, YT >= 300, any real comment.
-Next Part number = 142. Next story episode = Ep. 17 (The New Girl; arc ends about Ep.18, then a new common storyline).
-YouTube uploads: 3 of 3 used by this run (vidIQ resets midnight Pacific).
+- P142: Part 142! Did you pick 1, 2 or 3 in time? Name the next thing for the press
+- P143: Brianna dropped her tray in front of everyone. Would you help her or walk away? Tell me why
+- P144: Mr. Lee is about to say one name. Who do you think runs the school: Zoe, Lily or Brianna?
+Hypothesis: P142 TikTok >= 250, YT >= 1,000. Ep.17/18: TikTok >= 150, YT >= 300, any real comment (Ep.17 tests a choice ending).
+Next Part number = 145. Next story episode = Ep. 19 = NEW common storyline (arc 'The New Girl' ended at Ep.18).

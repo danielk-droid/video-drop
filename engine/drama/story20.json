@@ -1,0 +1,177 @@
+{
+ "ep": 20,
+ "part": 147,
+ "series": "The Goodbye Party",
+ "banner": "THE GOODBYE PARTY \u00b7 EP. 20",
+ "auto": false,
+ "clues": [
+  {
+   "set": "door",
+   "item": "key"
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Mom told my best friend we're moving. Why not me?",
+   "set": "living",
+   "mood": "shock",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.1
+    ]
+   ],
+   "title": "WE'RE MOVING?!"
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Dad got a new job. Three states away. We leave in two weeks.",
+   "set": "living",
+   "mood": "sad",
+   "pause": 0.3,
+   "music": "soft",
+   "sfx": [
+    [
+     "paper",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Two weeks? I have finals. I have Jess. Everything is here!",
+   "set": "living",
+   "mood": "angry",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "thud",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "We wanted you to have one more normal week.",
+   "set": "living",
+   "mood": "sad",
+   "pause": 0.3,
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "So everyone knew but me. Even Jess.",
+   "set": "living",
+   "mood": "sad",
+   "pause": 0.3,
+   "music": "soft",
+   "sfx": [],
+   "tear": 1
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Then a knock. Jess was at our door, with Grandma.",
+   "set": "door",
+   "mood": "shock",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "knock",
+     0.05
+    ],
+    [
+     "door_open",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "jess",
+   "say": "Ava, the party was my idea. I wanted your last day here to be happy.",
+   "set": "door",
+   "mood": "sad",
+   "pause": 0.3,
+   "music": "soft",
+   "sfx": []
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "Or she doesn't leave at all. Ava can live with me until summer.",
+   "set": "door",
+   "mood": "happy",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "sparkle",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Mom, we talked about this. The answer was no.",
+   "set": "door",
+   "mood": "angry",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "scratch",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Wait. Grandma already asked? And you said no?",
+   "set": "door",
+   "mood": "shock",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "gasp",
+     0.05
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Stay with Grandma, or move with my family. What would you pick?",
+   "set": "door",
+   "mood": "nervous",
+   "pause": 0.3,
+   "music": "off",
+   "sfx": [
+    [
+     "sting",
+     -0.6
+    ]
+   ],
+   "title": "FOLLOW FOR EP. 21"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "ep": 19,
+ "part": 146,
+ "series": "The Goodbye Party",
+ "banner": "THE GOODBYE PARTY \u00b7 EP. 19",
+ "auto": false,
+ "clues": [
+  {
+   "set": "school",
+   "item": "note",
+   "text": "MISS YOU AVA"
+  }
+ ],
+ "shots": [
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Why is my mom secretly texting my best friend?",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "vibrate",
+     0.05
+    ]
+   ],
+   "title": "MOM'S SECRET CHAT"
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "At dinner, her phone lit up. Jess: Don't tell Ava yet.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "vibrate",
+     0.1
+    ],
+    [
+     "sting",
+     1.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Ava, it's nothing. Eat your pasta.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "clink",
+     0.2
+    ]
+   ],
+   "hold": "phone"
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Then why did you just flip your phone over?",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "thud",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "Ava. Your mom is right. Not tonight.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Dad knew too? Next morning, I found Jess at her locker.",
+   "set": "school",
+   "mood": "shock",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "bell",
+     0.05
+    ],
+    [
+     "locker",
+     1.0
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "jess",
+   "say": "Ava, I promised your mom. I can't tell you.",
+   "set": "school",
+   "mood": "nervous",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "locker",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "You're my best friend. You promised me first.",
+   "set": "school",
+   "mood": "angry",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "scratch",
+     0.1
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "jess",
+   "say": "Fine. Read the name of the chat. I'm so sorry.",
+   "set": "school",
+   "mood": "sad",
+   "pause": 0.3,
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "hold": "phone",
+   "tear": 1
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "The chat was called: Ava's Goodbye Party.",
+   "set": "school",
+   "mood": "shock",
+   "pause": 0.3,
+   "music": "tense",
+   "sfx": [
+    [
+     "gasp",
+     0.05
+    ],
+    [
+     "riser",
+     0.4
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "ava",
+   "say": "Goodbye? Where am I going?",
+   "set": "school",
+   "mood": "shock",
+   "pause": 0.3,
+   "music": "off",
+   "sfx": [
+    [
+     "sting",
+     -0.6
+    ]
+   ],
+   "title": "FOLLOW FOR EP. 20"
+  }
+ ]
+}

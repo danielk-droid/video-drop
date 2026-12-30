@@ -38,6 +38,9 @@ CAST = {  # kind, sprite extras, name tag, colour, voice, speed
     "hale": ("person", {"style": "bob", "hair": (90, 90, 100), "shirt": (110, 70, 150), "glasses": 1}, "MS. HALE", (100, 60, 140), "bf_emma", 0.96),
     "lee": ("person", {"style": "short", "hair": (130, 130, 135), "shirt": (60, 110, 170), "glasses": 1}, "MR. LEE", (50, 100, 160), "am_michael", 0.93),
     "lily": ("person", {"style": "pigtails", "hair": (60, 40, 30), "shirt": (240, 170, 50)}, "LILY", (200, 130, 20), "af_nova", 1.04),
+    # added 2026-12-29 (third storyline "The Goodbye Party", Ep. 19+); played by maya's and chloe's pictures for the whole storyline
+    "ava": ("person", {"style": "long", "hair": (70, 44, 30), "shirt": (90, 120, 200), "kid": True, "rig": "maya"}, "AVA", (60, 90, 180), "af_bella", 0.98),
+    "jess": ("person", {"style": "curls", "hair": (40, 28, 22), "shirt": (220, 120, 60), "kid": True, "rig": "chloe"}, "JESS", (190, 100, 40), "af_kore", 1.02),
 }
 
 def spr(who, scale, mood, op=0, crack=0, blink=0, tear=0, hold=None):

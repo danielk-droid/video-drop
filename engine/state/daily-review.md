@@ -1,5 +1,11 @@
 # Daily reviews (newest first)
 
+## 2026-12-29 (cloud stand-in, ~10 PM ET). Posted: P142 7:30 AM, Ep.17 P143 12:30 PM, Ep.18 P144 5:30 PM. LIGHT CLOUD STAND-IN REVIEW: the nightly routine could not run (Dan's weekly Claude Code limit), no browser here, so no TikTok/YouTube Studio numbers, no IG, no retention, no comments read.
+Confirmed with vidIQ post list (free): P142, P143, P144 completed on TikTok + Instagram at their slots (YouTube uploads are not listed there; not rechecked). Nothing was scheduled for 12/30.
+Numbers: unclear (not read tonight). Judge P142-P144 in the next full review.
+ONE CHANGE each: regular P145 = roller trap (back from 6 presses in a row; last roller P127 got 810 TikTok, best regular that week), new line-up melon/ice/steel, survivor 3rd kept from P142 so only the trap changes. Pass: TikTok >= 250, YT >= 1,000.
+Ep.19 (Part 146) = NEW storyline 'The Goodbye Party' (Ava finds Mom secretly texting her best friend Jess; the chat is 'Ava's Goodbye Party'), change: new storyline + question opener. Ep.20 (Part 147) = recap line + moving reveal + Grandma's offer, change: ends on a choice question ('Stay with Grandma or move?'). Pass: TikTok >= 150, YT >= 300, any real comment.
+
 ## 2026-12-28 (read ~9:20 PM ET). Posted: P139 7:30 AM, Ep.15 P140 12:30 PM, Ep.16 P141 5:30 PM. Light review (TikTok Studio + YouTube Studio lists; no retention, IG or real comments read).
 TikTok (views | likes): P139 326 | 4 || Ep14 618 | 74 (question hook, best story) || Ep15 29 | 0 (old-look bubbles) || Ep16 57 | 1 (new look, hours old) || Ep13 156 | 6.
 YouTube (views): P139 1,208 | Ep15 938 | Ep14 116 | Ep13 955 | P136 1,257 | Ep12 859 | Ep11 574 | Ep16 4 (hand upload, hours old).
@@ -57,32 +63,7 @@ Ep.7 (Part 128) = result-first hook ('I signed... then the banker went pale') at
 Story: no viewer comments, direction follows stats: shorter, concrete money stakes. Ep.7 Maya signs; second forged loan ($6,000) with co-signer Rick Dunn; Ep.8 Rick shows a deed Dad signed in March, house at risk, $30,000 by New Year's.
 Verdict run: 12/27.
 
-## 2026-12-22 (read ~9:20 PM ET). Posted: P121 7:30 AM (14h), Ep.3 P122 12:30 PM (9h), Ep.4 P123 5:30 PM (4h, not final). Light review: TikTok Studio list + YouTube Studio Shorts list. No retention fetch, IG not read, comments: none real (only our first comments).
-TikTok (views | likes): P121 293 | 1 || Ep3 276 | 14 (51/1K) || Ep4 126 | 0 (4h). Ep1 253 | 6, Ep2 224 | 17 (24h).
-YouTube (views): P121 1,166 | Ep3 241 | Ep4 56 (4h). Rechecks: P118 1,276, Ep1 910, Ep2 204, Ep23 834, P115 2.8K, P112 5.4K.
-Measured: story episodes get ~1/4 of regular-video views on YouTube (200-900 vs 1.2-5K) and ~equal views on TikTok. Ep.3 (38s, shorter) did best of the new series on TikTok likes. Ep.2 (47s) YT 204 is the lowest, consistent with 'longer = worse'. Followers/retention not read: unclear.
-Guess (not measured): the Ep.4 'what would you do?' ending did not draw comments yet; 4h old.
-ONE CHANGE each: regular P124 = weight trap, steel survives at position 1 (survivor first), line-up steel/egg/can (P121 press, survivor 2nd). Pass: TikTok views >= 250, YT >= 1,000.
-Ep.5 (Part 125) = one-line recap + $ number in the first line (change: recap style), new character Grandma at the door. Ep.6 = Box 214 payoff, ends on the pen-in-hand decision (change: ending = decision frozen mid-action). Both ~44-47s; pass: TikTok likes/1K >= 30, YT >= 240, any real comment.
-Story: no viewer comments yet, so direction follows stats: concrete money screens and family confrontation. Ep.5 introduces Grandma (Dad's mother) who opened the college account; Dad lost the money in a business with 'Rick'; Grandpa's note says there were two accounts. Ep.6 Box 214 holds $20,000; Dad confesses; the banker must report unless Maya signs.
-Verdict run: 12/27.
-
-## 2026-12-21 (read ~9:15 PM ET). Posted: P118 7:30 AM (14h), Ep.1 P119 12:30 PM (9h), Ep.2 P120 5:30 PM (4h, not final). Sources: TikTok Studio analytics pages + comment inbox, YouTube Studio list + per-video Overview. IG not read, retention curve not fetched (endpoint returned 'url doesn't match'; used avg watch / watched-full).
-TikTok (views | avg s | full): P118 849 | 6.7 | 47.1% | Ep1 249 | 16.1 (of 39s) | 21.4% | Ep2 123 | 8.7 (of 47s) | 11.2%. Followers gained 0 on all three; Ep1/Ep2 98-99% For You.
-YouTube (views | stayed): P118 1,118 | Ep1 891 (3h+) | 63.6%, +2 subs, 10 likes | Ep2 ~150-640 (4h) | 36.5%, +1 sub.
-Old object story at the same stage: Ep22/23 TikTok full 5-7%, YT stayed 36-43%. New Ep.1 is clearly better (TikTok full 21%, YT stayed 64%); Ep.2 fell back to the old level.
-Comments (real viewer): none on Ep.1/Ep.2 (only our first comments). One on P118 ('Ball 0.1 seconds', a guess).
-Won: P118 (best regular TikTok views in weeks, full 47%); Ep.1 baseline. Lost: Ep.2: longer (47s) + abstract opener lost viewers (TikTok full 11% vs 21%, YT stayed 36.5% vs 63.6%). One night, 4h old, but both platforms agree.
-ONE CHANGE each: regular P121 = new line-up glass/jelly/brick, survivor 2nd (P118 survivor 3rd). Pass: TikTok full >= 45%, YT stayed >= 65. Ep.3 = back to short (37.7s) with 12 shots (change: length 47s -> ~38s). Ep.4 = ends on a question to the viewer AND a knock-at-the-door cliffhanger (change: ending type) at 37s. Pass: Ep.3 TikTok full >= 20% and YT stayed >= 60; Ep.4 same; any real comment.
-Story: no viewer comments yet, so direction follows the stats: shorter, concrete, money-and-family stakes (screens with numbers did well in Ep.1). Ep.3 reveals Dad lost his job and a $9,000 loan that is really $19,000; Ep.4 Mom learns and apologises, Chloe gives back the phone, dilemma report-Dad vs pay-it, someone knocks.
-Verdict run: 12/27.
-
-## 2026-12-20 (read ~9:15 PM ET). Posted: P115 7:30 AM (14h), Ep.22 P116 12:30 PM (9h), Ep.23 P117 5:30 PM (4h, not final). Sources: TikTok Studio (retention fetch, comments), YouTube Studio, IG reels grid. Dashboard not read.
-TikTok (views | avg s | full | ret 1/2/3/5/end %): P115 556 | 8.8 | 49.5% | 89/74/68/47/47, +2 follows || Ep22 212 | 8.25 | 6.8% | 81/65/52/38/5, 7 likes || Ep23 109 | - | - | 76/51/37/24/7 || Ep21 145 | 82/64/56/43/5 || Ep20 258 | 79/63/50/39/7 || P112 578 | 82/71/63/54/41.
-YouTube (views | stayed): P115 1.6K | 62.3% || Ep22 ~280-310 | 43.0% || Ep23 785 (4h) | 35.7%, +4 subs, 9 likes || Ep21 904, Ep20 881. Rechecks: P112 5.3K, P109 2.0K. Subs 94 (88 on 12/16).
-IG views: P115 1,886 | P112 1,658 | Ep23 134 | Ep22 155 | Ep21 263 | Ep20 188. Followers 16 (17). TikTok follower total not read.
-Comments (real): Ep.23 TikTok 'baby', 0 A/B. Late YouTube votes on Ep.19: 2 x A (TikTok had 1 x B).
-Won: regular videos (IG 1.9K, YT 1.6K, TikTok 3s 68). Lost: object drama (YT stayed 36-43% vs 55-67% on 12/14-16; end retention 5-7%). Object story retired today at the user's request.
-ONE CHANGE each: regular = press again (vs P115 roller) with a new line-up, survivor 3rd. Pass: TikTok 3s >= 68 and full >= 45%, YT stayed >= 65.
-Story: new series The Other Daughter. Ep.1 = new baseline (approved script, 40s). Ep.2 tests longer (47s vs 40s). Pass: Ep.1 TikTok 3s >= 55 and YT stayed >= 55; Ep.2 5s retention >= Ep.1's; any real comment about the family. Verdict run: 12/27.
-
+## Older (rolled up): 2026-12-20 to 12-22
+Object drama retired 12/20 (YT stayed 36-43%); new family series Ep.1 was the best story opener (TikTok full 21%, YT stayed 64%), longer Ep.2 (47s) fell back; Ep.3-4 at ~37s did better on TikTok likes.
+Regular videos held 1.1-1.6K YouTube and 290-850 TikTok; press/roller beat weight. Story YouTube views ~1/4 of regulars.
+No real viewer comments on story episodes; directions followed stats (shorter, concrete stakes, standalone openers).

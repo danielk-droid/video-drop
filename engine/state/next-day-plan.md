@@ -1,6 +1,6 @@
 # Plan for the day (written by the nightly task; read by the post-live engage task). Replace each night.
 
-## 2026-12-30 (ET) - DRAFTED by a cloud stand-in run, NOT yet published (waiting on Dan's yes). Slots: 7:30 AM, 12:30 PM, 5:30 PM
+## 2026-12-30 (ET) - DRAFTED by a cloud stand-in run, PUBLISHED Dec 29 ~11:05 PM ET on Dan's yes. Slots: 7:30 AM, 12:30 PM, 5:30 PM
 vidIQ DRAFT post IDs (TikTok + Instagram + YouTube in each): P145 960ab16a-306d-4ff6-a205-0b5f1c0162a5 | P146 (Ep.19) f10a425e-5402-4be3-a95e-2facf11b5511 | P147 (Ep.20) 1c002690-a238-47b2-bda7-f869c04cf173
 Slots: P145 7:30 AM roller melon/ice/steel (steel survives, pos 3) | P146 12:30 PM STORY The Goodbye Party Ep. 19 (new storyline) | P147 5:30 PM STORY Ep. 20
 Planned times on every destination: 12:30Z / 17:30Z / 22:30Z; YouTube public with publishAt = slot. Nothing goes out until the drafts are published (vidiq_social_post_publish with the latest revision from vidiq_social_post_draft_get). If a slot has passed, move its time first.

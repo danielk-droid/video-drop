@@ -21,7 +21,8 @@
     ]
    ],
    "clip": "lamp",
-   "title": "BUT WHY?"
+   "title": "BUT WHY?",
+   "title_y": 215
   },
   {
    "cam": "scene",
@@ -55,7 +56,8 @@
    "mood": "happy",
    "pause": 0.45,
    "music": "tense",
-   "sfx": []
+   "sfx": [],
+   "still": true
   },
   {
    "cam": "close",
@@ -89,7 +91,11 @@
    "sfx": [
     [
      "key_turn",
-     -0.75
+     -0.85
+    ],
+    [
+     "door_open",
+     -0.35
     ]
    ],
    "people": [
@@ -117,15 +123,12 @@
    "music": "soft",
    "sfx": [
     [
-     "door_open",
-     0.0
-    ],
-    [
      "door_close",
-     0.75
+     0.1
     ]
    ],
-   "lead": 0.6
+   "lead": 0.6,
+   "still": true
   },
   {
    "cam": "scene",
@@ -170,7 +173,8 @@
      "heart",
      0.3
     ]
-   ]
+   ],
+   "still": true
   },
   {
    "cam": "close",
@@ -190,7 +194,8 @@
    "lead": 0.35,
    "hush": 0.35,
    "title_at": 2.95,
-   "title": "WHO LEAVES A LIGHT ON FOR YOU?"
+   "title": "WHO LEAVES A LIGHT ON FOR YOU?",
+   "title_y": 235
   }
  ]
 }

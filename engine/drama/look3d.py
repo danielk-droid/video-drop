@@ -945,7 +945,7 @@ def painter(spec, shots, dur, cuts, E):
         if REAL:
             for q0, q1, words in subs[i]:
                 if q0 <= kk < q1: lay(f, layers.memo((i, q0), lambda: lettering(" ".join(words), 60, SUB_Y)), min(1, (kk - q0) / .10 + .35))
-            top = s.get("title") if kk >= s.get("title_at", 0) else None; ty = 372 if s.get("clip") else 235
+            top = s.get("title") if kk >= s.get("title_at", 0) else None; ty = s.get("title_y", 372 if s.get("clip") else 235)
             if top or not s.get("clip"): lay(f, layers.memo(("top", top, ty), lambda: lettering(top, 56, ty) if top else lettering(spec.get("banner") or f"EP. {spec['ep']}", 32, 200, 900, 3)), 1 if top else .85)
         elif s.get("say") and sk >= 0:
             words = s.get("show", s["say"]).split(); total, acc, shown = sum(len(w) + 2 for w in words), 0, 0

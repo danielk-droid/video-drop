@@ -466,7 +466,7 @@ def arms_of(plan_, t, s, talk):
         x = u - DOWN; mix = max(0, 1 - x / .067) * .5
         return (pose, alive * rise(x), before, mix) if before != pose else (pose, alive * (1 - .22 * math.exp(-x / .11) * math.cos(9 * x)), None, 0)
     rest = 1 - .12 * ease((t - s["start"] - s["lead"] - s["speech"]) / .5)                # the line is over: hands ease down
-    return pose, alive * (rise(u) if k == 0 else 1) * rest, None, 0
+    return pose, alive * (1 - .05 * math.exp(-u / .15) if k == 0 else 1) * rest, None, 0
 
 def listens(t, u): return .95 + .012 * math.sin(t * 1.7)
 

@@ -1,3 +1,6 @@
 __pycache__/
 engine/drama/*.onnx
 engine/drama/*.bin
+
+# story clips stay out of main (kept in project files strange-logic/clips)
+engine/drama/assets/real/clips/*.mp4

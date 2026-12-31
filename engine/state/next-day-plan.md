@@ -1,10 +1,6 @@
 # Plan for the day (the first-comment job reads this exact file; replace it whenever posts are scheduled)
 
-## Nothing is scheduled
-No new-format video is approved yet, so there is no video and no first comment for any slot.
+## 2026-12-31 (ET)
+- 12:30 PM | The Missing Slice (someone cut the birthday cake, two forks, Dad wanted the first slice together; YouTube FCUcg0Lyn3o) | Someone cut the birthday cake before the party. Then she saw the two forks. Who would you save the first slice for? | Two forks on the plate, so was Dad in the wrong or not? Who gets your first slice?
 
-Shape to use when there is one:
-## YYYY-MM-DD (ET)
-- 7:30 AM | video | caption | first comment
-- 12:30 PM | video | caption | first comment
-- 5:30 PM | video | caption | first comment
+The 7:30 AM and 5:30 PM lines are added as soon as those videos are scheduled.

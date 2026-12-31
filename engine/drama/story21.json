@@ -1,0 +1,162 @@
+{
+ "ep": 21,
+ "part": 148,
+ "series": "The Missing Slice",
+ "banner": "THE MISSING SLICE",
+ "auto": false,
+ "clues": [],
+ "shots": [
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Someone already cut my birthday cake!",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.2,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.1
+    ]
+   ],
+   "clip": "cake",
+   "title": "WHO TOOK A SLICE?"
+  },
+  {
+   "cam": "scene",
+   "who": "maya",
+   "say": "The party starts in an hour. Who did this?",
+   "set": "kitchen",
+   "mood": "angry",
+   "pause": 0.2,
+   "music": "tense",
+   "sfx": [],
+   "people": [
+    [
+     "chloe",
+     230,
+     0.78,
+     "nervous"
+    ],
+    [
+     "maya",
+     540,
+     0.8,
+     "angry"
+    ],
+    [
+     "mom",
+     860,
+     0.86,
+     "nervous"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "Not me! I didn't touch it!",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.2,
+   "music": "tense",
+   "sfx": []
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Wait. Look at the crumbs.",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.35,
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0.2
+    ]
+   ],
+   "clip": "crumbs"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "There it is! But why two forks?",
+   "set": "kitchen",
+   "mood": "nervous",
+   "pause": 0.3,
+   "music": "soft",
+   "sfx": [
+    [
+     "sparkle",
+     0.2
+    ]
+   ],
+   "clip": "slice"
+  },
+  {
+   "cam": "scene",
+   "who": "dad",
+   "say": "One is for me. I have to work tonight, so I will miss your party.",
+   "set": "kitchen",
+   "mood": "sad",
+   "pause": 0.2,
+   "music": "soft",
+   "sfx": [],
+   "people": [
+    [
+     "maya",
+     310,
+     0.8,
+     "nervous"
+    ],
+    [
+     "dad",
+     760,
+     0.9,
+     "sad"
+    ]
+   ],
+   "still": true
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "I wanted the first slice to be with you.",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.2,
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.3
+    ]
+   ],
+   "still": true
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Then my party starts right now.",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.2,
+   "music": "soft",
+   "sfx": [],
+   "clip": "slice2"
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Who would you save the first slice for?",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [],
+   "title": "TELL ME BELOW"
+  }
+ ]
+}

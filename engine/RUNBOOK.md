@@ -2,19 +2,20 @@
 
 This is the only current description of how the channel runs. Older instructions are in archive/ and don't apply.
 
-Idea > Make > Check > Dan's yes > Post > Learn
+Idea > Make > Check > Reviewer > Post > Learn
 
 | Step | What happens | Where |
 |---|---|---|
 | 1. Idea | One question per video, or one short story script | drama/STORY_CRAFT.md |
 | 2. Make | 3D test videos are rendered with Blender on Dan's PC. Stories: drama/README.md | PC, drama/ |
-| 3. Check | Watch the final file in full, picture and sound, and answer every quality question. One NO = fix or drop | review.py and QUALITY.md, next to the 3D scripts |
-| 4. Dan's yes | Needed for the first samples of the new formats. After that, three a day may post without asking | chat |
+| 3. Check | Watch the final file in full, picture and sound, and answer every quality question. One NO = fix or drop | review.py and QUALITY.md, in real3d/ |
+| 4. Reviewer | A fresh agent follows REVIEWER.md. FIX = repair and review again. PASS = schedule it. Nobody waits for a yes from Dan (rule since Dec 31) | real3d/REVIEWER.md |
 | 5. Post | Schedule on TikTok, Instagram and YouTube, then write state/next-day-plan.md | below |
 | 6. Learn | 48 hours after posting: keep or drop, and the next test | state/daily-review.md, state/log.md |
 
 ## Slots (Eastern)
 7:30 AM format test | 12:30 PM one standalone story, about 30 seconds | 5:30 PM format test.
+Always three posts a day. If a slot is missed, spread the remaining posts over the rest of the day, at least two hours apart.
 Six videos per format. Keep it if one passes 10,000 YouTube views or the median passes 3,000. Otherwise drop it.
 
 ## Hard rules

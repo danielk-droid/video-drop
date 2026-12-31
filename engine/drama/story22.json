@@ -1,0 +1,196 @@
+{
+ "ep": 22,
+ "part": 149,
+ "series": "The Lamp",
+ "banner": "THE LAMP",
+ "auto": false,
+ "clues": [],
+ "shots": [
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "My mom won't let anyone turn off this lamp!",
+   "set": "entry",
+   "mood": "nervous",
+   "pause": 0.45,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.1
+    ]
+   ],
+   "clip": "lamp",
+   "title": "BUT WHY?"
+  },
+  {
+   "cam": "scene",
+   "who": "chloe",
+   "say": "It's bedtime, Mom! Can I turn it off now?",
+   "set": "entry",
+   "mood": "nervous",
+   "pause": 0.4,
+   "music": "tense",
+   "sfx": [],
+   "people": [
+    [
+     "chloe",
+     440,
+     0.78,
+     "nervous"
+    ],
+    [
+     "mom",
+     870,
+     0.86,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "mom",
+   "say": "Not yet. Count the keys.",
+   "set": "entry",
+   "mood": "happy",
+   "pause": 0.45,
+   "music": "tense",
+   "sfx": []
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "Mine is here. Yours is here. But Dad's hook is empty!",
+   "set": "entry",
+   "mood": "nervous",
+   "pause": 0.7,
+   "music": "tense",
+   "sfx": [
+    [
+     "tick",
+     0.5
+    ],
+    [
+     "tick",
+     1.4
+    ]
+   ],
+   "clip": "keys",
+   "lead": 0.3
+  },
+  {
+   "cam": "scene",
+   "who": "mom",
+   "say": "He works late. I never want him to come home to the dark.",
+   "set": "entry",
+   "mood": "happy",
+   "pause": 0.8,
+   "music": "soft",
+   "sfx": [
+    [
+     "key_turn",
+     -0.75
+    ]
+   ],
+   "people": [
+    [
+     "chloe",
+     440,
+     0.78,
+     "sad"
+    ],
+    [
+     "mom",
+     870,
+     0.86,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "You two waited up for me?",
+   "set": "door",
+   "mood": "happy",
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [
+    [
+     "door_open",
+     0.0
+    ],
+    [
+     "door_close",
+     0.75
+    ]
+   ],
+   "lead": 0.6
+  },
+  {
+   "cam": "scene",
+   "who": "chloe",
+   "say": "We left the light on for you!",
+   "set": "door",
+   "mood": "happy",
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [],
+   "people": [
+    [
+     "chloe",
+     250,
+     0.78,
+     "happy"
+    ],
+    [
+     "dad",
+     560,
+     0.9,
+     "happy"
+    ],
+    [
+     "mom",
+     850,
+     0.86,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "dad",
+   "say": "You know what? That light is the best part of my day.",
+   "set": "door",
+   "mood": "happy",
+   "pause": 0.5,
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "chloe",
+   "say": "Three keys! Now I can turn it off.",
+   "set": "entry",
+   "mood": "happy",
+   "pause": 2.6,
+   "music": "soft",
+   "sfx": [
+    [
+     "clunk",
+     2.6
+    ]
+   ],
+   "clip": "off",
+   "lead": 0.35,
+   "hush": 0.35,
+   "title_at": 2.95,
+   "title": "WHO LEAVES A LIGHT ON FOR YOU?"
+  }
+ ]
+}

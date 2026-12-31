@@ -47,10 +47,10 @@ CLUES = ("key", "letter", "cap", "bracelet", "lockbox", "phone", "trophy", "mone
 BEAT = .3                                           # the music plucks every .3 s; cuts and line starts sit on it
 # per set: light colour on the characters, room tone, blur anchor (how far the close-up background may slide, px)
 SETS = {"living": ((1.04, 1.0, .95), "home"), "kitchen": ((1.02, 1.01, .98), "home"), "hallway": ((.94, .88, .95), "night"),
-        "bedroom": ((.92, .86, .95), "night"), "school": ((1.02, 1.02, 1.0), "school"), "classroom": ((1.02, 1.01, .97), "school"),
+        "entry": ((.94, .88, .95), "night"), "bedroom": ((.92, .86, .95), "night"), "school": ((1.02, 1.02, 1.0), "school"), "classroom": ((1.02, 1.01, .97), "school"),
         "office": ((1.0, .97, .92), "office"), "bank": ((1.03, 1.02, 1.0), "bank"), "door": ((.88, .82, .92), "night")}
 SUNNY = ("office", "kitchen", "living", "classroom")   # photo-real sets with low sun from a window on the left
-REAL_LIGHT = {"office": (.98, .945, .90), "kitchen": (.98, .95, .91), "living": (.97, .93, .87), "classroom": (.98, .95, .91), "school": (.95, .94, .92), "bank": (.97, .955, .93), "hallway": (.80, .74, .74), "bedroom": (.74, .72, .84), "door": (.84, .77, .74)}            # light on the characters in the photo-real sets
+REAL_LIGHT = {"office": (.98, .945, .90), "kitchen": (.98, .95, .91), "living": (.97, .93, .87), "classroom": (.98, .95, .91), "school": (.95, .94, .92), "bank": (.97, .955, .93), "hallway": (.80, .74, .74), "entry": (.86, .77, .73), "bedroom": (.74, .72, .84), "door": (.84, .77, .74)}            # light on the characters in the photo-real sets
 REAL_KEY = {"office": ("L", .52, (1.16, .98, .78))}   # window side, how much of the soft front light stays, colour of the window light (needs the .L/.R pictures)
 POSES = {   # mood: (poses while speaking, poses while listening)
     "happy": (("gesture", "open", "idle"), ("idle", "clasp")), "sad": (("clasp", "idle", "gesture"), ("clasp", "idle")),
@@ -650,7 +650,7 @@ def subtitles(s):
         if near and max(near[0] - t, t - near[1], 0) < .4: return min(max(t, near[0]), near[1])
         a, b = max(0, int((t - .16) * FPS)), min(len(s["env"]), int((t + .16) * FPS) + 1)
         return t if b - a < 2 else (a + int(np.argmin(s["env"][a:b] + .002 * np.abs(np.arange(a, b) - t * FPS)))) / FPS
-    t = [max(0, s["lead"] - .05)] + [snap(at[a], a in ends) for a, b in out[1:]] + [s["end"] - s["start"]]
+    t = [max(0, s["lead"] - .05)] + [snap(at[a], a in ends) for a, b in out[1:]] + [min(s["end"] - s["start"], s["lead"] + s["speech"] + s.get("hush", 99))]        # "hush": the last words leave the screen this long after the voice
     return [(t[k], t[k + 1], [w for w in words[a:b] if any(c.isalnum() for c in w)]) for k, (a, b) in enumerate(out)] if words else []
 
 def lettering(text, size, y, wide=SUB_W, track=0):
@@ -797,8 +797,9 @@ def painter(spec, shots, dur, cuts, E):
         if not me: return pose_of(who, i, 0, mood, False, hold), dict(reach=listens(t, 0))
         if i not in moves: moves[i] = gestures(s, mood, cuts, who, i); talks[i] = mouths(s["op"], s["wd"])
         j = max(0, int((t - s["start"]) * FPS + 1e-6)); tk = float(s["slow"][min(len(s["slow"]) - 1, max(0, j - 2))]); m = talks[i]; j = min(j, len(m) - 1)
-        pose, reach, other, share = arms_of(moves[i], t, s, tk); before = m[j - 1] if j else None
-        return pose, dict(reach=reach, other=other, share=share, mouth=m[j] if before == m[j] or not (before or m[j]) else (before, m[j]) if before else (m[j], None))
+        pose, reach, other, share = arms_of(moves[i], t, s, tk)
+        if s.get("still"): pose, reach, other, share = moves[i][0][1], 1.0, None, 0        # calm close-ups: the hands rest, so the stepped arm pictures never show as jumps
+        return pose, dict(reach=reach, other=other, share=share, mouth=m[j])               # mouths switch cleanly: a half-and-half frame looks like two mouths
     plates, layers, cards, films, voids = LRU(8), LRU(6), LRU(6), LRU(2), vignette(); clues = place_clues(spec, shots, cuts, E)
 
     subs = [subtitles(q) for q in shots] if REAL else []; scrim = 1 - .30 * np.exp(-((np.arange(H) - SUB_Y - 40) / 190.0) ** 2)[:, None, None].astype(np.float32)      # the picture gets a little darker behind the subtitles
@@ -944,7 +945,8 @@ def painter(spec, shots, dur, cuts, E):
         if REAL:
             for q0, q1, words in subs[i]:
                 if q0 <= kk < q1: lay(f, layers.memo((i, q0), lambda: lettering(" ".join(words), 60, SUB_Y)), min(1, (kk - q0) / .10 + .35))
-            top = s.get("title"); lay(f, layers.memo(("top", top), lambda: lettering(top, 56, 235) if top else lettering(spec.get("banner") or f"EP. {spec['ep']}", 32, 200, 900, 3)), 1 if top else .85)
+            top = s.get("title") if kk >= s.get("title_at", 0) else None; ty = 372 if s.get("clip") else 235
+            if top or not s.get("clip"): lay(f, layers.memo(("top", top, ty), lambda: lettering(top, 56, ty) if top else lettering(spec.get("banner") or f"EP. {spec['ep']}", 32, 200, 900, 3)), 1 if top else .85)
         elif s.get("say") and sk >= 0:
             words = s.get("show", s["say"]).split(); total, acc, shown = sum(len(w) + 2 for w in words), 0, 0
             for w in words:

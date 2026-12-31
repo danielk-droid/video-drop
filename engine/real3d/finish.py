@@ -1,0 +1,148 @@
+"""Titles, physical sound and export. usage: finish.py domino|duel|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
+import re
+import json, math, os, subprocess, sys, wave, argparse, glob
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from scipy.signal import butter, sosfilt, fftconvolve, resample_poly
+p = argparse.ArgumentParser(); p.add_argument('kind'); p.add_argument('dir'); p.add_argument('out'); p.add_argument('--voice'); p.add_argument('--step', type=int, default=1); A = p.parse_args()
+H_ = os.path.dirname(os.path.abspath(__file__)); DR = os.environ.get('DRAMA', os.path.join(H_, '..', 'drama')); W, H, FPS, SR = 1080, 1920, 30, 48000; FONT = os.path.join(DR, 'fonts', 'Poppins-Bold.ttf'); R = np.random.RandomState(5)
+ease = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1, max(0, u)))
+_c = {}
+def words(s, size, col=(255, 252, 246), track=0):   # clean white lettering with a soft shadow, no outline
+    k = (s, size, col, track)
+    if k not in _c:
+        f = ImageFont.truetype(FONT, size); lines = s.split('\n'); st = int(size * 1.22); w = int(max(f.getlength(l) + track * len(l) for l in lines)) + 120; h = st * len(lines) + 120; m = Image.new('L', (w, h)); d = ImageDraw.Draw(m)
+        for n, l in enumerate(lines):
+            x = w / 2 - (f.getlength(l) + track * (len(l) - 1)) / 2; y = 60 + st * (n + .5)
+            if track:
+                for c in l: d.text((x, y), c, font=f, fill=255, anchor='lm'); x += f.getlength(c) + track
+            else: d.text((w / 2, y), l, font=f, fill=255, anchor='mm')
+        a = np.asarray(m, np.float32) / 255; sh = np.clip(cv2.GaussianBlur(a, (0, 0), 4) * .55 + cv2.GaussianBlur(a, (0, 0), 18) * .8, 0, .7); al = a + sh * (1 - a); _c[k] = (a, al, np.array(col, np.float32))
+    return _c[k]
+def lay(im, s, x, y, size, alpha=1., col=(255, 252, 246), track=0, dy=0):
+    if alpha <= .01: return
+    a, al, c = words(s, size, col, track); h, w = a.shape; x0, y0 = int(round(x - w / 2)), int(round(y + dy - h / 2)); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(W, x0 + w), min(H, y0 + h)
+    if X0 >= X1 or Y0 >= Y1: return
+    q = np.s_[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]; r = im[Y0:Y1, X0:X1]; r[:] = r * (1 - al[q][..., None] * alpha) + c * a[q][..., None] * alpha
+def fade(t, a, b, i=.25, o=.25): return ease((t - a) / i) * ease((b - t) / o)
+def panel(im, x0, y0, x1, y1, r, alpha):   # frosted dark glass
+    if alpha <= .01: return
+    m = Image.new('L', (W, H)); ImageDraw.Draw(m).rounded_rectangle((x0, y0, x1, y1), r, fill=255); k = (np.asarray(m, np.float32) / 255 * alpha)[y0:y1, x0:x1, None]; s = im[y0:y1, x0:x1]; b = cv2.GaussianBlur(s, (0, 0), 22) * .42 + np.array((10, 9, 12), np.float32); s[:] = s * (1 - k) + b * k
+# ---------- sound: struck bodies as sums of decaying modes
+def struck(f, ratios, decay, dur, click=.3, lo=400, hi=6000):
+    t = np.arange(int(dur * SR)) / SR; x = sum(a * np.sin(2 * np.pi * f * r * t + R.rand() * 6) * np.exp(-t * decay * (1 + .7 * k)) for k, (r, a) in enumerate(ratios) if f * r < 18000); n = R.randn(len(t)); n = sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), n) * np.exp(-t * 180); x = x + click * n * 3; x[:24] *= np.linspace(0, 1, 24); return (x / (np.abs(x).max() + 1e-9)).astype(np.float32)
+WOODM = [(1, 1), (2.57, .55), (4.95, .3), (7.6, .14)]; BRASS = [(1, .5), (2.76, 1), (5.4, .5), (8.9, .25)]; GLASS = [(1, 1), (2.32, .6), (4.25, .35)]
+class Mix:
+    def __init__(s, T): s.n = int(T * SR); s.a = np.zeros((s.n + SR * 4, 2), np.float32)
+    def add(s, t, x, v=1., pan=0.):
+        i = int(t * SR)
+        if 0 <= i < s.n: x = x[:len(s.a) - i]; s.a[i:i + len(x), 0] += x * v * math.sqrt(.5 - pan * .4) * 1.41; s.a[i:i + len(x), 1] += x * v * math.sqrt(.5 + pan * .4) * 1.41
+def noise(T, lo, hi): return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), R.randn(int(T * SR))).astype(np.float32)
+def room(m, wet):
+    with wave.open(os.path.join(DR, 'assets', 'sfx', 'hall_ir.wav')) as w: ir = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
+    ir = ir / np.sqrt((ir ** 2).sum()); m.a = m.a + wet * np.stack([fftconvolve(m.a[:, c], ir[:, min(c, ir.shape[1] - 1)])[:len(m.a)] for c in (0, 1)], 1).astype(np.float32)
+def curve(t_pts, v_pts, n): return np.interp(np.arange(n) / SR, t_pts, v_pts).astype(np.float32)
+if A.kind == 'domino':
+    d = json.load(open(os.path.join(H_, 'domino.json'))); src = open(os.path.join(H_, 'domino_render.py')).read(); ns = {}
+    exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; vt = lambda s: float(np.interp(s, [k[1] for k in KEYS], [k[0] for k in KEYS])); F, SZ = d['frames'], d['sizes']; N = len(SZ)
+    st = [next(h[0] for h in d['hits'] if set(h[1:3]) == ({i - 1, i} if i else {99, 0})) for i in range(N)]; hit = {}
+    for t, a, b, j in d['hits']:
+        a, b = sorted((a, b))
+        if a >= 0 and b == a + 1 and (a, b) not in hit: hit[a, b] = t
+    slam = next(k * d['dt'] for k, q in enumerate(F) if abs(q[N - 1][2]) > 1.555); m = Mix(T); TS = vt(slam)
+    m.add(0, noise(vt(.41), 500, 3800) * curve([0, .5, vt(.40), vt(.41)], [.5, .8, 1, 0], int(vt(.41) * SR)), .018, -.3); m.add(vt(.413), struck(3600, GLASS, 60, .25), .20, -.3)
+    for (a, b), t in hit.items():
+        h = SZ[b][1]; f = 2600 / (h / 1.5) ** .62; big = b / (N - 1); m.add(vt(t), struck(f, WOODM, 34 / (1 + 3.2 * big), .35 + .9 * big, .35, 300, 7000 - 4500 * big), .24 + .42 * big ** 1.3, -.25 + .5 * big)
+        if b > 8: m.add(vt(t), struck(62 + 40 * (1 - big), [(1, 1), (1.6, .4)], 9, .7, .05, 60, 300), .30 * big)
+    # wood creaking and air as the last one goes over
+    a0 = vt(st[N - 1]); L = TS - a0; m.add(a0, noise(L, 90, 420) * curve([0, L * .5, L * .97, L], [0, .12, 1, 0], int(L * SR)), .30)
+    m.add(TS, struck(41, [(1, 1), (1.7, .6), (2.9, .3)], 3.4, 2.2, .2, 60, 900), 1.25); m.add(TS, struck(118, WOODM, 9, 1.1, .8, 200, 5200), .85); m.add(TS + .012, noise(1.2, 80, 2600) * np.exp(-np.arange(int(1.2 * SR)) / SR * 7).astype(np.float32), .28); m.add(TS + .15, struck(150, WOODM, 14, .6, .3), .16, .2)
+    room(m, .35); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1) * .004
+    lab = ['%g cm' % (round(h, 1) if h < 10 else round(h)) for _, h in SZ]
+    def titles(im, t, fr):
+        lay(im, 'Can a 1 cm domino\nknock down a 2 meter one?', 540, 232, 60, 1 if t < .3 else fade(t, -1, CUTS[0]))
+        s = float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])); i = max(q for q in range(N) if st[q] <= max(s, st[0]))
+        if CUTS[0] <= t < CUTS[3]: g = fade(t, CUTS[0], CUTS[3], .2, .2); k = min(1, (s - st[i]) / .10); X_ = 262 if CUTS[1] <= t < CUTS[2] else 540; lay(im, 'NOW FALLING' if s < slam - .05 else 'DOWN', X_, 170, 34, g * .92, track=5); lay(im, lab[i], X_, 258, 112 if X_ == 540 else 92, g * (.35 + .65 * ease(k)), dy=16 * (1 - ease(k)))
+        g = fade(t, CUTS[3] + .1, 99, .35); lay(im, 'Each one is only\n1.5x taller than the last', 540, 1440, 62, g, dy=14 * (1 - g))
+elif A.kind == 'duel':
+    d = json.load(open(os.path.join(H_, 'duel.json'))); src = open(os.path.join(H_, 'duel_render.py')).read(); ns = {}
+    exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; vt = lambda s: float(np.interp(s, [k[1] for k in KEYS], [k[0] for k in KEYS])); sm, gi = d['lanes']; m = Mix(T); FS, FG = sm['finish'], gi['finish']
+    WARM, COOL = (255, 178, 84), (112, 190, 255)
+    def tip(q):   # furthest point reached by a falling domino, in cm: this is what the counters show
+        out = [0.]
+        for f in q['frames'][1:]: out.append(max([out[-1]] + [x + q['w'] / 2 * math.cos(a) - q['h'] / 2 * math.sin(a) for x, y, a in f[:-1] if a < -.02]))
+        return np.minimum(out, d['L'])
+    PS, PG = tip(sm), tip(gi); PS, PG = np.minimum(PS, d['L'] - 8), np.minimum(PG, d['L'] - 8); PS[int(FS / d['dt']) + 1:] = d['L']; PG[int(FG / d['dt']) + 1:] = d['L']; led = np.nonzero((PS > PG) & (PS < d['L'] - 8))[0]; OV = led[-1] * d['dt']; LEAD = 100 * PS[led[-1]] / d['L']; print('last overtake at sim %.3f s, small lane at %.0f%% of the way, margin %.3f s' % (OV, LEAD, FS - FG))
+    assert FG < FS and round(FS - FG, 2) == .14                # the end title states this number
+    for r_, v, p_ in ((420, .012, -.3), (150, .03, .3)): m.add(0, noise(vt(0), r_, r_ * 6) * curve([0, vt(0) * .9, vt(0)], [.5, 1, 0], int(vt(0) * SR)), v, p_)
+    m.add(vt(0), struck(1500, WOODM, 40, .3, .4), .26, -.3); m.add(vt(0), struck(210, WOODM, 16, .7, .4, 150, 2500), .42, .3)
+    PENT = [0, 2, 4, 7, 9]
+    for i, t in enumerate(sm['struck']):                       # small lane: light wooden clicks that climb a five-note scale
+        if i: m.add(vt(t), struck(620 * 2 ** ((PENT[i // 3 % 5] + 12 * (i // 15)) / 12), WOODM, 30, .4, .4, 500, 8000), .22, -.35 + .3 * i / sm['n'])
+    for i, t in enumerate(gi['struck']):                       # giants: deep knocks with weight
+        if i: m.add(vt(t), struck(150 + 9 * i, WOODM, 12, .9, .5, 120, 2600), .50, .3); m.add(vt(t), struck(58, [(1, 1), (1.6, .4)], 8, .8, .05, 50, 300), .38, .15)
+    a0 = vt(gi['struck'][-1]); L = vt(FG) - a0; m.add(a0, noise(L, 90, 420) * curve([0, L * .5, L * .97, L], [0, .12, 1, 0], int(L * SR)), .24)
+    m.add(vt(FG), struck(41, [(1, 1), (1.7, .6), (2.9, .3)], 3.4, 2.2, .2, 60, 900), 1.2); m.add(vt(FG), struck(118, WOODM, 9, 1.1, .8, 200, 5200), .85); m.add(vt(FG) + .012, noise(1.2, 80, 2600) * np.exp(-np.arange(int(1.2 * SR)) / SR * 7).astype(np.float32), .26); m.add(vt(FG), struck(523, BRASS, 3.2, 2.2, .1, 800, 6000), .20)
+    m.add(vt(FS), struck(620, WOODM, 22, .5, .5, 400, 7000), .50, -.2); m.add(vt(FS), struck(392, BRASS, 4, 1.6, .1, 800, 6000), .10, -.2)
+    room(m, .32); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1) * .004
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, CUTS[0], .25, .2); lay(im, '40 small or 7 giants:', 540, 196, 66, g); lay(im, 'who finishes first?', 540, 280, 66, g)
+        s = float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])); k = s / d['dt']; g = fade(t, CUTS[0], CUTS[3], .2, .2)
+        if g > .01:                                            # race bars, straight from the simulation
+            panel(im, 110, 150, 970, 372, 36, g * .85)
+            for y, n, P, c, F_ in ((214, 'SMALL', PS, WARM, FS), (308, 'GIANTS', PG, COOL, FG)):
+                v = float(np.interp(k, np.arange(len(P)), P)); u = v / d['L']; lay(im, n, 250, y, 40, g, c); x0, x1 = 370, 740
+                for a, b, col, al in ((x0, x1, (70, 72, 84), .8), (x0, int(x0 + (x1 - x0) * u), c, 1.)):
+                    if b > a: r = im[y - 11:y + 11, a:b]; r[:] = r * (1 - al * g) + np.array(col, np.float32) * al * g
+                lay(im, 'DONE' if s >= F_ else '%.1f m' % (v / 100), 850, y, 44, g)
+        g = fade(t, vt(FG), CUTS[3], .10, .2); lay(im, 'GIANTS WIN!', 540, 480, 96, g, COOL, dy=18 * (1 - ease((t - vt(FG)) / .25)))
+        g = fade(t, CUTS[3] + .1, 99, .3); lay(im, 'Giants win by 0.14 s (real time)', 540, 220, 56, g, dy=14 * (1 - g)); g = fade(t, CUTS[3] + .45, 99, .3); lay(im, 'Which one did you pick?', 540, 308, 54, g, (255, 214, 150), dy=14 * (1 - g))
+else:
+    d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
+    for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]
+    base = [int(v) for v in os.environ.get('TABLE', '0,0,0,0').split(',')]
+    for q, t in enumerate((1.15, 1.48, 1.81)): m.add(t, struck((640, 640, 760)[q], WOODM, 30, .3, .4), .30)      # three knocks count down to the gate
+    m.add(2.16, struck(420, WOODM, 26, .4, .5), .42)
+    for t, a, b, j, x in d['hits']:
+        ks = {str(a), str(b)}; v = min(1, j / 75) ** 1.15; pan = max(-1, min(1, x / 17)) * .7
+        if v < .05: continue
+        if 'peg' in ks: y = struck(1500 + 260 * R.rand(), BRASS, 24, .35, .35, 1500, 9000); g = .30
+        elif 'wheel' in ks: y = struck(520 + 90 * R.rand(), WOODM, 30, .3, .5); g = .5
+        elif 'rail' in ks: y = struck(780 + 160 * R.rand(), WOODM, 42, .25, .45); g = .48
+        else: y = struck(3300 + 500 * R.rand(), GLASS, 70, .2, .3, 2000, 12000); g = .42
+        m.add(t, y, g * (.12 + .88 * v), pan)
+    fr_ = np.array([f[0] for f in F]); sp = np.linalg.norm(np.diff(fr_, axis=0), axis=2) * 60; tt = np.arange(len(sp)) / 60
+    for k in range(4): e = np.interp(np.arange(m.n) / SR, tt, np.clip(sp[:, k] / 70, 0, 1.2)); m.a[:m.n] += (noise(T, 220 + 40 * k, 1500)[:m.n] * e.astype(np.float32) * .055)[:, None]
+    room(m, .16); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .004
+    if A.voice:
+        from kokoro_onnx import Kokoro
+        ko = Kokoro(A.voice + '/kokoro-v1.0.onnx', A.voice + '/voices-v1.0.bin')
+        for t, s in ((.12, 'Pick your marble.'), (TF[0] + .12, '%s takes it!' % NM[d['done'][0]]), (TF[3] + .7, 'Who wins the next one?')):
+            x, sr = ko.create(s, voice='am_michael', speed=1.05); x = resample_poly(x, SR, sr).astype(np.float32); i = int(t * SR); e = np.ones(len(m.a), np.float32); e[i:i + len(x)] = .45; e = np.convolve(e, np.ones(2400) / 2400, 'same'); m.a *= e[:, None]; m.add(t, x / np.abs(x).max(), .75)
+    def titles(im, t, fr):
+        g = fade(t, -1, 2.25); lay(im, 'Pick your marble', 540, K['pick_y'], 84, g if t > .3 else 1)
+        for k in range(4):
+            x, y = meta[fr][k]; a = fade(t, .15 + .1 * k, 2.9, .25, .35); lay(im, NM[k], x * W, (1 - y) * H - 42 - K['name'], K['name'], a)
+        win = d['done'][0]; g = fade(t, TF[0] + K['win_at'], TF[3] + K['win_end'], .2, .3); lay(im, NM[win] + ' wins', 540, K['win_y'], K['win_size'], g, (255, 252, 246), dy=18 * (1 - ease((t - TF[0] - K['win_at'] + .05) / .25)))
+        s0 = TF[3] + K['table_at']; g = fade(t, s0, 99, .3); panel(im, 150, 190, 930, 700, 40, g * .92); lay(im, 'SEASON TABLE', 540, 256, 40, g, track=6)
+        for q, k in enumerate(sorted(range(4), key=lambda k: (-(tab[k] + base[k]), d['done'].index(k)))):
+            a = fade(t, s0 + .12 + .1 * q, 99, .25); y = 356 + 90 * q; lay(im, NM[k], 390, y, 58, a, CL[k], dy=10 * (1 - a)); lay(im, str(tab[k] + base[k]), 760, y, 62, a, dy=10 * (1 - a))
+yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VG = (1 - .30 * np.clip(((xx / W - .5) ** 2 * 1.5 + (yy / H - .5) ** 2) * 1.9, 0, 1))[..., None]
+def grade(im):   # lens glow around the brightest parts and a soft vignette, under the titles
+    s = cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA); l = s.max(2, keepdims=True); hot = s * np.clip((l - 120) / 135, 0, 1) ** 1.5
+    g = cv2.GaussianBlur(hot, (0, 0), 6) * .30 + cv2.GaussianBlur(hot, (0, 0), 26) * .34; g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR); return (255 - (255 - im) * (1 - np.clip(g, 0, 255) / 255)) * VG
+fs = sorted(glob.glob(os.path.join(A.dir, 'f*.png'))); a = m.a[:m.n].copy(); a[-1200:] *= np.linspace(1, 0, 1200)[:, None]; wv = A.out + '.wav'; a /= np.abs(a).max(); gain = 1.5
+def save(x):
+    with wave.open(wv, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+def lufs():
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', wv, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
+for _ in range(8):                                       # louder through a soft ceiling at -4.4 dB (the AAC encoder adds peaks) until the whole video sits at -14 LUFS
+    save(np.tanh(a * gain) * .60); off = -14 - lufs()
+    if abs(off) < .3 or gain > 12: break
+    gain = min(13, gain * 10 ** (off / 20 * 1.2))
+pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wv, '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart', A.out], stdin=subprocess.PIPE)
+for fr in range(int(T * FPS)):
+    im = cv2.imread(os.path.join(A.dir, 'f%04d.png' % (fr // A.step * A.step)))
+    if im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
+    im = grade(im[..., ::-1].astype(np.float32)); titles(im, fr / FPS, fr); pr.stdin.write(np.clip(im, 0, 255).astype(np.uint8)[..., ::-1].tobytes())
+pr.stdin.close(); assert pr.wait() == 0; os.remove(wv); print(A.out, round(T, 1), 's', len(fs), 'frames')

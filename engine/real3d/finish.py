@@ -114,8 +114,8 @@ elif A.kind == 'gaps':
             if i: n_ = round(10 * i / (q['n'] - 1)); m.add(vt(t), struck(base * 2 ** ((PENT[n_ % 5] + 12 * (n_ // 5)) / 12), WOODM, 22, .5, .4, 300, 6000), v, p_)
     for l in (1, 0, 2):                                        # each arrival: the slab lands, and a bell for the winner
         t = vt(FN[l]); w_ = l == 1; m.add(t, struck(62 - 6 * l, [(1, 1), (1.7, .6), (2.9, .3)], 5, 1.6, .2, 60, 900), 1.0 if w_ else .75); m.add(t, struck(150, WOODM, 11, .9, .7, 200, 5200), .7 if w_ else .5); m.add(t, struck((392, 523, 330)[l], BRASS, 3.2, 2.2, .1, 800, 6000), .22 if w_ else .10)
-    for q, f_ in enumerate((261.6, 329.6, 392)): m.add(CUTS[3] + .15 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.3, 3, 0), .09, -.2 + .2 * q)
-    room(m, .32); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1) * .004
+    for q, f_ in enumerate((261.6, 329.6, 392)): m.add(CUTS[3] + .15 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.3, 3, 0), .06, -.2 + .2 * q)
+    room(m, .32); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1) * .009
     def titles(im, t, fr):
         g = 1 if t < .3 else fade(t, -1, CUTS[0], .25, .2); lay(im, 'Same dominoes, 3 gaps.', 540, 196, 62, g); lay(im, 'Which lane wins?', 540, 280, 62, g)
         s = float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])); k = s / d['dt']; g = fade(t, CUTS[0], CUTS[3], .2, .2)

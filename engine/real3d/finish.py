@@ -85,6 +85,7 @@ elif A.kind == 'duel':
     a0 = vt(gi['struck'][-1]); L = vt(FG) - a0; m.add(a0, noise(L, 90, 420) * curve([0, L * .5, L * .97, L], [0, .12, 1, 0], int(L * SR)), .24)
     m.add(vt(FG), struck(41, [(1, 1), (1.7, .6), (2.9, .3)], 3.4, 2.2, .2, 60, 900), 1.2); m.add(vt(FG), struck(118, WOODM, 9, 1.1, .8, 200, 5200), .85); m.add(vt(FG) + .012, noise(1.2, 80, 2600) * np.exp(-np.arange(int(1.2 * SR)) / SR * 7).astype(np.float32), .26); m.add(vt(FG), struck(523, BRASS, 3.2, 2.2, .1, 800, 6000), .20)
     m.add(vt(FS), struck(620, WOODM, 22, .5, .5, 400, 7000), .50, -.2); m.add(vt(FS), struck(392, BRASS, 4, 1.6, .1, 800, 6000), .10, -.2)
+    for q, f_ in enumerate((261.6, 329.6, 392)): m.add(CUTS[3] + .15 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.3, 3, 0), .06, -.2 + .2 * q)   # soft closing chord
     room(m, .32); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1) * .004
     def titles(im, t, fr):
         g = 1 if t < .3 else fade(t, -1, CUTS[0], .25, .2); lay(im, '40 small or 7 giants:', 540, 196, 66, g); lay(im, 'who finishes first?', 540, 280, 66, g)

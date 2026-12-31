@@ -61,8 +61,8 @@ if A.kind == 'domino':
     lab = ['%g cm' % (round(h, 1) if h < 10 else round(h)) for _, h in SZ]
     def titles(im, t, fr):
         lay(im, 'Can a 1 cm domino\nknock down a 2 meter one?', 540, 232, 60, 1 if t < .3 else fade(t, -1, CUTS[0]))
-        s = float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])); i = max(q for q in range(N) if st[q] <= max(s, st[0]))
-        if CUTS[0] <= t < CUTS[3]: g = fade(t, CUTS[0], CUTS[3], .2, .2); k = min(1, (s - st[i]) / .10); X_ = 262 if CUTS[1] <= t < CUTS[2] else 540; lay(im, 'NOW FALLING' if s < slam - .05 else 'DOWN', X_, 170, 34, g * .92, track=5); lay(im, lab[i], X_, 258, 112 if X_ == 540 else 92, g * (.35 + .65 * ease(k)), dy=16 * (1 - ease(k)))
+        s = float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])); i = max(q for q in range(N) if st[q] <= max(s, .67))     # .67: the first label is already the one that stays
+        if CUTS[0] <= t < CUTS[3]: g = fade(t, CUTS[0], CUTS[3], .2, .2); k = min(1, (s - st[i]) / .10); X_ = 420 if t < CUTS[1] else 262 if t < CUTS[2] else 540; lay(im, 'NOW FALLING' if s < slam else 'DOWN', X_, 170, 34, g * .92, track=5); lay(im, lab[i], X_, 258, 92 if X_ == 262 else 112, g * (.35 + .65 * ease(k)), dy=16 * (1 - ease(k)))
         g = fade(t, CUTS[3] + .1, 99, .35); lay(im, 'Each one is only\n1.5x taller than the last', 540, 1440, 62, g, dy=14 * (1 - g))
 elif A.kind == 'duel':
     d = json.load(open(os.path.join(H_, 'duel.json'))); src = open(os.path.join(H_, 'duel_render.py')).read(); ns = {}

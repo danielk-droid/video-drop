@@ -57,7 +57,7 @@ wood = mat('walnut', (.16, .08, .045), .35); box('sb', (17, 4.4, 5.6), (44, 21, 
 for x in (37, 51):
     for y in (19.5, 22.5): box('leg', (.35, .35, 1.4), (x, y, .7), dark)
 for x in (38.4, 44, 49.6): box('dr', (5.2, .15, 4.6), (x, 18.75, 4.1), mat('dr', (.20, .105, .06), .35), .06)
-bpy.ops.mesh.primitive_uv_sphere_add(radius=1.5, location=(39, 21, 8.3), segments=48, ring_count=24); bpy.context.object.data.materials.append(mat('vase', (.85, .80, .70), .3, .5)); bpy.ops.object.shade_smooth()
+bpy.ops.mesh.primitive_uv_sphere_add(radius=1.5, location=(39, 21, 8.3), segments=48, ring_count=24); bpy.context.object.name = 'vase'; bpy.context.object.data.materials.append(mat('vase', (.85, .80, .70), .3, .5)); bpy.ops.object.shade_smooth()
 # dominoes
 PALS = ([(1, .74, .14), (1, .50, .10), (1, .26, .14), (1, .16, .30)], [(.62, .20, 1), (.34, .28, 1), (.12, .48, 1), (.05, .84, .95)])   # small: warm, giants: cool
 def grad(PAL, u): q = u * (len(PAL) - 1); k = min(int(q), len(PAL) - 2); f = q - k; return tuple((a + (b - a) * f) ** 2.0 for a, b in zip(PAL[k], PAL[k + 1]))
@@ -123,6 +123,8 @@ def setframe(fr):
     for m_, f, c in ((g0, FIN[0], LOSE), (g1, FIN[1], WIN)):
         h = s - f; emis(m_, .9 if h < 0 else 2.6 + 5 * math.exp(-h / .12), W0 if h < 0 else c)
     h = s - FIN[1]; FL.data.energy = 0 if h < 0 else 3000 * (.30 + math.exp(-h / .18)) * min(1, h / .01 + .2); k = 0 if h < 0 else min(1, h / .02) * (.45 + math.exp(-h / .15)); WL.data.energy = 5200 * k; WL2.data.energy = 5200 * k
+    for o in bpy.data.objects:      # the sideboard is off screen until the last camera move, where only its edge would show
+        if o.name.split('.')[0] in ('sb', 'leg', 'dr', 'vase'): o.hide_render = t >= CUTS[3]
     fs, fg = front(SM, s) * S, front(GI, s) * S; ds = s - FIN[1]
     if t < CUTS[0]:      # behind the start line: two balls, two sizes, one gate at the far end
         u = ease(t / CUTS[0]); loc = Vector((lerp(-17, -14, u), lerp(-10.5, -9.4, u), lerp(6.4, 5.4, u))); look(loc, (lerp(5, 6, u), 1.5, lerp(4.6, 4.4, u)), 19, (loc - Vector((0, 0, 3))).length, 9)
@@ -131,9 +133,9 @@ def setframe(fr):
     elif t < CUTS[2]:    # from the finish, both fronts run at the camera: the overtake
         u = ease((t - CUTS[1]) / (CUTS[2] - CUTS[1])); loc = Vector((lerp(56, 59, u), lerp(-9.5, -7.5, u), lerp(15, 12, u))); look(loc, (lerp(29, 36, u), 1.6, lerp(3.4, 3.8, u)), 24, (loc - Vector((max(fs, fg), 0, 3))).length, 9)
     elif t < CUTS[3]:    # low at the bar: the last giant comes down, the small lane arrives after it
-        u = ease((t - CUTS[2]) / (CUTS[3] - CUTS[2])); loc = Vector((lerp(60.5, 58.5, u), lerp(-5.5, -4.8, u), lerp(4.6, 5.2, u))); tgt = Vector((41, 1.7, lerp(5.6, 3.2, ease((s - 2.15) / .25))))
+        u = ease((t - CUTS[2]) / (CUTS[3] - CUTS[2])); w_ = ease((t - 8.5) / 1.1); loc = Vector((lerp(60.5, 61.5, u), lerp(-5.5, -4.8, u), lerp(4.6, 5.6, u))); tgt = Vector((41, lerp(1.7, 2.7, w_), lerp(5.6, 3.2, ease((s - 2.15) / .25))))
         if ds > 0: k = .13 * math.exp(-ds * 14); loc.z += k * math.sin(ds * 170); tgt.z += 2 * k * math.sin(ds * 150 + 1)
-        look(loc, tgt, 20, (loc - Vector((43, 0, 2))).length, 9)
+        look(loc, tgt, lerp(20, 16.5, w_), (loc - Vector((43, 0, 2))).length, 9)
     else:                # high, the whole course
         u = ease((t - CUTS[3]) / (END - CUTS[3])); loc = Vector((lerp(66, 70, u), lerp(-14.5, -17, u), lerp(20.5, 24, u))); look(loc, (30, 4.0, -.8), 21, (loc - Vector((36, 0, 0))).length, 11)
 r = sc.render; r.engine = 'CYCLES'; r.resolution_x = A.w; r.resolution_y = A.w * 16 // 9; r.fps = FPS; cy = sc.cycles; cy.samples = A.samples; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .06; cy.adaptive_min_samples = 16; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.denoising_use_gpu = A.gpu; cy.max_bounces = 6; r.use_persistent_data = True

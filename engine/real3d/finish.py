@@ -67,6 +67,7 @@ if A.kind == 'domino':
 elif A.kind == 'duel':
     d = json.load(open(os.path.join(H_, 'duel.json'))); src = open(os.path.join(H_, 'duel_render.py')).read(); ns = {}
     exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; vt = lambda s: float(np.interp(s, [k[1] for k in KEYS], [k[0] for k in KEYS])); sm, gi = d['lanes']; m = Mix(T); FS, FG = sm['finish'], gi['finish']
+    HIT0 = vt(sm['struck'][0])                                 # the balls touch the first dominoes
     WARM, COOL = (255, 178, 84), (112, 190, 255)
     def tip(q):   # furthest point reached by a falling domino, in cm: this is what the counters show
         out = [0.]
@@ -74,8 +75,8 @@ elif A.kind == 'duel':
         return np.minimum(out, d['L'])
     PS, PG = tip(sm), tip(gi); PS, PG = np.minimum(PS, d['L'] - 8), np.minimum(PG, d['L'] - 8); PS[int(FS / d['dt']) + 1:] = d['L']; PG[int(FG / d['dt']) + 1:] = d['L']; led = np.nonzero((PS > PG) & (PS < d['L'] - 8))[0]; OV = led[-1] * d['dt']; LEAD = 100 * PS[led[-1]] / d['L']; print('last overtake at sim %.3f s, small lane at %.0f%% of the way, margin %.3f s' % (OV, LEAD, FS - FG))
     assert FG < FS and round(FS - FG, 2) == .14                # the end title states this number
-    for r_, v, p_ in ((420, .012, -.3), (150, .03, .3)): m.add(0, noise(vt(0), r_, r_ * 6) * curve([0, vt(0) * .9, vt(0)], [.5, 1, 0], int(vt(0) * SR)), v, p_)
-    m.add(vt(0), struck(1500, WOODM, 40, .3, .4), .26, -.3); m.add(vt(0), struck(210, WOODM, 16, .7, .4, 150, 2500), .42, .3)
+    for r_, v, p_ in ((420, .012, -.3), (150, .03, .3)): m.add(0, noise(HIT0, r_, r_ * 6) * curve([0, HIT0 * .9, HIT0], [.5, 1, 0], int(HIT0 * SR)), v, p_)
+    m.add(HIT0, struck(1500, WOODM, 40, .3, .4), .26, -.3); m.add(HIT0, struck(210, WOODM, 16, .7, .4, 150, 2500), .42, .3)
     PENT = [0, 2, 4, 7, 9]
     for i, t in enumerate(sm['struck']):                       # small lane: light wooden clicks that climb a five-note scale
         if i: m.add(vt(t), struck(620 * 2 ** ((PENT[i // 3 % 5] + 12 * (i // 15)) / 12), WOODM, 30, .4, .4, 500, 8000), .22, -.35 + .3 * i / sm['n'])
@@ -100,14 +101,15 @@ elif A.kind == 'duel':
 elif A.kind == 'gaps':
     d = json.load(open(os.path.join(H_, 'gaps.json'))); src = open(os.path.join(H_, 'gaps_render.py')).read(); ns = {}
     exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; vt = lambda s: float(np.interp(s, [k[1] for k in KEYS], [k[0] for k in KEYS])); LN = d['lanes']; m = Mix(T); FN = [q['finish'] for q in LN]
+    HIT0 = vt(LN[0]['struck'][0])
     COLS = [(255, 168, 78), (96, 226, 232), (222, 130, 255)]; NAMES = ('TIGHT', 'MIDDLE', 'WIDE')
     def tip(q):   # furthest point reached by a falling domino, in cm
         out = [0.]
         for f in q['frames'][1:]: out.append(max([out[-1]] + [x + q['w'] / 2 * math.cos(a) - q['h'] / 2 * math.sin(a) for x, y, a in f[:-1] if a < -.02]))
         out = np.minimum(out, d['L'] - 8); out[int(q['finish'] / d['dt']) + 1:] = d['L']; return out
     PR = [tip(q) for q in LN]; assert FN[1] < FN[0] < FN[2] and round(FN[0] - FN[1], 2) == .22      # the end title states this
-    for r_, v, p_ in ((420, .012, -.3), (150, .03, .3)): m.add(0, noise(vt(0), r_, r_ * 6) * curve([0, vt(0) * .9, vt(0)], [.5, 1, 0], int(vt(0) * SR)), v, p_)
-    m.add(vt(0), struck(520, WOODM, 22, .6, .4, 200, 4000), .45)
+    for r_, v, p_ in ((420, .012, -.3), (150, .03, .3)): m.add(0, noise(HIT0, r_, r_ * 6) * curve([0, HIT0 * .9, HIT0], [.5, 1, 0], int(HIT0 * SR)), v, p_)
+    m.add(HIT0, struck(520, WOODM, 22, .6, .4, 200, 4000), .45)
     PENT = [0, 2, 4, 7, 9]
     for l, (q, base, v, p_) in enumerate(zip(LN, (392, 262, 175), (.20, .30, .36), (.35, 0, -.35))):   # tight: light and quick, wide: slow and deep; every lane climbs the same scale
         for i, t in enumerate(q['struck']):
@@ -126,7 +128,7 @@ elif A.kind == 'gaps':
                 for a, b, col, al in ((x0, x1, (70, 72, 84), .8), (x0, int(x0 + (x1 - x0) * u), c, 1.)):
                     if b > a: r = im[y - 11:y + 11, a:b]; r[:] = r * (1 - al * g) + np.array(col, np.float32) * al * g
                 lay(im, ('2nd', '1st', '3rd')[NAMES.index(n)] if s >= F_ else '%.1f m' % (u * d['L'] / 100), 850, y, 44, g)
-        g = fade(t, vt(FN[1]), CUTS[3], .10, .2); lay(im, 'MIDDLE WINS!', 540, 545, 92, g, COLS[1], dy=18 * (1 - ease((t - vt(FN[1])) / .25)))
+        g = fade(t, vt(FN[1]), CUTS[3], .10, .2); lay(im, 'MIDDLE WINS!', 540, 487, 62, g, COLS[1], dy=10 * (1 - ease((t - vt(FN[1])) / .25)))
         g = fade(t, CUTS[3] + .1, 99, .3); lay(im, 'Middle wins by 0.22 s (real time)', 540, 220, 54, g, dy=14 * (1 - g)); g = fade(t, CUTS[3] + .45, 99, .3); lay(im, 'Did you pick it?', 540, 308, 54, g, (255, 214, 150), dy=14 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4

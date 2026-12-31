@@ -8,7 +8,7 @@ A = p.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sy
 here = os.path.dirname(os.path.abspath(__file__)); d = json.load(open(os.path.join(here, 'duel.json'))); S = .1   # 1 unit = 10 cm
 FPS = 30; DT = d['dt']; SM, GI = d['lanes']; LY = (-1.7, 3.6); FX = d['L'] * S   # lane centre lines, finish
 # ---- video time -> simulation time (smooth speed ramps, one key per cut)
-KEYS = [(0, -.10), (2.1, .95), (5.0, 1.55), (7.9, 2.10), (9.6, 2.345), (10.7, 2.49), (11.0, 2.58), (13.0, 3.4)]
+KEYS = [(0, .05), (2.1, .95), (5.0, 1.55), (7.9, 2.10), (9.6, 2.345), (10.7, 2.49), (11.0, 2.58), (13.0, 3.4)]
 def simt(t):
     for (a, x), (b, y) in zip(KEYS, KEYS[1:]):
         if t <= b: return x + (y - x) * (t - a) / (b - a)
@@ -98,6 +98,7 @@ def area(loc, tgt, size, sy, power, col):
 LG = [area((10, -30, 24), (20, 0, 3), 26, 14, 9000, (1, .84, .68)), area((30, 22, 21), (24, 0, 3), 60, 4, 15000, (.45, .58, 1)), area((72, 10, 20), (30, 0, 5), 12, 10, 7000, (1, .50, .66)), area((-10, -10, 8), (0, 0, 0), 8, 6, 700, (1, .84, .64))]
 for o in LG: o.visible_glossy = False
 SB = area((20, -33, 13), (20, 0, 8), 5, 22, 260, (1, .95, .9)); SB.visible_diffuse = False; FL = area((44, 1.7, 13.6), (43, 1.7, 0), 1, 11, 0, WIN); FL.visible_glossy = False; WL = area((-10, 0, 1.5), (-22, 1, 12), 3, 40, 0, WIN); WL.visible_glossy = False; WL2 = area((30, 13, 1.5), (30, 24, 12), 60, 3, 0, WIN); WL2.visible_glossy = False   # room reaction: the walls take the winner's colour   # one tall soft strip, only for the highlight that runs along the resin
+KC = area((-19, -9, 17), (0, 0, 2), 9, 6, 0, (.95, .97, 1)); KC.visible_diffuse = False   # bright card behind the first camera: only seen as a reflection, so the steel balls read as steel
 cam = bpy.data.cameras.new('c'); C = bpy.data.objects.new('c', cam); sc.collection.objects.link(C); sc.camera = C; cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 24; cam.dof.use_dof = True; cam.clip_start = .005; cam.clip_end = 400
 def lerp(a, b, u): return a + (b - a) * u
 def ease(u): u = min(max(u, 0), 1); return u * u * (3 - 2 * u)
@@ -114,6 +115,7 @@ def emis(m, v, c=None):
 def mixc(a, b, u): return tuple(x + (y - x) * u for x, y in zip(a, b))
 def setframe(fr):
     t = fr / FPS; s = simt(t)
+    KC.data.energy = 5000 if t < CUTS[0] else 0
     for l, q in enumerate((SM, GI)):
         for i, o in enumerate(DO[l]):   # a domino lights up the moment it is struck, flares, then settles to a steady glow
             h = s - q['struck'][i]; emis(o.data.materials[0], .10 if h < 0 else .10 + min(1, h / .03) * ((.50, .20)[l] + (.75, .50)[l] * math.exp(-h / .16)))

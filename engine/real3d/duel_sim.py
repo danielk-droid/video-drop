@@ -26,7 +26,7 @@ def lane(h, gap, v, L=L, rr=.20, **_):
     first = {}
     for t, a, b, j in hits:
         for u, z in ((a, b), (b, a)):
-            if (z == u - 1 or (u == 0 and z == 999)) and u not in first and u >= 0 and u < 999: first[u] = t
+            if 0 <= u < 999 and z == (u - 1 if u else 999) and u not in first: first[u] = t
     fin = next((t for t, a, b, j in hits if -2 in (a, b)), None)
     return dict(h=h, w=w, n=n, pitch=pitch, r=r, frames=fr, hits=hits, struck=[first.get(i) for i in range(n)], finish=fin, x=[i * pitch for i in range(n)])
 if __name__ == '__main__':

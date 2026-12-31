@@ -123,8 +123,8 @@ def setframe(fr):
     for m_, f, c in ((g0, FIN[0], LOSE), (g1, FIN[1], WIN)):
         h = s - f; emis(m_, .9 if h < 0 else 2.6 + 5 * math.exp(-h / .12), W0 if h < 0 else c)
     h = s - FIN[1]; FL.data.energy = 0 if h < 0 else 3000 * (.30 + math.exp(-h / .18)) * min(1, h / .01 + .2); k = 0 if h < 0 else min(1, h / .02) * (.45 + math.exp(-h / .15)); WL.data.energy = 5200 * k; WL2.data.energy = 5200 * k
-    for o in bpy.data.objects:      # the sideboard is off screen until the last camera move, where only its edge would show
-        if o.name.split('.')[0] in ('sb', 'leg', 'dr', 'vase'): o.hide_render = t >= CUTS[3]
+    for o in bpy.data.objects:      # the sideboard is hidden from the finish shot on, where only its edge would show
+        if o.name.split('.')[0] in ('sb', 'leg', 'dr', 'vase'): o.hide_render = t >= CUTS[2]
     fs, fg = front(SM, s) * S, front(GI, s) * S; ds = s - FIN[1]
     if t < CUTS[0]:      # behind the start line: two balls, two sizes, one gate at the far end
         u = ease(t / CUTS[0]); loc = Vector((lerp(-17, -14, u), lerp(-10.5, -9.4, u), lerp(6.4, 5.4, u))); look(loc, (lerp(5, 6, u), 1.5, lerp(4.6, 4.4, u)), 19, (loc - Vector((0, 0, 3))).length, 9)

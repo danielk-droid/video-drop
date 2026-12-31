@@ -13,7 +13,7 @@ def simt(t):
     for (a, x), (b, y) in zip(KEYS, KEYS[1:]):
         if t <= b: return x + (y - x) * (t - a) / (b - a)
     return KEYS[-1][1]
-CUTS = [2.1, 5.0, 7.9, 11.0]; END = 13.0
+CUTS = [2.1, 5.0, 7.9, 11.0]; END = 12.6667
 def pose(q, i, s):   # lane dict, domino index (n = the ball), simulation time
     F = q['frames']
     if s < 0: a = F[0][i]; return [a[0] + 26 * s, a[1], a[2] - 26 * s / q['r']] if i == q['n'] else a

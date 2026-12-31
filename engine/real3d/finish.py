@@ -1,4 +1,4 @@
-"""Titles, physical sound and export. usage: finish.py domino|duel|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
+"""Titles, physical sound and export. usage: finish.py domino|duel|gaps|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
 import re
 import json, math, os, subprocess, sys, wave, argparse, glob
 import numpy as np, cv2
@@ -97,6 +97,37 @@ elif A.kind == 'duel':
                 lay(im, 'DONE' if s >= F_ else '%.1f m' % (v / 100), 850, y, 44, g)
         g = fade(t, vt(FG), CUTS[3], .10, .2); lay(im, 'GIANTS WIN!', 540, 480, 96, g, COOL, dy=18 * (1 - ease((t - vt(FG)) / .25)))
         g = fade(t, CUTS[3] + .1, 99, .3); lay(im, 'Giants win by 0.14 s (real time)', 540, 220, 56, g, dy=14 * (1 - g)); g = fade(t, CUTS[3] + .45, 99, .3); lay(im, 'Which one did you pick?', 540, 308, 54, g, (255, 214, 150), dy=14 * (1 - g))
+elif A.kind == 'gaps':
+    d = json.load(open(os.path.join(H_, 'gaps.json'))); src = open(os.path.join(H_, 'gaps_render.py')).read(); ns = {}
+    exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; vt = lambda s: float(np.interp(s, [k[1] for k in KEYS], [k[0] for k in KEYS])); LN = d['lanes']; m = Mix(T); FN = [q['finish'] for q in LN]
+    COLS = [(255, 168, 78), (96, 226, 232), (222, 130, 255)]; NAMES = ('TIGHT', 'MIDDLE', 'WIDE')
+    def tip(q):   # furthest point reached by a falling domino, in cm
+        out = [0.]
+        for f in q['frames'][1:]: out.append(max([out[-1]] + [x + q['w'] / 2 * math.cos(a) - q['h'] / 2 * math.sin(a) for x, y, a in f[:-1] if a < -.02]))
+        out = np.minimum(out, d['L'] - 8); out[int(q['finish'] / d['dt']) + 1:] = d['L']; return out
+    PR = [tip(q) for q in LN]; assert FN[1] < FN[0] < FN[2] and round(FN[0] - FN[1], 2) == .22      # the end title states this
+    for r_, v, p_ in ((420, .012, -.3), (150, .03, .3)): m.add(0, noise(vt(0), r_, r_ * 6) * curve([0, vt(0) * .9, vt(0)], [.5, 1, 0], int(vt(0) * SR)), v, p_)
+    m.add(vt(0), struck(520, WOODM, 22, .6, .4, 200, 4000), .45)
+    PENT = [0, 2, 4, 7, 9]
+    for l, (q, base, v, p_) in enumerate(zip(LN, (392, 262, 175), (.20, .30, .36), (.35, 0, -.35))):   # tight: light and quick, wide: slow and deep; every lane climbs the same scale
+        for i, t in enumerate(q['struck']):
+            if i: n_ = round(10 * i / (q['n'] - 1)); m.add(vt(t), struck(base * 2 ** ((PENT[n_ % 5] + 12 * (n_ // 5)) / 12), WOODM, 22, .5, .4, 300, 6000), v, p_)
+    for l in (1, 0, 2):                                        # each arrival: the slab lands, and a bell for the winner
+        t = vt(FN[l]); w_ = l == 1; m.add(t, struck(62 - 6 * l, [(1, 1), (1.7, .6), (2.9, .3)], 5, 1.6, .2, 60, 900), 1.0 if w_ else .75); m.add(t, struck(150, WOODM, 11, .9, .7, 200, 5200), .7 if w_ else .5); m.add(t, struck((392, 523, 330)[l], BRASS, 3.2, 2.2, .1, 800, 6000), .22 if w_ else .10)
+    for q, f_ in enumerate((261.6, 329.6, 392)): m.add(CUTS[3] + .15 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.3, 3, 0), .09, -.2 + .2 * q)
+    room(m, .32); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1) * .004
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, CUTS[0], .25, .2); lay(im, 'Same dominoes, 3 gaps.', 540, 196, 62, g); lay(im, 'Which lane wins?', 540, 280, 62, g)
+        s = float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])); k = s / d['dt']; g = fade(t, CUTS[0], CUTS[3], .2, .2)
+        if g > .01:                                            # race bars, straight from the simulation
+            panel(im, 110, 150, 970, 446, 36, g * .85)
+            for y, n, P, c, F_ in zip((206, 298, 390), NAMES, PR, COLS, FN):
+                u = float(np.interp(k, np.arange(len(P)), P)) / d['L']; lay(im, n, 250, y, 40, g, c); x0, x1 = 370, 740
+                for a, b, col, al in ((x0, x1, (70, 72, 84), .8), (x0, int(x0 + (x1 - x0) * u), c, 1.)):
+                    if b > a: r = im[y - 11:y + 11, a:b]; r[:] = r * (1 - al * g) + np.array(col, np.float32) * al * g
+                lay(im, ('2nd', '1st', '3rd')[NAMES.index(n)] if s >= F_ else '%.1f m' % (u * d['L'] / 100), 850, y, 44, g)
+        g = fade(t, vt(FN[1]), CUTS[3], .10, .2); lay(im, 'MIDDLE WINS!', 540, 545, 92, g, COLS[1], dy=18 * (1 - ease((t - vt(FN[1])) / .25)))
+        g = fade(t, CUTS[3] + .1, 99, .3); lay(im, 'Middle wins by 0.22 s (real time)', 540, 220, 54, g, dy=14 * (1 - g)); g = fade(t, CUTS[3] + .45, 99, .3); lay(im, 'Did you pick it?', 540, 308, 54, g, (255, 214, 150), dy=14 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
     for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]
@@ -111,9 +142,12 @@ else:
         elif 'rail' in ks: y = struck(780 + 160 * R.rand(), WOODM, 42, .25, .45); g = .48
         else: y = struck(3300 + 500 * R.rand(), GLASS, 70, .2, .3, 2000, 12000); g = .42
         m.add(t, y, g * (.12 + .88 * v), pan)
+    s0_ = TF[3] + K['table_at']                               # the table: one soft tick per row, then a warm chord that rings to the last frame
+    for q in range(4): m.add(s0_ + .15 + .1 * q, struck(1240 - 120 * q, WOODM, 40, .3, .2), .16)
+    for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(s0_ + .62 + .05 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.3, 3, 0), .11, -.3 + .2 * q)
     fr_ = np.array([f[0] for f in F]); sp = np.linalg.norm(np.diff(fr_, axis=0), axis=2) * 60; tt = np.arange(len(sp)) / 60
     for k in range(4): e = np.interp(np.arange(m.n) / SR, tt, np.clip(sp[:, k] / 70, 0, 1.2)); m.a[:m.n] += (noise(T, 220 + 40 * k, 1500)[:m.n] * e.astype(np.float32) * .055)[:, None]
-    room(m, .16); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .004
+    room(m, .16); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .010
     if A.voice:
         from kokoro_onnx import Kokoro
         ko = Kokoro(A.voice + '/kokoro-v1.0.onnx', A.voice + '/voices-v1.0.bin')
@@ -122,11 +156,12 @@ else:
     def titles(im, t, fr):
         g = fade(t, -1, 2.25); lay(im, 'Pick your marble', 540, K['pick_y'], 84, g if t > .3 else 1)
         for k in range(4):
-            x, y = meta[fr][k]; a = fade(t, .15 + .1 * k, 2.9, .25, .35); lay(im, NM[k], x * W, (1 - y) * H - 42 - K['name'], K['name'], a)
-        win = d['done'][0]; g = fade(t, TF[0] + K['win_at'], TF[3] + K['win_end'], .2, .3); lay(im, NM[win] + ' wins', 540, K['win_y'], K['win_size'], g, (255, 252, 246), dy=18 * (1 - ease((t - TF[0] - K['win_at'] + .05) / .25)))
-        s0 = TF[3] + K['table_at']; g = fade(t, s0, 99, .3); panel(im, 150, 190, 930, 700, 40, g * .92); lay(im, 'SEASON TABLE', 540, 256, 40, g, track=6)
+            x, y = meta[fr][k]; a = fade(t, .15 + .1 * k, 2.68, .25, .25); lay(im, NM[k], x * W, (1 - y) * H - 42 - K['name'], K['name'], a)
+        win = d['done'][0]; g = fade(t, TF[0] + K['win_at'], TF[3] + K['win_end'], .2, .3); lay(im, NM[win] + ' wins', 540, K['win_y'], K['win_size'], g, tuple(int(v + (255 - v) * .25) for v in CL[win]), dy=18 * (1 - ease((t - TF[0] - K['win_at'] + .05) / .25)))
+        s0 = TF[3] + K['table_at']; g = fade(t, s0, 99, .3); panel(im, 150, 190, 930, 700, 40, g * .92); lay(im, 'SEASON TABLE, RACE 1' if not any(base) else 'SEASON TABLE', 540, 256, 38, g, track=6)
         for q, k in enumerate(sorted(range(4), key=lambda k: (-(tab[k] + base[k]), d['done'].index(k)))):
             a = fade(t, s0 + .12 + .1 * q, 99, .25); y = 356 + 90 * q; lay(im, NM[k], 390, y, 58, a, CL[k], dy=10 * (1 - a)); lay(im, str(tab[k] + base[k]), 760, y, 62, a, dy=10 * (1 - a))
+        g = fade(t, s0 + 1.0, 99, .3); lay(im, 'Who wins the next one?', 540, 1500, 60, g, (255, 214, 150), dy=14 * (1 - g))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); VG = (1 - .30 * np.clip(((xx / W - .5) ** 2 * 1.5 + (yy / H - .5) ** 2) * 1.9, 0, 1))[..., None]
 def grade(im):   # lens glow around the brightest parts and a soft vignette, under the titles
     s = cv2.resize(im, (W // 4, H // 4), interpolation=cv2.INTER_AREA); l = s.max(2, keepdims=True); hot = s * np.clip((l - 120) / 135, 0, 1) ** 1.5

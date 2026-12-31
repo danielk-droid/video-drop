@@ -76,7 +76,7 @@ def setframe(fr):
     j = max(0, min(fr * 2, len(F) - 1)); f = F[j]; t = fr / FPS
     for k, o in enumerate(MB): o.location = P(f[0][k][0], f[0][k][1], R); o.rotation_quaternion = Q[k][j]
     for e, a in zip(WH, f[1]): e.rotation_euler = (0, 0, -a)
-    u = max(0, min(1, (t - 2.1) / .18)); gate.location = P(0, 6.1, 1.3 + 9 * u * u) if t < 2.32 else P(0, 6.1, -30)
+    u = max(0, min(1, (t - 2.05) / .15)); gate.location = P(0, 6.1, 1.3 - 2.75 * u * u)   # the gate sinks into the board and is flush at 2.2 s, when the simulation lets go
     cy = CY[j]; intro = max(0, 1 - t / 2.6) ** 2; e = max(0, min(1, (t - TF[3] - .1) / K['push'])); e = e * e * (3 - 2 * e); cy += 3.5 * e; cx = CX[j] * (1 - e); w_ = max(0, min(1, (t - TF[0] + 1.6) / 1.2)); z = 47 - 15 * intro - 8 * e + K['wide'] * w_ * w_ * (3 - 2 * w_) * (1 - e); loc = P(cx * .6 + 4 * intro, cy + 21 + 1 * intro - 3 * e, z); C.location = loc; tgt = P(cx, cy - .5, 0); C.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); cam.dof.focus_distance = (tgt - loc).length
 setup(A); TOTAL = int(END * FPS); print('TOTAL', TOTAL)
 meta = os.environ.get('META')

@@ -26,7 +26,7 @@ def smoothline(P, n=10):
     return o + [tuple(P[-2])]
 bar = tube(smoothline(top), .17, brass, 8); [tube([(0, p_[1], p_[2]), (0, p_[1], 70)], .045, brass, 4) for p_ in (top[0], hang[5], top[-1])]
 strip = glow('strip', (1, .80, .55), 1.1); box('strip', (.16, (N - 1) * SP + 2.4, .03), (0, (N - 1) * SP / 2, .012), strip, .01)   # the light line on the table: every ball flares as it crosses it
-gm = glow('plate', (1, .80, .55), .5, (.25, .2, .16)); PL = box('plate', (.16, (N - 1) * SP + 2.2, 1.7), (0, 0, 0), gm, .06); PX = -X + r + .08; slot = box('slot', (.34, (N - 1) * SP + 2.5, .012), (PX, (N - 1) * SP / 2, .008), mat('slot', (.005, .005, .006), .6))
+gm = glow('plate', (1, .80, .55), .5, (.25, .2, .16)); PL = box('plate', (.16, (N - 1) * SP + 2.2, 3.5), (0, 0, 0), gm, .06); PX = -X + r + .08; slot = box('slot', (.34, (N - 1) * SP + 2.5, .012), (PX, (N - 1) * SP / 2, .008), mat('slot', (.005, .005, .006), .6))
 mid = (N - 1) * SP / 2
 LG = [area((-14, -10, 22), (0, mid, 2), 10, 10, 2600, (1, .76, .56)), area((18, 20, 18), (0, mid, 3), 4, 22, 4200, (.40, .52, 1)), area((-16, 30, 14), (0, 14, 3), 4, 14, 1500, (1, .35, .62))]
 for o in LG: o.visible_glossy = False
@@ -45,7 +45,7 @@ def setframe(fr):
     t = fr / FPS; s = t - REL; lit = 0
     for k in range(N):
         PIV[k].rotation_euler = (0, -theta(k, s), 0); c = B[k]['cross']; i = bisect.bisect(c, min(s, CYC)) - 1; h = min(s, 99) - c[i] if i >= 0 else 9
-        g = math.exp(-max(0, h) / .11) * min(1, h / .02 + .3) if i >= 0 else 0; held = math.exp(-max(0, s - CYC) / .5) if s >= CYC else 0; b = MATS[k].node_tree.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value = .30 + 2.3 * g + 1.8 * held; UL[k].data.energy = 60 * g + 50 * held
-    down = ease((s + .10) / .10) if s < CYC / 2 else 1 - ease((s - CYC + .05) / .08); PL.location = (PX, mid, ZB + .25 - 3.7 * down); gm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .5 + (3 * math.exp(-(s - CYC) / .25) if s >= CYC else 0)
+        g = math.exp(-max(0, h) / .11) * min(1, h / .02 + .3) if i >= 0 else 0; held = math.exp(-max(0, s - CYC) / .5) if s >= CYC else 0; b = MATS[k].node_tree.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value = .30 + 2.3 * g + 1.2 * held; UL[k].data.energy = 60 * g + 50 * held
+    down = ease((s + .10) / .10) if s < CYC / 2 else 1 - ease((s - CYC + .05) / .08); PL.location = (PX, mid, ZB - .65 - 3.7 * down); gm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = .5 + (1.9 * math.exp(-(s - CYC) / .25) if s >= CYC else 0)
     az, el, dist, ty, tz, lens = station(t); a, e = math.radians(az), math.radians(el); tgt = Vector((0, ty, tz)); loc = tgt + Vector((dist * math.sin(a) * math.cos(e), -dist * math.cos(a) * math.cos(e), dist * math.sin(e))); C.location = loc; C.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); cam.lens = lens; cam.dof.focus_distance = (Vector((0, 6.5, ZB)) - loc).dot((tgt - loc).normalized()); cam.dof.aperture_fstop = 5
 setup(A); print('TOTAL', int(END * FPS)); run(A, setframe, [*PIV, PL, C], int(END * FPS), cuts=CUTS)

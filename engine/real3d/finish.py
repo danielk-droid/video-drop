@@ -168,7 +168,7 @@ elif A.kind == 'pend':
     for k in range(0, d['N'], 1): m.add(E_ + .004 * k, struck(f0[k], GLOW_, 2.2, 1.3, .02), .10, -.5 + k / 11)     # all of them at once: back in one line
     m.add(E_, struck(98, [(1, 1), (2, .3)], 2.5, 1.3, .05, 60, 900), .34); room(m, .40); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
     def titles(im, t, fr):
-        g = 1 if t < .3 else fade(t, -1, REL + 2.3, .25, .25); lay(im, '12 balls start together.\nWhen do they\nline up again?', 405, 262, 58, g)
+        g = 1 if t < .3 else fade(t, -1, REL + 2.1, .25, .25); lay(im, '12 balls start together.\nWhen do they\nline up again?', 405, 262, 58, g)
         s = max(0, min(CY, t - REL)); g = fade(t, REL + 2.5, 99, .25); k = math.exp(-max(0, t - E_) / .25) if t >= E_ else 0; lay(im, '%.1f s' % s, 390, 216, int(108 + 2 * round(9 * k)), g, (255, 252, 246) if t < E_ else (255, 214, 150))
         g = fade(t, REL + 5.9, REL + 8.2, .25, .25); lay(im, 'Each string is a little shorter,\nso each ball swings a little faster.', 540, 1512, 46, g)
         g = fade(t, E_ + .10, 99, .2); lay(im, 'All 12, back in line.', 390, 336, 60, g, dy=12 * (1 - g))

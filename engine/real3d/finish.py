@@ -134,8 +134,8 @@ elif A.kind == 'gaps':
 elif A.kind == 'tracks':
     d = json.load(open(os.path.join(H_, 'tracks.json'))); src = open(os.path.join(H_, 'tracks_render.py')).read(); ns = {}
     exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; LN = d['lanes']; FN = [q['finish'] for q in LN]; m = Mix(T); MT = json.load(open(os.path.join(H_, 'tracks_meta.json')))
-    K1 = [k for k in KEYS if k[0] <= CUTS[1]]; K2 = [k for k in KEYS if k[0] > CUTS[1]]; v1 = lambda q: float(np.interp(q, [k[1] for k in K1], [k[0] for k in K1])); v2 = lambda q: float(np.interp(q, [k[1] for k in K2], [k[0] for k in K2])); sim = lambda t: np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])
-    COLS = [(112, 186, 255), (255, 172, 84), (255, 112, 178)]; NAMES = ('STRAIGHT', 'CURVE', 'DROP'); ORD = (1, 2, 0); assert FN[1] < FN[2] < FN[0]      # the cards below state this order
+    K1 = [k for k in KEYS if k[0] <= CUTS[1] - .01]; K2 = [k for k in KEYS if k[0] > CUTS[1]]; v1 = lambda q: float(np.interp(q, [k[1] for k in K1], [k[0] for k in K1])); v2 = lambda q: float(np.interp(q, [k[1] for k in K2], [k[0] for k in K2])); sim = lambda t: np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])
+    COLS = [(112, 186, 255), (255, 172, 84), (255, 112, 178)]; NAMES = ('STRAIGHT', 'CURVE', 'DROP'); ORD = (1, 2, 0); assert all(np.diff([k[1] for k in K]).min() > 0 for K in (K1, K2)), 'race time must rise within each run'; assert FN[1] < FN[2] < FN[0]      # the cards below state this order
     for t0 in (v1(0) - .12, v2(0)): m.add(t0 - .03, struck(300, WOODM, 30, .4, .6, 200, 4000), .50); m.add(t0 - .03, struck(1250, BRASS, 30, .3, .2), .16)     # the pins drop into the track
     for q, t in enumerate((.55, 1.2, 1.85)): m.add(t, struck((640, 640, 760)[q], WOODM, 30, .3, .4), .26)      # three knocks count down to the start
     m.add(.05, noise(v1(0) - .05, 90, 500) * curve([0, v1(0) - .25, v1(0) - .05], [.2, 1, 0], int((v1(0) - .05) * SR)), .05)
@@ -147,8 +147,8 @@ elif A.kind == 'tracks':
     for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(12.05 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.2, 3, 0), .09, -.3 + .2 * q)
     room(m, .30); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .009
     def titles(im, t, fr):
-        g = 1 if t < .3 else fade(t, -1, 2.7, .25, .25); lay(im, 'Same start, same finish.', 540, 210, 62, g); lay(im, 'Which ball gets there first?', 540, 294, 62, g)
-        for q in range(3): x, y = MT[fr][q]; lay(im, NAMES[q], x * W + (78, -114, -60)[q], (1 - y) * H + (-74, 18, 150)[q], (44, 34, 44)[q], fade(t, .25 + .12 * q, 2.9, .25, .3), COLS[q], track=3)
+        g = 1 if t < .3 else fade(t, -1, 2.7, .25, .25); lay(im, 'Same start, same finish.', 540, 236, 62, g); lay(im, 'Which ball gets there first?', 540, 320, 62, g)
+        for q in range(3): x, y = MT[fr][q]; lay(im, NAMES[q], x * W + (78, -190, -60)[q], (1 - y) * H + (-74, -462, 150)[q], (44, 44, 44)[q], fade(t, .25 + .12 * q, 2.9, .25, .3), COLS[q], track=3)
         s = float(sim(t)); g = fade(t, 2.95, CUTS[1], .25, .15)
         if g > .01:
             lay(im, 'SLOW MOTION', 540, 168, 30, g * .9, track=6); lay(im, '%.2f s' % min(max(0, s), FN[0]), 540, 246, 92, g)

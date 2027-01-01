@@ -9,3 +9,6 @@
 - 7:30 AM | Marble race 1: Ember, Blip, Moss, Duke (Duke wins; YouTube bcTi8KOfYwo) | Ember, Blip, Moss or Duke? Pick one before the gate drops | Which marble did you pick? The points carry over, so choose who you're backing for race 2.
 - 12:30 PM | The Lamp (Mom keeps a lamp on until Dad's key is home; YouTube F6mYqJo3mU8) | Mom never lets anyone turn off this lamp, and Chloe finally finds out why. Who leaves a light on for you? | Porch light or hallway lamp: which one stays on at your house until everyone is home?
 - 5:30 PM | Three gaps: identical dominoes, tight, middle and wide spacing (middle wins; YouTube id added on Jan 1) | Same dominoes, same push, three different gaps: tight, middle or wide | Tight, middle or wide: what was your pick, and what made you choose it?
+
+## 2027-01-02 (ET)
+- 7:30 AM | Three tracks: straight, curve or drop, three balls race down three ramps (curve wins; YouTube id added on Jan 1) | Straight, curve or drop: which ball reaches the finish first? A physics simulation, slow motion first, then real time | Did you pick the straight one because it is the shortest? Tell me which ball you had.

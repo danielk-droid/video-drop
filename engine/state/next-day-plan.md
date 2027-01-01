@@ -12,3 +12,5 @@
 
 ## 2027-01-02 (ET)
 - 7:30 AM | Three tracks: straight, curve or drop, three balls race down three ramps (curve wins; YouTube id added on Jan 1) | Straight, curve or drop: which ball reaches the finish first? A physics simulation, slow motion first, then real time | Did you pick the straight one because it is the shortest? Tell me which ball you had.
+- 12:30 PM | The Note: Zoe finds a note in her coat every test day, and Grandma's star gives Grandma away (YouTube id added on Jan 1) | Somebody hides a note in Zoe's coat every test day, and one little star gives it away. Who would you leave a note for? | If you could slip one note into somebody's coat tomorrow, what would it say?
+- 5:30 PM | Pendulum wave: 12 balls start together, fall out of step and line up again after 14 seconds (YouTube id added on Jan 2) | 12 balls start together and fall out of step. How many seconds until they line up again? A physics simulation of a pendulum wave | How many seconds did you guess before the timer gave it away?

@@ -158,7 +158,7 @@ elif A.kind == 'tracks':
         lay(im, 'Now in real time', 540, 230, 66, fade(t, CUTS[1] + .05, 11.8, .2, .2)); g = fade(t, 12.0, 99, .3); lay(im, 'The shortest way\nwas the slowest.', 540, 250, 76, g, dy=14 * (1 - g)); g = fade(t, 12.5, 99, .3); lay(im, 'Did you pick the curve?', 540, 400, 50, g, COLS[1], dy=12 * (1 - g))
 elif A.kind == 'pend':
     d = json.load(open(os.path.join(H_, 'pend.json'))); src = open(os.path.join(H_, 'pend_render.py')).read(); ns = {}
-    exec('\n'.join(l for l in src.splitlines() if l.startswith('REL')), dict(X=0), ns); CUT_ = .8; REL, T = ns['REL'] - CUT_, ns['END'] - CUT_; CY = d['cycle']; E_ = REL + CY; m = Mix(T); PENT = [0, 2, 4, 7, 9]; GLOW_ = [(1, 1), (2, .30), (3.01, .12), (5.4, .05)]
+    exec('\n'.join(l for l in src.splitlines() if l.startswith('REL')), dict(X=0), ns); CUT_ = 1.0; REL, T = ns['REL'] - CUT_, ns['END'] - CUT_; CY = d['cycle']; E_ = REL + CY; m = Mix(T); PENT = [0, 2, 4, 7, 9]; GLOW_ = [(1, 1), (2, .30), (3.01, .12), (5.4, .05)]
     f0 = [196 * 2 ** ((PENT[k % 5] + 12 * (k // 5)) / 12) for k in range(d['N'])]
     for k, q in enumerate(d['balls']):   # one note each time a ball crosses the light line from left to right: long strings low, short strings high
         for c in q['cross']:
@@ -168,10 +168,10 @@ elif A.kind == 'pend':
     for k in range(0, d['N'], 1): m.add(E_ + .004 * k, struck(f0[k], GLOW_, 2.2, 1.3, .02), .10, -.5 + k / 11)     # all of them at once: back in one line
     m.add(E_, struck(98, [(1, 1), (2, .3)], 2.5, 1.3, .05, 60, 900), .34); room(m, .40); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
     def titles(im, t, fr):
-        g = 1 if t < .3 else fade(t, -1, REL + 2.3, .25, .25); lay(im, '12 balls start together.', 540, 200, 62, g); lay(im, 'When do they line up again?', 540, 284, 62, g)
-        s = max(0, min(CY, t - REL)); g = fade(t, REL + 2.5, 99, .25); k = math.exp(-max(0, t - E_) / .25) if t >= E_ else 0; lay(im, '%.1f s' % s, 540, 216, int(108 + 2 * round(9 * k)), g, (255, 252, 246) if t < E_ else (255, 214, 150))
-        g = fade(t, REL + 5.6, REL + 8.3, .3, .3); lay(im, 'Each string is a little shorter,\nso each ball swings a little faster.', 540, 1470, 46, g)
-        g = fade(t, E_ + .10, 99, .2); lay(im, 'Exactly 14 seconds.', 540, 340, 60, g, dy=12 * (1 - g))
+        g = 1 if t < .3 else fade(t, -1, REL + 2.3, .25, .25); lay(im, '12 balls start together.\nWhen do they\nline up again?', 405, 262, 58, g)
+        s = max(0, min(CY, t - REL)); g = fade(t, REL + 2.5, 99, .25); k = math.exp(-max(0, t - E_) / .25) if t >= E_ else 0; lay(im, '%.1f s' % s, 390, 216, int(108 + 2 * round(9 * k)), g, (255, 252, 246) if t < E_ else (255, 214, 150))
+        g = fade(t, REL + 5.9, REL + 8.2, .25, .25); lay(im, 'Each string is a little shorter,\nso each ball swings a little faster.', 540, 1512, 46, g)
+        g = fade(t, E_ + .10, 99, .2); lay(im, 'All 12, back in line.', 390, 336, 60, g, dy=12 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
     for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]
@@ -224,6 +224,6 @@ for fr in range(int(T * FPS)):
     im = cv2.imread(os.path.join(A.dir, 'f%04d.png' % (fr // A.step * A.step)))
     if im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
     im = im.astype(np.float32)
-    if A.kind in ('tracks', 'pend'): im = 255 * (1 - (1 - im / 255) ** (2.0 if A.kind == 'tracks' else 1.5))      # these two rooms were lit for a big screen: lift them to the level of the other videos
+    if A.kind in ('tracks', 'pend'): im = 255 * (1 - (1 - im / 255) ** (2.0 if A.kind == 'tracks' else 1.7))      # these two rooms were lit for a big screen: lift them to the level of the other videos
     im = grade(im[..., ::-1]); titles(im, fr / FPS, fr); pr.stdin.write(np.clip(im, 0, 255).astype(np.uint8)[..., ::-1].tobytes())
 pr.stdin.close(); assert pr.wait() == 0; os.remove(wv); print(A.out, round(T, 1), 's', len(fs), 'frames')

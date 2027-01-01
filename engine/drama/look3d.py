@@ -433,6 +433,7 @@ def phrases(s):
         out[-1][1].append(w); acc += len(w) + 2
     return out
 
+KIDS = ("zoe", "maya")
 def gestures(s, mood, cuts, who, i):
     """[(time, pose)] for the speaker: every phrase gets the gesture its words ask for. Poses that can swing change in the open;
     folded arms, hands on hips and pointing only change behind a camera cut. A cut alone never changes the pose."""
@@ -453,7 +454,7 @@ def gestures(s, mood, cuts, who, i):
         elif want != now:
             c = min(mine, key=lambda q: abs(q - at), default=None)
             if c is not None and c - out[-1][0] > .8: out.append((c, want))
-    return sorted(out)
+    return [(a, "open" if q == "clasp" and who in KIDS else q) for a, q in sorted(out)]      # the children's folded hands cut into each other: never use them
 
 DOWN, UP = .15, .20
 def arms_of(plan_, t, s, talk):
@@ -870,6 +871,7 @@ def painter(spec, shots, dur, cuts, E):
     def pose_of(who, i, n, mood, me, hold):
         if hold in ("phone", "card"): return hold
         opts = POSES.get(mood, POSES["happy"])[0 if me else 1]
+        if who in KIDS: opts = tuple(q for q in opts if q != "clasp") or ("idle",)
         return opts[(rnd(who, i).randrange(len(opts)) + n) % len(opts)]
 
     def frame(t):
@@ -944,7 +946,7 @@ def painter(spec, shots, dur, cuts, E):
         sk = kk - s["lead"]
         if REAL:
             for q0, q1, words in subs[i]:
-                if q0 <= kk < q1: lay(f, layers.memo((i, q0), lambda: lettering(" ".join(words), 60, SUB_Y)), min(1, (kk - q0) / .10 + .35))
+                if q0 <= kk < (min(q1, s["title_at"]) if s.get("title_at") else q1): lay(f, layers.memo((i, q0), lambda: lettering(" ".join(words), 60, SUB_Y)), min(1, (kk - q0) / .10 + .35))
             top = s.get("title") if kk >= s.get("title_at", 0) else None; ty = s.get("title_y", 372 if s.get("clip") else 235)
             if top or not s.get("clip"): lay(f, layers.memo(("top", top, ty), lambda: lettering(top, 56, ty) if top else lettering(spec.get("banner") or f"EP. {spec['ep']}", 32, 200, 900, 3)), 1 if top else .85)
         elif s.get("say") and sk >= 0:

@@ -11,18 +11,22 @@ ink = mat('ink', (.012, .045, .20), .5); star_ink = mat('star', (.80, .10, .03),
 def paper():
     m = mat('paper', (.90, .85, .74), .8); nt = m.node_tree; n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 3; n.inputs['Detail'].default_value = 10; b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .18; b.inputs['Distance'].default_value = .03; nt.links.new(n.outputs[0], b.inputs['Height']); nt.links.new(b.outputs[0], nt.nodes['Principled BSDF'].inputs['Normal']); return m
 def text(s, font, size, x, z, m, par, al='CENTER'):
-    c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.font = bpy.data.fonts.load(font, check_existing=True); c.size = size; c.align_x = al; c.align_y = 'CENTER'; c.extrude = .002; c.offset = .006; c.space_line = .92; o = bpy.data.objects.new('t', c); sc.collection.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (x, -.022, z); c.materials.append(m); o.parent = par; return o
-def star(x, z, r, m, par, w=.035):   # one pen line, five strokes, closed a little carelessly: the clue, so it is the same everywhere
-    R_ = random.Random(4); P = [(x + r * math.sin(math.tau * 2 * k / 5) * R_.uniform(.94, 1.06), -.024, z + r * math.cos(math.tau * 2 * k / 5) * R_.uniform(.94, 1.06)) for k in range(5)]; P.append((P[0][0] + .07 * r, -.024, P[0][2] + .10 * r))
-    c = bpy.data.curves.new('st', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = w; c.bevel_resolution = 4; c.use_fill_caps = True; s = c.splines.new('POLY'); s.points.add(5)
-    for p, q in zip(s.points, P): p.co = (*q, 1)
-    o = bpy.data.objects.new('st', c); sc.collection.objects.link(o); o.scale = (1, .25, 1); c.materials.append(m); o.parent = par; return o
+    c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.font = bpy.data.fonts.load(font, check_existing=True); c.size = size; c.align_x = al; c.align_y = 'CENTER'; c.extrude = .0015; c.offset = .006; c.space_line = .92; o = bpy.data.objects.new('t', c); sc.collection.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = (x, -.0105, z); c.materials.append(m); o.parent = par; return o
+def star(x, z, r, m, par, w=.035):   # an outlined star in felt pen: ten strokes of one width with round ends, a little uneven. It is the clue, so it is the same everywhere
+    R_ = random.Random(7); P = []
+    for k in range(10): q = r * (1.08 if k % 2 == 0 else .50) * R_.uniform(.95, 1.05); a = math.tau * k / 10 + R_.uniform(-.035, .035); P.append((x + q * math.sin(a), -.009, z + q * math.cos(a)))
+    c = bpy.data.curves.new('st', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = w; c.bevel_resolution = 6; c.use_fill_caps = True; me = bpy.data.meshes.new('dots'); bm = bmesh.new()
+    for p, q in zip(P, P[1:] + P[:1]):
+        s = c.splines.new('POLY'); s.points.add(1); s.points[0].co = (*p, 1); s.points[1].co = (*q, 1); g = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=w); bmesh.ops.translate(bm, verts=g['verts'], vec=p)
+    bm.to_mesh(me); d = bpy.data.objects.new('dots', me); [setattr(f, 'use_smooth', True) for f in me.polygons]; o = bpy.data.objects.new('st', c)
+    for b in (o, d): sc.collection.objects.link(b); b.scale = (1, .10, 1); b.data.materials.append(m); b.parent = par
+    return o
 def sheet(w, h, x, y, z, tilt, lean, curl=0):   # a sheet of paper hanging from its top edge at (x, y, z)
     e = bpy.data.objects.new('sh', None); sc.collection.objects.link(e); e.location = (x, y, z); e.rotation_euler = (lean, tilt, 0); me = bpy.data.meshes.new('pp'); bm = bmesh.new(); nx, nz = 24, 40
     v = [[bm.verts.new((w * (i / nx - .5), -curl * max(0, (j / nz - .72) / .28) ** 2, -h * j / nz)) for i in range(nx + 1)] for j in range(nz + 1)]
     for j in range(nz):
         for i in range(nx): bm.faces.new((v[j][i], v[j + 1][i], v[j + 1][i + 1], v[j][i + 1]))
-    bm.to_mesh(me); o = bpy.data.objects.new('pp', me); sc.collection.objects.link(o); me.materials.append(paper()); so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = .02; so.offset = 0; [setattr(f, 'use_smooth', True) for f in me.polygons]; o.parent = e; return e
+    bm.to_mesh(me); o = bpy.data.objects.new('pp', me); sc.collection.objects.link(o); me.materials.append(paper()); so = o.modifiers.new('s', 'SOLIDIFY'); so.thickness = .02; so.offset = 0; so.thickness = .014; es = o.modifiers.new('e', 'EDGE_SPLIT'); es.split_angle = .6; [setattr(f, 'use_smooth', True) for f in me.polygons]; o.parent = e; return e
 def wool(name, c, c2):
     m = mat(name, c, .95, 0, Sheen_Weight=.6, Sheen_Roughness=.45, Sheen_Tint=(*[min(1, v * 3 + .1) for v in c], 1)); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, math.radians(45), 0); w = []
     for d_, rz in (('X', 1), ('Z', 1)): q = N('ShaderNodeTexWave'); q.wave_type = 'BANDS'; q.bands_direction = d_; q.inputs['Scale'].default_value = 5.2; q.inputs['Distortion'].default_value = 1.6; q.inputs['Detail'].default_value = 3; q.inputs['Detail Scale'].default_value = 2; L(tc.outputs['Object'], mp.inputs[0]); L(mp.outputs[0], q.inputs[0]); w.append(q)
@@ -69,7 +73,7 @@ else:
     box('door', (34, 1.4, 60), (0, .72, 0), door, .5, 6); box('freezer', (34, 1.4, 30), (0, .72, 45.5), door, .5, 6); chrome = mat('chrome', (.85, .85, .86), .12, 0, Metallic=1)
     o = cyl(.55, 20, (-7.9, -2.2, -4), chrome, .2); [cyl(.42, 2.2, (-7.9, -1.1, z), chrome, .05, 32, (math.pi / 2, 0, 0)) for z in (-12.5, 4.5)]
     N_ = sheet(9.4, 14.2, .6, -.05, 7.4, math.radians(2.5), math.radians(-.4), 1.1)
-    for k in range(1, 9): o = box('ln', (8.6, .003, .025), (0, -.006, -2.9 - 1.15 * (k - 1)), mat('ln', (.45, .62, .78), .8)); o.parent = N_
+    for k in range(1, 9): o = box('ln', (8.6, .003, .025), (0, -.0078, -2.9 - 1.15 * (k - 1)), mat('ln', (.45, .62, .78), .8)); o.parent = N_
     text("Grandma's list", KAL, 1.22, -.1, -2.15, ink, N_); [text(s, KAL, 1.12, -3.5, -3.55 - 1.15 * k, ink, N_, 'LEFT') for k, s in enumerate(('milk', 'eggs', 'tea', 'apples'))]; star(2.45, -5.3, 1.12, star_ink, N_, .11)
     mg = mat('magnet', (.95, .50, .05), .2, 1); o = cyl(.85, .45, (.45, -.30, 6.75), mg, .14, 64, (math.pi / 2, 0, 0)); cyl(.55, .1, (.45, -.55, 6.75), mat('mg2', (.98, .78, .35), .3, 1), .04, 64, (math.pi / 2, 0, 0))
     o = cyl(.8, .45, (8.2, -.25, 9.5), mat('mg3', (.75, .06, .10), .2, 1), .14, 64, (math.pi / 2, 0, 0))

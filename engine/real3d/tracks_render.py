@@ -8,8 +8,8 @@ from stage import *
 A = args('/tmp/tracks'); here = os.path.dirname(os.path.abspath(__file__)); d = json.load(open(os.path.join(here, 'tracks.json'))); FPS = 30; r = d['r']; D, H = d['D'], d['H']; LN = d['lanes']; FIN = [q['finish'] for q in LN]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 # ---- video time -> race time (0 = the pins let go). Slow motion, slower still for the finish, then the same race once in real time
-KEYS = [(0, -1), (2.5, -.001), (2.6, 0), (5.0, .50), (6.9, .80), (8.6, .93), (9.9, 1.20), (9.9001, -1.4), (11.3, 0), (12.5, 1.2), (14.0, 2.7)]
-CUTS = [5.6, 9.9]; END = 14.0
+KEYS = [(0, -1), (2.5, -.001), (2.6, 0), (5.0, .50), (6.9, .80), (8.6, .93), (9.89, 1.20), (9.895, -.8), (10.7, 0), (11.9, 1.2), (13.8, 3.1)]
+CUTS = [5.6, 9.9]; END = 13.8
 def simt(t): return float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS]))
 COL = [(.03, .32, 1), (1, .26, .01), (.95, .02, .34)]; LY = (2.6, 0, -2.6); TH = 2.0; Z0 = 1.6   # lane centres, lane thickness, height of the flat
 ST = stage(wall_y=17, win=(5, 17), span=150)
@@ -63,6 +63,7 @@ LG = [area((-16, -22, 30), (4, 0, 8), 12, 12, 9000, (1, .80, .62)), area((26, 6,
 [setattr(o, 'visible_glossy', False) for o in LG]
 SB = area((8, -30, 16), (8, 0, 8), 2.2, 26, 500, (1, .95, .9)); SB.visible_diffuse = False
 RL = [area((D + 4, y, 9), (D, 9, 9), 3, 3, 0, c) for y, c in zip(LY, COL)]; WR = area((D + 1, 6, 1.0), (D - 2, 17, 13), 16, 3, 0, COL[1]); WR.visible_glossy = False
+WC = bpy.data.collections.new('wall_only'); [WC.objects.link(o) for o in sc.objects if o.type == 'MESH' and o.name.split('.')[0] in ('wall', 'wains', 'rail')]; assert len(WC.objects) == 3; WR.light_linking.receiver_collection = WC   # the wash is for the wall; on the floor it drew a hard wedge
 cam = bpy.data.cameras.new('c'); C = bpy.data.objects.new('c', cam); sc.collection.objects.link(C); sc.camera = C; cam.sensor_fit = 'HORIZONTAL'; cam.sensor_width = 24; cam.dof.use_dof = True; cam.clip_start = .05; cam.clip_end = 500
 ease = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0, min(1, u))); lerp = lambda a, b, u: a + (b - a) * u
 def look(loc, tgt, lens, foc, f): loc, tgt = Vector(loc), Vector(tgt); C.location = loc; C.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); cam.lens = lens; cam.dof.focus_distance = (Vector(foc) - loc).dot((tgt - loc).normalized()); cam.dof.aperture_fstop = f

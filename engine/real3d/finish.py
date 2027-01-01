@@ -136,7 +136,7 @@ elif A.kind == 'tracks':
     exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; LN = d['lanes']; FN = [q['finish'] for q in LN]; m = Mix(T); MT = json.load(open(os.path.join(H_, 'tracks_meta.json')))
     K1 = [k for k in KEYS if k[0] <= CUTS[1]]; K2 = [k for k in KEYS if k[0] > CUTS[1]]; v1 = lambda q: float(np.interp(q, [k[1] for k in K1], [k[0] for k in K1])); v2 = lambda q: float(np.interp(q, [k[1] for k in K2], [k[0] for k in K2])); sim = lambda t: np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])
     COLS = [(112, 186, 255), (255, 172, 84), (255, 112, 178)]; NAMES = ('STRAIGHT', 'CURVE', 'DROP'); ORD = (1, 2, 0); assert FN[1] < FN[2] < FN[0]      # the cards below state this order
-    for t0 in (v1(0), v2(0)): m.add(t0 - .03, struck(300, WOODM, 30, .4, .6, 200, 4000), .50); m.add(t0 - .03, struck(1250, BRASS, 30, .3, .2), .16)     # the pins drop into the track
+    for t0 in (v1(0) - .12, v2(0)): m.add(t0 - .03, struck(300, WOODM, 30, .4, .6, 200, 4000), .50); m.add(t0 - .03, struck(1250, BRASS, 30, .3, .2), .16)     # the pins drop into the track
     for q, t in enumerate((.55, 1.2, 1.85)): m.add(t, struck((640, 640, 760)[q], WOODM, 30, .3, .4), .26)      # three knocks count down to the start
     m.add(.05, noise(v1(0) - .05, 90, 500) * curve([0, v1(0) - .25, v1(0) - .05], [.2, 1, 0], int((v1(0) - .05) * SR)), .05)
     tt = np.arange(m.n) / SR; ss = sim(tt)
@@ -144,18 +144,18 @@ elif A.kind == 'tracks':
         a_ = np.array(L['s']); sp = np.gradient(a_, d['dt']); v = np.interp(ss / d['dt'], np.arange(len(sp)), sp, left=0, right=0) / L['v']; v[ss >= FN[q]] = 0; v = np.convolve(v, np.ones(480) / 480, 'same').astype(np.float32); lo = noise(T, 110 + 25 * q, 420)[:m.n]; hi = noise(T, 500 + 90 * q, 1900)[:m.n]; x = lo * v ** .8 * .10 + hi * v ** 2 * .075; p_ = (.3, 0, -.3)[q]; m.a[:m.n, 0] += x * (1 - p_); m.a[:m.n, 1] += x * (1 + p_)
     for vt, g_ in ((v1, 1.), (v2, .75)):
         for q, f_, w_ in ((1, 523.3, 1.), (2, 392, .62), (0, 329.6, .62)): t = vt(FN[q]); m.add(t, struck(96, WOODM, 13, .8, .6, 90, 2600), .85 * w_ * g_); m.add(t, struck(f_, BRASS, 3, 2.4, .1, 800, 6000), .30 * w_ * g_); m.add(t, struck(f_, [(1, 1), (2, .25), (3, .08)], 2.2, 2.4, 0), .20 * w_ * g_)
-    for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(12.55 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.2, 3, 0), .09, -.3 + .2 * q)
+    for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(12.05 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.2, 3, 0), .09, -.3 + .2 * q)
     room(m, .30); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .009
     def titles(im, t, fr):
         g = 1 if t < .3 else fade(t, -1, 2.7, .25, .25); lay(im, 'Same start, same finish.', 540, 210, 62, g); lay(im, 'Which ball gets there first?', 540, 294, 62, g)
-        for q in range(3): x, y = MT[fr][q]; lay(im, NAMES[q], x * W + (78, 40, 30)[q], (1 - y) * H - (74, 66, 62)[q], 44, fade(t, .25 + .12 * q, 2.9, .25, .3), COLS[q], track=3)
+        for q in range(3): x, y = MT[fr][q]; lay(im, NAMES[q], x * W + (78, -114, -60)[q], (1 - y) * H + (-74, 18, 150)[q], (44, 34, 44)[q], fade(t, .25 + .12 * q, 2.9, .25, .3), COLS[q], track=3)
         s = float(sim(t)); g = fade(t, 2.95, CUTS[1], .25, .15)
         if g > .01:
             lay(im, 'SLOW MOTION', 540, 168, 30, g * .9, track=6); lay(im, '%.2f s' % min(max(0, s), FN[0]), 540, 246, 92, g)
             for n, q in enumerate(ORD):
                 k = fade(t, v1(FN[q]), 99, .12); y = 372 + 78 * n
                 if k > .01: panel(im, 250, y - 35, 830, y + 35, 30, .8 * g * k); lay(im, '%d' % (n + 1), 300, y, 44, g * k); lay(im, NAMES[q], 500, y, 44, g * k, COLS[q]); lay(im, '%.2f s' % FN[q], 735, y, 44, g * k)
-        lay(im, 'Now in real time', 540, 230, 66, fade(t, CUTS[1] + .05, 12.35, .2, .2)); g = fade(t, 12.5, 99, .3); lay(im, 'The shortest way\nwas the slowest.', 540, 250, 76, g, dy=14 * (1 - g)); g = fade(t, 12.95, 99, .3); lay(im, 'Did you pick the curve?', 540, 400, 50, g, COLS[1], dy=12 * (1 - g))
+        lay(im, 'Now in real time', 540, 230, 66, fade(t, CUTS[1] + .05, 11.8, .2, .2)); g = fade(t, 12.0, 99, .3); lay(im, 'The shortest way\nwas the slowest.', 540, 250, 76, g, dy=14 * (1 - g)); g = fade(t, 12.5, 99, .3); lay(im, 'Did you pick the curve?', 540, 400, 50, g, COLS[1], dy=12 * (1 - g))
 elif A.kind == 'pend':
     d = json.load(open(os.path.join(H_, 'pend.json'))); src = open(os.path.join(H_, 'pend_render.py')).read(); ns = {}
     exec('\n'.join(l for l in src.splitlines() if l.startswith('REL')), dict(X=0), ns); CUT_ = .8; REL, T = ns['REL'] - CUT_, ns['END'] - CUT_; CY = d['cycle']; E_ = REL + CY; m = Mix(T); PENT = [0, 2, 4, 7, 9]; GLOW_ = [(1, 1), (2, .30), (3.01, .12), (5.4, .05)]
@@ -223,5 +223,7 @@ pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fm
 for fr in range(int(T * FPS)):
     im = cv2.imread(os.path.join(A.dir, 'f%04d.png' % (fr // A.step * A.step)))
     if im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
-    im = grade(im[..., ::-1].astype(np.float32)); titles(im, fr / FPS, fr); pr.stdin.write(np.clip(im, 0, 255).astype(np.uint8)[..., ::-1].tobytes())
+    im = im.astype(np.float32)
+    if A.kind in ('tracks', 'pend'): im = 255 * (1 - (1 - im / 255) ** (2.0 if A.kind == 'tracks' else 1.5))      # these two rooms were lit for a big screen: lift them to the level of the other videos
+    im = grade(im[..., ::-1]); titles(im, fr / FPS, fr); pr.stdin.write(np.clip(im, 0, 255).astype(np.uint8)[..., ::-1].tobytes())
 pr.stdin.close(); assert pr.wait() == 0; os.remove(wv); print(A.out, round(T, 1), 's', len(fs), 'frames')

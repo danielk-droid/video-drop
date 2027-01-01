@@ -1,4 +1,4 @@
-"""Titles, physical sound and export. usage: finish.py domino|duel|gaps|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
+"""Titles, physical sound and export. usage: finish.py domino|duel|gaps|tracks|pend|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
 import re
 import json, math, os, subprocess, sys, wave, argparse, glob
 import numpy as np, cv2
@@ -131,6 +131,47 @@ elif A.kind == 'gaps':
                 lay(im, ('2nd', '1st', '3rd')[NAMES.index(n)] if s >= F_ else '%.1f m' % (u * d['L'] / 100), 850, y, 44, g)
         g = fade(t, vt(FN[1]), CUTS[3], .10, .2); lay(im, 'MIDDLE WINS!', 540, 487, 62, g, COLS[1], dy=10 * (1 - ease((t - vt(FN[1])) / .25)))
         g = fade(t, CUTS[3] + .1, 99, .3); lay(im, 'Middle wins by 0.22 s (real time)', 540, 220, 54, g, dy=14 * (1 - g)); g = fade(t, CUTS[3] + .45, 99, .3); lay(im, 'Did you pick it?', 540, 308, 54, g, (255, 214, 150), dy=14 * (1 - g))
+elif A.kind == 'tracks':
+    d = json.load(open(os.path.join(H_, 'tracks.json'))); src = open(os.path.join(H_, 'tracks_render.py')).read(); ns = {}
+    exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; LN = d['lanes']; FN = [q['finish'] for q in LN]; m = Mix(T); MT = json.load(open(os.path.join(H_, 'tracks_meta.json')))
+    K1 = [k for k in KEYS if k[0] <= CUTS[1]]; K2 = [k for k in KEYS if k[0] > CUTS[1]]; v1 = lambda q: float(np.interp(q, [k[1] for k in K1], [k[0] for k in K1])); v2 = lambda q: float(np.interp(q, [k[1] for k in K2], [k[0] for k in K2])); sim = lambda t: np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])
+    COLS = [(112, 186, 255), (255, 172, 84), (255, 112, 178)]; NAMES = ('STRAIGHT', 'CURVE', 'DROP'); ORD = (1, 2, 0); assert FN[1] < FN[2] < FN[0]      # the cards below state this order
+    for t0 in (v1(0), v2(0)): m.add(t0 - .03, struck(300, WOODM, 30, .4, .6, 200, 4000), .50); m.add(t0 - .03, struck(1250, BRASS, 30, .3, .2), .16)     # the pins drop into the track
+    for q, t in enumerate((.55, 1.2, 1.85)): m.add(t, struck((640, 640, 760)[q], WOODM, 30, .3, .4), .26)      # three knocks count down to the start
+    m.add(.05, noise(v1(0) - .05, 90, 500) * curve([0, v1(0) - .25, v1(0) - .05], [.2, 1, 0], int((v1(0) - .05) * SR)), .05)
+    tt = np.arange(m.n) / SR; ss = sim(tt)
+    for q, L in enumerate(LN):   # rolling: the noise follows the speed of each ball, higher and louder when it is faster; silent once it stands
+        a_ = np.array(L['s']); sp = np.gradient(a_, d['dt']); v = np.interp(ss / d['dt'], np.arange(len(sp)), sp, left=0, right=0) / L['v']; v[ss >= FN[q]] = 0; v = np.convolve(v, np.ones(480) / 480, 'same').astype(np.float32); lo = noise(T, 110 + 25 * q, 420)[:m.n]; hi = noise(T, 500 + 90 * q, 1900)[:m.n]; x = lo * v ** .8 * .10 + hi * v ** 2 * .075; p_ = (.3, 0, -.3)[q]; m.a[:m.n, 0] += x * (1 - p_); m.a[:m.n, 1] += x * (1 + p_)
+    for vt, g_ in ((v1, 1.), (v2, .75)):
+        for q, f_, w_ in ((1, 523.3, 1.), (2, 392, .62), (0, 329.6, .62)): t = vt(FN[q]); m.add(t, struck(96, WOODM, 13, .8, .6, 90, 2600), .85 * w_ * g_); m.add(t, struck(f_, BRASS, 3, 2.4, .1, 800, 6000), .30 * w_ * g_); m.add(t, struck(f_, [(1, 1), (2, .25), (3, .08)], 2.2, 2.4, 0), .20 * w_ * g_)
+    for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(12.55 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.2, 3, 0), .09, -.3 + .2 * q)
+    room(m, .30); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .009
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, 2.7, .25, .25); lay(im, 'Same start, same finish.', 540, 210, 62, g); lay(im, 'Which ball gets there first?', 540, 294, 62, g)
+        for q in range(3): x, y = MT[fr][q]; lay(im, NAMES[q], x * W + (78, 40, 30)[q], (1 - y) * H - (74, 66, 62)[q], 44, fade(t, .25 + .12 * q, 2.9, .25, .3), COLS[q], track=3)
+        s = float(sim(t)); g = fade(t, 2.95, CUTS[1], .25, .15)
+        if g > .01:
+            lay(im, 'SLOW MOTION', 540, 168, 30, g * .9, track=6); lay(im, '%.2f s' % min(max(0, s), FN[0]), 540, 246, 92, g)
+            for n, q in enumerate(ORD):
+                k = fade(t, v1(FN[q]), 99, .12); y = 372 + 78 * n
+                if k > .01: panel(im, 250, y - 35, 830, y + 35, 30, .8 * g * k); lay(im, '%d' % (n + 1), 300, y, 44, g * k); lay(im, NAMES[q], 500, y, 44, g * k, COLS[q]); lay(im, '%.2f s' % FN[q], 735, y, 44, g * k)
+        lay(im, 'Now in real time', 540, 230, 66, fade(t, CUTS[1] + .05, 12.35, .2, .2)); g = fade(t, 12.5, 99, .3); lay(im, 'The shortest way\nwas the slowest.', 540, 250, 76, g, dy=14 * (1 - g)); g = fade(t, 12.95, 99, .3); lay(im, 'Did you pick the curve?', 540, 400, 50, g, COLS[1], dy=12 * (1 - g))
+elif A.kind == 'pend':
+    d = json.load(open(os.path.join(H_, 'pend.json'))); src = open(os.path.join(H_, 'pend_render.py')).read(); ns = {}
+    exec('\n'.join(l for l in src.splitlines() if l.startswith('REL')), dict(X=0), ns); CUT_ = .8; REL, T = ns['REL'] - CUT_, ns['END'] - CUT_; CY = d['cycle']; E_ = REL + CY; m = Mix(T); PENT = [0, 2, 4, 7, 9]; GLOW_ = [(1, 1), (2, .30), (3.01, .12), (5.4, .05)]
+    f0 = [196 * 2 ** ((PENT[k % 5] + 12 * (k // 5)) / 12) for k in range(d['N'])]
+    for k, q in enumerate(d['balls']):   # one note each time a ball crosses the light line from left to right: long strings low, short strings high
+        for c in q['cross']:
+            if c < CY - .02: m.add(REL + c, struck(f0[k], GLOW_, 5.5 + .25 * k, 1.1, .03, 800, 5000), .125 * (1 - .035 * k), -.5 + k / 11)
+    for t_, v in ((REL - .06, .34), (E_ - .05, .42)): m.add(t_, struck(360, WOODM, 32, .4, .6, 200, 4200), v); m.add(t_, noise(.12, 600, 3000) * np.linspace(1, 0, int(.12 * SR)) ** 2, .05)
+    for f_ in (98, 146.8, 196): w_ = np.sin(2 * np.pi * f_ * np.arange(m.n) / SR).astype(np.float32); m.a[:m.n] += (w_ * curve([0, REL, REL + 7, E_ - .1, E_ + .02, T], [.004, .006, .014, .030, .008, .004], m.n))[:, None]
+    for k in range(0, d['N'], 1): m.add(E_ + .004 * k, struck(f0[k], GLOW_, 2.2, 1.3, .02), .10, -.5 + k / 11)     # all of them at once: back in one line
+    m.add(E_, struck(98, [(1, 1), (2, .3)], 2.5, 1.3, .05, 60, 900), .34); room(m, .40); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, REL + 2.3, .25, .25); lay(im, '12 balls start together.', 540, 200, 62, g); lay(im, 'When do they line up again?', 540, 284, 62, g)
+        s = max(0, min(CY, t - REL)); g = fade(t, REL + 2.5, 99, .25); k = math.exp(-max(0, t - E_) / .25) if t >= E_ else 0; lay(im, '%.1f s' % s, 540, 216, int(108 + 2 * round(9 * k)), g, (255, 252, 246) if t < E_ else (255, 214, 150))
+        g = fade(t, REL + 5.6, REL + 8.3, .3, .3); lay(im, 'Each string is a little shorter,\nso each ball swings a little faster.', 540, 1470, 46, g)
+        g = fade(t, E_ + .10, 99, .2); lay(im, 'Exactly 14 seconds.', 540, 340, 60, g, dy=12 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
     for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]

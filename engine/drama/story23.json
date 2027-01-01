@@ -1,0 +1,203 @@
+{
+ "ep": 23,
+ "part": 150,
+ "series": "The Note",
+ "banner": "THE NOTE",
+ "auto": false,
+ "clues": [],
+ "shots": [
+  {
+   "cam": "close",
+   "who": "zoe",
+   "say": "Somebody hides a note in my coat every test day!",
+   "set": "school",
+   "mood": "nervous",
+   "pause": 0.5,
+   "music": "tense",
+   "sfx": [
+    [
+     "sting",
+     0.1
+    ]
+   ],
+   "clip": "note",
+   "title": "BUT WHO?",
+   "title_y": 235
+  },
+  {
+   "cam": "scene",
+   "who": "zoe",
+   "say": "Maya! Is it you?",
+   "set": "school",
+   "mood": "nervous",
+   "pause": 0.4,
+   "music": "tense",
+   "sfx": [],
+   "people": [
+    [
+     "zoe",
+     330,
+     0.84,
+     "nervous"
+    ],
+    [
+     "maya",
+     770,
+     0.84,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "maya",
+   "say": "Nope! But look at that little star.",
+   "set": "school",
+   "mood": "happy",
+   "pause": 0.5,
+   "music": "tense",
+   "sfx": [
+    [
+     "paper",
+     0.1
+    ]
+   ],
+   "clip": "star",
+   "lead": 0.2
+  },
+  {
+   "cam": "close",
+   "who": "zoe",
+   "say": "Wait. Grandma's list has the same star!",
+   "set": "kitchen",
+   "mood": "shock",
+   "pause": 0.6,
+   "music": "tense",
+   "sfx": [
+    [
+     "ding",
+     0.9
+    ]
+   ],
+   "clip": "list",
+   "lead": 0.5
+  },
+  {
+   "cam": "scene",
+   "who": "zoe",
+   "say": "Grandma! The notes are from you!",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [],
+   "people": [
+    [
+     "zoe",
+     330,
+     0.82,
+     "happy"
+    ],
+    [
+     "grandma",
+     770,
+     0.86,
+     "happy"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "Every test day. I did it for your mom, too.",
+   "set": "kitchen",
+   "mood": "happy",
+   "pause": 0.6,
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.3
+    ]
+   ]
+  },
+  {
+   "cam": "scene",
+   "who": "grandma",
+   "say": "Well, wish me luck. Today is my driving test!",
+   "set": "living",
+   "mood": "nervous",
+   "pause": 0.4,
+   "music": "soft",
+   "sfx": [],
+   "lead": 0.35,
+   "people": [
+    [
+     "zoe",
+     320,
+     0.82,
+     "happy"
+    ],
+    [
+     "grandma",
+     770,
+     0.86,
+     "nervous"
+    ]
+   ]
+  },
+  {
+   "cam": "close",
+   "who": "grandma",
+   "say": "Oh! There's a note in my coat!",
+   "set": "living",
+   "mood": "shock",
+   "pause": 0.8,
+   "music": "soft",
+   "sfx": [
+    [
+     "paper",
+     0.1
+    ],
+    [
+     "sparkle",
+     1.0
+    ]
+   ],
+   "clip": "gnote",
+   "lead": 0.3
+  },
+  {
+   "cam": "scene",
+   "who": "zoe",
+   "say": "Every test day, Grandma.",
+   "set": "living",
+   "mood": "happy",
+   "pause": 2.0,
+   "music": "soft",
+   "sfx": [
+    [
+     "heart",
+     0.2
+    ]
+   ],
+   "title_at": 1.9,
+   "title": "WHO WOULD YOU LEAVE A NOTE FOR?",
+   "title_y": 235,
+   "people": [
+    [
+     "zoe",
+     330,
+     0.82,
+     "happy"
+    ],
+    [
+     "grandma",
+     770,
+     0.86,
+     "happy"
+    ]
+   ]
+  }
+ ]
+}

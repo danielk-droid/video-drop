@@ -209,10 +209,10 @@ elif A.kind == 'spiral':
     for f_ in (65.4, 98, 130.8): m.a[:m.n] += (np.sin(2 * np.pi * f_ * np.arange(m.n) / SR + f_).astype(np.float32) * ba)[:, None]
     room(m, .24); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .006
     def titles(im, t, fr):
-        g = 1 if t < .3 else fade(t, -1, 2.9, .25, .25); lay(im, '266 dominoes, one push.', 540, 196, 62, g); lay(im, 'How many seconds?', 540, 280, 62, g, (255, 214, 150))
-        s = max(0, min(RUN, MT[fr]['t'] - PU)); g = fade(t, 3.05, 99, .25); k = math.exp(-max(0, t - VB) / .25) if t >= VB else 0; panel(im, 290, 150, 790, 402 if t < VB + .2 else 470, 40, .78 * g)
-        lay(im, '%.2f s' % s, 540, 236, int(108 + 2 * round(8 * k)), g, (255, 252, 246) if t < VB else (255, 206, 110)); lay(im, '%d of 266 down' % min(N, MT[fr]['fallen']), 540, 346, 42, g)
-        g = fade(t, VB + .25, 99, .2); lay(im, 'How close were you?', 540, 420, 42, g, (255, 214, 150))
+        g = 1 if t < .3 else fade(t, -1, 2.3, .25, .25); lay(im, '266 dominoes, one push.', 540, 196, 62, g); lay(im, 'How many seconds?', 540, 280, 62, g, (255, 214, 150))
+        s = max(0, min(RUN, MT[fr]['t'] - PU)); g = fade(t, 2.4, 99, .25); k = math.exp(-max(0, t - VB) / .25) if t >= VB else 0; panel(im, 250, 140, 830, 398 if t < VB + .2 else 470, 40, .78 * g)
+        lay(im, '%.2f s' % s, 540, 224, int(108 + 2 * round(8 * k)), g, (255, 252, 246) if t < VB else (255, 206, 110)); lay(im, '%d of 266 down' % (min(N - 1, MT[fr]['fallen']) if t < VB else N), 540, 338, 50, g)
+        g = fade(t, VB + .25, 99, .2); lay(im, 'How close were you?', 540, 420, 50, g, (255, 214, 150))
 elif A.kind == 'smash':
     d = json.load(open(os.path.join(H_, 'smash.json'))); MT = json.load(open(os.path.join(H_, 'smash_meta.json'))); src = open(os.path.join(H_, 'smash_render.py')).read(); ns = {}
     exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS', 'TICKS'))), ns); KEYS, CUTS, T, TICKS = ns['KEYS'], ns['CUTS'], ns['END'], ns['TICKS']; m = Mix(T); K1 = [k for k in KEYS if k[0] <= CUTS[0] - .004]; K2 = [k for k in KEYS if k[0] >= CUTS[0]]; sim = lambda t: np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])
@@ -335,6 +335,7 @@ for fr in range(int(T * FPS)):
     im = cv2.imread(os.path.join(A.dir, 'f%04d.png' % (fr // A.step * A.step)))
     if im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
     im = im.astype(np.float32)
-    if A.kind in ('tracks', 'pend'): im = 255 * (1 - (1 - im / 255) ** (2.0 if A.kind == 'tracks' else 1.7))      # these two rooms were lit for a big screen: lift them to the level of the other videos
+    LIFT = dict(tracks=2.0, pend=1.7, spiral=1.35, vortex=1.3, smash=1.25).get(A.kind)      # rooms lit for a big screen: lift them to the level of the other videos
+    if LIFT: im = 255 * (1 - (1 - im / 255) ** LIFT)
     im = grade(im[..., ::-1]); titles(im, fr / FPS, fr); pr.stdin.write(np.clip(im, 0, 255).astype(np.uint8)[..., ::-1].tobytes())
 pr.stdin.close(); assert pr.wait() == 0; os.remove(wv); print(A.out, round(T, 1), 's', len(fs), 'frames')

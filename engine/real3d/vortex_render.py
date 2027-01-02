@@ -69,7 +69,7 @@ def trail(i, s):
 # ---- light
 for q_ in range(4): a = math.tau * q_ / 4 + .3; area((3.9 * math.cos(a), 3.9 * math.sin(a), -3.2), (3.9 * math.cos(a), 3.9 * math.sin(a), FZ), 2.6, 2.6, 1500, (.10, .26, 1)).visible_glossy = False      # a halo on the floor around the foot
 LG = [area((-15, -16, 15), (0, 0, -1), 6, 6, 3000, (1, .74, .50)), area((15, 13, 12), (0, 0, -1), 4, 16, 2200, (.40, .52, 1)), area((12, -14, 10), (0, 0, -2), 3, 10, 900, (1, .35, .65))]
-[setattr(o, 'visible_glossy', False) for o in LG]; SB = area((-2, 13, 11), (0, 0, 0), 12, 1.6, 260, (.8, .86, 1)); SB.visible_diffuse = False
+[setattr(o, 'visible_glossy', False) for o in LG]; SB = area((-2, 13, 11), (0, 0, 0), 12, 1.6, 260, (.8, .86, 1)); SB.visible_diffuse = False; KC = bpy.data.collections.new('only_marbles'); [KC.objects.link(o) for o in BALL]; SB.light_linking.receiver_collection = KC      # on the lacquer it drew hard grey patches
 def point(loc, rad): l = bpy.data.lights.new('p', 'POINT'); l.energy = 0; l.shadow_soft_size = rad; o = bpy.data.objects.new('p', l); sc.collection.objects.link(o); o.location = loc; o.visible_camera = o.visible_glossy = False; return o
 BL = [point((0, 0, 0), .35) for _ in range(N)]; HL = [point((0, 0, 0), .15) for _ in range(2)]; TLT = point((0, 0, -3.2), .5); WL = point((0, 0, 5), 2)
 for i in range(N): BL[i].data.color = COL[i]
@@ -79,7 +79,7 @@ for i in range(N):
     R_ = np.hypot(F[:, i, 0], F[:, i, 1]); k0 = int(T0[i] / DT) + 1; k1 = int(DROP[i] / DT)
     for q, (p, _) in enumerate(RINGS): CR += [(k * DT, q, i) for k in range(k0, k1) if (R_[k] - p) * (R_[k + 1] - p) < 0]
 cam = bpy.data.cameras.new('c'); C = bpy.data.objects.new('c', cam); sc.collection.objects.link(C); sc.camera = C; cam.sensor_fit = 'HORIZONTAL'; cam.sensor_width = 24 * 9 / 16; cam.lens = 35; cam.dof.use_dof = True; cam.clip_end = 400; C.rotation_mode = 'QUATERNION'; cam.shift_x = .035
-CK = [(-1, -100, 44, 45, -.5), (1.2, -95, 45, 43.5, -.5), (4.5, -78, 53, 38.5, -.7), (REL + DROP[ORD[0]] - .6, -60, 58, 30, -1.2), (REL + LAST - .5, -46, 61, 22, -1.9), (REL + LAST + .45, -43, 61, 21.5, -1.9), (END + .5, -34, 55, 36, -.8)]
+CK = [(-1, -100, 44, 45, -.5), (1.2, -95, 45, 43.5, -.5), (4.5, -78, 53, 38.5, -.5), (REL + DROP[ORD[0]] - .6, -60, 58, 32, -.5), (REL + LAST - .5, -46, 61, 26, -.5), (REL + LAST + .45, -43, 61, 25.5, -.5), (END + .5, -34, 55, 37, -.5)]
 PAD = 40; kw = np.exp(-.5 * (np.arange(-24, 25) / 8) ** 2); kw /= kw.sum(); PATH = np.stack([np.convolve(np.pad(np.interp(np.arange(-PAD, TOTAL + PAD) / FPS, [k[0] for k in CK], [k[j] for k in CK]), 24, mode='edge'), kw, 'valid') for j in range(1, 5)])
 def setframe(fr):
     t = fr / FPS; s = t - REL
@@ -97,7 +97,7 @@ def setframe(fr):
     if g: a, i = min(g); e = math.exp(-a / .25); TI['Emission Color'].default_value = (*COL[i], 1); TI['Emission Strength'].default_value = 2 + 16 * e; TLT.data.color = COL[i]; TLT.data.energy = 60 + 900 * e
     else: TI['Emission Strength'].default_value = 1.2 + .5 * math.cos(math.tau * t / 1.1); TI['Emission Color'].default_value = (1, .55, .15, 1); TLT.data.energy = 40; TLT.data.color = (1, .55, .15)
     fin = s - LAST; f = 0 if fin < .55 else min(1, (fin - .55) / .06); RI_['Emission Strength'].default_value = .3 + f * (2.5 + 6 * math.exp(-max(0, fin - .55) / .3)); RI_['Emission Color'].default_value = (*(COL[ORD[3]] if f else (1, .55, .15)), 1); WL.data.color = COL[ORD[3]]; WL.data.energy = f * (500 + 1500 * math.exp(-max(0, fin - .55) / .35))
-    az, el, D, z = PATH[:, max(0, min(PATH.shape[1] - 1, fr + PAD))]; az, el = math.radians(az), math.radians(el); aim = Vector((0, 0, z)); n = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); C.location = aim + n * D; C.rotation_quaternion = (-n).to_track_quat('-Z', 'Y'); cam.dof.focus_distance = D + .5; cam.dof.aperture_fstop = 7
+    az, el, D, z = PATH[:, max(0, min(PATH.shape[1] - 1, fr + PAD))]; az, el = math.radians(az), math.radians(el); aim = Vector((0, 0, z)); n = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el))); C.location = aim + n * D; C.rotation_quaternion = (-n).to_track_quat('-Z', 'Y'); cam.dof.focus_distance = D + .5; cam.dof.aperture_fstop = 7; cam.shift_y = .10 * ease((t - 4.5) / 3.5)      # keeps the rim under the titles while the camera moves in
 setup(A); print('TOTAL', TOTAL, 'drops', [round(REL + v, 2) for v in DROP])
 try:
     ng = bpy.data.node_groups.new('comp', 'CompositorNodeTree'); ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor'); rl = ng.nodes.new('CompositorNodeRLayers'); gl = ng.nodes.new('CompositorNodeGlare'); go = ng.nodes.new('NodeGroupOutput')

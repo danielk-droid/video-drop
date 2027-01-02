@@ -67,7 +67,7 @@ def rod(a, b, r, m): v = b - a; o = cyl(r, v.length, (a + b) / 2, m, 0, 24); o.r
 foot = PV + out * .95 - fw * .65; foot.z = 0; top = Vector((foot.x, foot.y, PV.z)); cyl(.42, .16, foot + Vector((0, 0, .08)), blk, .03, 64); cyl(.16, .1, foot + Vector((0, 0, .2)), brass, .02); rod(foot, top + Vector((0, 0, .12)), .055, brass); arm = (PV - top).normalized(); rod(top - arm * .15, PV + arm * .12, .05, brass)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=.09, location=top + Vector((0, 0, .14)), segments=32, ring_count=16); bpy.context.object.data.materials.append(brass); bpy.ops.object.shade_smooth()
 pen = bpy.data.objects.new('pen', None); sc.collection.objects.link(pen); pen.location = PV; pen.rotation_mode = 'QUATERNION'
-gold = mat('ball', (1, .60, .20), .14, .5, Metallic=.9, Emission_Color=(1, .50, .10, 1), Emission_Strength=.9)
+gold = mat('ball', (1, .42, .06), .22, 1, Metallic=.25, Emission_Color=(1, .40, .05, 1), Emission_Strength=.05)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=d['rb'], location=(0, 0, -d['L']), segments=64, ring_count=32); q = bpy.context.object; q.data.materials.append(gold); bpy.ops.object.shade_smooth(); q.parent = pen; q = cyl(.026, d['L'], (0, 0, -d['L'] / 2), brass, 0, 16); q.parent = pen; q = cyl(.085, .16, (0, 0, 0), brass, .01, 32); q.rotation_euler = AX.to_track_quat('Z', 'Y').to_euler(); q.parent = pen
 # ---- button: same sizes as in the simulation
 cyl(.36, .10, (0, 0, .05), brass, .02, 96); BM, BI = em('button', (1, .30, .03), 1); BU = cyl(.27, .20, (0, 0, .16), BM, .035, 96); BZ = .16; ring(.55, .02, BM)
@@ -76,11 +76,11 @@ def point(loc, e, col, r):
 PL = point((0, 0, 1.5), 0, (1, .55, .16), .3); PW = point((0, 0, 7), 0, (1, .60, .28), 2.5)
 # ---- light: warm key low from the left, cool blade from behind, both shaped; the room stays dark
 area((-13, -7, 11), (0, 0, 0), 4, 4, 900, (1, .72, .46)).visible_glossy = False; area((9, 15, 10), (0, 0, 0), 14, 2, 1100, (.36, .48, 1)).visible_glossy = False; area((14, -9, 9), (0, -2, 0), 2, 8, 350, (.9, .3, .7)).visible_glossy = False
-k = area((-6, 13, 9), (0, 0, 0), 9, 1.2, 130, (.75, .82, 1)); k.visible_diffuse = False
+k = area((-6, 13, 9), (0, 0, 0), 9, 1.2, 130, (.75, .82, 1)); k.visible_diffuse = False; KC = bpy.data.collections.new('only_dominoes'); [KC.objects.link(o) for o in DO]; k.light_linking.receiver_collection = KC      # on the lacquer this light drew hard grey patches
 world(.035); sc.world.cycles_visibility.glossy = False
-cam = bpy.data.cameras.new('c'); C = bpy.data.objects.new('c', cam); sc.collection.objects.link(C); sc.camera = C; cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 24; cam.lens = 35; cam.dof.use_dof = True; cam.clip_end = 300; cam.shift_x = .030; C.rotation_mode = 'QUATERNION'
+cam = bpy.data.cameras.new('c'); C = bpy.data.objects.new('c', cam); sc.collection.objects.link(C); sc.camera = C; cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 24; cam.lens = 35; cam.dof.use_dof = True; cam.clip_end = 300; cam.shift_x = .018; C.rotation_mode = 'QUATERNION'
 # ---- camera: one move. key = (video time, azimuth, elevation, distance, share of the wave front in the aim, aim height)
-CK = [(-1, -80, 31, 17.0, .80, .7), (.5, -80, 32, 17.5, .78, .6), (1.8, -66, 41, 25, .42, .3), (3.3, -42, 54, 35, .12, .1), (4.8, -22, 61, 41.5, 0, 0), (VB - 2.3, 14, 63, 38.5, 0, 0), (VB - .35, 44, 47, 10.5, 0, .2), (VB + .25, 50, 46, 10.0, 0, .2), (VB + 1.6, 64, 62, 41.5, 0, 0), (END + 1, 67, 63, 42.0, 0, 0)]
+CK = [(-1, -80, 31, 17.0, .80, .7), (.5, -80, 32, 17.5, .78, .6), (1.8, -66, 41, 25, .42, .3), (3.3, -42, 54, 35, .12, .1), (4.8, -22, 61, 41.5, 0, 0), (VB - 2.3, 6, 63, 38.5, 0, 0), (VB - .35, 12, 52, 19.5, 0, .2), (VB + .25, 13, 51, 18.5, 0, .2), (VB + 1.6, 16, 61, 43, 0, 0), (END + 1, 19, 62, 44, 0, 0)]
 def front(s):
     if s <= ST[0]: return np.array(LAY[0][:2])
     k = min(N - 2, bisect.bisect_right(ST, s) - 1); f = min(1, (s - ST[k]) / (ST[k + 1] - ST[k])); return np.array(LAY[k][:2]) * (1 - f) + np.array(LAY[k + 1][:2]) * f
@@ -108,7 +108,7 @@ def setframe(fr):
     UW.data.energy = 0 if q < 0 else min(1, q / .08) * (2600 + 5000 * math.exp(-q / .35))
     az, el, D, x, y, z = PATH[:, max(0, min(PATH.shape[1] - 1, fr + PAD))]; D = math.exp(D); az, el = math.radians(az), math.radians(el); aim = Vector((x, y, z)); n = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)))
     if back > 0: aim.z += .035 * math.exp(-back * 9) * math.sin(back * 60)
-    C.location = aim + n * D; C.rotation_quaternion = (-n).to_track_quat('-Z', 'Y'); cam.dof.focus_distance = D; cam.dof.aperture_fstop = 1.1 if D < 1 else 1.4 + .05 * D
+    C.location = aim + n * D; C.rotation_quaternion = (-n).to_track_quat('-Z', 'Y'); cam.dof.focus_distance = D; cam.shift_y = .075 * ss((t - (VB - 2.6)) / 1.6) * (1 - .55 * ss((t - VB - .3) / 1.5)); cam.dof.aperture_fstop = 1.1 if D < 1 else 1.4 + .05 * D
 setup(A); print('TOTAL', TOTAL, 'KEYS', [(round(a, 3), round(b, 3)) for a, b in KEYS], 'push at', round(vidt(PUSH), 3), 'button at', round(VB, 3))
 try:   # soft bloom around the brightest light
     ng = bpy.data.node_groups.new('comp', 'CompositorNodeTree'); ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor'); rl = ng.nodes.new('CompositorNodeRLayers'); gl = ng.nodes.new('CompositorNodeGlare'); go = ng.nodes.new('NodeGroupOutput')

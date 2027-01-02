@@ -73,7 +73,7 @@ for t_, a_, b_h, j_, x_ in d['hits']:   # which peg was struck, by whom, how har
     who = [q for q in (a_, b_h) if str(q) != 'peg']
     if len(who) == 1 and str(who[0]).isdigit():
         k = int(who[0]); mx_, my_ = F[min(int(t_ * 60), len(F) - 1)][0][k][:2]; q = min(range(len(PG)), key=lambda q: (d['peg'][q][0] - mx_) ** 2 + (d['peg'][q][1] - my_) ** 2)
-        if (d['peg'][q][0] - mx_) ** 2 + (d['peg'][q][1] - my_) ** 2 < (R + 1.2) ** 2: PG[q][1].append((t_, k, min(1, j_ / 60)))
+        if (d['peg'][q][0] - mx_) ** 2 + (d['peg'][q][1] - my_) ** 2 < (R + 1.7) ** 2: PG[q][1].append((t_, k, min(1, j_ / 60)))
 for t_, a_, b_h, j_, x_ in d['hits']:
     who = [q for q in (a_, b_h) if str(q) != 'bump']
     if len(who) == 1 and str(who[0]).isdigit():

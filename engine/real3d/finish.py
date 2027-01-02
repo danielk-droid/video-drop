@@ -204,11 +204,13 @@ else:
         ks = {str(a), str(b)}; v = min(1, j / 75) ** 1.15; pan = max(-1, min(1, x / 17)) * .7
         if v < .05: continue
         if 'peg' in ks: y = struck(1500 + 260 * R.rand(), BRASS, 24, .35, .35, 1500, 9000); g = .30
-        elif 'bump' in ks: y = struck(262 * 2 ** ([0, 4, 7, 12][R.randint(4)] / 12), [(1, 1), (2, .35), (3.9, .12)], 13, .5, .25, 300, 3000); g = .55
+        elif 'bump' in ks: y = struck(262 * 2 ** ([0, 4, 7, 12][R.randint(4)] / 12), [(1, 1), (2, .35), (3.9, .12)], 13, .5, .25, 300, 3000); g = .33
         elif 'wheel' in ks: y = struck(520 + 90 * R.rand(), WOODM, 30, .3, .5); g = .5
         elif 'rail' in ks: y = struck(780 + 160 * R.rand(), WOODM, 42, .25, .45); g = .48
         else: y = struck(3300 + 500 * R.rand(), GLASS, 70, .2, .3, 2000, 12000); g = .42
         m.add(t, y, g * (.12 + .88 * v), pan)
+    for q, f_ in enumerate((261.6, 329.6, 392, 523.3, 659.3)): m.add(TF[0] + .02 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], .85, 4, 0), .15, -.3 + .15 * q)      # the win rings on until the table
+    for f_ in (65.4, 98, 130.8): m.a[:m.n] += (np.sin(2 * np.pi * f_ * np.arange(m.n) / SR + f_).astype(np.float32) * curve([0, 1.2, 2.2, 2.6, TF[0], TF[0] + .4, T], [.011, .012, .014, .006, .006, .018, .011], m.n))[:, None]      # a low warm bed, so that no moment is empty
     s0_ = TF[3] + K['table_at']                               # the table: one soft tick per row, then a warm chord that rings to the last frame
     for q in range(4): m.add(s0_ + .15 + .1 * q, struck(1240 - 120 * q, WOODM, 40, .3, .2), .16)
     for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(s0_ + .62 + .05 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.3, 3, 0), .11, -.3 + .2 * q)
@@ -223,7 +225,7 @@ else:
     def titles(im, t, fr):
         g = fade(t, -1, 2.25); lay(im, 'Pick your marble', 540, K['pick_y'], 84, g if t > .3 else 1)
         for k in range(4):
-            x, y = meta[fr][k]; a = fade(t, .15 + .1 * k, 2.68, .25, .25); lay(im, NM[k], x * W, (1 - y) * H - 42 - K['name'], K['name'], a)
+            x, y = meta[fr][k]; a = fade(t, .15 + .1 * k, 2.52, .25, .25); lay(im, NM[k], x * W, (1 - y) * H - 42 - K['name'], K['name'], a)
         win = d['done'][0]; g = fade(t, TF[0] + K['win_at'], TF[3] + K['win_end'], .2, .3); lay(im, NM[win] + ' wins', 540, K['win_y'], K['win_size'], g, tuple(int(v + (255 - v) * .25) for v in CL[win]), dy=18 * (1 - ease((t - TF[0] - K['win_at'] + .05) / .25)))
         s0 = TF[3] + K['table_at']; g = fade(t, s0, 99, .3); panel(im, 150, 190, 930, 700, 40, g * .92); lay(im, 'SEASON TABLE, RACE 1' if not any(base) else 'SEASON TABLE', 540, 256, 38, g, track=6)
         for q, k in enumerate(sorted(range(4), key=lambda k: (-(tab[k] + base[k]), d['done'].index(k)))):

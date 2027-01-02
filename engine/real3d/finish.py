@@ -250,7 +250,7 @@ elif A.kind == 'smash':
         g = fade(t, 10.0, 99, .3); lay(im, 'Same size, same speed.\nOnly the weight changed.', 540, 236, 62, g, (255, 214, 150), dy=12 * (1 - g))
 elif A.kind == 'vortex':
     d = json.load(open(os.path.join(H_, 'vortex.json'))); MT = json.load(open(os.path.join(H_, 'vortex_meta.json'))); REL = 2.0; T = len(MT) / FPS; DR_ = d['drop']; ORD = list(np.argsort(DR_)); LAST = REL + DR_[ORD[3]]; NM = d['names']; CL = [(96, 176, 255), (255, 150, 84), (112, 224, 128), (204, 140, 255)]; F = np.array(d['frames']); m = Mix(T); GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
-    assert d['hs'].index(min(d['hs'])) == ORD[3]      # the end title says that the lowest start lasted longest
+    assert d['hs'].index(min(d['hs'])) == ORD[3]      # the end title: lowest start, and with collisions off Duke drops first, so the bumps saved it
     for q, t in enumerate((.6, 1.1, 1.6)): m.add(t, struck((640, 640, 760)[q], WOODM, 30, .3, .4), .26)
     m.add(REL - .04, struck(300, WOODM, 30, .4, .6, 200, 4000), .50); m.add(REL - .04, struck(1250, BRASS, 30, .3, .2), .16); tt = np.arange(len(F) - 1) * d['dt']; clk = np.arange(m.n) / SR - REL
     for i in range(4):      # rolling: a whirr that rises with the turning speed and moves from ear to ear with the marble
@@ -270,7 +270,7 @@ elif A.kind == 'vortex':
     room(m, .26); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
     def titles(im, t, fr):
         g = 1 if t < .3 else fade(t, -1, REL + .7, .25, .25); lay(im, '4 marbles, 1 funnel.', 540, 190, 64, g); lay(im, 'Which one drops last?', 540, 276, 64, g)
-        for i in range(4): x, y = MT[fr][i]; a = fade(t, .15 + .1 * i, REL + .25, .25, .25); lay(im, NM[i], min(970, max(112, x * W)), (1 - y) * H - 78, 42, a, CL[i])
+        for i in range(4): x, y = MT[fr][i]; a = fade(t, .15 + .1 * i, REL + .25, .25, .25); lay(im, NM[i], min(970, max(112, x * W + (0, 0, 0, 125)[i])), (1 - y) * H + (-78, -78, -96, 128)[i], 42, a, CL[i])      # Duke's name on the floor, clear of the hole and the leg
         g = fade(t, REL + .95, LAST + .1, .25, .2)
         if g > .01:      # who is still in
             panel(im, 110, 168, 970, 262, 36, .75 * g)
@@ -278,7 +278,7 @@ elif A.kind == 'vortex':
                 k = ease((t - REL - DR_[i]) / .25); x = (222, 434, 646, 858)[i]; lay(im, NM[i], x, 215, 44, g * (1 - .68 * k), CL[i])
                 if k > .01: w_ = int(62 * k); r_ = im[212:218, x - 62:x - 62 + 2 * w_]; r_[:] = r_ * (1 - .8 * g) + np.array((235, 235, 240), np.float32) * .8 * g
             for n_, i in enumerate(ORD[:3]): u = fade(t, REL + DR_[i], min(REL + DR_[i] + 1.0, REL + DR_[ORD[n_ + 1]] - .05), .1, .15); lay(im, NM[i] + ' is out', 540, 330, 66, g * u, CL[i], dy=14 * (1 - u))
-        g = fade(t, LAST + .2, 99, .2); lay(im, NM[ORD[3]] + ' lasts longest!', 540, 210, 84, g, CL[ORD[3]], dy=16 * (1 - g)); g = fade(t, LAST + .65, 99, .25); lay(im, 'From the lowest start.\nDid you call it?', 540, 342, 52, g, dy=12 * (1 - g))
+        g = fade(t, LAST + .2, 99, .2); lay(im, NM[ORD[3]] + ' lasts longest!', 540, 210, 84, g, CL[ORD[3]], dy=16 * (1 - g)); g = fade(t, LAST + .65, 99, .25); lay(im, 'Lowest start, saved by the bumps.\nDid you call it?', 540, 342, 52, g, dy=12 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
     for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]

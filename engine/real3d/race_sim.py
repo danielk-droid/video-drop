@@ -4,7 +4,7 @@ import argparse, json, math, numpy as np, pymunk
 p = argparse.ArgumentParser(); p.add_argument('--race', type=int, default=1); p.add_argument('--seed', type=int, default=1); p.add_argument('--find', type=int); p.add_argument('--out', default='race.json'); A = p.parse_args()
 R = 1.55; W = 34; TILT = math.radians(17); G = 981 * math.sin(TILT) * 5 / 7   # a solid ball rolling down a slope
 NAME = ['BLIP', 'EMBER', 'MOSS', 'DUKE']
-SEC = []   # race 2: (kind, first y, last y) of every section, to count hits in
+BUMP = []; BR = 1.9; SEC = []   # race 2: (kind, first y, last y) of every section, to count hits in
 def course2():
     """every section spans the board: ramps drain through a mouth in the middle, peg rows alternate with wall wedges, so no lane along a wall is open"""
     g = np.random.RandomState(1002); rail = []; peg = []; wheel = []; y = 17.; H = W / 2; SEC.clear()
@@ -30,8 +30,32 @@ def course2():
     a = y; y = pegs(y, 5); SEC.append(('pegs2', a - 2.5, y - 2.5))
     rail.extend([(-H, y, -2.1, y + 13), (H, y, 2.1, y + 13), (-2.1, y + 13, -2.1, y + 29), (2.1, y + 13, 2.1, y + 29), (-2.1, y + 29, 2.1, y + 29)])
     return rail, peg, wheel, y + 13.5
+def course3():
+    """season race 2: round rubber bumpers first, three ramps, a pair of wheels and one below them, pegs, bumpers again"""
+    g = np.random.RandomState(1003); rail = []; peg = []; wheel = []; y = 19.; H = W / 2; SEC.clear(); BUMP.clear()
+    def mouth(y, x, h): rail.extend([(-H, y, -x, y + h), (H, y, x, y + h)])
+    a = y
+    for xs in ((-10.6, 0, 10.6), (-5.4, 5.4), (-10.6, 0, 10.6)): BUMP.extend((x, y) for x in xs); y += 7.6
+    SEC.append(('bump1', a - 4, y - 3))
+    for q in (-1, 1): rail.append((q * H, y - 19, q * 13.4, y - 15.2))
+    y += 1; a = y
+    for q in (-1, 1, -1): rail.append((-q * H, y, q * 11.8, y + 5.6)); y += 11.2
+    SEC.append(('ramps', a, y)); y += 1
+    a = y; rail.extend([(0, y + 1, -2.6, y + 4.6), (0, y + 1, 2.6, y + 4.6)]); wheel.extend([(-9.0, y + 9, 5.0, -2.0), (9.0, y + 9, 5.0, 2.0)]); mouth(y + 13.5, 6.4, 5.5); wheel.append((0, y + 25, 5.6, 2.3)); SEC.append(('wheels', a + 3, y + 32)); y += 32
+    mouth(y, 4.2, 6); y += 11.5; a = y
+    for n in range(5):
+        if n % 2 == 0: xs = [-11, -5.5, 0, 5.5, 11]
+        else: xs = [-8.25, -2.75, 2.75, 8.25]; rail.extend([(-H, y - 3, -14, y), (H, y - 3, 14, y)])
+        for x in xs: peg.append((x + g.uniform(-.2, .2), y))
+        y += 5
+    SEC.append(('pegs1', a - 2.5, y - 2.5)); y += 2.5; a = y
+    for xs in ((-8, 0, 8), (-11.4, -3.8, 3.8, 11.4)): BUMP.extend((x, y) for x in xs); y += 7.4
+    SEC.append(('bump2', a - 4, y - 3)); y -= 1
+    rail.extend([(-H, y, -2.1, y + 13), (H, y, 2.1, y + 13), (-2.1, y + 13, -2.1, y + 29), (2.1, y + 13, 2.1, y + 29), (-2.1, y + 29, 2.1, y + 29)])
+    return rail, peg, wheel, y + 13.5
 def course():
     if A.race == 2: return course2()
+    if A.race == 3: return course3()
     g = np.random.RandomState(1000 + A.race); rail = []; peg = []; wheel = []; y = 17.; kinds = ['zig', 'pegs', 'wheel', 'gates', 'zig', 'pegs']; g.shuffle(kinds)
     while any(a == b for a, b in zip(kinds, kinds[1:])): g.shuffle(kinds)
     for k in kinds:
@@ -59,6 +83,7 @@ def sim(seed, full=False):
     seg(-W / 2 - .3, -10, -W / 2 - .3, fin + 30); seg(W / 2 + .3, -10, W / 2 + .3, fin + 30)
     for q in rail: seg(*q)
     for x, y in peg: s = pymunk.Circle(st, .42, (x, y)); s.elasticity = .55; s.friction = .2; s.kind = 'peg'; s.oid = ('peg', x, y); sp.add(s)
+    for x, y in BUMP: s = pymunk.Circle(st, BR, (x, y)); s.elasticity = .85; s.friction = .3; s.kind = 'bump'; s.oid = ('bump', x, y); sp.add(s)
     WB = []
     for x, y, l, w in wheel:
         b = pymunk.Body(body_type=pymunk.Body.KINEMATIC); b.position = x, y; b.angular_velocity = w; sp.add(b); WB.append(b)
@@ -73,7 +98,7 @@ def sim(seed, full=False):
                 if isinstance(a_.kind, int) and not isinstance(b_.kind, int) and arb.is_first_contact and arb.total_impulse.length > 3:
                     yy = a_.body.position.y
                     for n_, (_, y0, y1) in enumerate(SEC):
-                        if y0 <= yy <= y1 and b_.kind == {'pegs1': 'peg', 'pegs2': 'peg', 'wheel': 'wheel', 'twin': 'wheel'}.get(SEC[n_][0], 'rail') and abs(getattr(b_, 'oid', (0, 0))[1]) < 17.2: touch[a_.kind][n_].add(b_.oid)
+                        if y0 <= yy <= y1 and b_.kind == {'pegs1': 'peg', 'pegs2': 'peg', 'wheel': 'wheel', 'twin': 'wheel', 'wheels': 'wheel', 'bump1': 'bump', 'bump2': 'bump'}.get(SEC[n_][0], 'rail') and abs(getattr(b_, 'oid', (0, 0))[1]) < 17.2: touch[a_.kind][n_].add(b_.oid)
             if not full: return
             if arb.is_first_contact and arb.total_impulse.length > 3: hits.append([round(T[0], 3), arb.shapes[0].kind, arb.shapes[1].kind, round(arb.total_impulse.length, 1), round(arb.contact_point_set.points[0].point_a.x, 1) if arb.contact_point_set.points else 0])
         sp.on_collision(None, None, post_solve=post)
@@ -93,7 +118,7 @@ def sim(seed, full=False):
             if k not in done and b.position.y > fin: done.append(k); tf.append(T[0])
         if len(done) == 4: hold += dt
         if hold > 1.2: break
-    return dict(R=R, W=W, tilt=TILT, rail=rail, peg=peg, wheel=wheel, fin=fin, frames=fr, hits=hits, done=[int(k) for k in done], tf=tf, chg=chg, lead=ev, name=NAME, sections=[q[0] for q in SEC], touch=[[len(q) for q in v] for v in touch])
+    return dict(R=R, W=W, tilt=TILT, rail=rail, peg=peg, bump=list(BUMP), br=BR, wheel=wheel, fin=fin, frames=fr, hits=hits, done=[int(k) for k in done], tf=tf, chg=chg, lead=ev, name=NAME, sections=[q[0] for q in SEC], touch=[[len(q) for q in v] for v in touch])
 def reject(d):   # race 2 rules; None = good
     if len(d['done']) < 4: return 'stuck'
     tf = d['tf']
@@ -103,10 +128,10 @@ def reject(d):   # race 2 rules; None = good
     if not d['lead'] or d['lead'][-1][0] < 2.2 + .75 * (tf[0] - 2.2): return 'winner known early'
     if tf[3] - tf[2] > 1: return 'late last'
 if A.find:
-    o = []
-    for s in range(1, A.find + 1):
-        d = sim(s)
-        if len(d['done']) == 4: o.append((d['chg'] - max(0, d['tf'][3] - d['tf'][0] - 3) * 2 - max(0, d['tf'][0] - 19) , s, d['chg'], [round(v, 1) for v in d['tf']], NAME[d['done'][0]]))
-    print(len(o), 'of', A.find, 'runs: all four finish'); [print(*v) for v in sorted(o, reverse=True)[:10]]
+    o = []; WHY = {}
+    for s in range(A.seed, A.seed + A.find):
+        d = sim(s); why = reject(d) if SEC else None; WHY[why] = WHY.get(why, 0) + 1
+        if len(d['done']) == 4 and not why: o.append((d['chg'] - max(0, d['tf'][3] - d['tf'][0] - 3) * 2 - max(0, d['tf'][0] - 19) , s, d['chg'], [round(v, 1) for v in d['tf']], NAME[d['done'][0]]))
+    print(WHY); print(len(o), 'of', A.find, 'runs: all four finish'); [print(*v) for v in sorted(o, reverse=True)[:10]]
 else:
     d = sim(A.seed, True); json.dump(d, open(A.out, 'w'), default=float); print([NAME[k] for k in d['done']], d['tf'], d['chg'], d['lead'], 'fin y', d['fin'], len(d['hits']))

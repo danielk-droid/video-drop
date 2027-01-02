@@ -8,7 +8,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 TF = d['tf']; END = TF[3] + 3.4; LEN = fin + 21
 P = lambda x, y, z=0: Vector((x * S, -y * S, z * S))
 root = bpy.data.objects.new('board', None); sc.collection.objects.link(root); parts = []
-birch = mat('board', (.014, .018, .070), .42, 0); ink = mat('ink', (.95, .66, .32), .4, 0, Emission_Color=(1, .62, .28, 1), Emission_Strength=.55); walnut = mat('gold', (.83, .52, .20), .20, Metallic=1); brass = mat('brass', (.80, .56, .24), .18, Metallic=1); red = mat('red', (.95, .05, .16), .2, .8, Emission_Color=(1, .05, .16, 1), Emission_Strength=.5); white = mat('white', (.86, .85, .82), .4); black = mat('black', (.02, .02, .025), .4)
+birch = mat('board', d.get('board', (.014, .018, .070)), .42, 0); ink = mat('ink', (.95, .66, .32), .4, 0, Emission_Color=(1, .62, .28, 1), Emission_Strength=.55); walnut = mat('gold', (.83, .52, .20), .20, Metallic=1); brass = mat('brass', (.80, .56, .24), .18, Metallic=1); RC = d.get('wheelc', (.95, .05, .16)); red = mat('red', RC, .2, .8, Emission_Color=(*RC, 1), Emission_Strength=.5); white = mat('white', (.86, .85, .82), .4); black = mat('black', (.02, .02, .025), .4)
 parts.append(box('base', ((W + 3) * S, (LEN + 8) * S, 2 * S), P(0, LEN / 2 - 4, -1), birch, .03))
 for q in (-1, 1): parts.append(box('side', (1.6 * S, (LEN + 8) * S, 5.2 * S), P(q * (W / 2 + .8), LEN / 2 - 4, .6), walnut, .04))
 parts.append(box('top', ((W + 3.2) * S, 1.6 * S, 5.2 * S), P(0, -8, .6), walnut, .04)); parts.append(box('bot', ((W + 3.2) * S, 1.6 * S, 5.2 * S), P(0, LEN, .6), walnut, .04))
@@ -17,6 +17,10 @@ for a, b, c, e in d['rail']:
 PG = []
 for q, (x, y) in enumerate(d['peg']):
     pm = mat('peg%d' % q, (.80, .56, .24), .18, Metallic=1, Emission_Color=(1, .62, .22, 1), Emission_Strength=0); PG.append((pm.node_tree.nodes['Principled BSDF'].inputs, [])); parts.append(cyl(.42 * S, 3.0 * S, P(x, y, 1.5), pm, .008)); parts.append(cyl(.62 * S, .16 * S, P(x, y, .08), pm, .004))
+BP = []
+for q, (x, y) in enumerate(d.get('bump', [])):   # rubber bumpers: a dark post with a glowing ring and cap that flash when a marble strikes them
+    bm_ = mat('bump%d' % q, (.02, .30, .32), .3, .6, Emission_Color=(.02, .75, .85, 1), Emission_Strength=.5); BP.append((bm_.node_tree.nodes['Principled BSDF'].inputs, [])); br = d['br']
+    parts.append(cyl(br * S, 2.6 * S, P(x, y, 1.3), mat('rub', (.012, .014, .03), .35, .5), .03, 64)); parts.append(cyl(br * 1.0 * S, .5 * S, P(x, y, 2.1), bm_, .02, 64)); parts.append(cyl(br * .62 * S, .3 * S, P(x, y, 2.68), bm_, .02, 64)); parts.append(cyl(br * .3 * S, .3 * S, P(x, y, 2.78), walnut, .01, 48))
 WH = []
 for x, y, l, w in d['wheel']:
     h = cyl(1.1 * S, 3.2 * S, P(x, y, 1.6), brass, .01); parts.append(h); e = bpy.data.objects.new('wh', None); sc.collection.objects.link(e); e.location = P(x, y, 0); e.parent = root; WH.append(e)
@@ -70,7 +74,13 @@ for t_, a_, b_h, j_, x_ in d['hits']:   # which peg was struck, by whom, how har
     if len(who) == 1 and str(who[0]).isdigit():
         k = int(who[0]); mx_, my_ = F[min(int(t_ * 60), len(F) - 1)][0][k][:2]; q = min(range(len(PG)), key=lambda q: (d['peg'][q][0] - mx_) ** 2 + (d['peg'][q][1] - my_) ** 2)
         if (d['peg'][q][0] - mx_) ** 2 + (d['peg'][q][1] - my_) ** 2 < (R + 1.2) ** 2: PG[q][1].append((t_, k, min(1, j_ / 60)))
+for t_, a_, b_h, j_, x_ in d['hits']:
+    who = [q for q in (a_, b_h) if str(q) != 'bump']
+    if len(who) == 1 and str(who[0]).isdigit():
+        k = int(who[0]); mx_, my_ = F[min(int(t_ * 60), len(F) - 1)][0][k][:2]; q = min(range(len(BP)), key=lambda q: (d['bump'][q][0] - mx_) ** 2 + (d['bump'][q][1] - my_) ** 2); BP[q][1].append((t_, k, min(1, j_ / 60)))
 def setframe(fr):
+    for inp, hs in BP:
+        now = [(math.exp(-(fr / FPS - t_) / .30) * (.5 + .5 * v), k) for t_, k, v in hs if t_ <= fr / FPS + .01]; g, k = max(now, default=(0, 0)); inp['Emission Strength'].default_value = .5 + 3.5 * g; inp['Emission Color'].default_value = (*[(.02, .75, .85)[v] * (1 - g) + COL[k][v] * g for v in range(3)], 1)
     for inp, hs in PG:
         now = [(math.exp(-(fr / FPS - t_) / .28) * (.35 + .65 * v), k) for t_, k, v in hs if t_ <= fr / FPS + .01]; g, k = max(now, default=(0, 0)); inp['Emission Strength'].default_value = 3.2 * g; inp['Emission Color'].default_value = (*COL[k], 1)
     j = max(0, min(fr * 2, len(F) - 1)); f = F[j]; t = fr / FPS

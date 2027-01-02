@@ -1,4 +1,4 @@
-"""Titles, physical sound and export. usage: finish.py domino|duel|gaps|tracks|pend|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
+"""Titles, physical sound and export. usage: finish.py domino|duel|gaps|tracks|pend|drop|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
 import re
 import json, math, os, subprocess, sys, wave, argparse, glob
 import numpy as np, cv2
@@ -172,6 +172,24 @@ elif A.kind == 'pend':
         s = max(0, min(CY, t - REL)); g = fade(t, REL + 2.5, 99, .25); k = math.exp(-max(0, t - E_) / .25) if t >= E_ else 0; lay(im, '%.1f s' % s, 390, 216, int(108 + 2 * round(9 * k)), g, (255, 252, 246) if t < E_ else (255, 214, 150))
         g = fade(t, REL + 5.9, REL + 8.2, .25, .25); lay(im, 'Each string is a little shorter,\nso each ball swings a little faster.', 540, 1512, 46, g)
         g = fade(t, E_ + .10, 99, .2); lay(im, 'All 12, back in line.', 390, 336, 60, g, dy=12 * (1 - g))
+elif A.kind == 'drop':
+    d = json.load(open(os.path.join(H_, os.environ.get('DROP', 'drop.json')))); CUT_ = .6; d['land'] -= CUT_; d['GATE'] -= CUT_; d['GOLD'] -= CUT_; d['frames'] = d['frames'][36:]; d['hits'] = [[h[0] - CUT_, *h[1:]] for h in d['hits'] if h[0] >= CUT_]; LD = d['land']; T = LD + 3.05;   # the frames folder starts at render frame 18
+    m = Mix(T); BT_ = d['BT']; F = d['frames']; HW = d['H']; SWEEP = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]; GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
+    note = lambda x: 293.7 * 2 ** (SWEEP[int(np.clip((x + HW) / (2 * HW) * 11, 0, 10))] / 12)      # pins ring higher towards the right side of the board
+    for t, a, b, j, x in d['hits']:
+        gold = 0 in (a, b) and not (isinstance(a, int) and isinstance(b, int)); ks = str(a) + str(b); pan = float(np.clip(x / HW, -1, 1)) * .7; v = min(1, j / 220) ** 1.1
+        if v < .03: continue
+        if 'peg' in ks: m.add(t, struck(note(x) * (1 if gold else 2), GLOW_, 7 if gold else 16, .9 if gold else .4, .10, 1500, 8000), (.42 if gold else .085) * (.25 + .75 * v), pan); m.add(t, struck(1700 + 200 * R.rand(), BRASS, 30, .3, .4, 1500, 9000), .10 * v, pan)
+        elif 'ramp' in ks or 'div' in ks or 'wall' in ks: m.add(t, struck(620 + 160 * R.rand(), WOODM, 40, .25, .4), .22 * v, pan)
+        elif 'floor' in ks: m.add(t, struck(330 + 60 * R.rand(), WOODM, 30, .35, .5, 200, 4000), .34 * (.3 + .7 * v), pan)
+        else: m.add(t, struck(3000 + 600 * R.rand(), GLASS, 70, .2, .3, 2000, 12000), .16 * v, pan)
+    for t, v in ((d['GATE'] - .05, .40), (d['GOLD'] - .05, .46)): m.add(t, struck(410, WOODM, 28, .4, .6, 200, 4500), v)
+    gx = np.array([f[0] for f in F]); sp = np.append(np.linalg.norm(np.diff(gx, axis=0), axis=1) * 60, 0); tt = np.arange(len(sp)) / 60; i0 = d['GOLD']; on = (tt > i0) & (gx[:, 1] < d['HY'] + 2); e = np.interp(np.arange(m.n) / SR, tt, np.clip(sp / 120, 0, 1) * on); m.a[:m.n] += (noise(T, 180, 1300)[:m.n] * e.astype(np.float32) * .10)[:, None]      # the gold marble rolls down the ramp
+    for q, f_ in enumerate((293.7, 370, 440, 587.3)): m.add(LD + .02 + .045 * q, struck(f_, GLOW_, 2.0, 2.4, .02), .20, -.3 + .2 * q)
+    m.add(LD, struck(73.4, [(1, 1), (2, .4)], 3, 1.4, .05, 60, 600), .5); room(m, .26); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, d['GOLD'] - .5, .25, .3); lay(im, 'Pick a slot for\nthe gold marble', 540, 284, 56, g)
+        g = fade(t, LD + .25, 99, .2); panel(im, 250, 196, 830, 492, 40, g * .85); lay(im, 'Slot %d' % d['slot'], 540, 300, 128, g, (255, 206, 110), dy=18 * (1 - g)); g = fade(t, LD + .95, 99, .25); lay(im, 'Did you call it?', 540, 424, 62, g, dy=12 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
     for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]
@@ -182,6 +200,7 @@ else:
         ks = {str(a), str(b)}; v = min(1, j / 75) ** 1.15; pan = max(-1, min(1, x / 17)) * .7
         if v < .05: continue
         if 'peg' in ks: y = struck(1500 + 260 * R.rand(), BRASS, 24, .35, .35, 1500, 9000); g = .30
+        elif 'bump' in ks: y = struck(262 * 2 ** ([0, 4, 7, 12][R.randint(4)] / 12), [(1, 1), (2, .35), (3.9, .12)], 13, .5, .25, 300, 3000); g = .55
         elif 'wheel' in ks: y = struck(520 + 90 * R.rand(), WOODM, 30, .3, .5); g = .5
         elif 'rail' in ks: y = struck(780 + 160 * R.rand(), WOODM, 42, .25, .45); g = .48
         else: y = struck(3300 + 500 * R.rand(), GLASS, 70, .2, .3, 2000, 12000); g = .42

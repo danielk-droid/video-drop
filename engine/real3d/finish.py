@@ -230,12 +230,12 @@ elif A.kind == 'smash':
                 if l == 0: m.add(V, struck(170, [(1, 1), (1.6, .3)], 26, .35, .5, 120, 1400), .30 * g_, p_)
                 elif l == 1: m.add(V, struck(230, WOODM, 14, .9, .7, 150, 4000), .70 * g_, p_); m.add(V, struck(82, [(1, 1), (1.6, .4)], 10, .8, .05, 50, 400), .45 * g_, p_)
                 else: m.add(V, struck(48, [(1, 1), (1.7, .6), (2.9, .3)], 4, 2, .2, 50, 900), 1.15 * g_, p_ * .5); m.add(V, struck(190, WOODM, 9, 1.1, .9, 200, 5200), .80 * g_, p_); m.add(V, struck(930, BRASS, 4.5, 1.6, .2, 800, 7000), .16 * g_, p_)
-            elif kind == 'ballfloor': m.add(V, struck(44, [(1, 1), (1.7, .5)], 6, 1.4, .3, 50, 700), min(1, j / 14) * .9 * g_, p_)
+            elif kind == 'ballfloor': m.add(V, struck(44, [(1, 1), (1.7, .5)], 6, 1.4, .3, 50, 700), min(1, j / 14) * .9 * g_, p_); m.add(V + .03, noise(.9, 60, 380) * curve([0, .05, .5, .9], [0, 1, .6, 0], int(.9 * SR)), .22 * g_, p_)
             else: v = min(1, j / .28) ** .7; m.add(V, struck((520 if kind == 'knock' else 400) * (1 + .5 * R.rand()), WOODM, 30, .4, .5, 250, 6000), .26 * v * g_, float(np.clip(x / 7, -.8, .8)))
     for q, f_ in enumerate((196, 261.6, 329.6)): m.add(7.0 + .08 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.1, 2.4, 0), .10, -.2 + .2 * q)      # the count stands still
     m.add(4.3, noise(1.3, 120, 900) * curve([0, .7, 1.3], [0, 1, 0], int(1.3 * SR)), .07)
-    for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(10.35 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.2, 3, 0), .10, -.3 + .2 * q)
-    for f_ in (55, 82.4, 110): m.a[:m.n] += (np.sin(2 * np.pi * f_ * np.arange(m.n) / SR + f_).astype(np.float32) * curve([0, 3.4, 3.85, 6.5, 8.7, 9.1, T], [.010, .022, .006, .012, .014, .010, .010], m.n))[:, None]
+    for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(9.85 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.2, 3, 0), .10, -.3 + .2 * q)
+    for f_ in (55, 82.4, 110): m.a[:m.n] += (np.sin(2 * np.pi * f_ * np.arange(m.n) / SR + f_).astype(np.float32) * curve([0, 3.4, 3.85, 6.5, 8.2, 8.6, T], [.010, .022, .006, .012, .014, .010, .010], m.n))[:, None]
     room(m, .28); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .008
     OFF = smash_off(d)
     def titles(im, t, fr):
@@ -246,8 +246,8 @@ elif A.kind == 'smash':
         if g > .01:
             panel(im, 110, 126, 970, 358, 36, .82 * g); lay(im, 'BLOCKS KNOCKED OFF', 540, 164, 32, g, track=3)
             for q in range(3): x = (250, 540, 830)[q]; lay(im, NAMES[q], x, 222, 40, g, COLS[q], track=2); lay(im, '%d / 27' % OFF[q, k], x, 298, 66, g)
-        lay(im, 'Now in real time', 540, 236, 66, fade(t, CUTS[0] + .05, 10.35, .2, .2))
-        g = fade(t, 10.5, 99, .3); lay(im, 'Same size, same speed.\nOnly the weight changed.', 540, 236, 62, g, (255, 214, 150), dy=12 * (1 - g))
+        lay(im, 'Now in real time', 540, 236, 66, fade(t, CUTS[0] + .05, 9.85, .2, .2))
+        g = fade(t, 10.0, 99, .3); lay(im, 'Same size, same speed.\nOnly the weight changed.', 540, 236, 62, g, (255, 214, 150), dy=12 * (1 - g))
 elif A.kind == 'vortex':
     d = json.load(open(os.path.join(H_, 'vortex.json'))); MT = json.load(open(os.path.join(H_, 'vortex_meta.json'))); REL = 2.0; T = len(MT) / FPS; DR_ = d['drop']; ORD = list(np.argsort(DR_)); LAST = REL + DR_[ORD[3]]; NM = d['names']; CL = [(96, 176, 255), (255, 150, 84), (112, 224, 128), (204, 140, 255)]; F = np.array(d['frames']); m = Mix(T); GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
     assert d['hs'].index(min(d['hs'])) == ORD[3]      # the end title says that the lowest start lasted longest

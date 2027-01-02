@@ -9,8 +9,8 @@ A = args('/tmp/smash'); here = os.path.dirname(os.path.abspath(__file__)); d = j
 for i in range(1, len(ROT)): ROT[i][(ROT[i] * ROT[i - 1]).sum(1) < 0] *= -1      # one sign per turn, so that neighbouring poses can be blended
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 # ---- video time -> race time (0 = the pins let go). Near real time down the ramp, slow motion for the hit, then the same run once more in real time
-KEYS = [(0, -1), (2.3, 0), (3.1, .48), (3.55, .65), (5.2, .85), (6.3, 1.05), (7.1, 1.35), (7.9, 2.0), (8.895, 2.9), (8.9, -.30), (9.2, 0), (12.2, 3.0)]
-CUTS = [8.9]; END = 12.2
+KEYS = [(0, -1), (2.3, 0), (3.1, .48), (3.55, .65), (5.2, .85), (6.2, 1.06), (7.0, 1.45), (7.7, 2.05), (8.395, 2.7), (8.4, -.30), (8.7, 0), (11.7, 3.0)]
+CUTS = [8.4]; END = 11.7
 def simt(t): return float(np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS]))
 COL = [(.02, .42, 1), (1, .30, .01), (1, .02, .30)]; LX = [(q - 1) * P['lane'] for q in range(3)]
 ST = stage(wall_y=17, lamps=False, win=(-3, 7), span=60)
@@ -64,12 +64,13 @@ FORCE = {e[1]: e[3] for e in d['events'] if e[2] == 'ball'}; PW = [max(.28, min(
 LG = [area((-11, -20, 20), (0, 0, 4), 9, 9, 5200, (1, .82, .66)), area((16, 8, 17), (0, 1, 4), 3, 16, 5200, (.40, .52, 1)), area((-15, 9, 15), (0, 2, 4), 3, 14, 3000, (1, .42, .62))]
 [setattr(o, 'visible_glossy', False) for o in LG]; SB = area((3, -17, 15), (0, 2, 4), 1.6, 16, 260, (1, .95, .9)); SB.visible_diffuse = False
 for a_ in (area((-13, -14, 11), (0, 4, 5), 7, 9, 1700, (.75, .86, 1)), area((12, -16, 9), (0, 4, 5), 4, 9, 1000, (1, .80, .62))): a_.visible_diffuse = False      # soft boxes that only the steel and the lacquer mirror
+TOP = area((0, 9, 15), (0, 3, 6), 16, 2.5, 900, (.80, .88, 1)); TOP.visible_diffuse = False; TC = bpy.data.collections.new('only_balls'); [TC.objects.link(o) for o in BALL]; TOP.light_linking.receiver_collection = TC      # a rim on top, so the steel reads as steel
 WR = area((0, 11, 1.5), (0, 17, 8), 18, 2, 0, COL[2]); WR.visible_glossy = False; WC = bpy.data.collections.new('wall_only'); [WC.objects.link(o) for o in sc.objects if o.type == 'MESH' and o.name.split('.')[0] in ('wall', 'wains', 'rail')]; WR.light_linking.receiver_collection = WC
 cam = bpy.data.cameras.new('c'); C = bpy.data.objects.new('c', cam); sc.collection.objects.link(C); sc.camera = C; cam.sensor_fit = 'HORIZONTAL'; cam.sensor_width = 24; cam.dof.use_dof = True; cam.clip_start = .05; cam.clip_end = 400
 ease = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0, min(1, u)))
 # camera moves: video time, azimuth (0 = from the front), elevation, distance, target, all on one smooth curve per shot
-CAM = [[(0, 15, 27, 32.5, (.6, 2.8, 4.3)), (2.3, 14, 27, 31.5, (.6, 2.8, 4.3)), (3.5, 19, 39, 32, (.9, 2.0, 4.3)), (5.6, 17, 38, 32, (.8, 1.6, 4.2)), (7.6, 5, 30, 32.5, (.5, .6, 3.9)), (8.9, 2, 30, 32, (.5, .6, 3.9))],
-       [(8.9, -22, 48, 36, (-.5, 3.0, 4.4)), (10.2, -19, 47, 35, (-.1, 2.2, 4.1)), (12.2, -13, 44, 34, (.4, 1.4, 3.9))]]
+CAM = [[(0, 15, 27, 32.5, (.6, 2.8, 4.3)), (2.3, 14, 27, 31.5, (.6, 2.8, 4.3)), (3.5, 19, 39, 32, (.9, 2.0, 4.3)), (5.6, 17, 38, 32, (.8, 1.6, 4.2)), (7.3, 5, 30, 32.5, (.5, .6, 3.9)), (8.4, 2, 30, 32, (.5, .6, 3.9))],
+       [(8.4, -15, 50, 36.5, (.6, 2.6, 4.3)), (9.7, -11, 49, 36, (1.0, 1.4, 4.0)), (11.7, -6, 46, 35, (1.0, .9, 3.9))]]
 TICKS = (.5, 1.1, 1.7)      # the pins pulse three times before they drop
 def smoothkeys(K, t):   # monotone cubic (PCHIP style) through the keys: no stop, no overshoot
     T = [k[0] for k in K]; Y = np.array([[*k[1:4], *k[4]] for k in K], float); h = np.diff(T); D = np.diff(Y, axis=0) / h[:, None]; M = np.zeros_like(Y)
@@ -81,9 +82,9 @@ def setframe(fr):
     for q in range(3):
         yb = PF[:, 0] + NM[:, 0] * r; GLOW[q].outputs[0].default_value = -2 if s <= 0 else float(np.interp(p[q][1], yb, AR)) if s < HIT[q] else 99
         pn, pc, n, X = PINS[q]; k = ease((s + .05) / .05) if t > CUTS[0] else ease((s + .03) / .03); v = .35 - 1.2 * k; pn.location = (X, pc[0] + n[0] * v, pc[1] + n[1] * v)
-        h = s - HIT[q]; on = 0 if h < 0 else min(1, h / .004 + .2); g = on * math.exp(-max(0, h) / .09) * PW[q]; lg = sum(.25 * f * math.exp(-(s - a) / .06) for a, l, f in EV if l == q and a <= s < a + .5); PL[q].energy = 420 * g + 260 * min(1.5, lg) + on * 60 * PW[q]
+        h = s - HIT[q]; on = 0 if h < 0 else min(1, h / .004 + .2); g = on * math.exp(-max(0, h) / .045) * PW[q]; lg = sum(.25 * f * math.exp(-(s - a) / .06) for a, l, f in EV if l == q and a <= s < a + .5); PL[q].energy = 170 * g + 260 * min(1.5, lg) + on * 60 * PW[q]
         b = EDGE[q].node_tree.nodes['Principled BSDF']; b.inputs['Emission Strength'].default_value = 1.0 + 9 * g + on * 1.2 * PW[q] + 2 * min(1.5, lg)
-    for k, o in enumerate(BLK): h = s - WAKE[k]; c = COL[k // NB]; f = o['base']; o.color = (*(v * f for v in c), .16 * f + (0 if h < 0 else .42 * math.exp(-h / .16) + .10))
+    for k, o in enumerate(BLK): h = s - WAKE[k]; c = COL[k // NB]; f = o['base']; o.color = (*(v * f for v in c), .16 * f + (0 if h < 0 else .15 * math.exp(-h / .05) + .06))
     PM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3 + sum(9 * math.exp(-(t - k) / .16) for k in TICKS if t >= k)
     h = s - HIT[2]; WR.data.energy = 0 if h < 0 else 3200 * (.22 + math.exp(-h / .12)) * min(1, h / .004 + .1)
     c = CAM[0 if t < CUTS[0] else 1]; az, el, D, *tgt = map(float, smoothkeys(c, t)); a, e = math.radians(az), math.radians(el); tgt = Vector(tgt); loc = tgt + D * Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); C.location = loc; C.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); cam.lens = 50; cam.shift_y = .055; cam.dof.aperture_fstop = 4.5; cam.dof.focus_distance = (Vector((0, .3, Z0 + 1.2)) - loc).dot((tgt - loc).normalized())

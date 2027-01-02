@@ -247,7 +247,7 @@ elif A.kind == 'smash':
             panel(im, 110, 126, 970, 358, 36, .82 * g); lay(im, 'BLOCKS KNOCKED OFF', 540, 164, 32, g, track=3)
             for q in range(3): x = (250, 540, 830)[q]; lay(im, NAMES[q], x, 222, 40, g, COLS[q], track=2); lay(im, '%d / 27' % OFF[q, k], x, 298, 66, g)
         lay(im, 'Now in real time', 540, 236, 66, fade(t, CUTS[0] + .05, 9.85, .2, .2))
-        g = fade(t, 10.0, 99, .3); lay(im, 'Same size, same speed.\nOnly the weight changed.', 540, 236, 62, g, (255, 214, 150), dy=12 * (1 - g))
+        g = fade(t, 10.0, 99, .3); lay(im, 'Same size, same ramp.\nOnly the weight changed.', 540, 236, 62, g, (255, 214, 150), dy=12 * (1 - g))
 elif A.kind == 'vortex':
     d = json.load(open(os.path.join(H_, 'vortex.json'))); MT = json.load(open(os.path.join(H_, 'vortex_meta.json'))); REL = 2.0; T = len(MT) / FPS; DR_ = d['drop']; ORD = list(np.argsort(DR_)); LAST = REL + DR_[ORD[3]]; NM = d['names']; CL = [(96, 176, 255), (255, 150, 84), (112, 224, 128), (204, 140, 255)]; F = np.array(d['frames']); m = Mix(T); GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
     assert d['hs'].index(min(d['hs'])) == ORD[3]      # the end title: lowest start, and with collisions off Duke drops first, so the bumps saved it

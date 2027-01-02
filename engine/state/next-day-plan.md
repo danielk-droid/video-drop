@@ -22,4 +22,5 @@
 
 ## 2027-01-04 (ET)
 - 7:30 AM | Domino spiral: 266 dominoes in a spiral fall from one push (real run 8.53 seconds; YouTube id added on Jan 4) | 266 dominoes, one push. Guess the seconds before the clock shows up. | What was your guess before the clock showed up? It finished in 8.53, so anyone within half a second wins.
+- 12:30 PM | Block towers: a foam, a wood and a steel ball roll down equal ramps into towers of 27 blocks (knocked off: foam 0, wood 12, steel 27; YouTube id added on Jan 4) | Foam, wood or steel: which one clears the whole tower? | Steel was the easy call. How many of the 27 blocks did you think the wooden ball would knock off?
 - 5:30 PM | Marble funnel: Blip, Ember, Moss and Duke circle a funnel, last one to drop wins (order out: Ember, Moss, Blip; Duke last; YouTube id added on Jan 4) | Four marbles, one funnel. Which one stays up the longest? Blip, Ember, Moss or Duke? | Who did you have staying up the longest? Duke started lowest and would have dropped first without those bumps.

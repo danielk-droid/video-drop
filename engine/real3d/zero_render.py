@@ -4,7 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, bmesh, math, random
 from mathutils import Vector, noise as mn
 from kit import *
-A = args('/tmp/z24'); SHOT = os.environ.get('SHOT', 'zero'); FPS = 30; LEN = {'zero': 3.6, 'rose': 4.6, 'ten': 3.6}[SHOT]
+A = args('/tmp/z24'); SHOT = os.environ.get('SHOT', 'zero').rstrip('2'); FPS = 30; LEN = {'zero': 3.6, 'rose': 4.6, 'ten': 3.6}[SHOT]
 FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'drama', 'fonts'); KAL = os.path.join(FD, 'Kalam-Regular.ttf'); KID = os.path.join(FD, 'PatrickHand-Regular.ttf'); PRN = os.path.join(FD, 'Poppins-Bold.ttf')
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 blue = mat('blue', (.012, .045, .30), .5); pen = mat('pencil', (.06, .05, .06), .6); dark = mat('dark', (.02, .02, .03), .6); redm = mat('red', (.72, .012, .015), .42); line = mat('line', (.42, .58, .76), .8)
@@ -32,12 +32,12 @@ def test(name, hand, ink, x, y, rot, lift=0, seed=1, grade=None):
 def zero(e, x=2.25, y=3.35, z=1.55): text('0/10', KAL, z, x, y, redm, e, 'CENTER', .06, .020)
 ring = None; X1 = X2 = None
 if SHOT == 'zero':
-    e = test('Zoe', KID, pen, 0, 0, math.radians(-4)); zero(e); text('Cheating!', KAL, .95, 1.75, 1.95, redm, e, 'CENTER', .10, .012); V = ((.5, -9.5, 17.5), (.3, .8, 0), (1.35, -4.2, 11.0), (1.25, 2.35, 0))
+    e = test('Zoe', KID, pen, 0, 0, math.radians(-4)); zero(e); text('Cheating!', KAL, .95, 1.75, 1.95, redm, e, 'CENTER', .10, .012); V = ((.5, -9.5, 17.5), (.3, .8, 0), (.72, -8.3, 15.9), (.50, .75, 0))
 elif SHOT == 'rose':
-    a = test('Brianna', KAL, blue, -2.75, .25, math.radians(3), 0, 2); c = test('Zoe', KID, pen, 3.05, -.25, math.radians(-3), .035, 3); V = ((.3, -11.5, 25.5), (.2, .2, 0), (-.75, -9.2, 20.2), (-.75, -1.2, 0))
+    a = test('Brianna', KAL, blue, -2.75, .25, math.radians(3), 0, 2); c = test('Zoe', KID, pen, 3.05, -.25, math.radians(-3), .035, 3); V = ((.3, -11.5, 25.5), (.2, .2, 0), (-.72, -9.6, 21.8), (-.72, -1.0, 0))
     ring = [stroke([(-.95 + 2.55 * math.cos(q), -2.34 + .62 * math.sin(q)) for q in [2.4 - math.tau * 1.04 * k / 30 for k in range(31)]], .055, redm, s_) for s_ in (a, c)]
 else:
-    e = test('Zoe', KID, pen, 0, 0, math.radians(-4)); zero(e, 2.35, 3.75, 1.2); X1 = stroke([(1.15, 3.35), (2.35, 3.72), (3.55, 4.10)], .075, redm, e); text('10/10', KAL, 1.9, 1.15, 1.95, redm, e, 'CENTER', .09, .022); text('Sorry, Zoe!', KAL, .78, .6, -4.55, redm, e, 'CENTER', .03, .008); V = ((.3, -10.5, 19.5), (.2, .2, 0), (1.1, -5.6, 12.6), (.9, 2.1, 0))
+    e = test('Zoe', KID, pen, 0, 0, math.radians(-4)); zero(e, 2.35, 3.75, 1.2); X1 = stroke([(1.15, 3.35), (2.35, 3.72), (3.55, 4.10)], .075, redm, e); text('10/10', KAL, 1.9, 1.15, 1.95, redm, e, 'CENTER', .09, .022); text('Sorry, Zoe!', KAL, .84, 1.75, .28, redm, e, 'CENTER', .06, .010); V = ((.3, -10.5, 19.5), (.2, .2, 0), (.5, -9.3, 17.6), (.42, .25, 0))
 # a red pen and a pencil lie on the desk, touching it
 def pencil(x, y, rot, m, tip):
     g = bpy.data.objects.new('g', None); sc.collection.objects.link(g); g.location = (x, y, .19); g.rotation_euler = (0, 0, rot); o = cyl(.19, 6.4, (0, 0, 0), m, .03, 6 if tip == 'w' else 32, (0, math.pi / 2, 0)); o.parent = g

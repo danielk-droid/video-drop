@@ -40,7 +40,7 @@ def sim(seed, full=False):
             if out[k] is None and b.position.y > HY + 2: out[k] = T[0]
         g = B[0]; still = still + dt if g.position.y > BT and g.velocity.length < 1.5 else 0
         if still > .5: break
-    x = B[0].position.x; slot = int((x + H) // SW) + 1; land = next((i / 60 for i, f in enumerate(fr) if f[0][1] > BT + 2), None); gx = [f[0][0] for i, f in enumerate(fr) if out[0] and i / 60 > out[0]]
+    x = B[0].position.x; slot = int((x + H) // SW) + 1; inside = next((i / 60 for i, f in enumerate(fr) if f[0][1] > BT + 2), None); land = next((h[0] for h in hits if inside and h[0] >= inside and 0 in h[1:3] and (isinstance(h[1], int) and isinstance(h[2], int) or 'floor' in h[1:3])), inside); gx = [f[0][0] for i, f in enumerate(fr) if out[0] and i / 60 > out[0]]
     last = max([v for v in out[1:] if v] or [0]); swing = sum(abs(np.diff(gx))) if len(gx) > 2 else 0
     return dict(R=R, PR=PR, W=W, H=H, SW=SW, rail=rail, peg=peg, div=div, HY=HY, MOUTH=MOUTH, BT=BT, BB=BB, GATE=GATE, GOLD=GOLD, frames=fr, hits=hits, out=out, slot=slot, land=land, LATCH=LATCH, T=T[0], swing=float(swing), last=last, counts=[sum(1 for b in B[1:] if b.position.y > BT and int((b.position.x + H) // SW) == k) for k in range(SL)], ok=all(out) and still > .5 and all(b.position.y > BT for b in B))
 if A.find:

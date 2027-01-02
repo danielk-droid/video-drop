@@ -6,7 +6,7 @@ from kit import *
 from stage import *
 import numpy as np
 A = args('/tmp/drop'); here = os.path.dirname(os.path.abspath(__file__)); d = json.load(open(os.path.join(here, os.environ.get('DROP', 'drop.json')))); FPS = 30; S = .1; F = d['frames']; R = d['R']; H = d['H']; BT = d['BT']; BB = d['BB']; SW = d['SW']
-bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; stage(wall_y=26, lamps=True, seed=5, win=(-7, 19), span=70)
+bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; stage(wall_y=26, lamps=False, seed=5, win=(-7, 19), span=70)
 LAND = d['land']; END = LAND + 3.1; TOP = -5; BOT = BB + 9; LEAN = math.radians(60)
 root = bpy.data.objects.new('board', None); sc.collection.objects.link(root); root.rotation_euler = (LEAN, 0, 0); root.location = (0, 0, BOT * S * math.sin(LEAN) + .22); parts = []
 P = lambda x, y, z=0: Vector((x * S, -y * S, z * S))
@@ -28,7 +28,7 @@ for k in range(9):   # a light strip lies at the bottom of every slot; its numbe
 PG = []
 for q, (x, y) in enumerate(d['peg']):
     m = mat('peg%d' % q, (.80, .56, .24), .18, Metallic=1, Emission_Color=(1, .62, .22, 1), Emission_Strength=0); PG.append((m.node_tree.nodes['Principled BSDF'].inputs, [])); parts.append(cyl(d['PR'] * S, 6.4 * S, P(x, y, 3.2), m, .015)); parts.append(cyl(1.5 * S, .3 * S, P(x, y, .15), m, .005))
-gate = box('gate', (2 * d['MOUTH'] * S, 1.2 * S, 5.6 * S), P(0, d['HY'] + .6, 2.8), red, .02); L_ = d['LATCH']; latch = box('latch', (1.1 * S, 7.6 * S, 5.6 * S), P(L_[0], (L_[1] + L_[3]) / 2, 2.8), red, .02)
+gate = box('gate', (2 * d['MOUTH'] * S, 1.2 * S, 5.6 * S), P(0, d['HY'] + .6, 2.8), red, .02); L_ = d['LATCH']; latch = box('latch', (.8 * S, 7.6 * S, 5.6 * S), P(L_[0], (L_[1] + L_[3]) / 2, 2.8), mat('latch', (.55, .02, .06), .3, .5, Emission_Color=(1, .05, .16, 1), Emission_Strength=.12), .02)
 for o in (*parts, gate, latch): o.parent = root
 # two wooden legs behind hold the board up: they meet its back near the top and stand on the table
 up = lambda y: root.location + root.rotation_euler.to_matrix() @ P(0, y, -2)
@@ -45,7 +45,7 @@ def marble(k):
         qs.append(q.copy())
     return o, qs
 MB = [marble(k) for k in range(len(F[0]))]
-gl = bpy.data.lights.new('gl', 'POINT'); gl.energy = 11; gl.color = (1, .62, .18); gl.shadow_soft_size = .15; GL = bpy.data.objects.new('gl', gl); sc.collection.objects.link(GL); GL.parent = root; GL.visible_camera = False
+gl = bpy.data.lights.new('gl', 'POINT'); gl.energy = 11; gl.color = (1, .62, .18); gl.shadow_soft_size = .15; GL = bpy.data.objects.new('gl', gl); sc.collection.objects.link(GL); GL.parent = root; GL.visible_camera = False; GL.visible_glossy = False; GM = MB[0][0].data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
 SLOT = [[] for _ in range(9)]
 for k in range(len(F[0])):   # the moment a marble touches down in its slot
     for i in range(1, len(F)):
@@ -61,16 +61,19 @@ TO = d['out'][0]; gx = np.array([f[0][0] for f in F]); gy = np.array([f[0][1] fo
 def setframe(fr):
     t = fr / FPS; j = max(0, min(fr * 2, len(F) - 1)); f = F[j]
     for k, (o, q) in enumerate(MB): o.location = P(f[k][0], f[k][1], R); o.rotation_quaternion = q[j]
-    GL.location = P(f[0][0], f[0][1], R * 2 + 4)
+    hl = 1 - ss((t - d['GOLD']) / .5); GL.location = P(f[0][0] + 3 * hl, f[0][1] - 9 * hl, R * 2 + 4 - 5 * hl)
     for inp, hs in PG: now = [(math.exp(-(t - a) / .26) * (.4 + .6 * v), k) for a, k, v in hs if a <= t + .01]; g, k = max(now, default=(0, 0)); inp['Emission Strength'].default_value = 3.4 * g; inp['Emission Color'].default_value = (*((1, .55, .06) if k == 0 else COL[k % 5]), 1)
     for k, (a, b) in enumerate(STRIP):
         g = max([math.exp(-(t - q) / .35) for q, _ in SLOT[k] if q <= t + .01], default=0); a['Emission Strength'].default_value = 1.2 + 5 * g; b['Emission Strength'].default_value = 2.0 + 1.5 * g
         if k == d['slot'] - 1 and t >= LAND: e = ss((t - LAND) / .15); [(q['Emission Color'].__setattr__('default_value', (*[HUE[k][v] * (1 - e) + (1, .55, .06)[v] * e for v in range(3)], 1)), q['Emission Strength'].__setattr__('default_value', 3.5 + 5 * math.exp(-(t - LAND) / .5))) for q in (a, b)]
         elif k == d['slot'] - 1: a['Emission Color'].default_value = b['Emission Color'].default_value = (*HUE[k], 1)
     u = max(0, min(1, (t - d['GATE'] + .15) / .15)); gate.location = P(0, d['HY'] + .6, 2.8 - 6.2 * u * u); u = max(0, min(1, (t - d['GOLD'] + .15) / .15)); latch.location = P(L_[0], (L_[1] + L_[3]) / 2, 2.8 - 6.2 * u * u)   # both sink into the board and are flush when the simulation lets go
-    z = ss((t - d['GOLD'] + .5) / 1.0); w = 158 * (1 - z) + 88 * z; e = ss((t - LAND - .1) / 1.3); w = w * (1 - e) + 78 * e; lim = max(0, (124 - w) / 2)   # follow the gold marble, then settle on its slot
-    cx = max(-lim, min(lim, gx[j])) * z; cy = 112 * (1 - z) + z * max(34, min(150, gy[j] + 14)); ey = BB - 27; cy = cy * (1 - e) + ey * e
+    w, cx, cy = PATH[:, max(0, min(PATH.shape[1] - 1, fr + 1))]; pl = (1 - ss((t - d['GOLD']) / .5)) * (.72 + .28 * math.cos(math.tau * t / 1.1)); gl.energy = 11 + 20 * pl; GM.default_value = .42 + .12 * pl   # while it waits, the gold marble glows softly, so that it is found at once
     aim = C_ + M3 @ P(cx, cy, 2); D = w * S * 50 / 24; n = Vector((0, -math.cos(math.radians(17)), math.sin(math.radians(17)))); C.location = aim + n * D + Vector((.25 * math.sin(t * .5), 0, 0)); C.rotation_euler = (aim - C.location).to_track_quat('-Z', 'Y').to_euler(); cam.dof.focus_distance = D
+def path(t):   # wide on the board, then with the gold marble, then settled on its slot
+    j = max(0, min(int(t * 60), len(F) - 1)); z = ss((t - d['GOLD'] + .1) / 1.15); e = ss((t - LAND + .25) / 1.4); w = (170 * (1 - z) + 90 * z) * (1 - e) + 78 * e; lim = max(0, (124 - w) / 2)
+    return w, max(-lim, min(lim, gx[j])) * z, (128.5 * (1 - z) + z * max(34, min(150, gy[j] + 14))) * (1 - e) + (BB - 27) * e
+PATH = np.array([path((i - 1) / FPS) for i in range(int(END * FPS) + 4)]).T; k_ = np.exp(-.5 * (np.arange(-24, 25) / 7) ** 2); k_ /= k_.sum(); PATH = np.stack([np.convolve(np.pad(v, 24, mode='edge'), k_, 'valid') for v in PATH])   # smoothed after the limits: no stop or turn is ever sudden
 setup(A); TOTAL = int(END * FPS); print('TOTAL', TOTAL); meta = os.environ.get('META')
 if meta:
     from bpy_extras.object_utils import world_to_camera_view as wv

@@ -173,7 +173,7 @@ elif A.kind == 'pend':
         g = fade(t, REL + 5.9, REL + 8.2, .25, .25); lay(im, 'Each string is a little shorter,\nso each ball swings a little faster.', 540, 1512, 46, g)
         g = fade(t, E_ + .10, 99, .2); lay(im, 'All 12, back in line.', 390, 336, 60, g, dy=12 * (1 - g))
 elif A.kind == 'drop':
-    d = json.load(open(os.path.join(H_, os.environ.get('DROP', 'drop.json')))); CUT_ = .6; d['land'] -= CUT_; d['GATE'] -= CUT_; d['GOLD'] -= CUT_; d['frames'] = d['frames'][36:]; d['hits'] = [[h[0] - CUT_, *h[1:]] for h in d['hits'] if h[0] >= CUT_]; LD = d['land']; T = LD + 3.05;   # the frames folder starts at render frame 18
+    d = json.load(open(os.path.join(H_, os.environ.get('DROP', 'drop.json')))); CUT_ = 1.1; d['land'] -= CUT_; d['GATE'] -= CUT_; d['GOLD'] -= CUT_; d['frames'] = d['frames'][66:]; d['hits'] = [[h[0] - CUT_, *h[1:]] for h in d['hits'] if h[0] >= CUT_]; LD = d['land']; T = LD + 2.45;   # the frames folder starts at render frame 33
     m = Mix(T); BT_ = d['BT']; F = d['frames']; HW = d['H']; SWEEP = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]; GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
     note = lambda x: 293.7 * 2 ** (SWEEP[int(np.clip((x + HW) / (2 * HW) * 11, 0, 10))] / 12)      # pins ring higher towards the right side of the board
     for t, a, b, j, x in d['hits']:
@@ -187,9 +187,13 @@ elif A.kind == 'drop':
     gx = np.array([f[0] for f in F]); sp = np.append(np.linalg.norm(np.diff(gx, axis=0), axis=1) * 60, 0); tt = np.arange(len(sp)) / 60; i0 = d['GOLD']; on = (tt > i0) & (gx[:, 1] < d['HY'] + 2); e = np.interp(np.arange(m.n) / SR, tt, np.clip(sp / 120, 0, 1) * on); m.a[:m.n] += (noise(T, 180, 1300)[:m.n] * e.astype(np.float32) * .10)[:, None]      # the gold marble rolls down the ramp
     for q, f_ in enumerate((293.7, 370, 440, 587.3)): m.add(LD + .02 + .045 * q, struck(f_, GLOW_, 2.0, 2.4, .02), .20, -.3 + .2 * q)
     m.add(LD, struck(73.4, [(1, 1), (2, .4)], 3, 1.4, .05, 60, 600), .5); room(m, .26); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
+    meta = json.load(open(os.path.join(H_, os.environ.get('META', 'drop_meta.json'))))
     def titles(im, t, fr):
-        g = 1 if t < .3 else fade(t, -1, d['GOLD'] - .5, .25, .3); lay(im, 'Pick a slot for\nthe gold marble', 540, 284, 56, g)
-        g = fade(t, LD + .25, 99, .2); panel(im, 250, 196, 830, 492, 40, g * .85); lay(im, 'Slot %d' % d['slot'], 540, 300, 128, g, (255, 206, 110), dy=18 * (1 - g)); g = fade(t, LD + .95, 99, .25); lay(im, 'Did you call it?', 540, 424, 62, g, dy=12 * (1 - g))
+        g = fade(t, -1, d['GOLD'] - .25, .25, .3)           # a soft gold ring marks the gold marble until it is let go
+        if g > .01:
+            (x, y), _ = meta[fr + 33]; p_ = .5 - .5 * math.cos(math.tau * t / 1.1); yy_, xx_ = np.mgrid[0:220, 0:220]; r_ = np.hypot(xx_ - 110, yy_ - 110); rr = 36 + 8 * p_; o = np.clip(3.2 - np.abs(r_ - rr), 0, 1) + .55 * np.exp(-((r_ - rr) / 11) ** 2); cx_, cy_ = int(x * W), int((1 - y) * H); X0, Y0 = max(0, cx_ - 110), max(0, cy_ - 110); a_ = np.clip(o[Y0 - cy_ + 110:, X0 - cx_ + 110:] * g, 0, 1)[..., None]; q_ = im[Y0:cy_ + 110, X0:cx_ + 110]; q_[:] = q_ * (1 - a_) + np.array((255, 206, 110), np.float32) * a_
+        g = 1 if t < .3 else fade(t, -1, d['GOLD'] - .5, .25, .3); lay(im, 'Pick a slot for\nthe gold marble', 540, 243, 50, g)
+        g = fade(t, LD + .25, 99, .2); panel(im, 250, 196, 830, 492, 40, g * .85); lay(im, 'Slot %d' % d['slot'], 540, 300, 128, g, (255, 206, 110), dy=18 * (1 - g)); g = fade(t, LD + .40, 99, .25); lay(im, 'Did you call it?', 540, 424, 62, g, dy=12 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
     for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]

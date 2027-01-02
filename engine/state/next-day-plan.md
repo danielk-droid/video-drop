@@ -21,4 +21,5 @@
 - 5:30 PM | Gold marble: 27 marbles and one gold one fall through a pin board with slots 1 to 9 (lands in slot 6; YouTube id added on Jan 3) | Pick a slot, 1 to 9, before the gold marble drops. Did you call it? | Which slot did you pick? Be honest, did you change your mind when it swung right?
 
 ## 2027-01-04 (ET)
+- 7:30 AM | Domino spiral: 266 dominoes in a spiral fall from one push (real run 8.53 seconds; YouTube id added on Jan 4) | 266 dominoes, one push. Guess the seconds before the clock shows up. | What was your guess before the clock showed up? It finished in 8.53, so anyone within half a second wins.
 - 5:30 PM | Marble funnel: Blip, Ember, Moss and Duke circle a funnel, last one to drop wins (order out: Ember, Moss, Blip; Duke last; YouTube id added on Jan 4) | Four marbles, one funnel. Which one stays up the longest? Blip, Ember, Moss or Duke? | Who did you have staying up the longest? Duke started lowest and would have dropped first without those bumps.

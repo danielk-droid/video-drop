@@ -17,7 +17,7 @@
    "sfx": [
     [
      "sting",
-     0.1
+     2.6
     ]
    ],
    "clip": "zero",
@@ -140,11 +140,11 @@
    "sfx": [
     [
      "heart",
-     0.2
+     2.85
     ]
    ],
    "title_at": 3.0,
-   "title": "WOULD YOU HELP HER?",
+   "title": "WOULD YOU HELP BRIANNA?",
    "title_y": 235,
    "people": [
     [

@@ -173,7 +173,7 @@ elif A.kind == 'pend':
         g = fade(t, REL + 5.9, REL + 8.2, .25, .25); lay(im, 'Each string is a little shorter,\nso each ball swings a little faster.', 540, 1512, 46, g)
         g = fade(t, E_ + .10, 99, .2); lay(im, 'All 12, back in line.', 390, 336, 60, g, dy=12 * (1 - g))
 elif A.kind == 'drop':
-    d = json.load(open(os.path.join(H_, os.environ.get('DROP', 'drop.json')))); CUT_ = 1.1; d['land'] -= CUT_; d['GATE'] -= CUT_; d['GOLD'] -= CUT_; d['frames'] = d['frames'][66:]; d['hits'] = [[h[0] - CUT_, *h[1:]] for h in d['hits'] if h[0] >= CUT_]; LD = d['land']; T = LD + 2.45;   # the frames folder starts at render frame 33
+    d = json.load(open(os.path.join(H_, os.environ.get('DROP', 'drop.json')))); CUT_ = 1.1; d['land'] -= CUT_; d['GATE'] -= CUT_; d['GOLD'] -= CUT_; d['frames'] = d['frames'][66:]; d['hits'] = [[h[0] - CUT_, *h[1:]] for h in d['hits'] if h[0] >= CUT_]; LD = d['land']; T = LD + 2.2;   # the frames folder starts at render frame 33
     m = Mix(T); BT_ = d['BT']; F = d['frames']; HW = d['H']; SWEEP = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]; GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
     note = lambda x: 293.7 * 2 ** (SWEEP[int(np.clip((x + HW) / (2 * HW) * 11, 0, 10))] / 12)      # pins ring higher towards the right side of the board
     for t, a, b, j, x in d['hits']:
@@ -185,8 +185,8 @@ elif A.kind == 'drop':
         else: m.add(t, struck(3000 + 600 * R.rand(), GLASS, 70, .2, .3, 2000, 12000), .16 * v, pan)
     for t, v in ((d['GATE'] - .05, .40), (d['GOLD'] - .05, .46)): m.add(t, struck(410, WOODM, 28, .4, .6, 200, 4500), v)
     gx = np.array([f[0] for f in F]); sp = np.append(np.linalg.norm(np.diff(gx, axis=0), axis=1) * 60, 0); tt = np.arange(len(sp)) / 60; i0 = d['GOLD']; on = (tt > i0) & (gx[:, 1] < d['HY'] + 2); e = np.interp(np.arange(m.n) / SR, tt, np.clip(sp / 120, 0, 1) * on); m.a[:m.n] += (noise(T, 180, 1300)[:m.n] * e.astype(np.float32) * .10)[:, None]      # the gold marble rolls down the ramp
-    for q, f_ in enumerate((293.7, 370, 440, 587.3)): m.add(LD + .02 + .045 * q, struck(f_, GLOW_, 2.0, 2.4, .02), .20, -.3 + .2 * q)
-    m.add(LD, struck(73.4, [(1, 1), (2, .4)], 3, 1.4, .05, 60, 600), .5); room(m, .26); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
+    for q, f_ in enumerate((293.7, 370, 440, 587.3)): m.add(LD + .02 + .045 * q, struck(f_, GLOW_, 2.0, 2.8, .02), .20, -.3 + .2 * q)
+    m.add(LD, struck(73.4, [(1, 1), (2, .4)], 3, 2.8, .05, 60, 600), .5); room(m, .26); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
     meta = json.load(open(os.path.join(H_, os.environ.get('META', 'drop_meta.json'))))
     def titles(im, t, fr):
         g = fade(t, -1, d['GOLD'] - .25, .25, .3)           # a soft gold ring marks the gold marble until it is let go

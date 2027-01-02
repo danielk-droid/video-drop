@@ -1,4 +1,4 @@
-"""Titles, physical sound and export. usage: finish.py domino|duel|gaps|tracks|pend|drop|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
+"""Titles, physical sound and export. usage: finish.py domino|duel|gaps|tracks|pend|drop|spiral|smash|vortex|race FRAMES_DIR out.mp4 [--voice DIR] [--step 3 (draft frames)]"""
 import re
 import json, math, os, subprocess, sys, wave, argparse, glob
 import numpy as np, cv2
@@ -42,6 +42,9 @@ def room(m, wet):
     with wave.open(os.path.join(DR, 'assets', 'sfx', 'hall_ir.wav')) as w: ir = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, w.getnchannels()).astype(np.float32) / 32768
     ir = ir / np.sqrt((ir ** 2).sum()); m.a = m.a + wet * np.stack([fftconvolve(m.a[:, c], ir[:, min(c, ir.shape[1] - 1)])[:len(m.a)] for c in (0, 1)], 1).astype(np.float32)
 def curve(t_pts, v_pts, n): return np.interp(np.arange(n) / SR, t_pts, v_pts).astype(np.float32)
+def pan_(F, t, i, d): return F[min(len(F) - 1, int(t / d['dt'])), i, 0] / 8
+def smash_off(d):   # blocks that have dropped below the top of their plinth, per lane and simulation step
+    P = np.array(d['pos'], np.float32)[:, 3:, 2]; ln = np.array(d['lane'][3:]); o = np.stack([np.maximum.accumulate((P[:, ln == q] < d['P']['z0']).sum(1)) for q in range(3)]); assert o[:, -1].tolist() == d['off'], o[:, -1]; return o
 if A.kind == 'domino':
     d = json.load(open(os.path.join(H_, 'domino.json'))); src = open(os.path.join(H_, 'domino_render.py')).read(); ns = {}
     exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS'))), ns); KEYS, CUTS, T = ns['KEYS'], ns['CUTS'], ns['END']; vt = lambda s: float(np.interp(s, [k[1] for k in KEYS], [k[0] for k in KEYS])); F, SZ = d['frames'], d['sizes']; N = len(SZ)
@@ -194,6 +197,89 @@ elif A.kind == 'drop':
             (x, y), _ = meta[fr + 33]; p_ = .5 - .5 * math.cos(math.tau * t / 1.1); yy_, xx_ = np.mgrid[0:220, 0:220]; r_ = np.hypot(xx_ - 110, yy_ - 110); rr = 36 + 8 * p_; o = np.clip(3.2 - np.abs(r_ - rr), 0, 1) + .55 * np.exp(-((r_ - rr) / 11) ** 2); cx_, cy_ = int(x * W), int((1 - y) * H); X0, Y0 = max(0, cx_ - 110), max(0, cy_ - 110); a_ = np.clip(o[Y0 - cy_ + 110:, X0 - cx_ + 110:] * g, 0, 1)[..., None]; q_ = im[Y0:cy_ + 110, X0:cx_ + 110]; q_[:] = q_ * (1 - a_) + np.array((255, 206, 110), np.float32) * a_
         g = 1 if t < .3 else fade(t, -1, d['GOLD'] - .5, .25, .3); lay(im, 'Pick a slot for\nthe gold marble', 540, 243, 50, g)
         g = fade(t, LD + .25, 99, .2); panel(im, 250, 196, 830, 492, 40, g * .85); lay(im, 'Slot %d' % d['slot'], 540, 300, 128, g, (255, 206, 110), dy=18 * (1 - g)); g = fade(t, LD + .40, 99, .25); lay(im, 'Did you call it?', 540, 424, 62, g, dy=12 * (1 - g))
+elif A.kind == 'spiral':
+    d = json.load(open(os.path.join(H_, 'spiral.json'))); MT = json.load(open(os.path.join(H_, 'spiral_meta.json'))); T = len(MT) / FPS; S_ = np.array([q['t'] for q in MT]); TT_ = np.arange(len(MT)) / FPS; vt = lambda s: float(np.interp(s, S_, TT_)); N = d['n']; PU, BT_, RUN = d['push'], d['button'], d['run']; VB = vt(BT_); m = Mix(T); PENT = [0, 2, 4, 7, 9]
+    m.add(0, noise(vt(PU), 300, 2400) * curve([0, vt(PU) * .9, vt(PU)], [.3, 1, 0], int(vt(PU) * SR)), .05, -.5); m.add(vt(PU), struck(740, WOODM, 24, .5, .5, 300, 6000), .55, -.4)
+    for t, kind, i, sp in d['hits']:      # every domino clicks; the wave climbs a five-note scale towards the centre
+        if kind == 'domino': u = i / N; n_ = int(u * 15); x, y = MT[min(len(MT) - 1, int(vt(t) * FPS))]['front']; m.add(vt(t), struck(330 * 2 ** ((PENT[n_ % 5] + 12 * (n_ // 5)) / 12), WOODM, 34, .28, .45, 500, 8000), .30 + .08 * R.rand(), float(np.clip(2 * x - 1, -.8, .8)))
+    for f_, v in ((65.4, .55), (130.8, .32)): m.add(VB, struck(f_, [(1, 1), (2, .3)], 2.2, 2.6, .05, 60, 800), v)
+    for q, f_ in enumerate((261.6, 329.6, 392, 523.3, 659.3)): m.add(VB + .01 + .03 * q, struck(f_, [(1, 1), (2, .25), (3, .08)], 1.5, 2.6, .02), .16, -.3 + .15 * q)
+    for q in range(22): m.add(VB + .75 * (q / 21) ** .8, struck(1046 * 2 ** (-(PENT[q % 5] + 0 * q) / 12) / (1 + q / 21), [(1, 1), (2, .2)], 9, .5, .02), .045, .5 * math.sin(q))      # the light runs back out
+    m.add(VB + .75, struck(196, BRASS, 3, 1.7, .05, 400, 4000), .14); ba = curve([0, vt(PU), VB - .3, VB, T], [.006, .008, .020, .010, .006], m.n)
+    for f_ in (65.4, 98, 130.8): m.a[:m.n] += (np.sin(2 * np.pi * f_ * np.arange(m.n) / SR + f_).astype(np.float32) * ba)[:, None]
+    room(m, .24); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .006
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, 2.9, .25, .25); lay(im, '266 dominoes, one push.', 540, 196, 62, g); lay(im, 'How many seconds?', 540, 280, 62, g, (255, 214, 150))
+        s = max(0, min(RUN, MT[fr]['t'] - PU)); g = fade(t, 3.05, 99, .25); k = math.exp(-max(0, t - VB) / .25) if t >= VB else 0; panel(im, 290, 150, 790, 402 if t < VB + .2 else 470, 40, .78 * g)
+        lay(im, '%.2f s' % s, 540, 236, int(108 + 2 * round(8 * k)), g, (255, 252, 246) if t < VB else (255, 206, 110)); lay(im, '%d of 266 down' % min(N, MT[fr]['fallen']), 540, 346, 42, g)
+        g = fade(t, VB + .25, 99, .2); lay(im, 'How close were you?', 540, 420, 42, g, (255, 214, 150))
+elif A.kind == 'smash':
+    d = json.load(open(os.path.join(H_, 'smash.json'))); MT = json.load(open(os.path.join(H_, 'smash_meta.json'))); src = open(os.path.join(H_, 'smash_render.py')).read(); ns = {}
+    exec('\n'.join(l for l in src.splitlines() if l.startswith(('KEYS', 'CUTS', 'TICKS'))), ns); KEYS, CUTS, T, TICKS = ns['KEYS'], ns['CUTS'], ns['END'], ns['TICKS']; m = Mix(T); K1 = [k for k in KEYS if k[0] <= CUTS[0] - .004]; K2 = [k for k in KEYS if k[0] >= CUTS[0]]; sim = lambda t: np.interp(t, [k[0] for k in KEYS], [k[1] for k in KEYS])
+    COLS = [(120, 190, 255), (255, 176, 84), (255, 116, 184)]; NAMES = ('FOAM', 'WOOD', 'STEEL'); WT = ('43 g', '0.9 kg', '11 kg'); assert d['off'] == [0, 12, 27] and d['nb'] == 27; FI = d['first']
+    for q, t in enumerate(TICKS): m.add(t, struck((640, 640, 760)[q], WOODM, 30, .3, .4), .26)
+    tt = np.arange(m.n) / SR; ss = sim(tt); m.add(.05, noise(2.2, 90, 500) * curve([0, 1.9, 2.2], [.2, 1, 0], int(2.2 * SR)), .04)
+    for q in range(3):      # rolling: louder and higher as the ball speeds up, quiet after the hit
+        v = np.clip(ss / FI[q], 0, 1) * (ss < FI[q]); v = np.convolve(v, np.ones(480) / 480, 'same').astype(np.float32); m.a[:m.n] += ((noise(T, 300, 1800) * .25, noise(T, 130, 800) * .8, noise(T, 70, 420) * 1.6)[q][:m.n] * v ** 1.4 * .12)[:, None] * np.array((1 - (.35, 0, -.35)[q] * -1, 1 - (.35, 0, -.35)[q]), np.float32)
+    for K, g_ in ((K1, 1.), (K2, .85)):
+        vt = lambda s: float(np.interp(s, [k[1] for k in K], [k[0] for k in K])); m.add(vt(0) - .04, struck(300, WOODM, 30, .4, .6, 200, 4000), .45); m.add(vt(0) - .04, struck(1250, BRASS, 30, .3, .2), .14)
+        for t, l, kind, j, x in d['events']:
+            if t > K[-1][1]: continue
+            p_ = (-.4, 0, .4)[l]; V = vt(t)
+            if kind == 'ball':
+                if l == 0: m.add(V, struck(170, [(1, 1), (1.6, .3)], 26, .35, .5, 120, 1400), .30 * g_, p_)
+                elif l == 1: m.add(V, struck(230, WOODM, 14, .9, .7, 150, 4000), .70 * g_, p_); m.add(V, struck(82, [(1, 1), (1.6, .4)], 10, .8, .05, 50, 400), .45 * g_, p_)
+                else: m.add(V, struck(48, [(1, 1), (1.7, .6), (2.9, .3)], 4, 2, .2, 50, 900), 1.15 * g_, p_ * .5); m.add(V, struck(190, WOODM, 9, 1.1, .9, 200, 5200), .80 * g_, p_); m.add(V, struck(930, BRASS, 4.5, 1.6, .2, 800, 7000), .16 * g_, p_)
+            elif kind == 'ballfloor': m.add(V, struck(44, [(1, 1), (1.7, .5)], 6, 1.4, .3, 50, 700), min(1, j / 14) * .9 * g_, p_)
+            else: v = min(1, j / .28) ** .7; m.add(V, struck((520 if kind == 'knock' else 400) * (1 + .5 * R.rand()), WOODM, 30, .4, .5, 250, 6000), .26 * v * g_, float(np.clip(x / 7, -.8, .8)))
+    for q, f_ in enumerate((196, 261.6, 329.6)): m.add(7.0 + .08 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.1, 2.4, 0), .10, -.2 + .2 * q)      # the count stands still
+    m.add(4.3, noise(1.3, 120, 900) * curve([0, .7, 1.3], [0, 1, 0], int(1.3 * SR)), .07)
+    for q, f_ in enumerate((261.6, 329.6, 392, 523.3)): m.add(10.35 + .06 * q, struck(f_, [(1, 1), (2, .22), (3, .06)], 1.2, 3, 0), .10, -.3 + .2 * q)
+    for f_ in (55, 82.4, 110): m.a[:m.n] += (np.sin(2 * np.pi * f_ * np.arange(m.n) / SR + f_).astype(np.float32) * curve([0, 3.4, 3.85, 6.5, 8.7, 9.1, T], [.010, .022, .006, .012, .014, .010, .010], m.n))[:, None]
+    room(m, .28); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .008
+    OFF = smash_off(d)
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, 2.55, .25, .25); lay(im, 'Foam, wood or steel:', 540, 180, 62, g); lay(im, 'which clears the tower?', 540, 262, 62, g)
+        for q in range(3): x, y = MT[fr][q][2]; a = fade(t, .15 + .12 * q, 3.3, .25, .3); lay(im, NAMES[q], x * W + 10, (1 - y) * H + 60, 42, a, COLS[q], track=2); lay(im, WT[q], x * W + 10, (1 - y) * H + 112, 38, a)
+        g = fade(t, 3.45, CUTS[0], .25, .15); lay(im, 'SLOW MOTION', 540, 150, 30, g * fade(t, 0, 6.3) * .9, track=6)
+        s = float(sim(t)); k = int(np.clip(round((s - d['t0']) / d['dt']), 0, OFF.shape[1] - 1)); g = max(fade(t, 3.9, CUTS[0], .25, .15), fade(t, 10.5, 99, .3))
+        if g > .01:
+            panel(im, 110, 190, 970, 352, 36, .82 * g)
+            for q in range(3): x = (250, 540, 830)[q]; lay(im, NAMES[q], x, 232, 38, g, COLS[q], track=2); lay(im, '%d / 27' % OFF[q, k], x, 302, 60, g)
+            lay(im, 'blocks knocked off', 540, 388, 36, g)
+        lay(im, 'Now in real time', 540, 236, 66, fade(t, CUTS[0] + .05, 10.35, .2, .2))
+        g = fade(t, 10.75, 99, .3); lay(im, 'Same size, same speed.\nOnly the weight changed.', 540, 1470, 54, g, (255, 214, 150), dy=12 * (1 - g))
+elif A.kind == 'vortex':
+    d = json.load(open(os.path.join(H_, 'vortex.json'))); MT = json.load(open(os.path.join(H_, 'vortex_meta.json'))); REL = 2.0; T = len(MT) / FPS; DR_ = d['drop']; ORD = list(np.argsort(DR_)); LAST = REL + DR_[ORD[3]]; NM = d['names']; CL = [(96, 176, 255), (255, 150, 84), (112, 224, 128), (204, 140, 255)]; F = np.array(d['frames']); m = Mix(T); GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
+    assert d['hs'].index(min(d['hs'])) == ORD[3]      # the end title says that the lowest start lasted longest
+    for q, t in enumerate((.6, 1.1, 1.6)): m.add(t, struck((640, 640, 760)[q], WOODM, 30, .3, .4), .26)
+    m.add(REL - .04, struck(300, WOODM, 30, .4, .6, 200, 4000), .50); m.add(REL - .04, struck(1250, BRASS, 30, .3, .2), .16); tt = np.arange(len(F) - 1) * d['dt']; clk = np.arange(m.n) / SR - REL
+    for i in range(4):      # rolling: a whirr that rises with the turning speed and moves from ear to ear with the marble
+        sp = np.linalg.norm(np.diff(F[:, i], axis=0), axis=1) / d['dt']; rh = np.hypot(F[1:, i, 0], F[1:, i, 1]); on = (clk > 0) & (clk < DR_[i]); e = np.interp(clk, tt, np.clip(sp / 15, 0, 1.3)) * on; tu = np.interp(clk, tt, np.clip(1.2 / np.maximum(rh, .5), 0, 1.6)) * on; px = np.interp(clk, tt, F[1:, i, 0] / 5.4) * .7; x = noise(T, 200 + 40 * i, 900)[:m.n] * e * .05 + noise(T, 900, 3600)[:m.n] * e * tu * .035; x = np.convolve(x, np.ones(3) / 3, 'same'); m.a[:m.n, 0] += (x * (1 - px)).astype(np.float32); m.a[:m.n, 1] += (x * (1 + px)).astype(np.float32)
+    SC = [0, 2, 4, 7, 9, 12, 14, 16, 19]; RG = (5.0, 4.25, 3.55, 2.95, 2.4, 1.95, 1.55, 1.22, .95)
+    for i in range(4):      # every light ring rings as a marble rolls over it
+        rh = np.hypot(F[:, i, 0], F[:, i, 1]); last = {}
+        for k in range(int(.6 / d['dt']), int(DR_[i] / d['dt'])):
+            for q, p in enumerate(RG):
+                if (rh[k] - p) * (rh[k + 1] - p) < 0 and k - last.get(q, -99) > 20: last[q] = k; m.add(REL + k * d['dt'], struck(261.6 * 2 ** (SC[q] / 12), GLOW_, 6, .8, .02), .075, float(F[k, i, 0]) / 8)
+    for t, kind, i, j, v in d['ev']:
+        if kind == 'hit': m.add(REL + t, struck(2500 + 500 * R.rand(), GLASS, 38, .4, .35, 1500, 12000), .22 + .32 * min(1, v / 5), float(pan_(F, t, i, d)))
+    for n_, i in enumerate(ORD): t = REL + DR_[i]; f_ = (392, 440, 523.3, 659.3)[n_]; m.add(t, struck(f_, GLOW_, 2.6, 2.4, .05), .34 if n_ < 3 else .40); m.add(t, struck(98, [(1, 1), (2, .4)], 6, 1.2, .05, 60, 600), .42); [m.add(t + .05 + .045 * q * (1 + .12 * q), struck(900 - 60 * q, GLASS, 40, .25, .2), .14 * .8 ** q) for q in range(6)]      # down the pipe
+    for q in range(9): m.add(LAST + .06 + .06 * q, struck(261.6 * 2 ** (SC[8 - q if q < 0 else q] / 12), GLOW_, 2.4, 2.2, .02), .09, -.4 + .1 * q)
+    for q, f_ in enumerate((130.8, 261.6, 329.6, 392)): m.add(LAST + .58, struck(f_, GLOW_, 1.4, 2.6, .02), .17, -.3 + .2 * q)
+    for f_ in (65.4, 98, 130.8): m.a[:m.n] += (np.sin(2 * np.pi * f_ * np.arange(m.n) / SR + f_).astype(np.float32) * curve([0, REL, REL + 4, LAST - .2, LAST, T], [.010, .008, .010, .022, .010, .007], m.n))[:, None]
+    room(m, .26); m.a[:m.n] += np.stack([noise(T, 60, 500), noise(T, 60, 500)], 1)[:m.n] * .007
+    def titles(im, t, fr):
+        g = 1 if t < .3 else fade(t, -1, REL + .7, .25, .25); lay(im, '4 marbles, 1 funnel.', 540, 190, 64, g); lay(im, 'Which one drops last?', 540, 276, 64, g)
+        for i in range(4): x, y = MT[fr][i]; a = fade(t, .15 + .1 * i, REL + .25, .25, .25); lay(im, NM[i], min(970, max(112, x * W)), (1 - y) * H - 78, 42, a, CL[i])
+        g = fade(t, REL + .95, LAST + .1, .25, .2)
+        if g > .01:      # who is still in
+            panel(im, 110, 168, 970, 262, 36, .75 * g)
+            for i in range(4):
+                k = ease((t - REL - DR_[i]) / .25); x = (222, 434, 646, 858)[i]; lay(im, NM[i], x, 215, 44, g * (1 - .68 * k), CL[i])
+                if k > .01: w_ = int(62 * k); r_ = im[212:218, x - 62:x - 62 + 2 * w_]; r_[:] = r_ * (1 - .8 * g) + np.array((235, 235, 240), np.float32) * .8 * g
+            for n_, i in enumerate(ORD[:3]): u = fade(t, REL + DR_[i], min(REL + DR_[i] + 1.0, REL + DR_[ORD[n_ + 1]] - .05), .1, .15); lay(im, NM[i] + ' is out', 540, 330, 66, g * u, CL[i], dy=14 * (1 - u))
+        g = fade(t, LAST + .2, 99, .2); lay(im, NM[ORD[3]] + ' lasts longest!', 540, 210, 84, g, CL[ORD[3]], dy=16 * (1 - g)); g = fade(t, LAST + .65, 99, .25); lay(im, 'From the lowest start.\nDid you call it?', 540, 342, 52, g, dy=12 * (1 - g))
 else:
     d = json.load(open(os.path.join(H_, os.environ.get('RACE', 'race.json')))); meta = json.load(open(os.path.join(H_, os.environ.get('META', 'race_meta.json')))); TF = d['tf']; NM = [n.title() for n in d['name']]; K = dict(tail=2.35, name=32, win_y=300, win_size=104, win_at=.05, win_end=.55, pick_y=300, table_at=.75); K.update(d.get('cam', {})); T = min(len(meta) / FPS, d['tf'][3] + K['tail']); m = Mix(T); F = d['frames']; CL = [(96, 190, 255), (255, 140, 74), (112, 214, 120), (196, 132, 255)]; tab = [0] * 4
     for q, k in enumerate(d['done']): tab[k] += [3, 2, 1, 0][q]

@@ -19,3 +19,6 @@
 - 7:30 AM | Marble race 2: new track with bumpers and wheels, Ember, Blip, Moss, Duke (Moss wins; season table Moss 5, Duke 5, Ember 2, Blip 0; YouTube id added on Jan 2) | Race 2, new track, four lead changes. Ember, Blip, Moss or Duke: who do you back? | Level at the top after two races. Which marble are you backing in race 3?
 - 12:30 PM | The Zero: Zoe gets a zero for cheating, and "My grandma is Rose" on both tests shows who copied (YouTube id added on Jan 2) | Zoe got a zero for cheating, but answer number five tells the truth. Would you help Brianna after that? | Would you help someone who blamed you for their own copying, or is that one chance too many?
 - 5:30 PM | Gold marble: 27 marbles and one gold one fall through a pin board with slots 1 to 9 (lands in slot 6; YouTube id added on Jan 3) | Pick a slot, 1 to 9, before the gold marble drops. Did you call it? | Which slot did you pick? Be honest, did you change your mind when it swung right?
+
+## 2027-01-04 (ET)
+- 5:30 PM | Marble funnel: Blip, Ember, Moss and Duke circle a funnel, last one to drop wins (order out: Ember, Moss, Blip; Duke last; YouTube id added on Jan 4) | Four marbles, one funnel. Which one stays up the longest? Blip, Ember, Moss or Duke? | Who did you have staying up the longest? Duke started lowest and would have dropped first without those bumps.

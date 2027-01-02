@@ -329,7 +329,7 @@ for _ in range(8):                                       # louder through a soft
     save(np.tanh(a * gain) * .60); off = -14 - lufs()
     if abs(off) < .3 or gain > 12: break
     gain = min(13, gain * 10 ** (off / 20 * 1.2))
-pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wv, '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000', '-shortest', '-movflags', '+faststart', A.out], stdin=subprocess.PIPE)
+pr = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wv, '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-aac_pns', '0', '-aac_is', '0', '-ar', '48000', '-shortest', '-movflags', '+faststart', A.out], stdin=subprocess.PIPE)
 for fr in range(int(T * FPS)):
     im = cv2.imread(os.path.join(A.dir, 'f%04d.png' % (fr // A.step * A.step)))
     if im.shape[1] != W: im = cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC)
@@ -337,4 +337,4 @@ for fr in range(int(T * FPS)):
     LIFT = dict(tracks=2.0, pend=1.7, spiral=1.35, vortex=1.3, smash=1.25).get(A.kind)      # rooms lit for a big screen: lift them to the level of the other videos
     if LIFT: im = 255 * (1 - (1 - im / 255) ** LIFT)
     im = grade(im[..., ::-1]); titles(im, fr / FPS, fr); pr.stdin.write(np.clip(im, 0, 255).astype(np.uint8)[..., ::-1].tobytes())
-pr.stdin.close(); assert pr.wait() == 0; os.remove(wv); print(A.out, round(T, 1), 's', len(fs), 'frames')
+pr.stdin.close(); assert pr.wait() == 0; (None if os.environ.get('KEEPWAV') else os.remove(wv)); print(A.out, round(T, 1), 's', len(fs), 'frames')

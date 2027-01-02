@@ -241,14 +241,13 @@ elif A.kind == 'smash':
     def titles(im, t, fr):
         g = 1 if t < .3 else fade(t, -1, 2.55, .25, .25); lay(im, 'Foam, wood or steel:', 540, 180, 62, g); lay(im, 'which clears the tower?', 540, 262, 62, g)
         for q in range(3): x, y = MT[fr][q][2]; a = fade(t, .15 + .12 * q, 3.3, .25, .3); lay(im, NAMES[q], x * W + 10, (1 - y) * H + 60, 42, a, COLS[q], track=2); lay(im, WT[q], x * W + 10, (1 - y) * H + 112, 38, a)
-        g = fade(t, 3.45, CUTS[0], .25, .15); lay(im, 'SLOW MOTION', 540, 150, 30, g * fade(t, 0, 6.3) * .9, track=6)
-        s = float(sim(t)); k = int(np.clip(round((s - d['t0']) / d['dt']), 0, OFF.shape[1] - 1)); g = max(fade(t, 3.9, CUTS[0], .25, .15), fade(t, 10.5, 99, .3))
+        lay(im, 'SLOW MOTION', 540, 236, 40, fade(t, 3.1, 3.85, .2, .15), track=6)
+        s = float(sim(t)); k = int(np.clip(round((s - d['t0']) / d['dt']), 0, OFF.shape[1] - 1)); g = fade(t, 3.9, CUTS[0], .25, .15)
         if g > .01:
-            panel(im, 110, 190, 970, 352, 36, .82 * g)
-            for q in range(3): x = (250, 540, 830)[q]; lay(im, NAMES[q], x, 232, 38, g, COLS[q], track=2); lay(im, '%d / 27' % OFF[q, k], x, 302, 60, g)
-            lay(im, 'blocks knocked off', 540, 388, 36, g)
+            panel(im, 110, 126, 970, 358, 36, .82 * g); lay(im, 'BLOCKS KNOCKED OFF', 540, 164, 32, g, track=3)
+            for q in range(3): x = (250, 540, 830)[q]; lay(im, NAMES[q], x, 222, 40, g, COLS[q], track=2); lay(im, '%d / 27' % OFF[q, k], x, 298, 66, g)
         lay(im, 'Now in real time', 540, 236, 66, fade(t, CUTS[0] + .05, 10.35, .2, .2))
-        g = fade(t, 10.75, 99, .3); lay(im, 'Same size, same speed.\nOnly the weight changed.', 540, 1470, 54, g, (255, 214, 150), dy=12 * (1 - g))
+        g = fade(t, 10.5, 99, .3); lay(im, 'Same size, same speed.\nOnly the weight changed.', 540, 236, 62, g, (255, 214, 150), dy=12 * (1 - g))
 elif A.kind == 'vortex':
     d = json.load(open(os.path.join(H_, 'vortex.json'))); MT = json.load(open(os.path.join(H_, 'vortex_meta.json'))); REL = 2.0; T = len(MT) / FPS; DR_ = d['drop']; ORD = list(np.argsort(DR_)); LAST = REL + DR_[ORD[3]]; NM = d['names']; CL = [(96, 176, 255), (255, 150, 84), (112, 224, 128), (204, 140, 255)]; F = np.array(d['frames']); m = Mix(T); GLOW_ = [(1, 1), (2, .26), (3.01, .10), (5.4, .04)]
     assert d['hs'].index(min(d['hs'])) == ORD[3]      # the end title says that the lowest start lasted longest

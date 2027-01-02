@@ -68,8 +68,8 @@ WR = area((0, 11, 1.5), (0, 17, 8), 18, 2, 0, COL[2]); WR.visible_glossy = False
 cam = bpy.data.cameras.new('c'); C = bpy.data.objects.new('c', cam); sc.collection.objects.link(C); sc.camera = C; cam.sensor_fit = 'HORIZONTAL'; cam.sensor_width = 24; cam.dof.use_dof = True; cam.clip_start = .05; cam.clip_end = 400
 ease = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0, min(1, u)))
 # camera moves: video time, azimuth (0 = from the front), elevation, distance, target, all on one smooth curve per shot
-CAM = [[(0, 15, 27, 30, (.6, 2.8, 4.3)), (2.3, 14, 27, 28, (.6, 2.8, 4.3)), (3.5, 19, 39, 26.5, (.8, 1.3, 3.9)), (5.6, 17, 38, 26, (.7, .4, 3.6)), (7.6, 5, 30, 26, (.5, -.6, 3.1)), (8.9, 2, 30, 26, (.5, -.6, 3.1))],
-       [(8.9, -22, 48, 32, (-.7, 3.0, 4.4)), (10.2, -19, 47, 31, (-.3, 1.5, 3.9)), (12.2, -13, 44, 30, (.3, .2, 3.4))]]
+CAM = [[(0, 15, 27, 32.5, (.6, 2.8, 4.3)), (2.3, 14, 27, 31.5, (.6, 2.8, 4.3)), (3.5, 19, 39, 32, (.9, 2.0, 4.3)), (5.6, 17, 38, 32, (.8, 1.6, 4.2)), (7.6, 5, 30, 32.5, (.5, .6, 3.9)), (8.9, 2, 30, 32, (.5, .6, 3.9))],
+       [(8.9, -22, 48, 36, (-.5, 3.0, 4.4)), (10.2, -19, 47, 35, (-.1, 2.2, 4.1)), (12.2, -13, 44, 34, (.4, 1.4, 3.9))]]
 TICKS = (.5, 1.1, 1.7)      # the pins pulse three times before they drop
 def smoothkeys(K, t):   # monotone cubic (PCHIP style) through the keys: no stop, no overshoot
     T = [k[0] for k in K]; Y = np.array([[*k[1:4], *k[4]] for k in K], float); h = np.diff(T); D = np.diff(Y, axis=0) / h[:, None]; M = np.zeros_like(Y)
@@ -86,7 +86,7 @@ def setframe(fr):
     for k, o in enumerate(BLK): h = s - WAKE[k]; c = COL[k // NB]; f = o['base']; o.color = (*(v * f for v in c), .16 * f + (0 if h < 0 else .42 * math.exp(-h / .16) + .10))
     PM.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 3 + sum(9 * math.exp(-(t - k) / .16) for k in TICKS if t >= k)
     h = s - HIT[2]; WR.data.energy = 0 if h < 0 else 3200 * (.22 + math.exp(-h / .12)) * min(1, h / .004 + .1)
-    c = CAM[0 if t < CUTS[0] else 1]; az, el, D, *tgt = map(float, smoothkeys(c, t)); a, e = math.radians(az), math.radians(el); tgt = Vector(tgt); loc = tgt + D * Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); C.location = loc; C.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); cam.lens = 50; cam.dof.aperture_fstop = 4.5; cam.dof.focus_distance = (Vector((0, .3, Z0 + 1.2)) - loc).dot((tgt - loc).normalized())
+    c = CAM[0 if t < CUTS[0] else 1]; az, el, D, *tgt = map(float, smoothkeys(c, t)); a, e = math.radians(az), math.radians(el); tgt = Vector(tgt); loc = tgt + D * Vector((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))); C.location = loc; C.rotation_euler = (tgt - loc).to_track_quat('-Z', 'Y').to_euler(); cam.lens = 50; cam.shift_y = .055; cam.dof.aperture_fstop = 4.5; cam.dof.focus_distance = (Vector((0, .3, Z0 + 1.2)) - loc).dot((tgt - loc).normalized())
 setup(A); TOTAL = int(round(END * FPS))
 if os.environ.get('META'):   # per frame, per lane: [x, y] of the ball, of the tower top at rest, of the plinth front; camera fractions, y up
     from bpy_extras.object_utils import world_to_camera_view as wv
